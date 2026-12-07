@@ -6,7 +6,8 @@
  *
  * Stationary combustion, mobile combustion, and refrigerant leakage are limited
  * to the authenticated organization and are not filtered by counterparty.
- * Other categories still come from the shared loader, which reads the signed-in user's saved rows.
+ * Other categories come from the shared loader. An active organization sees only rows
+ * stamped with that organization, including rows that are outside official totals.
  */
 
 import type { EpaIpccResultsData } from "@/features/emission-calculator/core/loaders/epaIpccResults";
@@ -22,7 +23,7 @@ export const DASHBOARD_PERIOD_NOTE =
   "Select a reporting year. Records without a reporting period stay unassigned and are not included.";
 
 export const DASHBOARD_SCOPE_NOTE =
-  "Stationary combustion, mobile combustion, and refrigerant leakage use this organization's calculated records. Other categories use the signed-in user's saved EPA entries. This is a calculated total, not an assured inventory.";
+  "Official totals use this organization's verified records. Unassigned legacy rows, unverified imports, and preview calculations stay outside the total.";
 
 export type DashboardEmissionsStatus = ReportingInventoryStatus | "missing_organization";
 

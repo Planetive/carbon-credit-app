@@ -9,6 +9,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import { isCompanyUser } from "@/utils/roleUtils";
+import { workspaceGrantNavigationEnabled } from "@/utils/enterpriseAccess";
 
 const LoginScreen = () => {
   const prefersReducedMotion = useReducedMotion();
@@ -139,7 +140,9 @@ const LoginScreen = () => {
   }
 
   if (user && !authLoading) {
-    if (isCompanyUser(user)) {
+    if (workspaceGrantNavigationEnabled()) {
+      navigate("/workspace");
+    } else if (isCompanyUser(user)) {
       navigate("/dashboard");
     } else {
       navigate("/explore");

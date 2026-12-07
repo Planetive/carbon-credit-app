@@ -137,7 +137,11 @@ describe("Scope 3 verified annual aggregation", () => {
     const completeness = buildCompleteness(partitioned.included, 999);
     expect(completeness.some((row) => row.status === "legacy_excluded" && row.kgCo2e === 999)).toBe(true);
     expect(completeness.find((row) => row.key === "investments")?.status).toBe("unsupported");
-    expect(completeness.find((row) => row.key === "fuel_energy_activities")?.status).toBe("awaiting_factors");
+    expect(completeness.find((row) => row.key === "fuel_energy_activities")?.status).toBe("no_activity");
+    expect(completeness.find((row) => row.key === "upstream_leased_assets")?.status).toBe("no_activity");
+    expect(completeness.find((row) => row.key === "downstream_leased_assets")?.status).toBe("no_activity");
+    expect(completeness.find((row) => row.key === "processing_sold_products")?.status).toBe("no_activity");
+    expect(completeness.find((row) => row.key === "use_of_sold_products")?.status).toBe("no_activity");
   });
 
   it("never marks Scope 3 inventory complete from a partial verified subtotal", () => {

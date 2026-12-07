@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAuth } from "@/contexts/AuthContext";
+import { tenantStorageKey } from "@/utils/browserTenant";
 import { useToast } from "@/hooks/use-toast";
 import {
   companyScopedListFilters,
@@ -187,10 +188,10 @@ const HeatSteamEmissions: React.FC<HeatSteamEmissionsProps> = ({
   const getDraftKey = () => {
     const standardKey = heatSteamStandard || "UK";
     const storageKey = storageVariant === "epa" ? "epa" : "uk";
-    if (companyContext && counterpartyId && userId) return `heatSteamDraft:${storageKey}:${standardKey}:company:${counterpartyId}:${userId}`;
-    if (companyContext && counterpartyId) return `heatSteamDraft:${storageKey}:${standardKey}:company:${counterpartyId}:anon`;
-    if (userId) return `heatSteamDraft:${storageKey}:${standardKey}:user:${userId}`;
-    return `heatSteamDraft:${storageKey}:${standardKey}:anon`;
+    if (companyContext && counterpartyId && userId) return tenantStorageKey(`heatSteamDraft:${storageKey}:${standardKey}:company:${counterpartyId}:${userId}`);
+    if (companyContext && counterpartyId) return tenantStorageKey(`heatSteamDraft:${storageKey}:${standardKey}:company:${counterpartyId}:anon`);
+    if (userId) return tenantStorageKey(`heatSteamDraft:${storageKey}:${standardKey}:user:${userId}`);
+    return tenantStorageKey(`heatSteamDraft:${storageKey}:${standardKey}:anon`);
   };
 
   // Load heat and steam reference data for both standards

@@ -47,7 +47,15 @@ const spaHeatSteam = (opts) => {
   if (gas === "n2o") return (qty * (opts.n2o_factor ?? 0)) / 1000;
   return qty * (opts.co2_factor ?? 0);
 };
-const spaWaste = (volume, factor) => volume * factor;
+const KG_PER_SHORT_TON = 907.18474;
+const spaWaste = (volume, factor, massUnit, factorUnit) => {
+  const compact = String(factorUnit || "").toLowerCase().replace(/[^a-z0-9/]/g, "");
+  const mass = String(massUnit || "").toLowerCase();
+  const metricPerShortTon = compact.includes("mtco2e") && compact.includes("shortton");
+  const massIsKg = mass === "kg" || mass === "kilogram" || mass === "kilograms";
+  if (metricPerShortTon && massIsKg) return (volume / KG_PER_SHORT_TON) * factor * 1000;
+  return volume * factor;
+};
 const spaElectricity = (opts) => {
   const total = opts.total_kwh;
   if (!total) return 0;
@@ -163,7 +171,7 @@ for (const c of cases.on_road_gasoline) add("on_road_gasoline", c.id, spaOnRoad(
 for (const c of cases.on_road_diesel) add("on_road_diesel", c.id, spaOnRoad(c.distance, c.distance_unit, c.ch4_g_per_mile));
 for (const c of cases.non_road) add("non_road", c.id, spaNonRoad(c.quantity, c.unit, c.ch4_g_per_gallon));
 for (const c of cases.heat_steam) add("heat_steam", c.id, spaHeatSteam(c));
-for (const c of cases.waste) add("waste", c.id, spaWaste(c.volume, c.factor));
+for (const c of cases.waste) add("waste", c.id, spaWaste(c.volume, c.factor, c.mass_unit, c.factor_unit));
 for (const c of cases.uk_passenger) add("uk_passenger", c.id, spaUkMultiply(c.distance, c.factor));
 for (const c of cases.uk_delivery) add("uk_delivery", c.id, spaUkMultiply(c.distance, c.factor));
 for (const c of cases.uk_refrigerant) add("uk_refrigerant", c.id, spaUkMultiply(c.quantity, c.factor));

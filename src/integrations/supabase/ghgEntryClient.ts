@@ -4,6 +4,7 @@
  */
 import { supabase } from "./client";
 import { USE_JWT_AUTH } from "@/api/config";
+import { browserTenantOrganization, recordVisibleToActiveOrganization } from "@/utils/browserTenant";
 import {
   createEmissionActivity,
   deleteEmissionActivity,
@@ -108,6 +109,7 @@ function activityToLegacyRow(activity: EmissionActivity): Record<string, unknown
     legacy_id: legacyRowId,
     legacy_source: activity.legacy_source,
     user_id: activity.user_id,
+    organization_id: activity.organization_id,
     counterparty_id: activity.counterparty_id ?? raw.counterparty_id ?? null,
     // Prefer raw values; fall back to activity columns when calc/API omit them in raw.
     quantity: raw.quantity ?? activity.quantity ?? null,
@@ -227,19 +229,24 @@ export async function listLegacyTableEntries(
     const rows = activities
       .filter((a) => activityMatchesLegacyTable(a, tableName))
       .map(activityToLegacyRow)
-      .filter((row) => matchesFilters(row, filters));
+      .filter((row) => matchesFilters(row, filters))
+    .filter((row) => recordVisibleToActiveOrganization(row.organization_id));
     return sortRows(rows, filters.order);
   }
 
   let q = (supabase as any).from(tableName).select("*");
   if (filters.user_id) q = q.eq("user_id", filters.user_id);
+  const organizationId = browserTenantOrganization();
+  if (organizationId) q = q.eq("organization_id", organizationId);
   if (filters.counterparty_id === null) q = q.is("counterparty_id", null);
   else if (filters.counterparty_id) q = q.eq("counterparty_id", filters.counterparty_id);
   const col = filters.order?.column || "created_at";
   q = q.order(col, { ascending: filters.order?.ascending !== false });
   const { data, error } = await q;
   if (error) throw error;
-  return (data || []) as Record<string, unknown>[];
+  return ((data || []) as Record<string, unknown>[]).filter((row) =>
+    recordVisibleToActiveOrganization(row.organization_id)
+  );
 }
 
 /** Insert one or more legacy rows; returns inserted ids (activity id when on API). */

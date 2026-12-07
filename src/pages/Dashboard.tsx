@@ -7,6 +7,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { browserTenantOrganization } from "@/utils/browserTenant";
 
 const Dashboard = () => {
   const { signOut, user } = useAuth();
@@ -119,11 +120,13 @@ const Dashboard = () => {
       }
 
       // Fetch emission calculator data
-      const { data: emissionData, error: emissionError } = await (supabase as any)
+      const organizationId = browserTenantOrganization();
+      let emissionQuery = (supabase as any)
         .from("emission_calculator")
         .select("*")
-        .eq("user_id", user.id)
-        .single();
+        .eq("user_id", user.id);
+      if (organizationId) emissionQuery = emissionQuery.eq("organization_id", organizationId);
+      const { data: emissionData, error: emissionError } = await emissionQuery.maybeSingle();
 
       if (!emissionError && emissionData) {
         setEmissionData(emissionData);
@@ -131,11 +134,16 @@ const Dashboard = () => {
 
       // Determine if user has any scope 1 emission entries saved
       try {
+        const scopeCount = (table: string) => {
+          let query = (supabase as any).from(table).select('id', { count: 'exact' }).eq('user_id', user.id);
+          if (organizationId) query = query.eq('organization_id', organizationId);
+          return query;
+        };
         const [fuelCount, refCount, passCount, delCount] = await Promise.all([
-          (supabase as any).from('scope1_fuel_entries').select('id', { count: 'exact' }).eq('user_id', user.id),
-          (supabase as any).from('scope1_refrigerant_entries').select('id', { count: 'exact' }).eq('user_id', user.id),
-          (supabase as any).from('scope1_passenger_vehicle_entries').select('id', { count: 'exact' }).eq('user_id', user.id),
-          (supabase as any).from('scope1_delivery_vehicle_entries').select('id', { count: 'exact' }).eq('user_id', user.id),
+          scopeCount('scope1_fuel_entries'),
+          scopeCount('scope1_refrigerant_entries'),
+          scopeCount('scope1_passenger_vehicle_entries'),
+          scopeCount('scope1_delivery_vehicle_entries'),
         ]);
         const totalCount = (fuelCount.count || 0) + (refCount.count || 0) + (passCount.count || 0) + (delCount.count || 0);
         setHasAnyEmissions(totalCount > 0);

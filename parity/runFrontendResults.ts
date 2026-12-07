@@ -70,7 +70,7 @@ for (const c of cases.heat_steam) {
   add("heat_steam", c.id, spaHeatSteam(c));
 }
 for (const c of cases.waste) {
-  add("waste", c.id, spaWaste(c.volume, c.factor));
+  add("waste", c.id, spaWaste(c.volume, c.factor, c.mass_unit, c.factor_unit));
 }
 for (const c of cases.uk_passenger) {
   add("uk_passenger", c.id, spaUkMultiply(c.distance, c.factor));

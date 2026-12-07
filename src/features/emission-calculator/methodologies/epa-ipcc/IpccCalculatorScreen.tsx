@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Factory, Globe2, ArrowLeft, ChevronDown, ChevronRight, Flame, Plus, Trash2, Truck, Calendar as CalendarIcon } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { tenantStorageKey } from "@/utils/browserTenant";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -1192,7 +1193,7 @@ const EmissionCalculatorIPCC = ({
     setFlaringCalculationError(null);
   };
 
-  const getDraftKey = (baseKey: string) => `${baseKey}:${user?.id || "guest"}`;
+  const getDraftKey = (baseKey: string) => tenantStorageKey(`${baseKey}:${user?.id || "guest"}`);
 
   const ventingPercentageTotal = useMemo(
     () =>

@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAuth } from "@/contexts/AuthContext";
+import { tenantStorageKey } from "@/utils/browserTenant";
 import { useToast } from "@/hooks/use-toast";
 import {
   assignCreatedIdsToNewRows,
@@ -58,9 +59,9 @@ const PassengerVehicleEmissions: React.FC<PassengerVehicleEmissionsProps> = ({ o
   const hasRestoredDraftRef = useRef(false);
 
   const getDraftKey = () => {
-    if (companyContext && userId) return `passengerVehicleDraft:company:${userId}`;
-    if (userId) return `passengerVehicleDraft:user:${userId}`;
-    return "passengerVehicleDraft:anon";
+    if (companyContext && userId) return tenantStorageKey(`passengerVehicleDraft:company:${userId}`);
+    if (userId) return tenantStorageKey(`passengerVehicleDraft:user:${userId}`);
+    return tenantStorageKey("passengerVehicleDraft:anon");
   };
 
   const [ukPassengerMap, setUkPassengerMap] = useState<UkPassengerFactorsMap>({});

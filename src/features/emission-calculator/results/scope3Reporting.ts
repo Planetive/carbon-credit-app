@@ -13,13 +13,11 @@ export const SCOPE3_PARTIAL_INVENTORY_LABEL =
 
 /**
  * Categories that must not present stored zeros or notes as verified results.
- * Cat 3 awaits WTT/T&D datasets; Cat 14 franchises are notes-only; leased await verified grid factors.
+ * Cat 14 franchises are notes-only.
+ * Cat 8/13 leased assets and Cat 3 verified rows come from app.emission_activities only.
  */
 export const NOT_CALCULATED_SCOPE3_CATEGORIES = [
-  { key: "fuel_energy_activities", label: "Fuel- and energy-related activities" },
   { key: "franchises", label: "Franchises" },
-  { key: "upstream_leased_assets", label: "Upstream leased assets" },
-  { key: "downstream_leased_assets", label: "Downstream leased assets" },
 ] as const;
 
 /** Facilitated emissions are outside the GHG Protocol Scope 3 15 categories. */

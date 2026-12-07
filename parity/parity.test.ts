@@ -83,7 +83,7 @@ describe("parity spaMath vs fixtures (frontend)", () => {
 
   for (const c of cases.waste) {
     it(`waste ${c.id}`, () => {
-      const got = spaWaste(c.volume, c.factor);
+      const got = spaWaste(c.volume, c.factor, c.mass_unit, c.factor_unit);
       expect(approxEqual(got, c.expected_emissions_kg)).toBe(true);
     });
   }

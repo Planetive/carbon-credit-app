@@ -150,7 +150,7 @@ describe("EPA reporting year boundaries", () => {
     expect(reporting.scope1Kg).not.toBe(5311.45 + 1000);
   });
 
-  it("can form a complete year only when every scope is explicitly assigned", () => {
+  it("stays partial when Scope 3 is only a legacy row", () => {
     const results: EpaIpccResultsData = {
       scope1: [{ key: "flaring", label: "Flaring", value: 20 }],
       scope1ByActivity: [],
@@ -167,11 +167,11 @@ describe("EPA reporting year boundaries", () => {
       totals: { scope1: 20, scope2: 1000, scope3: 500, grand: 1520 },
     };
     const reporting = buildReportingTotals(results);
-    expect(reporting.inventory).toBe("complete");
+    expect(reporting.inventory).toBe("partial");
     expect(reporting.scope1Kg).toBe(5311.45 + 20);
     expect(reporting.scope2Kg).toBe(1000);
-    expect(reporting.scope3Kg).toBe(500);
-    expect(reporting.grandKg).toBe(5311.45 + 20 + 1000 + 500);
+    expect(reporting.scope3Kg).toBeNull();
+    expect(reporting.grandKg).toBeNull();
   });
 
   it("marks a failed stationary load unavailable instead of zero", () => {

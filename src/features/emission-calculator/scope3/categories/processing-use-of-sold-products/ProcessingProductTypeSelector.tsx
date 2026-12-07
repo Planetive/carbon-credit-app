@@ -27,9 +27,11 @@ export const ProcessingProductTypeSelector: React.FC<ProcessingProductTypeSelect
           >
             <div className="text-center">
               <div className="text-4xl mb-4">🏭</div>
-              <h4 className="text-xl font-semibold text-gray-900 mb-2">Intermediate Product</h4>
-              <p className="text-sm text-gray-600">Processing of Sold Products</p>
-              <p className="text-xs text-gray-500 mt-2">Products that require further processing</p>
+              <h4 className="text-xl font-semibold text-gray-900 mb-2">Further processing</h4>
+              <p className="text-sm text-gray-600">Category 10 — Processing of sold products</p>
+              <p className="text-xs text-gray-500 mt-2">
+                Intermediate products processed by a third party before use
+              </p>
             </div>
           </button>
 
@@ -40,9 +42,11 @@ export const ProcessingProductTypeSelector: React.FC<ProcessingProductTypeSelect
           >
             <div className="text-center">
               <div className="text-4xl mb-4">📦</div>
-              <h4 className="text-xl font-semibold text-gray-900 mb-2">Final Product</h4>
-              <p className="text-sm text-gray-600">Use of Sold Products</p>
-              <p className="text-xs text-gray-500 mt-2">Products ready for end-user consumption</p>
+              <h4 className="text-xl font-semibold text-gray-900 mb-2">Use phase</h4>
+              <p className="text-sm text-gray-600">Category 11 — Use of sold products</p>
+              <p className="text-xs text-gray-500 mt-2">
+                Final products, or fuels/feedstocks with direct use-phase emissions
+              </p>
             </div>
           </button>
         </div>

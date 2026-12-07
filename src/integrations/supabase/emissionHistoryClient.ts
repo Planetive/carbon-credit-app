@@ -5,6 +5,7 @@ import {
   patchEmissionAssessment,
   type EmissionAssessment,
 } from "@/api/ghg";
+import { recordVisibleToActiveOrganization, browserTenantOrganization } from "@/utils/browserTenant";
 import { supabase } from "./client";
 
 /** Marker on app.emission_assessments.reporting_period for history questionnaire rows. */
@@ -195,6 +196,7 @@ export async function listEmissionHistoryTrendRows(
     try {
       const all = await listEmissionAssessments();
       return sortNewestFirst(all.filter(isHistoryAssessment))
+        .filter((a) => recordVisibleToActiveOrganization(a.organization_id))
         .filter((a) => a.status !== "draft")
         .map((a) => {
           const mapped = fromApiAssessment(a);
@@ -210,11 +212,15 @@ export async function listEmissionHistoryTrendRows(
     }
   }
 
-  const { data, error } = await (supabase as any)
+  const organizationId = browserTenantOrganization();
+  let query = (supabase as any)
     .from("emission_history_assessments")
-    .select("created_at, scope1_emissions, scope2_emissions, scope3_emissions")
-    .eq("user_id", userId)
-    .order("created_at", { ascending: false });
+    .select("created_at, scope1_emissions, scope2_emissions, scope3_emissions, organization_id")
+    .eq("user_id", userId);
+  if (organizationId) query = query.eq("organization_id", organizationId);
+  const { data, error } = await query.order("created_at", { ascending: false });
   if (error) return [];
-  return (data || []) as HistoryTrendRow[];
+  return ((data || []) as HistoryTrendRow[]).filter((row) =>
+    recordVisibleToActiveOrganization((row as { organization_id?: unknown }).organization_id)
+  );
 }

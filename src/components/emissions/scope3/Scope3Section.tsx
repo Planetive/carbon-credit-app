@@ -2173,9 +2173,11 @@ export const Scope3Section: React.FC<Props> = ({ activeCategory, emissionData, s
         user={user}
         companyContext={companyContext}
         counterpartyId={counterpartyId}
+        framework={framework}
         emissionData={emissionData}
         setEmissionData={setEmissionData}
         onSaveAndNext={onSaveAndNext}
+        onInventoryChanged={onInventoryChanged}
       />
     );
   }
@@ -2325,9 +2327,18 @@ export const Scope3Section: React.FC<Props> = ({ activeCategory, emissionData, s
       </div>
     );
   }
-  // Upstream Leased Assets - Category-based implementation (same as Downstream)
+  // Upstream Leased Assets - verified Category 8
   if (activeCategory === 'upstreamLeasedAssets') {
-    return <LeasedAssetsSection type="upstream" />;
+    return (
+      <LeasedAssetsSection
+        type="upstream"
+        companyContext={companyContext}
+        counterpartyId={counterpartyId}
+        framework={framework}
+        setEmissionData={setEmissionData}
+        onSaveAndNext={onSaveAndNext}
+      />
+    );
   }
 
   // Investments
@@ -2359,7 +2370,7 @@ export const Scope3Section: React.FC<Props> = ({ activeCategory, emissionData, s
 
   // NOTE: Additional inline Downstream Transportation UI has been replaced by DownstreamTransportationSection
 
-  // Processing of Sold Products / Use of Sold Products
+  // Processing of Sold Products / Use of Sold Products (verified Cat 10/11)
   if (activeCategory === 'processingUseOfSoldProducts') {
     return (
       <ProcessingUseSoldProductsShell
@@ -2367,6 +2378,7 @@ export const Scope3Section: React.FC<Props> = ({ activeCategory, emissionData, s
         onSaveAndNext={onSaveAndNext}
         companyContext={companyContext}
         counterpartyId={counterpartyId}
+        framework={framework}
       />
     );
   }
@@ -2422,9 +2434,18 @@ export const Scope3Section: React.FC<Props> = ({ activeCategory, emissionData, s
     );
   }
 
-  // Downstream Leased Assets - Category-based implementation
+  // Downstream Leased Assets - verified Category 13
   if (activeCategory === 'downstreamLeasedAssets') {
-    return <LeasedAssetsSection type="downstream" />;
+    return (
+      <LeasedAssetsSection
+        type="downstream"
+        companyContext={companyContext}
+        counterpartyId={counterpartyId}
+        framework={framework}
+        setEmissionData={setEmissionData}
+        onSaveAndNext={onSaveAndNext}
+      />
+    );
   }
 
   // Franchises

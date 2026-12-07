@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAuth } from "@/contexts/AuthContext";
+import { tenantStorageKey } from "@/utils/browserTenant";
 import { useToast } from "@/hooks/use-toast";
 import {
   assignCreatedIdsToNewRows,
@@ -146,12 +147,12 @@ const OnRoadGasolineEmissions: React.FC<Props> = ({ onDataChange, onSaveAndNext,
 
   const getDraftKey = () => {
     if (companyContext && counterpartyId && userId) {
-      return `epaOnRoadGasolineDraft:company:${counterpartyId}:${userId}`;
+      return tenantStorageKey(`epaOnRoadGasolineDraft:company:${counterpartyId}:${userId}`);
     }
     if (userId) {
-      return `epaOnRoadGasolineDraft:user:${userId}`;
+      return tenantStorageKey(`epaOnRoadGasolineDraft:user:${userId}`);
     }
-    return "epaOnRoadGasolineDraft:anon";
+    return tenantStorageKey("epaOnRoadGasolineDraft:anon");
   };
 
   const formatEmission = (raw: number): string => {

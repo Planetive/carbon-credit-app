@@ -257,8 +257,6 @@ export function buildEpaResultsCsv(results: EpaIpccResultsData): string {
     rows.push(line(["Scope 3", "Total", "Unassigned", "Legacy excluded from verified annual total"]));
     rows.push(line(["Scope 3", "Fuel- and energy-related activities", "Not calculated", "Not calculated"]));
     rows.push(line(["Scope 3", "Franchises", "Not calculated", "Not calculated"]));
-    rows.push(line(["Scope 3", "Upstream leased assets", "Not calculated", "Not calculated"]));
-    rows.push(line(["Scope 3", "Downstream leased assets", "Not calculated", "Not calculated"]));
   } else {
     const verifiedRows = reportableScope3Rows(results);
     if (verifiedRows && verifiedRows.length > 0) {

@@ -1,3 +1,5 @@
+import { tenantStorageKey } from "@/utils/browserTenant";
+
 import { defaultCoverageRows } from "./sourceCategories";
 import type { AssetSnapshotRow, BoundaryDraftV2 } from "./boundaryTypes";
 import type { OrgBoundaryMethod } from "./orgBoundaryMethod";
@@ -122,7 +124,7 @@ function normalizeV2(raw: Partial<BoundaryDraftV2>): BoundaryDraftV2 {
 
 export function loadBoundaryDraft(): BoundaryDraftV2 {
   try {
-    const v2raw = localStorage.getItem(STORAGE_KEY_V2);
+    const v2raw = localStorage.getItem(tenantStorageKey(STORAGE_KEY_V2));
     if (v2raw) {
       return normalizeV2(JSON.parse(v2raw) as Partial<BoundaryDraftV2>);
     }
@@ -149,7 +151,7 @@ export function ensureCoverageMap(draft: BoundaryDraftV2): BoundaryDraftV2 {
 
 export function saveBoundaryDraft(draft: BoundaryDraftV2): void {
   const normalized = normalizeV2(ensureCoverageMap(draft));
-  localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(normalized));
+  localStorage.setItem(tenantStorageKey(STORAGE_KEY_V2), JSON.stringify(normalized));
 }
 
 export { STORAGE_KEY_V2, STORAGE_KEY_V1, newAssetId };

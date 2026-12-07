@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAuth } from "@/contexts/AuthContext";
+import { tenantStorageKey } from "@/utils/browserTenant";
 import { useToast } from "@/hooks/use-toast";
 import {
   assignCreatedIdsToNewRows,
@@ -67,8 +68,8 @@ const DeliveryVehicleEmissions: React.FC<DeliveryVehicleEmissionsProps> = ({
   const [ukDeliveryReady, setUkDeliveryReady] = useState(false);
 
   const getDraftKey = () => {
-    if (userId) return `deliveryVehicleDraft:user:${userId}`;
-    return "deliveryVehicleDraft:anon";
+    if (userId) return tenantStorageKey(`deliveryVehicleDraft:user:${userId}`);
+    return tenantStorageKey("deliveryVehicleDraft:anon");
   };
 
   useEffect(() => {

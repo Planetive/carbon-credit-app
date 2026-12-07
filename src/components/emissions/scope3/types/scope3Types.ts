@@ -110,14 +110,35 @@ export interface EndOfLifeRow {
   emissions: number | undefined;
 }
 
+export type FuelEnergyActivityType = "A" | "B" | "C";
+export type FuelEnergyPurchasedType =
+  | "electricity"
+  | "district_heat_steam"
+  | "onsite_heat_steam";
+
 export interface FuelEnergyRow {
   id: string;
   dbId?: string;
   isExisting?: boolean;
+  /** GHG Protocol Category 3 activity letter. */
+  activityType?: FuelEnergyActivityType | "";
+  purchasedEnergyType?: FuelEnergyPurchasedType | "";
+  /** DESNZ Level-3 fuel name (Activity A). */
+  fuelType?: string;
+  quantity?: number;
+  unit?: string;
+  country?: string;
+  gridRegion?: string;
+  factorBoundary?: string;
+  linkedScope2ActivityId?: string;
+  linkedScope1ActivityId?: string;
+  factorSource?: string;
+  emissions?: number;
+  /** Legacy notes fields — preserved separately from verified A/B/C rows. */
   extraction: string;
   distance: number | undefined;
   refining: string;
-  emissions?: number;
+  isNoteOnly?: boolean;
 }
 
 export interface TransportRow {

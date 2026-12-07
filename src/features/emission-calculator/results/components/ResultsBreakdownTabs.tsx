@@ -776,7 +776,7 @@ const ResultsBreakdownTabs = ({
         </TabsContent>
         <TabsContent value="scope3" className="mt-0">
           <p className="text-xs text-slate-500 mb-3">
-            Legacy undated Scope 3 records are excluded from the verified annual total. Franchises, upstream leased assets, and downstream leased assets are not calculated. A stored zero is not a verified result.
+            Legacy undated Scope 3 records are excluded from the verified annual total. Franchises are not calculated. A stored zero is not a verified result.
           </p>
           {renderTable(
             results.scope3.map((r) => ({ ...r, label: `${r.label} (legacy, excluded)`, scope: "Scope 3" as const })),

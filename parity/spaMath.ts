@@ -93,8 +93,27 @@ export function spaHeatSteam(opts: {
   return qty * (opts.co2_factor ?? 0);
 }
 
-/** Waste: volume × disposal_factor — no round6 in SPA */
-export function spaWaste(volume: number, factor: number): number {
+/** Same SI constant as fastapi_app/ghg_calc/scope3_factor_units.py. Not an emission factor. */
+const KG_PER_SHORT_TON = 907.18474;
+
+/**
+ * Waste mirror of waste_emissions_kg.
+ * MTCO2e per short ton with a kg mass converts before multiplying.
+ * Callers that omit units keep volume × factor.
+ */
+export function spaWaste(
+  volume: number,
+  factor: number,
+  massUnit?: string,
+  factorUnit?: string,
+): number {
+  const compact = (factorUnit || "").toLowerCase().replace(/[^a-z0-9/]/g, "");
+  const mass = (massUnit || "").toLowerCase();
+  const metricPerShortTon = compact.includes("mtco2e") && compact.includes("shortton");
+  const massIsKg = mass === "kg" || mass === "kilogram" || mass === "kilograms";
+  if (metricPerShortTon && massIsKg) {
+    return (volume / KG_PER_SHORT_TON) * factor * 1000;
+  }
   return volume * factor;
 }
 

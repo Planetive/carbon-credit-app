@@ -86,9 +86,12 @@ export function co2eTonnesFromMmBtu(quantity: string): string | null {
   return `${negative ? "-" : ""}${whole.toString()}.${frac}`;
 }
 
+import { blockedFromOfficialReporting } from "./officialReporting";
+
 export function isPurchasedHeatSteamActivity(
   activity: Pick<EmissionActivity, "legacy_source" | "method" | "scope" | "category">
 ): boolean {
+  if (blockedFromOfficialReporting(activity as { method?: string | null; raw?: unknown })) return false;
   return (
     activity.legacy_source === HEAT_STEAM_ACCOUNTING_VERSION &&
     activity.method === "purchased_energy" &&

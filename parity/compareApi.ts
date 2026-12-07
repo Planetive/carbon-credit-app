@@ -220,12 +220,14 @@ async function run(): Promise<void> {
   }
 
   for (const c of cases.waste) {
-    const spa = spaWaste(c.volume, c.factor);
+    const spa = spaWaste(c.volume, c.factor, c.mass_unit, c.factor_unit);
     try {
       const api = await postCalc(token, "/api/v1/calc/waste", {
         volume: c.volume,
         disposal_method: c.disposal_method,
         factor: c.factor,
+        factor_unit: c.factor_unit,
+        mass_unit: c.mass_unit,
       });
       push("waste", c.id, spa, api);
     } catch (e) {

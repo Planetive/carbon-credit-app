@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
 import { useAuth } from "@/contexts/AuthContext";
+import { tenantStorageKey } from "@/utils/browserTenant";
 import { useToast } from "@/hooks/use-toast";
 import {
   companyScopedListFilters,
@@ -111,10 +112,10 @@ const LegacyElectricityEmissions: React.FC<ElectricityEmissionsProps> = ({
   const [libraryReady, setLibraryReady] = useState(!factorLibrary);
 
   const getDraftKey = () => {
-    if (companyContext && counterpartyId && userId) return `electricityDraft:company:${counterpartyId}:${userId}`;
-    if (companyContext && counterpartyId) return `electricityDraft:company:${counterpartyId}:anon`;
-    if (userId) return `electricityDraft:user:${userId}`;
-    return "electricityDraft:anon";
+    if (companyContext && counterpartyId && userId) return tenantStorageKey(`electricityDraft:company:${counterpartyId}:${userId}`);
+    if (companyContext && counterpartyId) return tenantStorageKey(`electricityDraft:company:${counterpartyId}:anon`);
+    if (userId) return tenantStorageKey(`electricityDraft:user:${userId}`);
+    return tenantStorageKey("electricityDraft:anon");
   };
 
   const factorsSafe: NestedFactorMap = libraryMap || (FACTORS as NestedFactorMap) || {};

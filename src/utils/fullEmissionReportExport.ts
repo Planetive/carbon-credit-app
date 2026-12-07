@@ -1390,7 +1390,7 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
           <div class="page-header"><div class="page-header-logo">Rethink Carbon</div><div class="page-header-meta">${escapeHtml(company)} &nbsp;|&nbsp; ${escapeHtml(period)}</div></div>
           <div class="page-content">
             <div class="section-title">9. Scope 3 Analysis</div>
-            <p class="body-text">Stored Scope 3 figures below are legacy and have no reporting period. They are excluded from the verified annual total. Franchises, upstream leased assets, and downstream leased assets are not calculated.</p>
+            <p class="body-text">Stored Scope 3 figures below are legacy and have no reporting period. They are excluded from the verified annual total. Franchises are not calculated.</p>
             <div class="subsection-title">9.1 Upstream Breakdown</div>
             <div class="chart-bars">
               ${upstreamScope3Rows.slice(0, 6).map((r) => `

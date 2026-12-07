@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAuth } from "@/contexts/AuthContext";
+import { tenantStorageKey } from "@/utils/browserTenant";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -389,12 +390,12 @@ const FuelEmissions: React.FC<FuelEmissionsProps> = ({
   const getDraftKey = () => {
     const suffix = variant === "scope1HeatSteam" ? "scope1HeatSteam" : "fuel";
     if (companyContext && counterpartyId) {
-      return `fuelEmissionsDraft:${suffix}:company:${counterpartyId}:${user?.id || "anon"}`;
+      return tenantStorageKey(`fuelEmissionsDraft:${suffix}:company:${counterpartyId}:${user?.id || "anon"}`);
     }
     if (user?.id) {
-      return `fuelEmissionsDraft:${suffix}:user:${user.id}`;
+      return tenantStorageKey(`fuelEmissionsDraft:${suffix}:user:${user.id}`);
     }
-    return `fuelEmissionsDraft:${suffix}:anon`;
+    return tenantStorageKey(`fuelEmissionsDraft:${suffix}:anon`);
   };
 
   const clearDraftStorage = () => {

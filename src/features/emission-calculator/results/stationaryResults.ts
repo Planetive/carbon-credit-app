@@ -150,7 +150,10 @@ function factorSourceLabel(raw: Record<string, unknown>): {
   return { label, gwpVersion: text(source.gwp_version), factorVersion: text(source.version_label) };
 }
 
+import { blockedFromOfficialReporting } from "./officialReporting";
+
 export function isEpaStationaryActivity(activity: Pick<EmissionActivity, "legacy_source" | "method" | "scope" | "category">): boolean {
+  if (blockedFromOfficialReporting(activity as { method?: string | null; raw?: unknown })) return false;
   return (
     activity.legacy_source === "epa_stationary" &&
     activity.method === "epa_stationary" &&

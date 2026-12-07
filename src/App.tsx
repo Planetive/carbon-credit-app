@@ -99,6 +99,10 @@ import AssetMonitoring from "@/features/asset-monitoring/screens/AssetMonitoring
 import TermsAndConditions from "@/features/legal/screens/TermsAndConditionsScreen";
 import PrivacyPolicy from "@/features/legal/screens/PrivacyPolicyScreen";
 import DataConsent from "@/features/legal/screens/DataConsentScreen";
+import { WorkspaceRoute } from "@/features/workspace/WorkspaceLayout";
+import WorkspaceHome from "@/features/workspace/WorkspaceHome";
+import OnboardingWizard from "@/features/workspace/OnboardingWizard";
+import WorkspaceAdmin from "@/features/workspace/WorkspaceAdmin";
 
 const AppRoutes = () => {
   // Global scroll to top functionality for all routes
@@ -127,6 +131,27 @@ const AppRoutes = () => {
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/confirm-email" element={<ConfirmEmail />} />
         <Route element={<MainLayout />}>
+          <Route path="/workspace" element={
+            <CompanyProtectedRoute allowWorkspace>
+              <WorkspaceRoute>
+                <WorkspaceHome />
+              </WorkspaceRoute>
+            </CompanyProtectedRoute>
+          } />
+          <Route path="/workspace/onboarding" element={
+            <CompanyProtectedRoute allowWorkspace>
+              <WorkspaceRoute>
+                <OnboardingWizard />
+              </WorkspaceRoute>
+            </CompanyProtectedRoute>
+          } />
+          <Route path="/workspace/admin" element={
+            <CompanyProtectedRoute allowWorkspace>
+              <WorkspaceRoute>
+                <WorkspaceAdmin />
+              </WorkspaceRoute>
+            </CompanyProtectedRoute>
+          } />
           <Route path="/dashboard" element={
             <CompanyProtectedRoute>
               <Dashboard2 />
@@ -150,7 +175,7 @@ const AppRoutes = () => {
             </CompanyProtectedRoute>
           } />
           <Route path="/bank-portfolio" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute modulePath="/bank-portfolio">
               <BankPortfolio />
             </CompanyProtectedRoute>
           } />
@@ -230,17 +255,17 @@ const AppRoutes = () => {
             </ProtectedRoute>
           } />
           <Route path="/emission-calculator" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute modulePath="/emission-calculator">
               <EmissionCalculatorChoice />
             </CompanyProtectedRoute>
           } />
           <Route path="/emission-calculator-uk" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute modulePath="/emission-calculator-uk">
               <EmissionCalculator />
             </CompanyProtectedRoute>
           } />
           <Route path="/emission-calculator-epa" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute modulePath="/emission-calculator-epa">
               <EmissionCalculatorEPA />
             </CompanyProtectedRoute>
           } />
@@ -263,7 +288,7 @@ const AppRoutes = () => {
           <Route path="/emission-results-epa-ipcc" element={<Navigate to="/emission-results-calculator" replace />} />
           {/* Removed /onboarding route - now using /finance-emission for both flows */}
           <Route path="/finance-emission" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute modulePath="/finance-emission">
               <IntegratedFinanceEmission />
             </CompanyProtectedRoute>
           } />

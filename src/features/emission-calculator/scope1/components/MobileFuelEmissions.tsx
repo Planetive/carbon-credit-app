@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAuth } from "@/contexts/AuthContext";
+import { tenantStorageKey } from "@/utils/browserTenant";
 import { useToast } from "@/hooks/use-toast";
 import {
   assignCreatedIdsToNewRows,
@@ -83,12 +84,12 @@ const MobileFuelEmissions: React.FC<MobileFuelEmissionsProps> = ({
 
   const getDraftKey = () => {
     if (companyContext && counterpartyId && userId) {
-      return `epaMobileFuelDraft:company:${counterpartyId}:${userId}`;
+      return tenantStorageKey(`epaMobileFuelDraft:company:${counterpartyId}:${userId}`);
     }
     if (userId) {
-      return `epaMobileFuelDraft:user:${userId}`;
+      return tenantStorageKey(`epaMobileFuelDraft:user:${userId}`);
     }
-    return "epaMobileFuelDraft:anon";
+    return tenantStorageKey("epaMobileFuelDraft:anon");
   };
 
   // Load existing entries from Supabase

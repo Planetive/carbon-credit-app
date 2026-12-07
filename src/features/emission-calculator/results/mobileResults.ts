@@ -114,9 +114,12 @@ function factorLabel(raw: Record<string, unknown>): { label: string; version: st
   };
 }
 
+import { blockedFromOfficialReporting } from "./officialReporting";
+
 export function isEpaMobileActivity(
   activity: Pick<EmissionActivity, "legacy_source" | "method" | "scope" | "category">
 ): boolean {
+  if (blockedFromOfficialReporting(activity as { method?: string | null; raw?: unknown })) return false;
   return (
     activity.legacy_source === "epa_mobile_v1" &&
     activity.method === "epa_mobile_v1" &&

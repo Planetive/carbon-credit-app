@@ -110,14 +110,18 @@ describe("Scope 3 reporting integrity", () => {
     expect(presentedOnce).not.toBe(legacyRollup);
   });
 
-  it("lists Cat 3, franchises and leased assets as not calculated", () => {
-    expect(NOT_CALCULATED_SCOPE3_CATEGORIES.map((row) => row.key)).toEqual([
-      "fuel_energy_activities",
-      "franchises",
-      "upstream_leased_assets",
-      "downstream_leased_assets",
-    ]);
+  it("lists franchises as not calculated (Cat 3 and Cat 8/13 are verified)", () => {
+    expect(NOT_CALCULATED_SCOPE3_CATEGORIES.map((row) => row.key)).toEqual(["franchises"]);
     expect(NOT_CALCULATED_SCOPE3_CATEGORIES.some((row) => row.key === "franchises")).toBe(true);
+    expect(NOT_CALCULATED_SCOPE3_CATEGORIES.some((row) => row.key === "fuel_energy_activities")).toBe(
+      false,
+    );
+    expect(
+      NOT_CALCULATED_SCOPE3_CATEGORIES.some((row) => row.key === "upstream_leased_assets"),
+    ).toBe(false);
+    expect(
+      NOT_CALCULATED_SCOPE3_CATEGORIES.some((row) => row.key === "downstream_leased_assets"),
+    ).toBe(false);
     expect(notesOnlyCategoryIsComplete(true)).toBe(false);
   });
 

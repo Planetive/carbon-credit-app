@@ -10,7 +10,9 @@ import {
   saveScope1ActivityScreeningToDb,
 } from "@/integrations/supabase/scope1ActivityScreeningClient";
 
-const storageKey = (userId: string) => `rc_scope1_screening_v1:${userId}`;
+import { tenantStorageKey } from "@/utils/browserTenant";
+
+const storageKey = (userId: string) => tenantStorageKey(`rc_scope1_screening_v1:${userId}`);
 
 export function loadScope1Screening(userId: string): Scope1ScreeningState {
   try {

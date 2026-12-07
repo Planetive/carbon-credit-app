@@ -86,7 +86,7 @@
     {
       "suite": "waste",
       "id": "waste_explicit",
-      "emissions_kg": 5
+      "emissions_kg": 5.511556554621939
     },
     {
       "suite": "uk_passenger",

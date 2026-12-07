@@ -727,7 +727,7 @@ const UKResultsScreen = () => {
           {scope3DuplicatePcafKg > 0
             ? ` ${scope3DuplicatePcafKg.toFixed(3)} kg from a facilitated row repeats a Category 15 PCAF calculation and is not added again.`
             : ""}
-          {" "}Franchises and leased assets are not calculated.
+          {" "}Franchises are not calculated.
         </p>
         <ResultsSummaryCard
           grandTotalKg={mappedResults.totals.grand}

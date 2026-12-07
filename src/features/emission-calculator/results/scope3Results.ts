@@ -25,21 +25,21 @@ export const SCOPE3_ACCOUNTING_VERSION = "scope3_verified_activity_v1";
 export const SUPPORTED_VERIFIED_SCOPE3_CATEGORIES = [
   { key: "purchased_goods", label: "Purchased goods and services", ghgNumber: 1 },
   { key: "capital_goods", label: "Capital goods", ghgNumber: 2 },
+  { key: "fuel_energy_activities", label: "Fuel- and energy-related activities", ghgNumber: 3 },
   { key: "upstream_transportation", label: "Upstream transportation and distribution", ghgNumber: 4 },
   { key: "waste_generated", label: "Waste generated in operations", ghgNumber: 5 },
   { key: "business_travel", label: "Business travel", ghgNumber: 6 },
   { key: "employee_commuting", label: "Employee commuting", ghgNumber: 7 },
+  { key: "upstream_leased_assets", label: "Upstream leased assets", ghgNumber: 8 },
   { key: "downstream_transportation", label: "Downstream transportation and distribution", ghgNumber: 9 },
+  { key: "processing_sold_products", label: "Processing of sold products", ghgNumber: 10 },
+  { key: "use_of_sold_products", label: "Use of sold products", ghgNumber: 11 },
   { key: "end_of_life", label: "End-of-life treatment of sold products", ghgNumber: 12 },
+  { key: "downstream_leased_assets", label: "Downstream leased assets", ghgNumber: 13 },
 ] as const;
 
 /** GHG Protocol categories not yet eligible for verified annual totals. */
 export const UNSUPPORTED_VERIFIED_SCOPE3_CATEGORIES = [
-  { key: "fuel_energy_activities", label: "Fuel- and energy-related activities", ghgNumber: 3, reason: "awaiting_factors" as const },
-  { key: "upstream_leased_assets", label: "Upstream leased assets", ghgNumber: 8, reason: "unsupported" as const },
-  { key: "processing_sold_products", label: "Processing of sold products", ghgNumber: 10, reason: "unsupported" as const },
-  { key: "use_of_sold_products", label: "Use of sold products", ghgNumber: 11, reason: "unsupported" as const },
-  { key: "downstream_leased_assets", label: "Downstream leased assets", ghgNumber: 13, reason: "unsupported" as const },
   { key: "franchises", label: "Franchises", ghgNumber: 14, reason: "unsupported" as const },
   { key: "investments", label: "Investments", ghgNumber: 15, reason: "unsupported" as const },
 ] as const;
@@ -102,9 +102,12 @@ function text(value: unknown): string {
 
 const SUPPORTED_KEYS = new Set<string>(SUPPORTED_VERIFIED_SCOPE3_CATEGORIES.map((row) => row.key));
 
+import { blockedFromOfficialReporting } from "./officialReporting";
+
 export function isVerifiedScope3Activity(
   activity: Pick<EmissionActivity, "legacy_source" | "scope" | "category">,
 ): boolean {
+  if (blockedFromOfficialReporting(activity as { method?: string | null; raw?: unknown })) return false;
   return (
     activity.legacy_source === SCOPE3_ACCOUNTING_VERSION &&
     Number(activity.scope) === 3 &&
