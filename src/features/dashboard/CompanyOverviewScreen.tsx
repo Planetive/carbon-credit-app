@@ -50,6 +50,7 @@ export interface CompanyOverviewScreenProps {
   onRetryEmissions?: () => void;
   reportingYear?: number;
   onReportingYearChange?: (year: number) => void;
+  reportingSite?: ReactNode;
   monitoringModulesActive?: number;
 }
 
@@ -233,6 +234,7 @@ const CompanyOverviewScreen = ({
   onRetryEmissions,
   reportingYear,
   onReportingYearChange,
+  reportingSite = null,
   monitoringModulesActive = 0,
 }: CompanyOverviewScreenProps) => {
   const navigate = useNavigate();
@@ -295,7 +297,7 @@ const CompanyOverviewScreen = ({
         label: "Scope 2",
         sub: "Energy indirect",
         value: s2,
-        missingLabel: emissionsPartial ? "Unassigned" : "Unavailable",
+        missingLabel: emissionsPartial ? "Not recorded" : "Unavailable",
       },
       {
         label: "Scope 3",
@@ -495,9 +497,12 @@ const CompanyOverviewScreen = ({
               : null
           }
           headerExtra={
-            reportingYear != null && onReportingYearChange ? (
-              <EpaReportingYearControl compact year={reportingYear} onChange={onReportingYearChange} />
-            ) : null
+            <div className="flex flex-wrap items-center gap-3">
+              {reportingSite}
+              {reportingYear != null && onReportingYearChange ? (
+                <EpaReportingYearControl compact year={reportingYear} onChange={onReportingYearChange} />
+              ) : null}
+            </div>
           }
           onRetry={onRetryEmissions}
           onViewFullResults={() => navigate("/emission-results-calculator")}

@@ -41,7 +41,13 @@ describe("workspace configuration", () => {
   });
 
   it("shows both areas for a mixed organization when each grant exists", () => {
-    const sections = workspaceSections("mixed", [granted("pcaf_financed", "Financed emissions")], 0);
+    const financeOnly = workspaceSections("mixed", [granted("pcaf_financed", "Financed emissions")], 0);
+    expect(financeOnly).not.toContain("inventory");
+    expect(financeOnly).toContain("portfolio");
+    const sections = workspaceSections("mixed", [
+      granted("pcaf_financed", "Financed emissions"),
+      granted("corporate_stationary", "Stationary combustion"),
+    ], 0);
     expect(sections).toContain("inventory");
     expect(sections).toContain("portfolio");
   });
@@ -58,6 +64,9 @@ describe("workspace configuration", () => {
     expect(pathAllowed("/finance-emission", [granted("corporate_stationary", "Stationary")])).toBe(false);
     expect(pathAllowed("/emission-calculator-epa", [granted("corporate_stationary", "Stationary")])).toBe(true);
     expect(pathAllowed("/finance-emission", [{ code: "pcaf_financed", status: "active", entitled: false }])).toBe(false);
+    expect(pathAllowed("/emission-results-calculator", [granted("corporate_stationary", "Stationary")])).toBe(true);
+    expect(pathAllowed("/emission-history", [])).toBe(false);
+    expect(pathAllowed("/finance-emission", [granted("corporate_stationary", "Stationary")])).toBe(false);
   });
 
   it("asks for a bill only when electricity is in the plan and the bill is missing", () => {

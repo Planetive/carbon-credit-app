@@ -155,7 +155,7 @@ describe("reportable EPA totals", () => {
     expect(reporting.legacyStationary).toEqual([{ key: "fuel", label: "Fuel", value: 100 }]);
   });
 
-  it("treats a successful empty stationary result as zero without calling it audit-approved", () => {
+  it("does not turn a selection with no activities into a verified zero", () => {
     const reporting = buildReportingTotals(
       results({
         stationaryVerified: {
@@ -168,9 +168,25 @@ describe("reportable EPA totals", () => {
       })
     );
     expect(reporting.inventory).toBe("partial");
-    expect(reporting.verifiedTco2e).toBe(0);
-    expect(reporting.scope1Kg).toBe(0);
+    expect(reporting.verifiedTco2e).toBeNull();
+    expect(reporting.scope1Kg).toBeNull();
     expect(reporting.grandKg).toBeNull();
+    expect(reporting.statusLabel).toMatch(/No activities are recorded/i);
     expect(reporting.statusLabel).toMatch(/not an independently verified or audit-approved inventory/i);
+  });
+
+  it("does not turn empty purchased energy or Scope 3 into a verified zero", () => {
+    const reporting = buildReportingTotals(
+      results({
+        stationaryVerified: verified(5.31145, 5311.45),
+        electricityVerified: { status: "empty", error: null, totalKgCo2e: 0, totalTco2e: 0, activities: [] } as never,
+        heatSteamVerified: { status: "empty", error: null, totalKgCo2e: 0, totalTco2e: 0, activities: [] } as never,
+        scope3Verified: { status: "empty", error: null, totalKgCo2e: 0, activities: [] } as never,
+      })
+    );
+    expect(reporting.scope1Kg).toBe(5311.45);
+    expect(reporting.scope2Kg).toBeNull();
+    expect(reporting.scope3Kg).toBeNull();
+    expect(reporting.grandKg).toBeNull();
   });
 });

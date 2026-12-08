@@ -71,12 +71,11 @@ export type FacilityRow = {
   status: string;
 };
 
-async function request<T>(path: string, init: RequestInit = {}, adminKey?: string): Promise<T> {
+async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const token = getAccessToken();
   const headers = new Headers(init.headers);
   headers.set("Content-Type", "application/json");
   if (token) headers.set("Authorization", `Bearer ${token}`);
-  if (adminKey) headers.set("X-Admin-Key", adminKey);
   const response = await fetch(`${BACKEND_URL}${path}`, { ...init, headers });
   if (!response.ok) {
     const detail = await response.text();
@@ -116,15 +115,4 @@ export function createFacility(name: string, countryCode: string): Promise<Facil
     method: "POST",
     body: JSON.stringify({ name, country_code: countryCode || null, status: "active" }),
   });
-}
-
-export function grantModule(organizationId: string, moduleCode: string, adminKey: string, reviewNote: string) {
-  return request(
-    `/api/v1/platform/organizations/${organizationId}/modules/${moduleCode}`,
-    {
-      method: "PUT",
-      body: JSON.stringify({ enabled: true, review_note: reviewNote }),
-    },
-    adminKey,
-  );
 }

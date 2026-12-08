@@ -7,7 +7,7 @@
  */
 
 import type { EmissionCategoryTotal, EpaIpccResultsData } from "@/features/emission-calculator/core/loaders/epaIpccResults";
-import { SHARED_SCOPE_WITHHELD_REASON } from "./reportingYear";
+import { SHARED_SCOPE_WITHHELD_REASON, type AnnualReportingAssignment } from "./reportingYear";
 import { scaledTonnesToKg, scaledTonnesToNumber, tonnesToScaled } from "./stationaryResults";
 import { emptyMobileVerified } from "./mobileResults";
 import { emptyRefrigerantVerified } from "./refrigerantResults";
@@ -192,8 +192,10 @@ export function buildReportingTotals(results: EpaIpccResultsData): ReportingTota
   const scope3 = results.scope3Verified ?? emptyScope3Verified();
   const electricityKnown = electricity != null && electricity.status !== "unavailable";
   const heatSteamKnown = heatSteam != null && heatSteam.status !== "unavailable";
-  const scope2Known = electricityKnown || heatSteamKnown;
-  const scope3Known = results.scope3Verified != null && scope3.status !== "unavailable";
+  const electricityRecorded = electricityKnown && electricity?.status !== "empty";
+  const heatSteamRecorded = heatSteamKnown && heatSteam?.status !== "empty";
+  const scope2Known = electricityRecorded || heatSteamRecorded;
+  const scope3Known = results.scope3Verified != null && scope3.status !== "unavailable" && scope3.status !== "empty";
   const legacyVisible = legacyStationary.filter((row) => row.value > 0);
   const legacyMobile = results.scope1.filter((row) => isLegacyMobileKey(row.key) && row.value > 0);
   const legacyRefrigerant = results.scope1.filter((row) => isLegacyRefrigerantKey(row.key) && row.value > 0);
@@ -250,16 +252,25 @@ export function buildReportingTotals(results: EpaIpccResultsData): ReportingTota
     };
   }
 
-  const verifiedScaled =
-    (tonnesToScaled(verified.totalTco2e) || 0) +
-    (tonnesToScaled(mobile.totalTco2e) || 0) +
-    (tonnesToScaled(refrigerant.totalTco2e) || 0);
-  const verifiedKg = scaledTonnesToKg(verifiedScaled);
-  const verifiedTco2e = scaledTonnesToNumber(verifiedScaled);
+  const noRecordedScope1 =
+    verified.status === "empty" &&
+    mobile.status === "empty" &&
+    refrigerant.status === "empty" &&
+    sumKg(reportableScope1) === 0 &&
+    (verified.unassignedCount ?? 0) === 0 &&
+    (mobile.unassignedCount ?? 0) === 0 &&
+    (refrigerant.unassignedCount ?? 0) === 0;
+  const verifiedScaled = noRecordedScope1
+    ? null
+    : (tonnesToScaled(verified.totalTco2e) || 0) +
+      (tonnesToScaled(mobile.totalTco2e) || 0) +
+      (tonnesToScaled(refrigerant.totalTco2e) || 0);
+  const verifiedKg = verifiedScaled == null ? null : scaledTonnesToKg(verifiedScaled);
+  const verifiedTco2e = verifiedScaled == null ? null : scaledTonnesToNumber(verifiedScaled);
   const biogenic = combineBiogenic(biogenicOf(verified), biogenicOf(mobile));
-  const scope1Kg = sumKg(reportableScope1) + verifiedKg;
+  const scope1Kg = verifiedKg == null ? null : sumKg(reportableScope1) + verifiedKg;
   const scope2Kg = scope2Known
-    ? (electricityKnown ? (electricity?.totalKgCo2e ?? 0) : 0) + (heatSteamKnown ? (heatSteam?.totalKgCo2e ?? 0) : 0)
+    ? (electricityRecorded ? (electricity?.totalKgCo2e ?? 0) : 0) + (heatSteamRecorded ? (heatSteam?.totalKgCo2e ?? 0) : 0)
     : assignment.scope2 === "assigned" ? results.totals.scope2 : null;
   // Verified Scope 3 only. Legacy results.totals.scope3 is never assigned here.
   const scope3Kg = scope3Known ? scope3.totalKgCo2e : null;
@@ -287,6 +298,9 @@ export function buildReportingTotals(results: EpaIpccResultsData): ReportingTota
     (refrigerant.rejectedCount ?? 0) > 0 ||
     (verified.rejectedCount ?? 0) > 0 ||
     (mobile.rejectedCount ?? 0) > 0 ||
+    (mobile.reviewHeldCount ?? 0) > 0 ||
+    (refrigerant.reviewHeldCount ?? 0) > 0 ||
+    (verified.reviewHeldCount ?? 0) > 0 ||
     (electricity?.rejectedCount ?? 0) > 0 ||
     (heatSteam?.rejectedCount ?? 0) > 0 ||
     (scope3.rejectedCount ?? 0) > 0 ||
@@ -305,6 +319,9 @@ export function buildReportingTotals(results: EpaIpccResultsData): ReportingTota
   const year = assignment.reportingYear;
   const notes = [
     `Reporting year ${year}.`,
+    noRecordedScope1
+      ? "No activities are recorded for this selection. Missing data is not shown as zero."
+      : "",
     (verified.unassignedCount ?? 0) > 0
       ? "Stationary records without a reporting period are unassigned and are not included."
       : "",
@@ -326,6 +343,9 @@ export function buildReportingTotals(results: EpaIpccResultsData): ReportingTota
     (mobile.rejectedCount ?? 0) > 0
       ? "Mobile records with missing provenance are excluded and are not counted as verified."
       : "",
+    (mobile.reviewHeldCount ?? 0) + (refrigerant.reviewHeldCount ?? 0) + (verified.reviewHeldCount ?? 0) > 0
+      ? "Records held for overlap review stay stored and are not in the official total. A distinct source identity resolves the hold. This inventory is partial."
+      : "",
     (electricity?.rejectedCount ?? 0) > 0
       ? "Electricity records with missing provenance are excluded and are not counted as verified."
       : "",
@@ -344,16 +364,16 @@ export function buildReportingTotals(results: EpaIpccResultsData): ReportingTota
     (heatSteam?.otherYearCount ?? 0) > 0
       ? "Heat and steam records from other reporting years are not included."
       : "",
-    electricityKnown
+    electricityRecorded
       ? "Verified Scope 2 includes location-based purchased electricity. Contractual renewable claims are not deducted and are not added as a second total."
       : "",
-    heatSteamKnown
+    heatSteamRecorded
       ? "Verified Scope 2 includes purchased heat and steam. The factor assumes natural-gas production at 80 percent thermal efficiency and is not a supplier-specific factor. On-site combustion is not included."
       : "",
-    electricityKnown && !heatSteamKnown
+    electricityRecorded && !heatSteamRecorded
       ? "Heat, steam, and cooling are not included. Legacy Scope 2 records are excluded."
       : "",
-    heatSteamKnown
+    heatSteamRecorded
       ? "Purchased cooling is not included. Legacy Scope 2 records are excluded."
       : "",
     legacyVisible.length > 0 ? "Legacy stationary combustion is excluded and requires reconciliation." : "",

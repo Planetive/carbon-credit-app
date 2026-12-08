@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useAuth } from "@/contexts/AuthContext";
+import { calculatorLinkVisible, useGrantedModules } from "@/features/workspace/useGrantedModules";
 import { useOrganization } from "@/contexts/OrganizationContext";
 import { useToast } from "@/components/ui/use-toast";
 import {
@@ -54,6 +55,8 @@ const UserAccountMenu = ({
   const navigate = useNavigate();
   const { toast } = useToast();
   const { user, signOut } = useAuth();
+  const { enabled: grantNavigation, modules: grantedModules } = useGrantedModules();
+  const showCalculator = calculatorLinkVisible(grantNavigation, grantedModules);
   const {
     currentOrganization,
     organizations,
@@ -103,11 +106,6 @@ const UserAccountMenu = ({
         description: "Please wait while we sign you out.",
       });
 
-      const adminAuth = localStorage.getItem("adminAuthenticated");
-      const adminLoginTime = localStorage.getItem("adminLoginTime");
-      localStorage.clear();
-      if (adminAuth) localStorage.setItem("adminAuthenticated", adminAuth);
-      if (adminLoginTime) localStorage.setItem("adminLoginTime", adminLoginTime);
       sessionStorage.clear();
 
       await signOut();
@@ -276,23 +274,27 @@ const UserAccountMenu = ({
               <BarChart3 className="mr-2 h-4 w-4" />
               <span>ESG Assessment</span>
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => navigate("/emission-calculator")} className="cursor-pointer">
-              <Factory className="mr-2 h-4 w-4" />
-              <span>Emission Calculator</span>
-            </DropdownMenuItem>
-            {userType === "corporate" && (
+            {showCalculator && (
+              <DropdownMenuItem onClick={() => navigate("/emission-calculator")} className="cursor-pointer">
+                <Factory className="mr-2 h-4 w-4" />
+                <span>Emission Calculator</span>
+              </DropdownMenuItem>
+            )}
+            {!grantNavigation && userType === "corporate" && (
               <DropdownMenuItem onClick={() => navigate("/asset-monitoring")} className="cursor-pointer">
                 <Activity className="mr-2 h-4 w-4" />
                 <span>MRV Modules</span>
               </DropdownMenuItem>
             )}
-            <DropdownMenuItem
-              onClick={() => navigate("/supply-chain-intelligence")}
-              className="cursor-pointer"
-            >
-              <Globe2 className="mr-2 h-4 w-4" />
-              <span>Supply Chain intelligence</span>
-            </DropdownMenuItem>
+            {!grantNavigation && (
+              <DropdownMenuItem
+                onClick={() => navigate("/supply-chain-intelligence")}
+                className="cursor-pointer"
+              >
+                <Globe2 className="mr-2 h-4 w-4" />
+                <span>Supply Chain intelligence</span>
+              </DropdownMenuItem>
+            )}
             <DropdownMenuItem onClick={() => navigate("/reports")} className="cursor-pointer">
               <BarChart3 className="mr-2 h-4 w-4" />
               <span>Reports &amp; Analytics</span>

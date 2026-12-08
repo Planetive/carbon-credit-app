@@ -17,6 +17,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { createOrganizationApi } from "@/api/organizations";
 import { patchMyProfile } from "@/api/profile";
+import { workspaceGrantNavigationEnabled } from "@/utils/enterpriseAccess";
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -104,7 +105,7 @@ const Register = () => {
           title: "Account created!",
           description: "You are signed in. Complete your organization setup next.",
         });
-        navigate("/dashboard");
+        navigate(workspaceGrantNavigationEnabled() ? "/workspace/onboarding" : "/dashboard");
       } catch (error: any) {
         setLoading(false);
         toast({

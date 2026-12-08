@@ -90,6 +90,7 @@ export type StationarySaveBody = {
   site?: string | null;
   equipment_id?: string | null;
   period?: string | null;
+  facility_id?: string | null;
 };
 
 export type StationarySaveResponse = {

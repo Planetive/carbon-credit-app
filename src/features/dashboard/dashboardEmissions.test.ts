@@ -174,7 +174,7 @@ describe("dashboard EPA summary", () => {
     expect(thrown.scope2Kg).toBeNull();
   });
 
-  it("treats a successful empty stationary load as a real zero", () => {
+  it("does not present a successful empty stationary load as a verified zero", () => {
     const data = results({
       scope1: [
         { key: "mobile", label: "Mobile", value: 0 },
@@ -191,13 +191,14 @@ describe("dashboard EPA summary", () => {
     });
     const summary = summarizeDashboardEmissions(data);
     expect(summary.inventory).toBe("partial");
-    expect(summary.scope1Kg).toBe(0);
+    expect(summary.scope1Kg).toBeNull();
     expect(summary.grandKg).toBeNull();
-    expect(summary.scope1Kg).not.toBeNull();
+    expect(summary.statusLabel).toMatch(/No activities are recorded/i);
     expect(dashboardTrackedLabel(summary)).toEqual({
       value: "Partial",
       sub: "Annual total is not complete",
     });
+    expect(dashboardOverviewNote(summary)).toMatch(/not shown as zero/i);
   });
 
   it("matches the EPA results screen for the same unfiltered organization payload", () => {
@@ -245,7 +246,7 @@ describe("dashboard EPA summary", () => {
       biogenicLabel: "Biogenic CO2 not recorded",
     };
     expect(dashboardTrackedLabel(summary)).toEqual({
-      value: "5.31",
+      value: "5.31145",
       sub: "Partial tCO₂e",
     });
     expect(dashboardOverviewNote(summary)).toBeNull();

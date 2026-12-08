@@ -52,7 +52,7 @@ const rowStartClass = ["row-start-1", "row-start-2", "row-start-3"] as const;
 function formatScopeTonnes(value: number | null, missingLabel = "Unavailable"): string {
   if (value == null) return missingLabel;
   return `${value.toLocaleString(undefined, {
-    maximumFractionDigits: 5,
+    maximumFractionDigits: 6,
   })} tCO₂e`;
 }
 
@@ -199,8 +199,8 @@ const OverviewEmissionsCard = ({
                 ) : (
                   <p className="text-[11px] font-normal text-slate-400 leading-tight whitespace-nowrap">
                     {row.value == null
-                      ? row.missingLabel === "Unassigned"
-                        ? "Not in this year"
+                      ? row.missingLabel === "Not recorded" || row.missingLabel === "Unassigned"
+                        ? "Not a verified zero"
                         : row.missingLabel === "Legacy excluded"
                           ? "Not in the verified annual total"
                           : "Not loaded"

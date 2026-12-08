@@ -138,6 +138,7 @@ export function buildStationarySaveBody(input: {
   equipmentId?: string;
   period: string;
   counterpartyId?: string;
+  facilityId?: string | null;
 }): StationarySaveBody {
   const { state } = input;
   return {
@@ -152,6 +153,7 @@ export function buildStationarySaveBody(input: {
     site: input.site?.trim() || null,
     equipment_id: input.equipmentId?.trim() || null,
     period: input.period,
+    ...(state.activityId || !input.facilityId ? {} : { facility_id: input.facilityId }),
   };
 }
 

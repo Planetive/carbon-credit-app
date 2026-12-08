@@ -3,9 +3,9 @@ import { SCOPE_COLORS, formatPct, formatTonnes, pctOfTotal } from "./formatters"
 
 type ScopeHighlightCardsProps = {
   scope1Kg: number;
-  scope2Kg: number;
+  scope2Kg: number | null;
   scope3Kg: number | null;
-  grandKg: number;
+  grandKg: number | null;
 };
 
 const cards = [
@@ -49,7 +49,10 @@ const ScopeHighlightCards = ({ scope1Kg, scope2Kg, scope3Kg, grandKg }: ScopeHig
         const colors = SCOPE_COLORS[key];
         const valueKg = values[key];
         const excluded = valueKg == null;
-        const pct = key === "total" || excluded ? null : pctOfTotal(valueKg, grandKg);
+        const pct =
+          key === "total" || excluded || grandKg == null || valueKg == null
+            ? null
+            : pctOfTotal(valueKg, grandKg);
 
         return (
           <article
@@ -61,13 +64,13 @@ const ScopeHighlightCards = ({ scope1Kg, scope2Kg, scope3Kg, grandKg }: ScopeHig
                 <Icon className="h-5 w-5" strokeWidth={2} />
               </div>
               <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold tabular-nums ${colors.soft}`}>
-                {pct == null ? (key === "total" ? "100% of total" : "Excluded") : `${formatPct(pct)}% of total`}
+                {pct == null ? (key === "total" && !excluded ? "100% of total" : "Not recorded") : `${formatPct(pct)}% of total`}
               </span>
             </div>
             <p className="text-sm font-medium text-slate-500">{title}</p>
             <p className="mt-1 text-2xl font-bold tracking-[-0.02em] text-slate-900 tabular-nums">
               {excluded ? (
-                "Excluded"
+                "Not recorded"
               ) : (
                 <>
                   {formatTonnes(valueKg)} <span className="text-base font-semibold text-slate-500">tCO₂e</span>
@@ -75,7 +78,7 @@ const ScopeHighlightCards = ({ scope1Kg, scope2Kg, scope3Kg, grandKg }: ScopeHig
               )}
             </p>
             <p className="mt-2 text-xs leading-relaxed text-slate-500">
-              {excluded ? "Legacy undated records are excluded from the verified annual total." : description}
+              {excluded ? "Not recorded for this selection. Missing data is not shown as zero." : description}
             </p>
           </article>
         );

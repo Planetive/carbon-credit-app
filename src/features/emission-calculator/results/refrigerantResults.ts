@@ -12,6 +12,7 @@ import {
   tonnesToScaled,
   type StationaryReadContext,
 } from "./stationaryResults";
+import { heldForOverlapReview } from "./overlapReview";
 import { reportingYearFromPeriod } from "./reportingYear";
 
 export const REFRIGERANT_ACCOUNTING_VERSION = "epa_refrigerant_v1";
@@ -50,6 +51,7 @@ export type RefrigerantVerifiedResults = {
   unassignedCount?: number;
   otherYearCount?: number;
   rejectedCount?: number;
+  reviewHeldCount?: number;
 };
 
 export function emptyRefrigerantVerified(): RefrigerantVerifiedResults {
@@ -62,6 +64,7 @@ export function emptyRefrigerantVerified(): RefrigerantVerifiedResults {
     unassignedCount: 0,
     otherYearCount: 0,
     rejectedCount: 0,
+    reviewHeldCount: 0,
   };
 }
 
@@ -172,6 +175,7 @@ export type RefrigerantYearPartition = {
   unassigned: RefrigerantResultActivity[];
   otherYear: RefrigerantResultActivity[];
   rejectedCount: number;
+  reviewHeldCount: number;
 };
 
 export function partitionRefrigerantActivities(
@@ -184,6 +188,7 @@ export function partitionRefrigerantActivities(
   const unassigned: RefrigerantResultActivity[] = [];
   const otherYear: RefrigerantResultActivity[] = [];
   let rejectedCount = 0;
+  let reviewHeldCount = 0;
   for (const activity of activities) {
     if (!isEpaRefrigerantActivity(activity)) continue;
     if (!context.organizationId || activity.organization_id !== context.organizationId) continue;
@@ -200,9 +205,10 @@ export function partitionRefrigerantActivities(
     const year = reportingYearFromPeriod(view.period);
     if (year == null) unassigned.push(view);
     else if (context.reportingYear == null || year !== context.reportingYear) otherYear.push(view);
+    else if (heldForOverlapReview(activity.raw)) reviewHeldCount += 1;
     else included.push(view);
   }
-  return { included, unassigned, otherYear, rejectedCount };
+  return { included, unassigned, otherYear, rejectedCount, reviewHeldCount };
 }
 
 export function summarizeRefrigerantActivities(activities: RefrigerantResultActivity[]): RefrigerantVerifiedResults {
@@ -217,6 +223,7 @@ export function summarizeRefrigerantActivities(activities: RefrigerantResultActi
     unassignedCount: 0,
     otherYearCount: 0,
     rejectedCount: 0,
+    reviewHeldCount: 0,
   };
 }
 
@@ -230,6 +237,7 @@ function unavailableRefrigerant(error: string): RefrigerantVerifiedResults {
     unassignedCount: 0,
     otherYearCount: 0,
     rejectedCount: 0,
+    reviewHeldCount: 0,
   };
 }
 
@@ -270,6 +278,7 @@ export async function fetchRefrigerantVerified(
       unassignedCount: partitioned.unassigned.length,
       otherYearCount: partitioned.otherYear.length,
       rejectedCount: partitioned.rejectedCount,
+      reviewHeldCount: partitioned.reviewHeldCount,
     };
   } catch (err) {
     return unavailableRefrigerant(errorText(err));

@@ -19,6 +19,8 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useEffect, useState } from "react";
 import { fetchMyProfileDual } from "@/api/profileDualRead";
 import UserAccountMenu from "@/components/UserAccountMenu";
+import { calculatorLinkVisible, useGrantedModules } from "@/features/workspace/useGrantedModules";
+import { pathAllowed } from "@/features/workspace/workspaceConfig";
 import {
   Tooltip,
   TooltipContent,
@@ -69,6 +71,7 @@ const DashboardSidebar = ({ activeSection, onSectionChange }: DashboardSidebarPr
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
+  const { enabled: grantNavigation, modules: grantedModules } = useGrantedModules();
   const [userType, setUserType] = useState<string>("corporate");
   const [userTypeResolved, setUserTypeResolved] = useState(false);
   const [displayName, setDisplayName] = useState("");
@@ -158,6 +161,19 @@ const DashboardSidebar = ({ activeSection, onSectionChange }: DashboardSidebarPr
 
   if (isPortfolioRestrictedUser) {
     sidebarItems = sidebarItems.filter((item) => item.id !== "portfolio");
+  }
+
+  const emissionChildren = grantNavigation
+    ? EMISSION_CHILDREN.filter((child) => grantedModules !== null && pathAllowed(child.path, grantedModules))
+    : EMISSION_CHILDREN;
+
+  if (grantNavigation) {
+    sidebarItems = sidebarItems.filter(
+      (item) => item.id !== "asset-monitoring" && item.id !== "supply-chain-intel",
+    );
+    if (emissionChildren.length === 0) {
+      sidebarItems = sidebarItems.filter((item) => item.id !== "emissions");
+    }
   }
 
   const handleSidebarClick = (item: SidebarItem) => {
@@ -259,7 +275,7 @@ const DashboardSidebar = ({ activeSection, onSectionChange }: DashboardSidebarPr
 
                     {emissionsOpen && (
                       <div className="ml-3 pl-2 border-l border-gray-200/80 space-y-0.5">
-                        {EMISSION_CHILDREN.map((child) => {
+                        {emissionChildren.map((child) => {
                           const ChildIcon = child.icon;
                           const active = isEmissionChildActive(child);
 

@@ -1,12 +1,15 @@
 import { ReactNode, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
-import { tenantStorageKey } from "@/utils/browserTenant";
+import { listEmissionActivities, type EmissionActivity } from "@/api/ghg";
+import {
+  WORKSPACE_FACILITY_KEY,
+  activityMatchesSelectedFacility,
+  tenantStorageKey,
+} from "@/utils/browserTenant";
 import { useOrganization } from "@/contexts/OrganizationContext";
 import { Capabilities, FacilityRow, OnboardingPayload, getCapabilities, getOnboarding, listFacilities } from "./api";
 import { dataGaps, modulePath, workspaceSections } from "./workspaceConfig";
-
-const FACILITY_KEY = "workspaceFacility";
 
 export default function WorkspaceHome() {
   const { currentOrganization } = useOrganization();
@@ -14,18 +17,23 @@ export default function WorkspaceHome() {
   const [capabilities, setCapabilities] = useState<Capabilities | null>(null);
   const [facilities, setFacilities] = useState<FacilityRow[]>([]);
   const [facilityId, setFacilityId] = useState("organization");
+  const [activities, setActivities] = useState<EmissionActivity[]>([]);
   const [error, setError] = useState("");
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([getOnboarding(), getCapabilities(), listFacilities()])
-      .then(([answers, caps, sites]) => {
+    setOnboarding(null);
+    setCapabilities(null);
+    setActivities([]);
+    Promise.all([getOnboarding(), getCapabilities(), listFacilities(), listEmissionActivities({ scope: 1, category: "stationary_combustion", legacy_source: "epa_stationary" })])
+      .then(([answers, caps, sites, rows]) => {
         if (cancelled) return;
         setOnboarding(answers);
         setCapabilities(caps);
         setFacilities(sites.filter((site) => site.status === "active"));
-        const stored = window.sessionStorage.getItem(tenantStorageKey(FACILITY_KEY));
-        if (stored) setFacilityId(stored);
+        setActivities(rows || []);
+        const stored = window.sessionStorage.getItem(tenantStorageKey(WORKSPACE_FACILITY_KEY));
+        setFacilityId(stored || "organization");
       })
       .catch((exc: Error) => {
         if (cancelled) return;
@@ -41,7 +49,7 @@ export default function WorkspaceHome() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [currentOrganization?.id]);
 
   if (error) {
     return (
@@ -86,7 +94,7 @@ export default function WorkspaceHome() {
               value={facilityId}
               onChange={(event) => {
                 setFacilityId(event.target.value);
-                window.sessionStorage.setItem(tenantStorageKey(FACILITY_KEY), event.target.value);
+                window.sessionStorage.setItem(tenantStorageKey(WORKSPACE_FACILITY_KEY), event.target.value);
               }}
             >
               <option value="organization">Whole organization</option>
@@ -102,9 +110,26 @@ export default function WorkspaceHome() {
       </header>
       {selected && (
         <p className="text-sm text-muted-foreground">
-          Showing {selected.name}. Saved calculations remain on the organization record.
+          Showing {selected.name}. A calculation saved here is stored on this site. Records with no site stay on the whole-organization view.
         </p>
       )}
+      <section className="rounded-xl border border-border bg-card p-5">
+        <h3 className="text-lg font-semibold">Saved stationary calculations</h3>
+        <ul className="mt-3 space-y-1 text-sm">
+          {activities
+            .filter((row) => activityMatchesSelectedFacility(row.facility_id, selected ? selected.id : null))
+            .map((row) => {
+              const fuel = String((row.raw?.inputs as { fuel?: string } | undefined)?.fuel || "Fuel");
+              const site = facilities.find((item) => item.id === row.facility_id);
+              return (
+                <li key={row.id}>
+                  {fuel} · {row.quantity} {row.unit} · {row.emissions_tco2e} tCO2e
+                  {site ? ` · ${site.name}` : " · No site"}
+                </li>
+              );
+            })}
+        </ul>
+      </section>
       <div className="grid gap-4 md:grid-cols-2">
         {sections.includes("inventory") && (
           <Section title="Own operations" text="Fuel, vehicles, electricity, heat, refrigerants, and the wider value chain appear here when they are authorized.">

@@ -37,3 +37,9 @@ export function companyRouteAllowed(
   if (!emailAllowlist || !requiredModule) return false;
   return enterpriseModuleAllows(modules, requiredModule);
 }
+
+/** Workspace pages need a membership while the local flag is on. The allowlist stays in control when it is unset. */
+export function workspaceMemberAllowed(hasOrganization: boolean, emailAllowlist: boolean): boolean {
+  if (workspaceGrantNavigationEnabled()) return hasOrganization;
+  return companyRouteAllowed(emailAllowlist, null, "corporate_stationary");
+}

@@ -155,4 +155,16 @@ describe("EPA results export", () => {
     expect(exported.incomplete).toBe(true);
     expect(withReportableTotals(results)).toBe(results);
   });
+
+  it("does not print a missing legacy category as a verified zero", () => {
+    const results = base();
+    results.scope2 = [{ key: "electricity", label: "Electricity", value: 0 }];
+    results.scope3 = [{ key: "waste", label: "Waste", value: 0 }];
+    const csv = buildEpaResultsCsv(results, "Whole organization");
+    expect(csv).toContain("Facility boundary,Whole organization");
+    expect(csv).toContain("Scope 1,Total,5311.45,5.31145");
+    expect(csv).toContain("Electricity,Not recorded,unassigned");
+    expect(csv).toContain('"Waste (legacy, excluded)",Not recorded,legacy excluded');
+    expect(csv).not.toContain("Electricity,0,");
+  });
 });

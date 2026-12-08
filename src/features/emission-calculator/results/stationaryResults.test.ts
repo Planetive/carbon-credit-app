@@ -344,4 +344,39 @@ describe("stationary results", () => {
     expect(summarizeStationaryActivities(selected.included).totalTco2e).toBe(5.31145);
     expect(summarizeStationaryActivities(all.included).totalTco2e).not.toBe(5.31145 * 3);
   });
+
+  it("labels a blank site from the facility and leaves an unassigned row off a selected site", async () => {
+    const karachi = stationaryActivity({ id: "karachi", facility_id: "fac-khi" });
+    karachi.raw = {
+      ...karachi.raw,
+      activity_meta: { ...(karachi.raw.activity_meta as Record<string, string>), site: "" },
+    };
+    const unassigned = stationaryActivity({ id: "unassigned", facility_id: null });
+    unassigned.raw = {
+      ...unassigned.raw,
+      activity_meta: { ...(unassigned.raw.activity_meta as Record<string, string>), site: "" },
+    };
+    const deps = {
+      listAssessments: async () => ASSESSMENTS,
+      listActivities: async () => [karachi, unassigned],
+    };
+    const whole = await fetchStationaryVerified(
+      { organizationId: ORG, reportingYear: 2026, facilityNames: { "fac-khi": "Karachi Works" } },
+      deps
+    );
+    expect(whole.activities.map((row) => row.site)).toEqual(["Karachi Works", "Unassigned"]);
+    expect(whole.totalTco2e).toBe(10.6229);
+    const site = await fetchStationaryVerified(
+      {
+        organizationId: ORG,
+        reportingYear: 2026,
+        facilityId: "fac-khi",
+        facilityNames: { "fac-khi": "Karachi Works" },
+      },
+      deps
+    );
+    expect(site.activities.map((row) => row.id)).toEqual(["karachi"]);
+    expect(site.activities[0].site).toBe("Karachi Works");
+    expect(site.totalTco2e).toBe(5.31145);
+  });
 });

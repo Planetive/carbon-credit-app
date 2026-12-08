@@ -5,6 +5,8 @@
 
 import type { EmissionActivity, EmissionAssessment } from "@/api/ghg";
 import { listEmissionActivities, listEmissionAssessments } from "@/api/ghg";
+import { activityMatchesSelectedFacility } from "@/utils/browserTenant";
+import { heldForOverlapReview } from "./overlapReview";
 import { reportingYearFromPeriod } from "./reportingYear";
 
 export const KG_PER_TONNE = 1000;
@@ -27,6 +29,7 @@ export type StationaryResultActivity = {
   unit: string;
   equipmentType: string;
   site: string;
+  facilityId?: string | null;
   equipmentId: string;
   period: string;
   co2: StationaryGasView;
@@ -60,12 +63,18 @@ export type StationaryVerifiedResults = {
   otherYearCount?: number;
   /** Rows that failed the accounting, gas, or factor checks. They are not in the total. */
   rejectedCount?: number;
+  /** Stored rows held out of the official total until source identity is resolved. */
+  reviewHeldCount?: number;
 };
 
 export type StationaryReadContext = {
   organizationId?: string | null;
   counterpartyId?: string | null;
   reportingYear?: number | null;
+  /** Set only for a site view. Null keeps unassigned historical rows in the total. */
+  facilityId?: string | null;
+  /** Facility id to display name. Used when a saved row has no site text. */
+  facilityNames?: Record<string, string>;
 };
 
 export function emptyStationaryVerified(): StationaryVerifiedResults {
@@ -78,6 +87,7 @@ export function emptyStationaryVerified(): StationaryVerifiedResults {
     biogenicStatus: "recorded",
     activities: [],
     rejectedCount: 0,
+    reviewHeldCount: 0,
   };
 }
 
@@ -222,6 +232,7 @@ export function toStationaryResultActivity(activity: EmissionActivity): Stationa
     unit: text(inputs.unit) || text(activity.unit),
     equipmentType: text(meta.equipment_type),
     site: text(meta.site),
+    facilityId: activity.facility_id ?? null,
     equipmentId: text(meta.equipment_id || meta.source_id),
     period: text(meta.period),
     co2: gasView(raw, "co2"),
@@ -254,6 +265,7 @@ export type StationaryYearPartition = {
   unassigned: StationaryResultActivity[];
   otherYear: StationaryResultActivity[];
   rejectedCount: number;
+  reviewHeldCount: number;
 };
 
 export function partitionStationaryActivities(
@@ -266,6 +278,7 @@ export function partitionStationaryActivities(
   const unassigned: StationaryResultActivity[] = [];
   const otherYear: StationaryResultActivity[] = [];
   let rejectedCount = 0;
+  let reviewHeldCount = 0;
   for (const activity of activities) {
     if (!isEpaStationaryActivity(activity)) continue;
     if (!context.organizationId || activity.organization_id !== context.organizationId) continue;
@@ -278,6 +291,11 @@ export function partitionStationaryActivities(
       continue;
     }
     seen.add(activity.id);
+    if (!view.site) {
+      view.site = activity.facility_id
+        ? context.facilityNames?.[activity.facility_id] || "Assigned site"
+        : "Unassigned";
+    }
     const year = reportingYearFromPeriod(view.period);
     if (context.reportingYear == null || year == null) {
       if (year == null) unassigned.push(view);
@@ -285,9 +303,10 @@ export function partitionStationaryActivities(
       continue;
     }
     if (year !== context.reportingYear) otherYear.push(view);
+    else if (heldForOverlapReview(activity.raw)) reviewHeldCount += 1;
     else included.push(view);
   }
-  return { included, unassigned, otherYear, rejectedCount };
+  return { included, unassigned, otherYear, rejectedCount, reviewHeldCount };
 }
 
 export function selectStationaryActivities(
@@ -358,6 +377,7 @@ function unavailableStationary(error: string): StationaryVerifiedResults {
     unassignedTco2e: 0,
     otherYearCount: 0,
     rejectedCount: 0,
+    reviewHeldCount: 0,
   };
 }
 
@@ -386,7 +406,10 @@ export async function fetchStationaryVerified(
       }),
     ]);
     const epaAssessmentIds = selectEpaAssessmentIds(assessments || [], context.organizationId);
-    const partitioned = partitionStationaryActivities(activities || [], {
+    const visible = (activities || []).filter((row) =>
+      activityMatchesSelectedFacility(row.facility_id, context.facilityId ?? null)
+    );
+    const partitioned = partitionStationaryActivities(visible, {
       ...context,
       epaAssessmentIds,
     });
@@ -401,6 +424,7 @@ export async function fetchStationaryVerified(
       unassignedTco2e: scaledTonnesToNumber(unassignedScaled),
       otherYearCount: partitioned.otherYear.length,
       rejectedCount: partitioned.rejectedCount,
+      reviewHeldCount: partitioned.reviewHeldCount,
     };
   } catch (err) {
     return unavailableStationary(errorText(err));

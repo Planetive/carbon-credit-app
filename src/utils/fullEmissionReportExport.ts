@@ -4,6 +4,7 @@ import { USE_JWT_AUTH } from "@/api/config";
 import { getMyProfile } from "@/api/profile";
 import type { EpaIpccResultsData, EmissionCategoryTotal } from "@/lib/epaIpccResults";
 import { officialExportTotals, reportableScope2Rows, stationaryReportHtml, verifiedScope1GasCo2eKg, withReportableTotals } from "@/features/emission-calculator/results/resultsExport";
+import { boundaryRationale, dedupeActions, driverCaption, inventoryShare, missingScopeNote, partialComplianceSentence } from "@/features/emission-calculator/results/reportInterpretation";
 import { groupScope1LegacyTotals } from "@/features/emission-calculator/scope1/activity-based/legacyMapping";
 import {
   loadLegacyCategoryDetailRows,
@@ -20,6 +21,9 @@ export interface FullEmissionReportExportOptions {
   fuelFramework: EmissionReportFuelFramework;
   submittedAt?: string;
   fileName?: string;
+  facilityBoundary?: string;
+  organizationName?: string;
+  activityAnswers?: Record<string, boolean | null | undefined>;
 }
 
 export function mapEmissionResultsPageToCalculatorShape(
@@ -467,14 +471,36 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
       }
 
       const generatedAt = new Date();
-      const { company, headerName } = user?.id
+      const loadedProfile = user?.id
         ? await loadReportProfile(user)
         : { company: "Organization", headerName: "User" };
+      const company = opts.organizationName?.trim() || loadedProfile.company;
+      const activityAnswer = (code: string) => opts.activityAnswers?.[code];
+      const applicabilityLabel = (answer: boolean | null | undefined) =>
+        answer === false ? "Rationale to Exclude" : "Applicability";
+      const processAnswer = activityAnswer("pta");
+      const heatAnswer = activityAnswer("buy_heat");
+      const processRationale = boundaryRationale("Process emissions", processAnswer, true);
+      const heatRationale = boundaryRationale("Purchased heat", heatAnswer);
+      const unaskedCategory =
+        "This category was not asked on its own. A general value-chain answer does not decide it. It is not recorded here and is not a verified zero.";
+      const partialInventory = exportStatus.inventory === "partial" || exportStatus.incomplete;
+      const accordance = partialInventory
+        ? "Uses Greenhouse Gas Protocol category methods for the sources that are recorded. It does not claim that this inventory meets the full requirements of those standards."
+        : "Has been prepared in accordance with the requirements of the Greenhouse Gas Protocol reporting standards (Corporate Accounting and Reporting Standard, 2004; Corporate Value Chain Accounting and Reporting Standard, 2011).";
+      const completenessPrinciple = partialInventory
+        ? "Completeness: A complete inventory accounts for every relevant source. Sources omitted from this export are identified and are not treated as verified zeros."
+        : "Completeness: The calculation captures all emitted GHGs. If any emission sources are omitted, clear and detailed justifications are given.";
+      const quantifiedObjective = partialInventory
+        ? "Show recorded Scope 1 quantities. Scopes that are not recorded are not treated as zero."
+        : "Quantify emissions across Scope 1, Scope 2, and relevant Scope 3 categories.";
       const selectedReportingYear = sourceResults.annualReporting?.reportingYear ?? null;
-      const period =
+      const facilityBoundary = (opts.facilityBoundary || "Whole organization").trim() || "Whole organization";
+      const periodBase =
         fuelFramework === "epa" && selectedReportingYear
           ? String(selectedReportingYear)
           : generatedAt.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+      const period = `${periodBase} · ${facilityBoundary}`;
       const year =
         fuelFramework === "epa" && selectedReportingYear
           ? String(selectedReportingYear)
@@ -484,7 +510,7 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
       let reportPeriodStart = `01/01/${year}`;
       let reportPeriodEnd = generatedAt.toLocaleDateString("en-GB");
       let nextIterationStartText = nextIterationStart.toLocaleDateString("en-GB");
-      const fmt = (n: number) => (n / 1000).toFixed(2);
+      const fmt = (n: number) => String(Math.round((n / 1000) * 1000000) / 1000000);
       const scope1AnnualKg = epaAnnual ? exportStatus.scope1Kg : results.totals.scope1;
       const scope2AnnualKg = epaAnnual ? exportStatus.scope2Kg : results.totals.scope2;
       // Same verified Scope 3 aggregation as dashboard / CSV (null when unavailable).
@@ -495,7 +521,7 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
           ? null
           : scope1AnnualKg + scope2AnnualKg + (scope3AnnualKg ?? 0);
       const annualText = (kg: number | null, emptyLabel: string) => (kg == null ? emptyLabel : fmt(kg));
-      const scope2Text = annualText(scope2AnnualKg, "Unassigned");
+      const scope2Text = annualText(scope2AnnualKg, "Not recorded");
       const scope3Text = annualText(scope3AnnualKg, "Legacy excluded");
       if (epaAnnual && selectedReportingYear) {
         reportPeriodStart = `reporting year ${year}`;
@@ -534,9 +560,10 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
         .slice(0, 2)
         .map((r) => r.label)
         .join(" and ");
-      const scope1Pct = scope1AnnualKg == null ? "—" : pct(scope1AnnualKg, grandAnnualKg ?? scope1AnnualKg);
-      const scope2Pct = scope2AnnualKg == null ? "—" : pct(scope2AnnualKg, grandAnnualKg ?? 0);
-      const scope3Pct = scope3AnnualKg == null ? "—" : pct(scope3AnnualKg, grandAnnualKg ?? 0);
+      const scope1Share = inventoryShare(scope1AnnualKg, grandAnnualKg);
+      const scope2Share = inventoryShare(scope2AnnualKg, grandAnnualKg);
+      const scope3Share = inventoryShare(scope3AnnualKg, grandAnnualKg);
+      const totalShare = grandAnnualKg == null ? "—" : "100.0%";
       const verifiedScope2 = scope2AnnualKg != null ? reportableScope2Rows(results) : null;
       const scope2Source = verifiedScope2 ?? results.scope2;
       const allRows = [
@@ -627,8 +654,12 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
       const supplyChainDriver = allRows
         .filter((r) => /purchased goods|capital|services|processing|use of sold|investments/i.test(r.label))
         .reduce((sum, r) => sum + r.value, 0);
-      const energyDriver = results.totals.scope1 + results.totals.scope2 - logisticsDriver;
-      const safeEnergyDriver = Math.max(0, energyDriver);
+      const energyKg =
+        scope1AnnualKg == null && scope2AnnualKg == null
+          ? null
+          : Math.max(0, (scope1AnnualKg ?? 0) + (scope2AnnualKg ?? 0) - logisticsDriver);
+      const supplyKg = scope3AnnualKg == null ? null : supplyChainDriver;
+      const logisticsKg = logisticsDriver > 0 ? logisticsDriver : null;
 
       const currentYearNum = generatedAt.getFullYear();
       const prevYear1 = currentYearNum - 1;
@@ -658,22 +689,24 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
       const topScope3UpstreamCategory = upstreamScope3Rows[0];
       const topScope3DownstreamCategory = downstreamScope3Rows[0];
       const topDriverName = [
-        { name: "energy operations", value: safeEnergyDriver },
-        { name: "supply chain activities", value: supplyChainDriver },
-        { name: "logistics and mobility", value: logisticsDriver },
+        { name: "energy operations", value: energyKg ?? 0 },
+        { name: "supply chain activities", value: supplyKg ?? 0 },
+        { name: "logistics and mobility", value: logisticsKg ?? 0 },
       ].sort((a, b) => b.value - a.value)[0].name;
 
-      const keyInsights = [
-        grandAnnualKg != null && grandAnnualKg > 0
-          ? `${dominantScope.name} emissions dominate (${pct(dominantScope.value, grandAnnualKg)}%) and are currently the main decarbonization lever.`
-          : `${dominantScope.name} is the largest reported scope. A share of a complete inventory is not shown.`,
-        topScope3Drivers
-          ? `Scope 3 concentration is highest in ${topScope3Drivers}, indicating value-chain hotspots.`
-          : "Scope 3 activity is currently limited; data coverage expansion can improve hotspot precision.",
-        topScope2Category
-          ? `${topScope2Category.label} is the largest controllable energy-related source in Scope 2.`
-          : "Scope 2 data is limited; increasing energy data granularity is recommended.",
-      ];
+      const keyInsights = grandAnnualKg != null && grandAnnualKg > 0
+        ? [
+            `${dominantScope.name} emissions dominate (${pct(dominantScope.value, grandAnnualKg)}%) and are currently the main decarbonization lever.`,
+            scope3AnnualKg != null && topScope3Drivers
+              ? `Scope 3 concentration is highest in ${topScope3Drivers}, indicating value-chain hotspots.`
+              : missingScopeNote("Scope 3"),
+            scope2AnnualKg != null && topScope2Category
+              ? `${topScope2Category.label} is the largest controllable energy-related source in Scope 2.`
+              : missingScopeNote("Scope 2"),
+          ]
+        : [
+            "Missing scopes are not recorded. They are not verified zeros, and a share of a complete inventory is not shown.",
+          ];
 
       const scopeKeyToTable: Record<string, string> = {
         fuel: "scope1_fuel_entries",
@@ -898,9 +931,11 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
       const scope1Insight = topScope1Category
         ? `${topScope1Category.label} contributes the largest share of Scope 1 (${pct(topScope1Category.value, results.totals.scope1)}%).`
         : "Scope 1 emissions are currently low or unavailable.";
-      const scope2Insight = (scope2AnnualKg ?? results.totals.scope2) > 0
-        ? `Scope 2 is split across available electricity/heat sources; cleaner procurement can reduce ${scope2Pct}% of total emissions.`
-        : "Scope 2 emissions are currently not significant in this reporting period.";
+      const scope2Insight = scope2AnnualKg == null
+        ? missingScopeNote("Scope 2")
+        : scope2AnnualKg > 0
+          ? `Scope 2 is split across available electricity and heat sources and accounts for ${inventoryShare(scope2AnnualKg, grandAnnualKg)} of the verified inventory.`
+          : "Scope 2 has a verified total of zero for this reporting period.";
       const scope1Second = scope1Rows[1];
       const scope1ManagementInsight = topScope1Category
         ? `Prioritize ${topScope1Category.label} first (${pct(topScope1Category.value, results.totals.scope1)}% of Scope 1)${scope1Second ? `, then ${scope1Second.label} (${pct(scope1Second.value, results.totals.scope1)}%)` : ""}; this sequence gives the highest near-term abatement leverage.`
@@ -911,8 +946,12 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
         : "Broaden Scope 2 source-level inputs before setting procurement targets.";
       const upstreamShare = results.totals.scope3 > 0 ? ((upstreamScope3Rows.reduce((s, r) => s + r.value, 0) / results.totals.scope3) * 100).toFixed(1) : "0.0";
       const downstreamShare = results.totals.scope3 > 0 ? ((downstreamScope3Rows.reduce((s, r) => s + r.value, 0) / results.totals.scope3) * 100).toFixed(1) : "0.0";
-      const scope3ManagementInsight = `Scope 3 mix is ${upstreamShare}% upstream vs ${downstreamShare}% downstream; allocate governance and supplier/customer engagement budget in this proportion for better execution alignment.`;
-      const driversInsight = `Emissions are structurally driven by ${topDriverName}, based on current activity concentration.`;
+      const scope3ManagementInsight = scope3AnnualKg == null
+        ? ""
+        : `Scope 3 mix is ${upstreamShare}% upstream vs ${downstreamShare}% downstream; allocate governance and supplier/customer engagement budget in this proportion for better execution alignment.`;
+      const driversInsight = grandAnnualKg == null
+        ? "Verified quantities are shown on their own. Shares of a complete inventory are not shown because other scopes are not recorded."
+        : `Emissions are structurally driven by ${topDriverName}, based on current activity concentration.`;
 
       const buildActionFromLabel = (label: string): { action: string; impact: "High" | "Medium"; effort: "Low" | "Medium"; timeline: string } => {
         const v = label.toLowerCase();
@@ -934,13 +973,20 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
         return { action: "Establish monthly emissions governance and performance tracking routines.", impact: "Medium", effort: "Low", timeline: "1-3 months" };
       };
 
-      const prioritizedActions = [...allRows]
-        .sort((a, b) => b.value - a.value)
-        .slice(0, 5)
-        .map((r) => buildActionFromLabel(r.label));
-      while (prioritizedActions.length < 5) {
-        prioritizedActions.push({ action: "Strengthen emissions data quality and category-level verification practices.", impact: "Medium", effort: "Low", timeline: "1-3 months" });
-      }
+      const prioritizedActions = dedupeActions(
+        [...allRows]
+          .sort((a, b) => b.value - a.value)
+          .map((r) => buildActionFromLabel(r.label)),
+      );
+      const actionsTitle = prioritizedActions.length < 5 ? "Priority Actions" : "Top 5 Actions (Prioritized)";
+      const scope1BarLabel = grandAnnualKg == null && scope1AnnualKg != null ? `${scope1Text} tCO2e` : scope1Share;
+      const reviewHeld =
+        (sourceResults.mobileVerified?.reviewHeldCount ?? 0) +
+        (sourceResults.refrigerantVerified?.reviewHeldCount ?? 0) +
+        (sourceResults.stationaryVerified?.reviewHeldCount ?? 0);
+      const overlapSentence = reviewHeld > 0
+        ? "Records held for overlap review stay stored and are not in the official total, so this inventory remains partial. A distinct source identity resolves the hold."
+        : "No record in this export is held out of the official total for overlap review.";
 
       const reportHtml = `
       <div class="report">
@@ -1007,19 +1053,20 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
             <div class="exec-grid">
               <div class="exec-card">
                 <div class="exec-card-title">A. Emissions Snapshot</div>
-                <div class="exec-kpi">${grandAnnualKg == null ? grandText : `${grandText} tCO2e`}</div>
+                <div class="exec-kpi">${grandAnnualKg == null ? "Partial" : `${grandText} tCO2e`}</div>
+                ${scope1AnnualKg != null && grandAnnualKg == null ? `<p class="body-text">Recorded Scope 1: ${escapeHtml(scope1Text)} tCO2e. The grand total stays partial because other scopes are not recorded.</p>` : ""}
 
                 <div class="scope-bar">
-                  <div class="scope-bar-top"><span>Scope 1</span><span>${scope1Pct}%</span></div>
-                  <div class="scope-bar-track"><div class="scope-bar-fill" style="width:${scope1Pct}%;background:#e11d48;"></div></div>
+                  <div class="scope-bar-top"><span>Scope 1</span><span>${scope1BarLabel}</span></div>
+                  <div class="scope-bar-track"><div class="scope-bar-fill" style="width:${scope1AnnualKg != null && grandAnnualKg != null ? pct(scope1AnnualKg, grandAnnualKg) : "0"}%;background:#e11d48;"></div></div>
                 </div>
                 <div class="scope-bar">
-                  <div class="scope-bar-top"><span>Scope 2</span><span>${scope2Pct}%</span></div>
-                  <div class="scope-bar-track"><div class="scope-bar-fill" style="width:${scope2Pct}%;background:#f59e0b;"></div></div>
+                  <div class="scope-bar-top"><span>Scope 2</span><span>${scope2Share}</span></div>
+                  <div class="scope-bar-track"><div class="scope-bar-fill" style="width:${scope2AnnualKg != null && grandAnnualKg != null ? pct(scope2AnnualKg, grandAnnualKg) : "0"}%;background:#f59e0b;"></div></div>
                 </div>
                 <div class="scope-bar">
-                  <div class="scope-bar-top"><span>Scope 3</span><span>${scope3Pct}%</span></div>
-                  <div class="scope-bar-track"><div class="scope-bar-fill" style="width:${scope3Pct}%;background:#2563eb;"></div></div>
+                  <div class="scope-bar-top"><span>Scope 3</span><span>${scope3Share}</span></div>
+                  <div class="scope-bar-track"><div class="scope-bar-fill" style="width:${scope3AnnualKg != null && grandAnnualKg != null ? pct(scope3AnnualKg, grandAnnualKg) : "0"}%;background:#2563eb;"></div></div>
                 </div>
               </div>
               <div class="exec-card">
@@ -1030,7 +1077,7 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
               </div>
             </div>
 
-            <div class="exec-card-title" style="margin-bottom:8px;">Top 5 Actions (Prioritized)</div>
+            <div class="exec-card-title" style="margin-bottom:8px;">${escapeHtml(actionsTitle)}</div>
             <table class="actions-table">
               <thead>
                 <tr>
@@ -1077,7 +1124,7 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
             <p class="body-text">This report:</p>
             <ul class="bullet-list">
               <li>Covers the footprint of the entire organization: ${escapeHtml(company)}.</li>
-              <li>Has been prepared in accordance with the requirements of the Greenhouse Gas Protocol reporting standards (Corporate Accounting and Reporting Standard, 2004; Corporate Value Chain Accounting and Reporting Standard, 2011).</li>
+              <li>${escapeHtml(accordance)}</li>
             </ul>
 
             <p class="body-text">
@@ -1087,7 +1134,7 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
 
             <p class="body-text">The objective of this report is to:</p>
             <ul class="bullet-list">
-              <li>Quantify emissions across Scope 1, Scope 2, and relevant Scope 3 categories.</li>
+              <li>${escapeHtml(quantifiedObjective)}</li>
               <li>Identify key emissions drivers and operational hotspots.</li>
               <li>Provide benchmarking and performance insights.</li>
               <li>Highlight actionable opportunities for emissions reduction.</li>
@@ -1108,14 +1155,14 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
             <div class="section-title">Methodology Overview</div>
 
             <p class="body-text">
-              This assessment of GHG emissions is compliant with the Greenhouse Gas Protocol, a globally recognized standard jointly developed by the World Resources Institute and the World Business Council for Sustainable Development.
+              ${partialComplianceSentence()} The Greenhouse Gas Protocol is a standard jointly developed by the World Resources Institute and the World Business Council for Sustainable Development.
               The Greenhouse Gas Protocol provides comprehensive, standardized frameworks for quantifying and managing GHG emissions across private and public sector operations, value chains, and mitigation efforts.
             </p>
 
             <p class="body-text">Five key accounting principles are central to the Greenhouse Gas Protocol methodology:</p>
             <ul class="bullet-list">
               <li><strong>Relevance:</strong> Ensure that the GHG data collection accurately records and presents all relevant emissions from the organization.</li>
-              <li><strong>Completeness:</strong> The calculation captures all emitted GHGs. If any emission sources are omitted, clear and detailed justifications are given.</li>
+              <li><strong>${escapeHtml(completenessPrinciple)}</strong></li>
               <li><strong>Consistency:</strong> The calculations are based on uniform methods. Any changes in data sources, calculation boundaries, or emission factors are always reported.</li>
               <li><strong>Transparency:</strong> All collected data is clearly and coherently reported, preferably through an accurate audit scheme. All assumptions on methods, approximations and emission factors are well documented.</li>
               <li><strong>Accuracy:</strong> The quantification of GHG emissions is without systematic overestimation or underestimation, and uncertainties are minimized wherever possible.</li>
@@ -1246,35 +1293,35 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
                 <tr><td></td><td>GHG Protocol Reference</td><td>3.15 Investments.</td></tr>
 
                 <tr><td class="op-subhead">Process Emissions</td><td>Description</td><td>Emissions resulting from release of greenhouse gases in production processes.</td></tr>
-                <tr><td></td><td>Rationale to Exclude</td><td>Emissions category not applicable.</td></tr>
+                <tr><td></td><td>${escapeHtml(applicabilityLabel(processAnswer))}</td><td>${escapeHtml(processRationale)}</td></tr>
                 <tr><td></td><td>GHG Protocol Reference</td><td>1.3 Process emissions.</td></tr>
 
                 <tr><td class="op-subhead">Steam, Heat, Cooling</td><td>Description</td><td>Emissions resulting from generation of steam, heating, or cooling purchased by the company.</td></tr>
-                <tr><td></td><td>Rationale to Exclude</td><td>Emissions category not applicable.</td></tr>
+                <tr><td></td><td>${escapeHtml(applicabilityLabel(heatAnswer))}</td><td>${escapeHtml(heatRationale)} Purchased cooling remains deferred.</td></tr>
                 <tr><td></td><td>GHG Protocol Reference</td><td>2.2 Purchased steam, heat, cooling.</td></tr>
 
                 <tr><td class="op-subhead">Capital Goods</td><td>Description</td><td>Embedded emissions in capital goods like buildings, cars, ICT and machinery.</td></tr>
-                <tr><td></td><td>Rationale to Exclude</td><td>Emissions are estimated to be insignificant and available data is of poor quality.</td></tr>
+                <tr><td></td><td>Rationale to Exclude</td><td>${escapeHtml(unaskedCategory)}</td></tr>
                 <tr><td></td><td>GHG Protocol Reference</td><td>3.2 Capital goods.</td></tr>
 
                 <tr><td class="op-subhead">Leased Assets as Lessee</td><td>Description</td><td>Emissions related to operation of assets leased by the reporting company.</td></tr>
-                <tr><td></td><td>Rationale to Exclude</td><td>Not relevant for the applied consolidation approach.</td></tr>
+                <tr><td></td><td>Rationale to Exclude</td><td>${escapeHtml(unaskedCategory)}</td></tr>
                 <tr><td></td><td>GHG Protocol Reference</td><td>3.8 Upstream leased assets (as lessee).</td></tr>
 
                 <tr><td class="op-subhead">End-of-life of Product</td><td>Description</td><td>Emissions related to disposal of sold product at end of its planned lifetime.</td></tr>
-                <tr><td></td><td>Rationale to Exclude</td><td>The organization's influence on emission source is too limited.</td></tr>
+                <tr><td></td><td>Rationale to Exclude</td><td>${escapeHtml(unaskedCategory)}</td></tr>
                 <tr><td></td><td>GHG Protocol Reference</td><td>3.12 End-of-life treatment of sold products.</td></tr>
 
                 <tr><td class="op-subhead">Processing of Product</td><td>Description</td><td>Emissions related to further processing of sold products.</td></tr>
-                <tr><td></td><td>Rationale to Exclude</td><td>The organization's influence on emission source is too limited.</td></tr>
+                <tr><td></td><td>Rationale to Exclude</td><td>${escapeHtml(unaskedCategory)}</td></tr>
                 <tr><td></td><td>GHG Protocol Reference</td><td>3.10 Processing of sold products.</td></tr>
 
                 <tr><td class="op-subhead">Leased Assets as Lessor</td><td>Description</td><td>Emissions related to operation of assets owned by the reporting company.</td></tr>
-                <tr><td></td><td>Rationale to Exclude</td><td>Emissions category not applicable.</td></tr>
+                <tr><td></td><td>Rationale to Exclude</td><td>${escapeHtml(unaskedCategory)}</td></tr>
                 <tr><td></td><td>GHG Protocol Reference</td><td>3.13 Downstream leased assets (as lessor).</td></tr>
 
                 <tr><td class="op-subhead">Franchises</td><td>Description</td><td>Emissions related to operation of franchises.</td></tr>
-                <tr><td></td><td>Rationale to Exclude</td><td>Emissions category not applicable.</td></tr>
+                <tr><td></td><td>Rationale to Exclude</td><td>${escapeHtml(unaskedCategory)}</td></tr>
                 <tr><td></td><td>GHG Protocol Reference</td><td>3.14 Franchises.</td></tr>
               </tbody>
             </table>
@@ -1286,14 +1333,15 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
           <div class="page-header"><div class="page-header-logo">Rethink Carbon</div><div class="page-header-meta">${escapeHtml(company)} &nbsp;|&nbsp; ${escapeHtml(period)}</div></div>
           <div class="page-content">
             <div class="section-title">6. Emissions Inventory</div>
+            <p class="body-text">${escapeHtml(partialComplianceSentence())} ${escapeHtml(overlapSentence)}</p>
             <div class="subsection-title">A. Total Emissions Table with Gas Breakdown</div>
             <table class="inventory-table">
               <thead><tr><th>Scope</th><th>Emissions (tCO2e)</th><th>% Contribution</th></tr></thead>
               <tbody>
-                <tr><td>Scope 1</td><td class="num">${inventoryIncomplete ? "Incomplete" : scope1Text}</td><td class="num">${inventoryIncomplete ? "—" : `${scope1Pct}%`}</td></tr>
-                <tr><td>Scope 2</td><td class="num">${scope2Text}</td><td class="num">${scope2Pct}%</td></tr>
-                <tr><td>Scope 3</td><td class="num">${scope3Text}</td><td class="num">${scope3Pct}%</td></tr>
-                <tr><td><strong>Total</strong></td><td class="num"><strong>${inventoryIncomplete ? "Incomplete" : grandText}</strong></td><td class="num"><strong>${inventoryIncomplete ? "—" : "100.0%"}</strong></td></tr>
+                <tr><td>Scope 1</td><td class="num">${scope1AnnualKg == null ? "Not recorded" : scope1Text}</td><td class="num">${scope1Share}</td></tr>
+                <tr><td>Scope 2</td><td class="num">${scope2Text}</td><td class="num">${scope2Share}</td></tr>
+                <tr><td>Scope 3</td><td class="num">${scope3Text}</td><td class="num">${scope3Share}</td></tr>
+                <tr><td><strong>Total</strong></td><td class="num"><strong>${inventoryIncomplete ? "Incomplete" : grandText}</strong></td><td class="num"><strong>${totalShare}</strong></td></tr>
               </tbody>
             </table>
 
@@ -1311,10 +1359,10 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
 
             <div class="subsection-title" style="margin-top:16px;">B. Category Breakdown</div>
             <div class="chip-grid">
-              <div class="chip-card"><div class="chip-label">Energy</div><div class="chip-value">${fmt(bucketTotals.Energy)}</div></div>
-              <div class="chip-card"><div class="chip-label">Transport</div><div class="chip-value">${fmt(bucketTotals.Transport)}</div></div>
-              <div class="chip-card"><div class="chip-label">Materials</div><div class="chip-value">${fmt(bucketTotals.Materials)}</div></div>
-              <div class="chip-card"><div class="chip-label">Waste</div><div class="chip-value">${fmt(bucketTotals.Waste)}</div></div>
+              <div class="chip-card"><div class="chip-label">Energy</div><div class="chip-value">${bucketTotals.Energy > 0 ? fmt(bucketTotals.Energy) : grandAnnualKg == null ? "Not recorded" : fmt(0)}</div></div>
+              <div class="chip-card"><div class="chip-label">Transport</div><div class="chip-value">${bucketTotals.Transport > 0 ? fmt(bucketTotals.Transport) : grandAnnualKg == null ? "Not recorded" : fmt(0)}</div></div>
+              <div class="chip-card"><div class="chip-label">Materials</div><div class="chip-value">${bucketTotals.Materials > 0 ? fmt(bucketTotals.Materials) : grandAnnualKg == null ? "Not recorded" : fmt(0)}</div></div>
+              <div class="chip-card"><div class="chip-label">Waste</div><div class="chip-value">${bucketTotals.Waste > 0 ? fmt(bucketTotals.Waste) : grandAnnualKg == null ? "Not recorded" : fmt(0)}</div></div>
             </div>
             <div class="page-number">9</div>
           </div>
@@ -1336,7 +1384,7 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
               <thead><tr><th>Category</th><th>Emissions (kg CO2e)</th><th>Emissions (tCO2e)</th><th>% of Scope 1</th></tr></thead>
               <tbody>
                 ${scope1Rows.map((r) => `<tr><td>${escapeHtml(r.label)}</td><td class="num">${formatKg(r.value)}</td><td class="num">${fmt(r.value)}</td><td class="num">${pct(r.value, results.totals.scope1)}%</td></tr>`).join("")}
-                <tr><td><strong>Total</strong></td><td class="num"><strong>${scope1AnnualKg == null ? "Unavailable" : formatKg(scope1AnnualKg)}</strong></td><td class="num"><strong>${inventoryIncomplete ? "Incomplete" : scope1Text}</strong></td><td class="num"><strong>${inventoryIncomplete ? "—" : "100.0%"}</strong></td></tr>
+                <tr><td><strong>Total</strong></td><td class="num"><strong>${scope1AnnualKg == null ? "Unavailable" : formatKg(scope1AnnualKg)}</strong></td><td class="num"><strong>${scope1AnnualKg == null ? "Not recorded" : scope1Text}</strong></td><td class="num"><strong>${inventoryIncomplete ? "—" : "100.0%"}</strong></td></tr>
               </tbody>
             </table>
             ${stationaryHtml}
@@ -1375,7 +1423,7 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
               <thead><tr><th>Category</th><th>Emissions (kg CO2e)</th><th>Emissions (tCO2e)</th><th>% of Scope 2</th></tr></thead>
               <tbody>
                 ${scope2Rows.map((r) => `<tr><td>${escapeHtml(r.label)}</td><td class="num">${formatKg(r.value)}</td><td class="num">${fmt(r.value)}</td><td class="num">${pct(r.value, scope2AnnualKg ?? results.totals.scope2)}%</td></tr>`).join("")}
-                <tr><td><strong>Total</strong></td><td class="num"><strong>${scope2AnnualKg == null ? "Unassigned" : formatKg(scope2AnnualKg)}</strong></td><td class="num"><strong>${scope2Text}</strong></td><td class="num"><strong>100.0%</strong></td></tr>
+                <tr><td><strong>Total</strong></td><td class="num"><strong>${scope2AnnualKg == null ? "Not recorded" : formatKg(scope2AnnualKg)}</strong></td><td class="num"><strong>${scope2Text}</strong></td><td class="num"><strong>${scope2AnnualKg == null ? "—" : "100.0%"}</strong></td></tr>
               </tbody>
             </table>
             ${verifiedScope2 ? `<p class="body-text">Purchased cooling is not included. Legacy Scope 2 records are excluded from this total.</p>` : ""}
@@ -1404,7 +1452,7 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
               <thead><tr><th>Category</th><th>Emissions (kg CO2e)</th><th>Emissions (tCO2e)</th><th>% of Scope 3</th></tr></thead>
               <tbody>
                 ${upstreamScope3Rows.map((r) => `<tr><td>${escapeHtml(r.label)}</td><td class="num">${formatKg(r.value)}</td><td class="num">${fmt(r.value)}</td><td class="num">${pct(r.value, results.totals.scope3)}%</td></tr>`).join("")}
-                <tr><td><strong>Upstream Total</strong></td><td class="num"><strong>${formatKg(upstreamScope3Rows.reduce((sum, r) => sum + r.value, 0))}</strong></td><td class="num"><strong>${fmt(upstreamScope3Rows.reduce((sum, r) => sum + r.value, 0))}</strong></td><td class="num"><strong>${pct(upstreamScope3Rows.reduce((sum, r) => sum + r.value, 0), results.totals.scope3)}%</strong></td></tr>
+                <tr><td><strong>Upstream Total</strong></td><td class="num"><strong>${scope3AnnualKg == null ? "Not recorded" : formatKg(upstreamScope3Rows.reduce((sum, r) => sum + r.value, 0))}</strong></td><td class="num"><strong>${scope3AnnualKg == null ? "Not recorded" : fmt(upstreamScope3Rows.reduce((sum, r) => sum + r.value, 0))}</strong></td><td class="num"><strong>${scope3AnnualKg == null ? "—" : `${pct(upstreamScope3Rows.reduce((sum, r) => sum + r.value, 0), results.totals.scope3)}%`}</strong></td></tr>
               </tbody>
             </table>
             <div class="subsection-title" style="margin-top:12px;">9.2 Downstream Breakdown</div>
@@ -1420,12 +1468,12 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
               <thead><tr><th>Category</th><th>Emissions (kg CO2e)</th><th>Emissions (tCO2e)</th><th>% of Scope 3</th></tr></thead>
               <tbody>
                 ${downstreamScope3Rows.map((r) => `<tr><td>${escapeHtml(r.label)}</td><td class="num">${formatKg(r.value)}</td><td class="num">${fmt(r.value)}</td><td class="num">${pct(r.value, results.totals.scope3)}%</td></tr>`).join("")}
-                <tr><td><strong>Downstream Total</strong></td><td class="num"><strong>${formatKg(downstreamScope3Rows.reduce((sum, r) => sum + r.value, 0))}</strong></td><td class="num"><strong>${fmt(downstreamScope3Rows.reduce((sum, r) => sum + r.value, 0))}</strong></td><td class="num"><strong>${pct(downstreamScope3Rows.reduce((sum, r) => sum + r.value, 0), results.totals.scope3)}%</strong></td></tr>
+                <tr><td><strong>Downstream Total</strong></td><td class="num"><strong>${scope3AnnualKg == null ? "Not recorded" : formatKg(downstreamScope3Rows.reduce((sum, r) => sum + r.value, 0))}</strong></td><td class="num"><strong>${scope3AnnualKg == null ? "Not recorded" : fmt(downstreamScope3Rows.reduce((sum, r) => sum + r.value, 0))}</strong></td><td class="num"><strong>${scope3AnnualKg == null ? "—" : `${pct(downstreamScope3Rows.reduce((sum, r) => sum + r.value, 0), results.totals.scope3)}%`}</strong></td></tr>
                 <tr><td><strong>Scope 3 Total</strong></td><td class="num"><strong>${scope3AnnualKg == null ? "Legacy excluded" : formatKg(scope3AnnualKg)}</strong></td><td class="num"><strong>${scope3Text}</strong></td><td class="num"><strong>${scope3AnnualKg == null ? "Excluded" : "100.0%"}</strong></td></tr>
               </tbody>
             </table>
-            <div class="insight-box"><div class="insight-text">Top 20% of categories contribute ${topSharePct}% of Scope 3 emissions.</div></div>
-            <div class="insight-box"><div class="insight-text">${escapeHtml(scope3ManagementInsight)}</div></div>
+            <div class="insight-box"><div class="insight-text">${scope3AnnualKg == null ? escapeHtml(missingScopeNote("Scope 3")) : `Top 20% of categories contribute ${topSharePct}% of Scope 3 emissions.`}</div></div>
+            ${scope3ManagementInsight ? `<div class="insight-box"><div class="insight-text">${escapeHtml(scope3ManagementInsight)}</div></div>` : ""}
             ${scope3UpstreamContributorInsight ? `<div class="insight-box"><div class="insight-text">${escapeHtml(scope3UpstreamContributorInsight)}</div></div>` : ""}
             ${scope3DownstreamContributorInsight ? `<div class="insight-box"><div class="insight-text">${escapeHtml(scope3DownstreamContributorInsight)}</div></div>` : ""}
             <div class="page-number">12</div>
@@ -1438,16 +1486,16 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
             <div class="section-title">10. Emissions Drivers Analysis</div>
             <div class="chart-bars">
               <div class="chart-row">
-                <div class="chart-meta"><span>Energy</span><span>${pctDisplay(safeEnergyDriver, results.totals.grand)}%</span></div>
-                <div class="chart-track"><div class="chart-fill" style="width:${pctBarWidth(safeEnergyDriver, results.totals.grand)}%;background:#0ea5a3;"></div></div>
+                <div class="chart-meta"><span>Energy</span><span>${driverCaption(energyKg, grandAnnualKg, fmt(energyKg ?? 0))}</span></div>
+                <div class="chart-track"><div class="chart-fill" style="width:${energyKg != null && grandAnnualKg != null ? pctBarWidth(energyKg, grandAnnualKg) : "0"}%;background:#0ea5a3;"></div></div>
               </div>
               <div class="chart-row">
-                <div class="chart-meta"><span>Supply chain</span><span>${pctDisplay(supplyChainDriver, results.totals.grand)}%</span></div>
-                <div class="chart-track"><div class="chart-fill" style="width:${pctBarWidth(supplyChainDriver, results.totals.grand)}%;background:#6366f1;"></div></div>
+                <div class="chart-meta"><span>Supply chain</span><span>${driverCaption(supplyKg, grandAnnualKg, fmt(supplyKg ?? 0))}</span></div>
+                <div class="chart-track"><div class="chart-fill" style="width:${supplyKg != null && grandAnnualKg != null ? pctBarWidth(supplyKg, grandAnnualKg) : "0"}%;background:#6366f1;"></div></div>
               </div>
               <div class="chart-row">
-                <div class="chart-meta"><span>Logistics</span><span>${pctDisplay(logisticsDriver, results.totals.grand)}%</span></div>
-                <div class="chart-track"><div class="chart-fill" style="width:${pctBarWidth(logisticsDriver, results.totals.grand)}%;background:#f97316;"></div></div>
+                <div class="chart-meta"><span>Logistics</span><span>${driverCaption(logisticsKg, grandAnnualKg, fmt(logisticsKg ?? 0))}</span></div>
+                <div class="chart-track"><div class="chart-fill" style="width:${logisticsKg != null && grandAnnualKg != null ? pctBarWidth(logisticsKg, grandAnnualKg) : "0"}%;background:#f97316;"></div></div>
               </div>
             </div>
             <div class="insight-box"><div class="insight-text">${escapeHtml(driversInsight)}</div></div>
@@ -1491,11 +1539,7 @@ export async function exportFullEmissionReportPdf(opts: FullEmissionReportExport
       wrapper.style.left = "-99999px";
       wrapper.style.top = "0";
       wrapper.style.background = "#ffffff";
-      const reportHtmlWithHeaderName = reportHtml.replaceAll(
-        `${escapeHtml(company)} &nbsp;|&nbsp; ${escapeHtml(period)}`,
-        `${escapeHtml(headerName)} &nbsp;|&nbsp; ${escapeHtml(period)}`
-      );
-      wrapper.innerHTML = `<style>${getReportCSS()}</style>${reportHtmlWithHeaderName}`;
+      wrapper.innerHTML = `<style>${getReportCSS()}</style>${reportHtml}`;
       document.body.appendChild(wrapper);
 
       const pdf = new jsPDF("p", "mm", "a4");

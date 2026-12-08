@@ -9,7 +9,7 @@ export const formatTonnes = (valueKg: number) => {
   if (t >= 10) {
     return t.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   }
-  return t.toLocaleString(undefined, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  return t.toLocaleString(undefined, { maximumFractionDigits: 6 });
 };
 
 export const pctOfTotal = (part: number, total: number) => {

@@ -287,7 +287,7 @@ describe("reporting and Category 15 with multiple exposures", () => {
     expect(selectImportableFinancedRows(rows, "finance")).toHaveLength(1);
   });
 
-  it("excludes leftover unlinked formula rows once instanced rows exist for that class", () => {
+  it("keeps an unresolved financing row when the same formula already has identified loans", () => {
     const rows = [
       row({
         id: "legacy",
@@ -312,8 +312,8 @@ describe("reporting and Category 15 with multiple exposures", () => {
       }),
     ];
     const selected = selectFinancedGroup(rows);
-    expect(selected.total).toBe(22);
-    expect(selected.selectedRows.map((item) => item.id).sort()).toEqual(["m1", "m2"]);
+    expect(selected.total).toBe(121);
+    expect(selected.selectedRows.map((item) => item.id).sort()).toEqual(["legacy", "m1", "m2"]);
   });
 
   it("keeps Category 15 import on the aggregate once, not per mortgage", () => {

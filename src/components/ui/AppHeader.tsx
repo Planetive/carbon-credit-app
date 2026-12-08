@@ -24,6 +24,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { fetchMyProfileDual } from "@/api/profileDualRead";
+import { calculatorLinkVisible, useGrantedModules } from "@/features/workspace/useGrantedModules";
+import { workspaceGrantNavigationEnabled } from "@/utils/enterpriseAccess";
 
 const navLinks = [
   { to: "/dashboard", label: "Dashboard", icon: Home },
@@ -37,6 +39,11 @@ const AppHeader = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const { user, signOut } = useAuth();
+  const { enabled: grantNavigation, modules: grantedModules } = useGrantedModules();
+  const showCalculator = calculatorLinkVisible(grantNavigation, grantedModules);
+  const visibleNavLinks = workspaceGrantNavigationEnabled()
+    ? navLinks.filter((link) => link.to !== "/drafts")
+    : navLinks;
   const { currentOrganization, organizations, switchOrganization, loading: orgLoading, refreshOrganizations } = useOrganization();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [switchingOrg, setSwitchingOrg] = useState<string | null>(null);
@@ -52,18 +59,6 @@ const AppHeader = () => {
         description: "Please wait while we sign you out.",
       });
       
-      // Clear all user-related localStorage items but preserve admin data
-      const adminAuth = localStorage.getItem('adminAuthenticated');
-      const adminLoginTime = localStorage.getItem('adminLoginTime');
-      
-      // Clear all localStorage
-      localStorage.clear();
-      
-      // Restore admin data if it exists
-      if (adminAuth) localStorage.setItem('adminAuthenticated', adminAuth);
-      if (adminLoginTime) localStorage.setItem('adminLoginTime', adminLoginTime);
-      
-      // Clear sessionStorage
       sessionStorage.clear();
       
       // Use the AuthContext signOut function
@@ -157,7 +152,7 @@ const AppHeader = () => {
       {/* Desktop Navigation */}
       <nav className="hidden md:flex gap-6 text-gray-600">
         <TooltipProvider>
-          {navLinks.map(({ to, label, icon: Icon }) => {
+          {visibleNavLinks.map(({ to, label, icon: Icon }) => {
             const isRestricted = isRestrictedRoute(to);
             const hasAccess = isCompanyUser(user);
             const isLocked = isRestricted && !hasAccess;
@@ -370,14 +365,16 @@ const AppHeader = () => {
                   <BarChart3 className="mr-2 h-4 w-4" />
                   <span>ESG Assessment</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => navigate("/emission-calculator")}
-                  className="cursor-pointer"
-                >
-                  <Factory className="mr-2 h-4 w-4" />
-                  <span>Emission Calculator</span>
-                </DropdownMenuItem>
-                {userType === "corporate" && (
+                {showCalculator && (
+                  <DropdownMenuItem
+                    onClick={() => navigate("/emission-calculator")}
+                    className="cursor-pointer"
+                  >
+                    <Factory className="mr-2 h-4 w-4" />
+                    <span>Emission Calculator</span>
+                  </DropdownMenuItem>
+                )}
+                {!grantNavigation && userType === "corporate" && (
                   <DropdownMenuItem
                     onClick={() => navigate("/asset-monitoring")}
                     className="cursor-pointer"
@@ -386,13 +383,15 @@ const AppHeader = () => {
                     <span>MRV Modules</span>
                   </DropdownMenuItem>
                 )}
-                <DropdownMenuItem
-                  onClick={() => navigate("/supply-chain-intelligence")}
-                  className="cursor-pointer"
-                >
-                  <Globe2 className="mr-2 h-4 w-4" />
-                  <span>Supply Chain intelligence</span>
-                </DropdownMenuItem>
+                {!grantNavigation && (
+                  <DropdownMenuItem
+                    onClick={() => navigate("/supply-chain-intelligence")}
+                    className="cursor-pointer"
+                  >
+                    <Globe2 className="mr-2 h-4 w-4" />
+                    <span>Supply Chain intelligence</span>
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuItem
                   onClick={() => navigate("/reports")}
                   className="cursor-pointer"
@@ -458,7 +457,7 @@ const AppHeader = () => {
           <nav className="flex-1 p-4">
             <div className="space-y-2">
               <TooltipProvider>
-                {navLinks.map(({ to, label, icon: Icon }) => {
+                {visibleNavLinks.map(({ to, label, icon: Icon }) => {
                   const isRestricted = isRestrictedRoute(to);
                   const hasAccess = isCompanyUser(user);
                   const isLocked = isRestricted && !hasAccess;
@@ -647,22 +646,24 @@ const AppHeader = () => {
                               <BarChart3 className="h-4 w-4" />
                               <span>ESG Assessment</span>
                             </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                navigate("/emission-calculator");
-                                setIsMobileMenuOpen(false);
-                              }}
-                              className={`flex items-center gap-3 w-full p-2 rounded-lg transition-colors text-sm ${
-                                isEmissionsActive
-                                  ? "bg-[#1D9E75] text-white"
-                                  : "text-gray-700 hover:bg-gray-100"
-                              }`}
-                            >
-                              <Factory className="h-4 w-4" />
-                              <span>Emission Calculator</span>
-                            </button>
-                            {userType === "corporate" && (
+                            {showCalculator && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  navigate("/emission-calculator");
+                                  setIsMobileMenuOpen(false);
+                                }}
+                                className={`flex items-center gap-3 w-full p-2 rounded-lg transition-colors text-sm ${
+                                  isEmissionsActive
+                                    ? "bg-[#1D9E75] text-white"
+                                    : "text-gray-700 hover:bg-gray-100"
+                                }`}
+                              >
+                                <Factory className="h-4 w-4" />
+                                <span>Emission Calculator</span>
+                              </button>
+                            )}
+                            {!grantNavigation && userType === "corporate" && (
                               <button
                                 type="button"
                                 onClick={() => {
@@ -679,21 +680,23 @@ const AppHeader = () => {
                                 <span>MRV Modules</span>
                               </button>
                             )}
-                            <button
-                              type="button"
-                              onClick={() => {
-                                navigate("/supply-chain-intelligence");
-                                setIsMobileMenuOpen(false);
-                              }}
-                              className={`flex items-center gap-3 w-full p-2 rounded-lg transition-colors text-sm ${
-                                isSupplyChainActive
-                                  ? "bg-[#1D9E75] text-white"
-                                  : "text-gray-700 hover:bg-gray-100"
-                              }`}
-                            >
-                              <Globe2 className="h-4 w-4" />
-                              <span>Supply Chain intelligence</span>
-                            </button>
+                            {!grantNavigation && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  navigate("/supply-chain-intelligence");
+                                  setIsMobileMenuOpen(false);
+                                }}
+                                className={`flex items-center gap-3 w-full p-2 rounded-lg transition-colors text-sm ${
+                                  isSupplyChainActive
+                                    ? "bg-[#1D9E75] text-white"
+                                    : "text-gray-700 hover:bg-gray-100"
+                                }`}
+                              >
+                                <Globe2 className="h-4 w-4" />
+                                <span>Supply Chain intelligence</span>
+                              </button>
+                            )}
                             <button
                               type="button"
                               onClick={() => {

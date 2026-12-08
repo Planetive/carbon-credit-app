@@ -3,6 +3,8 @@ import { loadBoundaryDraft } from "../../boundary/storage";
 import { periodKeyFromDraft } from "../shared/periodUtils";
 import type { BiodiversityAssetData, BiodiversityStoreV1 } from "./types";
 
+import { tenantStorageKey, writeOrganizationDraft } from "@/utils/browserTenant";
+
 const STORAGE_KEY = "esg_topic_biodiversity_v1";
 
 export function defaultBiodiversityAssetData(): BiodiversityAssetData {
@@ -42,7 +44,7 @@ export function loadBiodiversityStore(draft?: BoundaryDraftV2): BiodiversityStor
   const d = draft ?? loadBoundaryDraft();
   const key = periodKeyFromDraft(d);
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(tenantStorageKey(STORAGE_KEY));
     if (!raw) return { version: 1, periodKey: key, byAssetId: {} };
     return normalizeStore(JSON.parse(raw), key);
   } catch {
@@ -51,7 +53,7 @@ export function loadBiodiversityStore(draft?: BoundaryDraftV2): BiodiversityStor
 }
 
 export function saveBiodiversityStore(store: BiodiversityStoreV1): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+  writeOrganizationDraft(STORAGE_KEY, JSON.stringify(store));
 }
 
 export function getBiodiversityDataForAsset(store: BiodiversityStoreV1, assetId: string): BiodiversityAssetData {

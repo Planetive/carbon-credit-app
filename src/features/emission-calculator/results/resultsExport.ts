@@ -172,13 +172,23 @@ function kgToTonnes(kg: number): string {
   return String(scaled / 100000000);
 }
 
-export function buildEpaResultsCsv(results: EpaIpccResultsData): string {
+function legacyAmount(value: number): string | number {
+  return value === 0 ? "Not recorded" : value;
+}
+
+export function buildEpaResultsCsv(
+  results: EpaIpccResultsData,
+  facilityBoundary = "Whole organization",
+  organizationName = "",
+): string {
   const official = officialExportTotals(results);
   const reporting = results.stationaryVerified ? buildReportingTotals(results) : null;
   const rows: string[] = [];
 
   rows.push(line(["Report", "Carbon Footprint Assessment"]));
+  rows.push(line(["Organization", organizationName || "Unassigned"]));
   rows.push(line(["Reporting year", official.reportingYear ?? "Unassigned"]));
+  rows.push(line(["Facility boundary", facilityBoundary || "Whole organization"]));
   rows.push(line(["Inventory", official.inventory]));
   rows.push(line(["Inventory status", official.statusLabel || "Reportable"]));
   rows.push(line([]));
@@ -298,14 +308,14 @@ export function buildEpaResultsCsv(results: EpaIpccResultsData): string {
   ) {
     rows.push(line([]));
     rows.push(line(["Legacy Scope 2 — excluded from verified annual totals"]));
-    results.scope2.forEach((row) => rows.push(line(["Scope 2", row.label, row.value, "excluded"])));
+    results.scope2.forEach((row) => rows.push(line(["Scope 2", row.label, legacyAmount(row.value), "excluded"])));
     rows.push(line(["Legacy Scope 3 — excluded from verified annual totals"]));
-    results.scope3.forEach((row) => rows.push(line(["Scope 3", row.label, row.value, "legacy excluded"])));
+    results.scope3.forEach((row) => rows.push(line(["Scope 3", row.label, legacyAmount(row.value), "legacy excluded"])));
   } else if (official.scope2Kg == null || official.scope3Kg == null) {
     rows.push(line([]));
     rows.push(line(["Unassigned stored records — not in the annual total"]));
-    results.scope2.forEach((row) => rows.push(line(["Scope 2", row.label, row.value, "unassigned"])));
-    results.scope3.forEach((row) => rows.push(line(["Scope 3", `${row.label} (legacy, excluded)`, row.value, "legacy excluded"])));
+    results.scope2.forEach((row) => rows.push(line(["Scope 2", row.label, legacyAmount(row.value), "unassigned"])));
+    results.scope3.forEach((row) => rows.push(line(["Scope 3", `${row.label} (legacy, excluded)`, legacyAmount(row.value), "legacy excluded"])));
   }
 
   rows.push(line([]));

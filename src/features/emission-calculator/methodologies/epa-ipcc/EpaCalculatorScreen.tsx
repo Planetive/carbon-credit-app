@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
+import { readSelectedFacilityId } from "@/utils/browserTenant";
 import type { LucideIcon } from "lucide-react";
 import { 
   ArrowLeft, 
@@ -324,6 +325,7 @@ const EmissionCalculatorEPA = () => {
           organizationId: currentOrganization.id,
           counterpartyId: companyContext?.counterpartyId,
           reportingYear,
+          facilityId: readSelectedFacilityId(),
         });
         setReportResults(results);
         setReportError(null);

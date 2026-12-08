@@ -19,6 +19,8 @@ import {
   type WellIntegrityRow,
 } from "./types";
 
+import { tenantStorageKey, writeOrganizationDraft } from "@/utils/browserTenant";
+
 const STORAGE_KEY = "esg_topic_environmental_management_v1";
 
 export function defaultEnvironmentalManagementAssetData(): EnvironmentalManagementAssetData {
@@ -145,7 +147,7 @@ export function loadEnvironmentalManagementStore(draft?: BoundaryDraftV2): Envir
   const d = draft ?? loadBoundaryDraft();
   const key = periodKeyFromDraft(d);
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(tenantStorageKey(STORAGE_KEY));
     if (!raw) return { version: 1, periodKey: key, byAssetId: {} };
     return normalizeStore(JSON.parse(raw), key);
   } catch {
@@ -154,7 +156,7 @@ export function loadEnvironmentalManagementStore(draft?: BoundaryDraftV2): Envir
 }
 
 export function saveEnvironmentalManagementStore(store: EnvironmentalManagementStoreV1): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+  writeOrganizationDraft(STORAGE_KEY, JSON.stringify(store));
 }
 
 export function getEnvironmentalManagementDataForAsset(

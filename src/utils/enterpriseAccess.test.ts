@@ -1,6 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { companyRouteAllowed, enterpriseModuleAllows, workspaceGrantNavigationEnabled } from "./enterpriseAccess";
+import {
+  companyRouteAllowed,
+  enterpriseModuleAllows,
+  workspaceGrantNavigationEnabled,
+  workspaceMemberAllowed,
+} from "./enterpriseAccess";
 
 describe("enterprise module gate", () => {
   afterEach(() => {
@@ -29,5 +34,15 @@ describe("enterprise module gate", () => {
     expect(companyRouteAllowed(false, modules, "corporate_stationary")).toBe(true);
     expect(companyRouteAllowed(false, modules, "corporate_mobile")).toBe(false);
     expect(companyRouteAllowed(true, null)).toBe(true);
+  });
+
+  it("opens a workspace page for a member and keeps the allowlist when the flag is unset", () => {
+    vi.stubEnv("VITE_ENTERPRISE_MODULE_GATE", "");
+    vi.stubEnv("VITE_WORKSPACE_GRANT_NAV", "");
+    expect(workspaceMemberAllowed(true, false)).toBe(false);
+    expect(workspaceMemberAllowed(false, true)).toBe(true);
+    vi.stubEnv("VITE_WORKSPACE_GRANT_NAV", "true");
+    expect(workspaceMemberAllowed(false, true)).toBe(false);
+    expect(workspaceMemberAllowed(true, false)).toBe(true);
   });
 });

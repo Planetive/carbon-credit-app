@@ -342,7 +342,13 @@ const LoginScreen = () => {
               </Button>
             </form>
 
-            <div className="mt-6 text-center">
+            <div className="mt-6 space-y-3 text-center">
+              <p className="text-sm text-[#4E6C63]">
+                New to Rethink Carbon?{" "}
+                <Link to="/register" className="font-medium text-[#1D9E75] transition-colors hover:text-[#0A4D3E]">
+                  Create an account
+                </Link>
+              </p>
               <Link
                 to="/"
                 className="text-sm text-[#4E6C63] transition-colors hover:text-[#0A4D3E]"

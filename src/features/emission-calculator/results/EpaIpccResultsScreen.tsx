@@ -8,7 +8,10 @@ import { loadEpaIpccResults, EpaIpccResultsData } from "@/lib/epaIpccResults";
 import { loadLegacyCategoryDetailRows } from "@/integrations/supabase/ghgEntryAggregates";
 import { buildReportingTotals } from "./reportingTotals";
 import { EpaReportingYearControl } from "./EpaReportingYearControl";
+import { ReportingFacilityControl } from "./ReportingFacilityControl";
 import { readSelectedReportingYear, writeSelectedReportingYear } from "./reportingYear";
+import { getOnboarding, listFacilities, type FacilityRow } from "@/features/workspace/api";
+import { readSelectedFacilityId } from "@/utils/browserTenant";
 import { buildEpaResultsCsv, reportableScope2Rows } from "./resultsExport";
 import { exportFullEmissionReportPdf } from "@/utils/fullEmissionReportExport";
 import ResultsSummaryCard from "./components/ResultsSummaryCard";
@@ -60,6 +63,9 @@ const EpaIpccResultsScreen = () => {
   const { user } = useAuth();
   const { currentOrganization } = useOrganization();
   const [reportingYear, setReportingYear] = useState(readSelectedReportingYear);
+  const [facilities, setFacilities] = useState<FacilityRow[]>([]);
+  const [activityAnswers, setActivityAnswers] = useState<Record<string, boolean | null>>({});
+  const [facilityId, setFacilityId] = useState<string | null>(readSelectedFacilityId());
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [results, setResults] = useState<EpaIpccResultsData | null>(null);
@@ -155,6 +161,8 @@ const EpaIpccResultsScreen = () => {
           organizationId: currentOrganization?.id,
           counterpartyId: readResultsCounterpartyId(),
           reportingYear,
+          facilityId,
+          facilityNames: Object.fromEntries(facilities.map((site) => [site.id, site.name])),
         });
         if (cancelled) return;
         setResults(data);
@@ -172,12 +180,50 @@ const EpaIpccResultsScreen = () => {
       cancelled = true;
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [user, navigate, currentOrganization?.id, reportingYear]);
+  }, [user, navigate, currentOrganization?.id, reportingYear, facilityId, facilities]);
+
+  useEffect(() => {
+    setFacilityId(readSelectedFacilityId());
+    if (!currentOrganization?.id) {
+      setFacilities([]);
+      return;
+    }
+    let cancelled = false;
+    listFacilities()
+      .then((rows) => {
+        if (!cancelled) setFacilities(rows.filter((site) => site.status === "active"));
+      })
+      .catch(() => {
+        if (!cancelled) setFacilities([]);
+      });
+    getOnboarding()
+      .then((payload) => {
+        if (cancelled) return;
+        const answers = payload.answers || {};
+        const picked: Record<string, boolean | null> = {};
+        for (const code of ["pta", "buy_heat", "value_chain", "wastewater", "sf6"]) {
+          const value = answers[code];
+          if (value === true || value === "yes") picked[code] = true;
+          else if (value === false || value === "no") picked[code] = false;
+          else picked[code] = null;
+        }
+        setActivityAnswers(picked);
+      })
+      .catch(() => {
+        if (!cancelled) setActivityAnswers({});
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [currentOrganization?.id]);
 
   const exportCsv = () => {
     if (!results) return;
 
-    const csv = buildEpaResultsCsv(results);
+    const facilityBoundary = facilityId
+      ? facilities.find((site) => site.id === facilityId)?.name || "Selected facility"
+      : "Whole organization";
+    const csv = buildEpaResultsCsv(results, facilityBoundary, currentOrganization?.name || "");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -191,12 +237,18 @@ const EpaIpccResultsScreen = () => {
     if (!results) return;
     setIsGeneratingPdf(true);
     try {
+      const facilityBoundary = facilityId
+        ? facilities.find((site) => site.id === facilityId)?.name || "Selected facility"
+        : "Whole organization";
       await exportFullEmissionReportPdf({
         user,
         results,
         isMariUser: true,
         fuelFramework: "epa",
         submittedAt,
+        facilityBoundary,
+        organizationName: currentOrganization?.name || "",
+        activityAnswers,
       });
     } finally {
       setIsGeneratingPdf(false);
@@ -289,7 +341,12 @@ const EpaIpccResultsScreen = () => {
   return (
     <div className="min-h-full bg-[#F8FAFC]">
       <div className="w-full px-3 sm:px-4 py-5 sm:py-6 space-y-6">
-        <div className="max-w-xs">
+        <div className="flex max-w-xl flex-wrap items-end gap-3">
+          <ReportingFacilityControl
+            facilities={facilities}
+            facilityId={facilityId}
+            onChange={setFacilityId}
+          />
           <EpaReportingYearControl
             year={reportingYear}
             onChange={(year) => {
@@ -311,7 +368,7 @@ const EpaIpccResultsScreen = () => {
           isGeneratingPdf={isGeneratingPdf}
         />
 
-        {reporting.inventory === "complete" && reporting.scope1Kg != null && reporting.scope2Kg != null && reporting.scope3Kg != null && reporting.grandKg != null ? (
+        {reporting.scope1Kg != null ? (
           <>
             <ScopeHighlightCards
               scope1Kg={reporting.scope1Kg}
@@ -320,13 +377,18 @@ const EpaIpccResultsScreen = () => {
               grandKg={reporting.grandKg}
             />
 
-            <EmissionsAnalyticsRow
-              scope1Kg={reporting.scope1Kg}
-              scope2Kg={reporting.scope2Kg}
-              scope3Kg={reporting.scope3Kg}
-              grandKg={reporting.grandKg}
-              categories={categoriesWithScope}
-            />
+            {reporting.inventory === "complete" &&
+            reporting.scope2Kg != null &&
+            reporting.scope3Kg != null &&
+            reporting.grandKg != null ? (
+              <EmissionsAnalyticsRow
+                scope1Kg={reporting.scope1Kg}
+                scope2Kg={reporting.scope2Kg}
+                scope3Kg={reporting.scope3Kg}
+                grandKg={reporting.grandKg}
+                categories={categoriesWithScope}
+              />
+            ) : null}
           </>
         ) : null}
 

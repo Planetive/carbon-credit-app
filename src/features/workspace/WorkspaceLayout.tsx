@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
-import { Building2, LayoutDashboard, Settings, Sparkles } from "lucide-react";
+import { BarChart3, Building2, Layers, LayoutDashboard, Settings, Sparkles } from "lucide-react";
 import { useOrganization } from "@/contexts/OrganizationContext";
 import { workspaceGrantNavigationEnabled } from "@/utils/enterpriseAccess";
 import { useEffect, useState } from "react";
@@ -31,6 +31,9 @@ export function WorkspaceLayout({ children }: { children: ReactNode }) {
     { title: "Workspace", path: "/workspace", icon: LayoutDashboard },
     { title: "Setup", path: "/workspace/onboarding", icon: Sparkles },
     { title: "Organization", path: "/workspace/admin", icon: Settings },
+    { title: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
+    { title: "ESG", path: "/esg-management", icon: Layers },
+    { title: "Reports", path: "/reports", icon: BarChart3 },
   ];
   const calculators = navigationItems(
     (capabilities?.modules || []).map((module) => ({

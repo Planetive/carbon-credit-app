@@ -289,7 +289,7 @@ describe("financed emissions reporting contract", () => {
     expect(display?.financedEmissions).toBe(100);
   });
 
-  it("does not count leftover unlinked formula rows after instanced loans exist", () => {
+  it("does not treat a matching formula as a duplicate of an identified loan", () => {
     const group = selectFinancedGroup([
       row({
         id: "legacy",
@@ -310,8 +310,24 @@ describe("financed emissions reporting contract", () => {
         financingInstanceId: "mort-2",
       }),
     ]);
-    expect(group.total).toBe(22);
-    expect(ids(group.selectedRows)).toEqual(["m1", "m2"]);
+    expect(group.total).toBe(121);
+    expect(ids(group.selectedRows)).toEqual(["legacy", "m1", "m2"]);
+  });
+
+  it("keeps a repeated financing instance to one row and separates reporting years", () => {
+    const repeated = selectFinancedGroup([
+      row({ id: "old", formulaId: "business-loan", financedEmissions: 10, financingInstanceId: "loan-a", updatedAt: "2026-01-01T00:00:00.000Z" }),
+      row({ id: "new", formulaId: "business-loan", financedEmissions: 11, financingInstanceId: "loan-a", updatedAt: "2026-06-01T00:00:00.000Z" }),
+    ]);
+    expect(repeated.total).toBe(11);
+    const year = summarizeFinancedPortfolio(
+      [
+        row({ id: "y2024", formulaId: "business-loan", financedEmissions: 10, financingInstanceId: "loan-a", inputs: { reporting_year: "2024" } }),
+        row({ id: "y2025", formulaId: "business-loan", financedEmissions: 12, financingInstanceId: "loan-a", inputs: { reporting_year: "2025" } }),
+      ],
+      { reportingYear: "2025" },
+    );
+    expect(year.financeTotal).toBe(12);
   });
 
   it("does not treat incomplete non-finite emissions as reportable", () => {
@@ -469,5 +485,32 @@ describe("financed emissions reporting contract", () => {
       "finance",
     );
     expect(ids(importable)).toEqual(["gp"]);
+  });
+
+  it("counts two loans to the same counterparty when their financing identities differ", () => {
+    const summary = summarizeFinancedPortfolio([
+      row({ id: "loan-a", formulaId: "business-loan", financedEmissions: 10, financingInstanceId: "loan-a" }),
+      row({ id: "loan-b", formulaId: "business-loan", financedEmissions: 15, financingInstanceId: "loan-b" }),
+      row({
+        id: "unidentified",
+        formulaId: "business-loan",
+        financedEmissions: 4,
+        results: { financing_identity: "unresolved" },
+      }),
+    ]);
+    expect(summary.financeTotal).toBe(29);
+  });
+
+  it("keeps a row held for overlap review out of the official total", () => {
+    const summary = summarizeFinancedPortfolio([
+      row({ id: "original", formulaId: "business-loan", financedEmissions: 10, financingInstanceId: "loan-a" }),
+      row({
+        id: "held",
+        formulaId: "business-loan",
+        financedEmissions: 10,
+        results: { overlap_review: ["held"], overlap_disposition: "excluded_pending_review" },
+      }),
+    ]);
+    expect(summary.financeTotal).toBe(10);
   });
 });

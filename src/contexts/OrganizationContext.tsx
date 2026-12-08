@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, ReactNode, useCallback } from 'react';
-import { setBrowserTenantOrganization } from "@/utils/browserTenant";
+import { setBrowserDraftWritable, setBrowserTenantOrganization } from "@/utils/browserTenant";
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './AuthContext';
 import { USE_JWT_AUTH } from '@/api/config';
@@ -96,19 +96,24 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
   const [currentOrganization, setCurrentOrganization] = useState<Organization | null>(null);
   const [organizations, setOrganizations] = useState<Organization[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadedUserId, setLoadedUserId] = useState<string | null>(null);
+  if ((user?.id ?? null) !== loadedUserId && !loading) {
+    setLoading(true);
+  }
 
-  useEffect(() => {
-    setBrowserTenantOrganization(currentOrganization?.id ?? null);
-  }, [currentOrganization]);
+  setBrowserTenantOrganization(currentOrganization?.id ?? null);
+  setBrowserDraftWritable(!currentOrganization || currentOrganization.role !== "viewer");
 
   const fetchOrganizations = async () => {
     if (!user) {
       setOrganizations([]);
       setCurrentOrganization(null);
+      setLoadedUserId(null);
       setLoading(false);
       return;
     }
 
+    setLoading(true);
     try {
       if (USE_JWT_AUTH) {
         const apiOrgs = await listOrganizations();
@@ -341,6 +346,7 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
       setOrganizations([]);
       setCurrentOrganization(null);
     } finally {
+      setLoadedUserId(user?.id ?? null);
       setLoading(false);
     }
   };

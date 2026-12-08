@@ -109,8 +109,10 @@ describe("stationary entry", () => {
       site: "North plant",
       equipmentId: "BLR-1",
       period: "2026-10",
+      facilityId: "site-1",
     });
     expect(body.assessment_id).toBe("assessment-1");
+    expect(body.facility_id).toBe("site-1");
     expect(body).not.toHaveProperty("factor");
     expect(body).not.toHaveProperty("emissions_tco2e");
     expect(body.period).toBe("2026-10");
@@ -126,6 +128,14 @@ describe("stationary entry", () => {
     const saved = applySaveSuccess(verified, created);
     expect(saved.activityId).toBe("activity-1");
     expect(saveUsesUpdate(saved)).toBe(true);
+    const update = buildStationarySaveBody({
+      state: saved,
+      assessmentId: "assessment-1",
+      equipmentType: "Boiler",
+      period: "2026-10",
+      facilityId: "site-1",
+    });
+    expect(update).not.toHaveProperty("facility_id");
     expect(saved.result?.total_t_co2e).toBe("5.31145");
 
     const saveFailed = applySaveFailure(saved, "Save failed");

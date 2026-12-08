@@ -62,6 +62,29 @@ export const PATH_MODULES: Record<string, string[]> = {
   ],
   "/finance-emission": ["pcaf_financed", "pcaf_facilitated", "pcaf_uop", "pcaf_securitization"],
   "/bank-portfolio": ["pcaf_financed"],
+  "/emission-results": [
+    "corporate_stationary",
+    "corporate_mobile",
+    "corporate_refrigerants",
+    "corporate_electricity",
+    "corporate_heat_steam",
+    "corporate_scope3",
+  ],
+  "/emission-results-calculator": [
+    "corporate_stationary",
+    "corporate_mobile",
+    "corporate_refrigerants",
+    "corporate_electricity",
+    "corporate_heat_steam",
+  ],
+  "/emission-history": [
+    "corporate_stationary",
+    "corporate_mobile",
+    "corporate_refrigerants",
+    "corporate_electricity",
+    "corporate_heat_steam",
+    "corporate_scope3",
+  ],
 };
 
 export function modulePath(code: string, status: string, entitled: boolean): string | null {
@@ -86,7 +109,9 @@ export function workspaceSections(
   const operations = modules.some((module) => OPERATIONS.has(module.code) && module.entitled);
   const financeCustomer = customerType === "financial_institution" || customerType === "mixed";
   const sections: WorkspaceSectionId[] = [];
-  if (customerType !== "financial_institution" || operations) sections.push("inventory");
+  const corporateInventory =
+    operations || (customerType !== "financial_institution" && customerType !== "mixed");
+  if (corporateInventory) sections.push("inventory");
   if (financeCustomer && portfolio) sections.push("portfolio");
   if (facilityCount > 0) sections.push("sites");
   sections.push("suggestions", "completeness", "reporting", "unsupported");

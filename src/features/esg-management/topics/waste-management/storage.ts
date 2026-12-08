@@ -10,6 +10,8 @@ import type {
   WasteStoreV1,
 } from "./types";
 
+import { tenantStorageKey, writeOrganizationDraft } from "@/utils/browserTenant";
+
 const STORAGE_KEY = "esg_topic_waste_management_v1";
 
 const DIVERTED_METHODS = ["Recycling", "Reuse", "Recovery", "Composting", "Other Diversion"] as const;
@@ -257,7 +259,7 @@ export function loadWasteStore(draft?: BoundaryDraftV2): WasteStoreV1 {
   const d = draft ?? loadBoundaryDraft();
   const key = periodKeyFromDraft(d);
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(tenantStorageKey(STORAGE_KEY));
     if (!raw) return { version: 1, periodKey: key, byAssetId: {} };
     return normalizeStore(JSON.parse(raw), key, d);
   } catch {
@@ -266,7 +268,7 @@ export function loadWasteStore(draft?: BoundaryDraftV2): WasteStoreV1 {
 }
 
 export function saveWasteStore(store: WasteStoreV1): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+  writeOrganizationDraft(STORAGE_KEY, JSON.stringify(store));
 }
 
 export function getWasteDataForAsset(store: WasteStoreV1, assetId: string, draft?: BoundaryDraftV2): WasteManagementData {

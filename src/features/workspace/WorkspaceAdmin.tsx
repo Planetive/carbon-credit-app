@@ -9,12 +9,11 @@ import {
   createFacility,
   getCapabilities,
   getOnboarding,
-  grantModule,
   listFacilities,
 } from "./api";
 
 export default function WorkspaceAdmin() {
-  const { currentOrganization, canInviteUsers, inviteUserToOrganization, fetchOrganizationUsers } = useOrganization();
+  const { currentOrganization, canInviteUsers, inviteUserToOrganization, fetchOrganizationUsers, createOrganization } = useOrganization();
   const [onboarding, setOnboarding] = useState<OnboardingPayload | null>(null);
   const [capabilities, setCapabilities] = useState<Capabilities | null>(null);
   const [facilities, setFacilities] = useState<FacilityRow[]>([]);
@@ -23,7 +22,7 @@ export default function WorkspaceAdmin() {
   const [siteCountry, setSiteCountry] = useState("");
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteRole, setInviteRole] = useState<"admin" | "user" | "editor" | "viewer">("viewer");
-  const [adminKey, setAdminKey] = useState("");
+  const [nextOrganization, setNextOrganization] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
@@ -66,25 +65,27 @@ export default function WorkspaceAdmin() {
     if (result.error) setError("The invitation could not be sent.");
     else {
       setInviteEmail("");
-      setMessage("Invitation saved. They join this workspace and do not repeat setup.");
+      const link = result.data?.token
+        ? `${window.location.origin}/accept-invitation?token=${encodeURIComponent(result.data.token)}`
+        : "";
+      setMessage(
+        link
+          ? `Invitation saved. They join this workspace and do not repeat setup. Acceptance link: ${link}`
+          : "Invitation saved. They join this workspace and do not repeat setup.",
+      );
     }
   };
 
-  const enable = async (moduleCode: string) => {
+  const addOrganization = async (event: FormEvent) => {
+    event.preventDefault();
     setError("");
-    setMessage("");
-    try {
-      await grantModule(
-        currentOrganization.id,
-        moduleCode,
-        adminKey,
-        "Reviewed onboarding recommendation",
-      );
-      setMessage("The module was enabled for this organization.");
-      setCapabilities(await getCapabilities());
-    } catch {
-      setError("Only a registered Rethink Carbon administrator can enable a module.");
+    const created = await createOrganization(nextOrganization.trim());
+    if (created.error || !created.data) {
+      setError("The organization could not be created.");
+      return;
     }
+    setNextOrganization("");
+    setMessage(`${created.data.name} was created. Switch to it from the workspace list.`);
   };
 
   return (
@@ -127,22 +128,19 @@ export default function WorkspaceAdmin() {
                 <span className="font-medium">{item.name}</span>
                 <span className="ml-2 text-muted-foreground">{item.availability_label}</span>
               </span>
-              {isAdmin && item.status === "active" && !item.authorized && (
-                <Button type="button" variant="outline" onClick={() => enable(item.module_code)} disabled={adminKey.trim().length < 16}>
-                  Enable after review
-                </Button>
-              )}
             </li>
           ))}
         </ul>
-        {isAdmin && (
-          <label className="mt-4 block text-sm">
-            <span className="mb-1 block text-muted-foreground">
-              Platform administrator key. It stays in this page only and is not saved in the browser.
-            </span>
-            <Input type="password" autoComplete="off" value={adminKey} onChange={(event) => setAdminKey(event.target.value)} />
-          </label>
-        )}
+        <p className="mt-4 text-sm text-muted-foreground">
+          A suggestion does not enable a module. A Rethink Carbon administrator reviews it through the platform administration API. This page does not ask for that key.
+        </p>
+      </section>
+      <section className="rounded-xl border border-border bg-card p-5">
+        <h3 className="font-semibold">Another organization</h3>
+        <form className="mt-4 grid gap-2 sm:grid-cols-[1fr_auto]" onSubmit={addOrganization}>
+          <Input aria-label="New organization name" value={nextOrganization} onChange={(event) => setNextOrganization(event.target.value)} />
+          <Button type="submit" disabled={nextOrganization.trim().length < 2}>Create</Button>
+        </form>
       </section>
       <section className="rounded-xl border border-border bg-card p-5">
         <h3 className="font-semibold">Sites</h3>

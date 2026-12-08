@@ -10,6 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useOrganization } from "@/contexts/OrganizationContext";
+import { activityMatchesSelectedFacility, readSelectedFacilityId } from "@/utils/browserTenant";
 import { activityMatchesReportingYear, matchesVerifiedCounterparty } from "@/features/emission-calculator/results/reportingYear";
 import { useToast } from "@/hooks/use-toast";
 import { ApiError } from "@/api/client";
@@ -147,6 +148,7 @@ export function StationaryEntryForm({
         setRecords(
           (rows || []).filter((row) => {
             if (!isEpaStationaryActivity(row) || !organizationId || row.organization_id !== organizationId) return false;
+            if (!activityMatchesSelectedFacility(row.facility_id, readSelectedFacilityId())) return false;
             const meta = (row.raw?.activity_meta || {}) as Record<string, unknown>;
             return (
               activityMatchesReportingYear(meta.period, reportingYear) &&
@@ -229,6 +231,7 @@ export function StationaryEntryForm({
         equipmentId,
         period,
         counterpartyId,
+        facilityId: readSelectedFacilityId(),
       });
       const saved = saveUsesUpdate(entry)
         ? await updateEpaStationaryRecord(entry.activityId as string, body)

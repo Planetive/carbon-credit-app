@@ -12,6 +12,7 @@ import { useScrollToTop } from "@/hooks/use-scroll-to-top";
 import Footer from "@/components/layout/Footer";
 import Index from "@/features/marketing/screens/HomeScreen";
 import Login from "@/features/auth/screens/LoginScreen";
+import Register from "./pages/Register";
 import ForgotPassword from "@/features/auth/screens/ForgotPasswordScreen";
 import ConfirmEmail from "@/features/auth/screens/ConfirmEmailScreen";
 import Dashboard from "./pages/Dashboard";
@@ -116,6 +117,7 @@ const AppRoutes = () => {
         <Route path="/login-choice" element={<LoginChoice />} />
         {/* Registration is disabled; users must be invited or contacted */}
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
         <Route path="/accept-invitation" element={<AcceptInvitation />} />
         <Route path="/about" element={<AboutUs />} />
         <Route path="/solutions/corporate" element={<CorporateSolutions />} />
@@ -153,12 +155,12 @@ const AppRoutes = () => {
             </CompanyProtectedRoute>
           } />
           <Route path="/dashboard" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <Dashboard2 />
             </CompanyProtectedRoute>
           } />
           <Route path="/dashboard-legacy" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <Dashboard />
             </CompanyProtectedRoute>
           } />
@@ -180,7 +182,7 @@ const AppRoutes = () => {
             </CompanyProtectedRoute>
           } />
           <Route path="/bank-portfolio/:id" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute modulePath="/bank-portfolio">
               <CompanyDetail />
             </CompanyProtectedRoute>
           } />
@@ -200,7 +202,7 @@ const AppRoutes = () => {
             </CompanyProtectedRoute>
           } />
           <Route path="/reports" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <ProjectReports />
             </CompanyProtectedRoute>
           } />
@@ -271,17 +273,17 @@ const AppRoutes = () => {
           } />
           <Route path="/emission-calculator-ipcc" element={<Navigate to="/emission-calculator-epa" replace />} />
           <Route path="/emission-history" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute modulePath="/emission-history">
               <EmissionHistory />
             </CompanyProtectedRoute>
           } />
           <Route path="/emission-results" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute modulePath="/emission-results">
               <EmissionResults />
             </CompanyProtectedRoute>
           } />
           <Route path="/emission-results-calculator" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute modulePath="/emission-results-calculator">
               <EmissionResultsEpaIpcc />
             </CompanyProtectedRoute>
           } />
@@ -318,168 +320,168 @@ const AppRoutes = () => {
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <EsgManagementEntryRedirect />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/topics" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <EsgTopicsPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/boundary-setting" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <BoundarySettingPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/ghg/inventory-boundary" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <GhgInventoryBoundaryPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/air-quality/results" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <AirQualityResultsPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/air-quality" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <AirQualityPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/water-management/results" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <WaterManagementResultsPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/water-management" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <WaterManagementPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/waste-management/results" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <WasteManagementResultsPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/waste-management" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <WasteManagementPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/biodiversity/results" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <BiodiversityResultsPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/biodiversity" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <BiodiversityPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/reserves-valuation/results" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <ReservesValuationResultsPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/reserves-valuation" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <ReservesValuationPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/workforce-health-safety/results" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <WorkforceHealthSafetyResultsPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/workforce-health-safety" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <WorkforceHealthSafetyPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/emergency-management/results" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <EmergencyManagementResultsPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/emergency-management" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <EmergencyManagementPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/indigenous-rights/results" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <IndigenousRightsResultsPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/indigenous-rights" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <IndigenousRightsPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/community-relations/results" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <CommunityRelationsResultsPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/community-relations" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <CommunityRelationsPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/business-ethics/results" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <BusinessEthicsResultsPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/business-ethics" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <BusinessEthicsPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/environmental-management/results" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <EnvironmentalManagementResultsPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/environmental-management" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <EnvironmentalManagementPage />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-management/modules" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <Navigate to="/esg-management/topics" replace />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-health-check" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <ESGHealthCheck />
             </CompanyProtectedRoute>
           } />
           <Route path="/esg-results" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <ESGResults />
             </CompanyProtectedRoute>
           } />
           {/* Redirect old routes to Settings page */}
           <Route path="/organization-management" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <Navigate to="/settings" replace />
             </CompanyProtectedRoute>
           } />
           <Route path="/organization-settings" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <Navigate to="/settings" replace />
             </CompanyProtectedRoute>
           } />
           <Route path="/user-management" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <Navigate to="/settings" replace />
             </CompanyProtectedRoute>
           } />
           <Route path="/settings" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <Settings />
             </CompanyProtectedRoute>
           } />

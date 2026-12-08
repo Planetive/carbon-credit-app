@@ -34,6 +34,7 @@ export type EmissionActivity = {
   raw?: Record<string, unknown>;
   legacy_source: string;
   legacy_id?: string | null;
+  facility_id?: string | null;
   created_at?: string | null;
   updated_at?: string | null;
 };

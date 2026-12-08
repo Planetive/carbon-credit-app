@@ -66,15 +66,21 @@ function VerifiedStationaryPanel({
           </p>
         </div>
         <div className="text-right">
-          <p className="text-sm font-semibold tabular-nums text-slate-900">
-            Scope 1 {formatExactTonnes(verified.totalTco2e)} tCO₂e
-            <span className="ml-2 text-xs font-medium text-slate-500">
-              {formatKg(verified.totalKgCo2e)} kg CO₂e
-            </span>
-          </p>
-          <p className="text-xs text-slate-600">
-            {biogenicReportLabel(verified.biogenicCo2Tonnes ?? null, verified.biogenicStatus || "not_recorded")}. GWP AR5.
-          </p>
+          {verified.status === "empty" ? (
+            <p className="text-sm font-semibold text-slate-700">Not recorded. Missing data is not shown as zero.</p>
+          ) : (
+            <>
+              <p className="text-sm font-semibold tabular-nums text-slate-900">
+                Scope 1 {formatExactTonnes(verified.totalTco2e)} tCO₂e
+                <span className="ml-2 text-xs font-medium text-slate-500">
+                  {formatKg(verified.totalKgCo2e)} kg CO₂e
+                </span>
+              </p>
+              <p className="text-xs text-slate-600">
+                {biogenicReportLabel(verified.biogenicCo2Tonnes ?? null, verified.biogenicStatus || "not_recorded")}. GWP AR5.
+              </p>
+            </>
+          )}
         </div>
       </div>
       {verified.status === "empty" ? (
@@ -256,10 +262,14 @@ function VerifiedRefrigerantPanel({ verified }: { verified: RefrigerantVerifiedR
             Calculated by the EPA refrigerant service. The total is refrigerant CO2e. Leaked kilograms are not added again.
           </p>
         </div>
-        <p className="text-sm font-semibold tabular-nums text-slate-900">
-          Scope 1 {formatExactTonnes(verified.totalTco2e)} tCO₂e
-          <span className="ml-2 text-xs font-medium text-slate-500">{formatKg(verified.totalKgCo2e)} kg CO₂e</span>
-        </p>
+        {verified.status === "empty" ? (
+          <p className="text-sm font-semibold text-slate-700">Not recorded. Missing data is not shown as zero.</p>
+        ) : (
+          <p className="text-sm font-semibold tabular-nums text-slate-900">
+            Scope 1 {formatExactTonnes(verified.totalTco2e)} tCO₂e
+            <span className="ml-2 text-xs font-medium text-slate-500">{formatKg(verified.totalKgCo2e)} kg CO₂e</span>
+          </p>
+        )}
       </div>
       {verified.status === "empty" ? (
         <p className="text-sm text-slate-500">No verified refrigerant leakage records for this view.</p>
@@ -332,13 +342,19 @@ function VerifiedMobilePanel({ verified }: { verified: MobileVerifiedResults | u
           </p>
         </div>
         <div className="text-right">
-          <p className="text-sm font-semibold tabular-nums text-slate-900">
-            Scope 1 {formatExactTonnes(verified.totalTco2e)} tCO₂e
-            <span className="ml-2 text-xs font-medium text-slate-500">{formatKg(verified.totalKgCo2e)} kg CO₂e</span>
-          </p>
-          <p className="text-xs text-slate-600">
-            {biogenicReportLabel(verified.biogenicCo2Tonnes ?? null, verified.biogenicStatus || "not_recorded")}. GWP AR5.
-          </p>
+          {verified.status === "empty" ? (
+            <p className="text-sm font-semibold text-slate-700">Not recorded. Missing data is not shown as zero.</p>
+          ) : (
+            <>
+              <p className="text-sm font-semibold tabular-nums text-slate-900">
+                Scope 1 {formatExactTonnes(verified.totalTco2e)} tCO₂e
+                <span className="ml-2 text-xs font-medium text-slate-500">{formatKg(verified.totalKgCo2e)} kg CO₂e</span>
+              </p>
+              <p className="text-xs text-slate-600">
+                {biogenicReportLabel(verified.biogenicCo2Tonnes ?? null, verified.biogenicStatus || "not_recorded")}. GWP AR5.
+              </p>
+            </>
+          )}
         </div>
       </div>
       {verified.status === "empty" ? (

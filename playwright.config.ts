@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const stackPath = path.join(__dirname, "e2e", ".ssp-e2e-stack.json");
-let baseURL = process.env.SSP_E2E_BASE_URL || "http://127.0.0.1:8080";
+let baseURL = "http://127.0.0.1:8080";
 if (fs.existsSync(stackPath)) {
   try {
     const stack = JSON.parse(fs.readFileSync(stackPath, "utf8"));
@@ -14,6 +14,7 @@ if (fs.existsSync(stackPath)) {
     /* keep default */
   }
 }
+if (process.env.SSP_E2E_BASE_URL) baseURL = process.env.SSP_E2E_BASE_URL;
 
 export default defineConfig({
   testDir: "./e2e",

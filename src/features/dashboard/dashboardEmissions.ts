@@ -56,9 +56,16 @@ export function kgToTco2eOrNull(kg: number | null): number | null {
 /** Organization-level read for one reporting year. No counterparty filter. */
 export function dashboardStationaryContext(
   organizationId: string,
-  reportingYear: number
+  reportingYear: number,
+  facilityId?: string | null,
+  facilityNames?: Record<string, string>
 ): StationaryReadContext {
-  return { organizationId, reportingYear };
+  return {
+    organizationId,
+    reportingYear,
+    ...(facilityId ? { facilityId } : {}),
+    ...(facilityNames ? { facilityNames } : {}),
+  };
 }
 
 function emptyNumbers(): Pick<
@@ -135,6 +142,12 @@ export function dashboardOverviewNote(summary: DashboardEmissionsSummary): strin
   if (summary.status === "incomplete" || summary.inventory === "unavailable") {
     return "Emissions could not be loaded for this reporting year.";
   }
+  if (summary.scope1Kg == null) {
+    if (/other reporting years/i.test(summary.statusLabel)) {
+      return "Records from other reporting years are not included. This year is not a verified zero.";
+    }
+    return "No activities are recorded for this selection. Missing data is not shown as zero.";
+  }
   return null;
 }
 
@@ -142,13 +155,20 @@ export function dashboardTrackedLabel(summary: DashboardEmissionsSummary): { val
   const tonnes = kgToTco2eOrNull(summary.grandKg);
   if (tonnes != null) {
     return {
-      value: tonnes.toLocaleString(undefined, { maximumFractionDigits: 2 }),
+      value: tonnes.toLocaleString(undefined, { maximumFractionDigits: 6 }),
       sub:
         summary.inventory === "partial"
           ? "Partial tCO₂e"
           : summary.reconciliationPending
             ? "Calculated · reconciliation pending"
             : "tCO₂e calculated",
+    };
+  }
+  const scope1 = kgToTco2eOrNull(summary.scope1Kg);
+  if (scope1 != null && summary.inventory === "partial") {
+    return {
+      value: scope1.toLocaleString(undefined, { maximumFractionDigits: 6 }),
+      sub: "Partial Scope 1 tCO₂e",
     };
   }
   if (summary.inventory === "partial") {

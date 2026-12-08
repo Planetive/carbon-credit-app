@@ -125,7 +125,7 @@ export function listOrganizationMembers(orgId: string) {
 
 export function peekInvitationByToken(token: string) {
   return apiFetch<InvitationPeekOut>(
-    `/api/v1/invitations/by-token/${encodeURIComponent(token)}`,
+    `/api/v1/invitations/by-token?token=${encodeURIComponent(token)}`,
     { method: "GET", auth: false }
   );
 }

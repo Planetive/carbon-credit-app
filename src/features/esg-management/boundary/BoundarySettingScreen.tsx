@@ -18,6 +18,8 @@ import {
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useToast } from "@/hooks/use-toast";
+import { useOrganization } from "@/contexts/OrganizationContext";
+import { organizationDraftWritable } from "@/utils/browserTenant";
 import {
   Activity,
   ArrowLeft,
@@ -195,11 +197,15 @@ const BoundarySettingScreen = () => {
   const [draft, setDraft] = useState<BoundaryDraftV2>(defaultDraftV2);
   const [dateErrors, setDateErrors] = useState<{ start?: string; end?: string }>({});
 
+  const { currentOrganization } = useOrganization();
+  const canWriteDraft = currentOrganization?.role !== "viewer";
+
   useEffect(() => {
     setDraft(loadBoundaryDraft());
-  }, []);
+  }, [currentOrganization?.id]);
 
   const persist = useCallback((next: BoundaryDraftV2) => {
+    if (!organizationDraftWritable()) return;
     const merged = ensureCoverageMap(next);
     setDraft(merged);
     saveBoundaryDraft(merged);
@@ -318,6 +324,11 @@ const BoundarySettingScreen = () => {
             <p className="mt-1.5 text-sm text-[#64748B]">
               Define the scope and boundaries for your ESG reporting.
             </p>
+            {!canWriteDraft && (
+              <p className="mt-2 text-sm text-[#92400E]">
+                View only. This membership cannot change the organization draft.
+              </p>
+            )}
           </div>
 
           <div className="w-full shrink-0 sm:w-[200px]">
@@ -511,6 +522,7 @@ const BoundarySettingScreen = () => {
                   placeholder="Add any notes or context about this reporting period for your team..."
                   maxLength={NOTES_MAX}
                   value={draft.reporting_setup_notes}
+                  readOnly={!canWriteDraft}
                   onChange={(e) => persist({ ...draft, reporting_setup_notes: e.target.value.slice(0, NOTES_MAX) })}
                 />
                 <p className="text-right text-xs text-[#94A3B8]">

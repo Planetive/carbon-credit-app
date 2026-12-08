@@ -5,6 +5,7 @@
 
 import type { EmissionActivity } from "@/api/ghg";
 import { listEmissionActivities, listEmissionAssessments } from "@/api/ghg";
+import { heldForOverlapReview } from "./overlapReview";
 import {
   scaledTonnesToKg,
   scaledTonnesToNumber,
@@ -60,6 +61,8 @@ export type MobileVerifiedResults = {
   otherYearCount?: number;
   /** Rows that failed the accounting, gas, or factor checks. They are not in the total. */
   rejectedCount?: number;
+  /** Stored rows held out of the official total until source identity is resolved. */
+  reviewHeldCount?: number;
 };
 
 export function emptyMobileVerified(): MobileVerifiedResults {
@@ -75,6 +78,7 @@ export function emptyMobileVerified(): MobileVerifiedResults {
     unassignedTco2e: 0,
     otherYearCount: 0,
     rejectedCount: 0,
+    reviewHeldCount: 0,
   };
 }
 
@@ -214,6 +218,7 @@ export type MobileYearPartition = {
   unassigned: MobileResultActivity[];
   otherYear: MobileResultActivity[];
   rejectedCount: number;
+  reviewHeldCount: number;
 };
 
 export function partitionMobileActivities(
@@ -226,6 +231,7 @@ export function partitionMobileActivities(
   const unassigned: MobileResultActivity[] = [];
   const otherYear: MobileResultActivity[] = [];
   let rejectedCount = 0;
+  let reviewHeldCount = 0;
   for (const activity of activities) {
     if (!isEpaMobileActivity(activity)) continue;
     if (!context.organizationId || activity.organization_id !== context.organizationId) continue;
@@ -245,9 +251,10 @@ export function partitionMobileActivities(
       continue;
     }
     if (year !== context.reportingYear) otherYear.push(view);
+    else if (heldForOverlapReview(activity.raw)) reviewHeldCount += 1;
     else included.push(view);
   }
-  return { included, unassigned, otherYear, rejectedCount };
+  return { included, unassigned, otherYear, rejectedCount, reviewHeldCount };
 }
 
 export function summarizeMobileActivities(activities: MobileResultActivity[]): MobileVerifiedResults {
@@ -278,6 +285,7 @@ function unavailableMobile(error: string): MobileVerifiedResults {
     unassignedTco2e: 0,
     otherYearCount: 0,
     rejectedCount: 0,
+    reviewHeldCount: 0,
   };
 }
 
@@ -323,6 +331,7 @@ export async function fetchMobileVerified(
       unassignedTco2e: scaledTonnesToNumber(unassignedScaled),
       otherYearCount: partitioned.otherYear.length,
       rejectedCount: partitioned.rejectedCount,
+      reviewHeldCount: partitioned.reviewHeldCount,
     };
   } catch (err) {
     return unavailableMobile(errorText(err));

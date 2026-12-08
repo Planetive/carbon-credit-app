@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { tenantStorageKey, writeOrganizationDraft } from "@/utils/browserTenant";
 import {
   AIR_QUALITY_TOPIC_ID,
   ESG_TOPIC_CARDS,
@@ -25,11 +26,11 @@ const EsgTopicsScreen = () => {
 
   const persistTopicVisit = useCallback((topicId: string) => {
     try {
-      const raw = localStorage.getItem(WORKSPACE_STORAGE_KEY);
+      const raw = localStorage.getItem(tenantStorageKey(WORKSPACE_STORAGE_KEY));
       const parsed = raw ? (JSON.parse(raw) as { focus_topic_ids?: string[] }) : {};
       const ids = new Set(Array.isArray(parsed.focus_topic_ids) ? parsed.focus_topic_ids : []);
       ids.add(topicId);
-      localStorage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify({ focus_topic_ids: [...ids] }));
+      writeOrganizationDraft(WORKSPACE_STORAGE_KEY, JSON.stringify({ focus_topic_ids: [...ids] }));
     } catch {
       /* ignore */
     }

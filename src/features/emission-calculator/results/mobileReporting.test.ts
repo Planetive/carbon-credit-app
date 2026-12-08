@@ -181,6 +181,44 @@ describe("verified mobile reporting", () => {
     expect(summarizeMobileActivities(duplicate.included).totalTco2e).toBeCloseTo(0.088358, 8);
   });
 
+  it("holds a repeated mobile source out of the official total and keeps the original", () => {
+    const original = storedActivity({ id: "truck-original" });
+    const held = storedActivity({
+      id: "truck-held",
+      emissions_tco2e: 1,
+      raw: {
+        ...storedActivity().raw,
+        total_t_co2e: "1",
+        overlap_disposition: "excluded_pending_review",
+        overlap_review: ["held until a distinct source identity is supplied"],
+      },
+    });
+    const otherVehicle = storedActivity({
+      id: "truck-two",
+      raw: {
+        ...storedActivity().raw,
+        activity_meta: { period: "2026-04", equipment_id: "CAR-2" },
+      },
+    });
+    const partitioned = partitionMobileActivities([original, held, otherVehicle], {
+      organizationId: "org-1",
+      reportingYear: 2026,
+      epaAssessmentIds: ["assessment-1"],
+    });
+    expect(partitioned.reviewHeldCount).toBe(1);
+    expect(partitioned.included.map((row) => row.id).sort()).toEqual(["truck-original", "truck-two"]);
+    const reporting = buildReportingTotals(
+      results({
+        mobileVerified: {
+          ...summarizeMobileActivities(partitioned.included),
+          reviewHeldCount: partitioned.reviewHeldCount,
+        },
+      }),
+    );
+    expect(reporting.inventory).toBe("partial");
+    expect(reporting.statusLabel).toMatch(/overlap review/i);
+  });
+
   it("excludes a mobile row with no accounting version and does not treat it as zero", () => {
     const valid = storedActivity();
     const invalid = storedActivity({

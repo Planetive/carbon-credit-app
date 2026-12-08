@@ -1,5 +1,6 @@
 import { supabase } from './client';
 import { USE_JWT_AUTH } from '@/api/config';
+import { assertLegacyPortfolio, rowsForActiveOrganization } from '@/utils/browserTenant';
 import {
   createCounterpartyApi,
   createExposureApi,
@@ -100,6 +101,7 @@ function apiToQuestionnaire(row: QuestionnaireOut): CounterpartyQuestionnaire {
 export interface Counterparty {
   id: string;
   user_id: string;
+  organization_id?: string | null;
   name: string;
   sector: string;
   geography: string;
@@ -111,6 +113,7 @@ export interface Counterparty {
 export interface Exposure {
   id: string;
   user_id: string;
+  organization_id?: string | null;
   counterparty_id: string;
   exposure_id: string;
   amount_pkr: number;
@@ -222,8 +225,9 @@ export class PortfolioClient {
 
   static async getCounterparties(): Promise<Counterparty[]> {
     if (USE_JWT_AUTH) {
-      return (await listCounterparties()) as Counterparty[];
+      return rowsForActiveOrganization((await listCounterparties()) as Counterparty[]);
     }
+    assertLegacyPortfolio();
 
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) throw new Error('User not authenticated');
@@ -336,8 +340,9 @@ export class PortfolioClient {
 
   static async getExposures(): Promise<Exposure[]> {
     if (USE_JWT_AUTH) {
-      return (await listExposures()) as Exposure[];
+      return rowsForActiveOrganization((await listExposures()) as Exposure[]);
     }
+    assertLegacyPortfolio();
 
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) throw new Error('User not authenticated');
@@ -565,6 +570,7 @@ export class PortfolioClient {
       return rows.map(financedToEmissionCalculation);
     }
 
+    assertLegacyPortfolio();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) throw new Error('User not authenticated');
 
@@ -1043,6 +1049,7 @@ export class PortfolioClient {
       });
     }
 
+    assertLegacyPortfolio();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) throw new Error('User not authenticated');
 

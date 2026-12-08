@@ -304,18 +304,8 @@ export function selectFinancedGroup(
   }
 
   if (components.length > 0 || specialParents.length > 0) {
-    const instanced = components.filter((row) => Boolean(row.financingInstanceId));
-    const activeComponents =
-      components.length === 0
-        ? []
-        : instanced.length === 0
-          ? components
-          : components.filter((row) => {
-              if (row.financingInstanceId) return true;
-              return !instanced.some((item) => item.formulaId === row.formulaId);
-            });
-    if (activeComponents.length === 0 && specialParents.length === 0) return empty();
-    const collapsedComponents = collapseSameFinancingInstance(activeComponents);
+    if (components.length === 0 && specialParents.length === 0) return empty();
+    const collapsedComponents = collapseSameFinancingInstance(components);
     return withSpecialParents(collapsedComponents, "components-sum", sumEmissions(collapsedComponents));
   }
 
@@ -327,7 +317,11 @@ export function selectFinancedGroups(
   calcKind?: FinancedCalcKind,
   options?: FinancedSelectionOptions,
 ): FinancedGroupSelection[] {
-  const filtered = calcKind ? rows.filter((row) => row.calcKind === calcKind) : rows;
+  const official = rows.filter((row) => {
+    const review = (row.results as { overlap_review?: unknown } | null)?.overlap_review;
+    return !Array.isArray(review) || review.length === 0;
+  });
+  const filtered = calcKind ? official.filter((row) => row.calcKind === calcKind) : official;
   const buckets = new Map<string, FinancedCalculationRow[]>();
   for (const row of filtered) {
     const key = groupKey(row);

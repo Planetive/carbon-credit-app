@@ -75,7 +75,7 @@ An official total includes a method only when the module registry marks that met
 - Market-based electricity and purchased cooling, which have no reportable method.
 - Preview flaring, planned PTA, planned wastewater, and planned SF6, which have no reportable method.
 
-Well-to-tank fuel beside stationary combustion is allowed. Those are different boundaries. Location-based electricity beside market-based electricity is a conflict when both describe the same purchased electricity. On-site fuel beside purchased heat is a conflict when both describe the same energy. Own-operations fuel beside leased-asset fuel is a conflict when both describe the same quantity. The same pair is not a conflict when the quantities are different.
+Well-to-tank fuel beside stationary combustion is allowed. Those are different boundaries. Location-based electricity beside market-based electricity is a conflict when both name the same source. On-site fuel beside purchased heat is a conflict when both name the same source. Own-operations fuel beside leased-asset fuel is a conflict when both name the same source. Equal quantities are not that identity. A known conflicting pair with no source identity is flagged for review and is not deleted or excluded.
 
 ## Remaining factor requirements
 
@@ -137,8 +137,28 @@ Phase E adds these limits:
 
 ## Recommendation
 
-**GO** for local Phase F development in isolation. Phase F is the first place a Noventra Scope 1 or Scope 2 method may be added, and only by calling this gate. A new method needs an approved factor, the AR5 library, a selectable methodology version, and a reproducibility record. Synthetic data and disposable PostgreSQL only.
+**GO** for a Phase F.0 requirements review. That review is analysis only. Noventra has supplied additional operational data that must be read before any calculator work. A later method still needs an approved factor, the AR5 library, a selectable methodology version, and a reproducibility record. Synthetic data and disposable PostgreSQL only.
 
-**NO-GO** for production deployment, production migrations, activating AR6, importing an unverified factor, treating a draft register as approved, and starting Phase F without a separate request.
+**NO-GO** for Phase F calculator implementation until that requirements review is finished. No new Noventra method was added in E.1.
+
+**NO-GO** for production deployment, production migrations, activating AR6, importing an unverified factor, and treating a draft register as approved.
 
 Phase F was not started.
+
+## 8 December 2026 — shared gate coverage
+
+No formula, factor, or stored total was changed. AR6 stays unavailable. The stationary golden result remains 5311.45 kg CO2e.
+
+| Path | Scientific check | Reporting |
+| --- | --- | --- |
+| Stationary combustion | Shared AR5 gas library, selectable methodology, reproducibility record, approved factor already used by the engine | Reportable. A new save now runs the boundary review. |
+| Mobile combustion | Shared AR5 gas library and its own methodology version | Reportable. A new save now runs the same boundary review, using equipment identity. It was not added to the corporate conflict pairs. |
+| Refrigerants | Per-gas AR5 GWP from the EPA factor row. SF6 stays refused. The shared CO2, CH4, and N2O library is not forced onto it. | Reportable for approved gases. A new save runs the boundary review with equipment identity. The per-gas GWP was not changed. |
+| Purchased electricity | Approved location factor, already aggregated as CO2e. Pakistan grid remains an open requirement. | Reportable only for a verified location factor. Market-based stays deferred. |
+| Purchased heat and steam | Shared AR5 gas library | Reportable. A new save now runs the boundary review. |
+| UK purchased electricity and heat | Existing UK factors. Electricity is aggregated CO2e. Heat uses the heat engine. | A new save now runs the boundary review. |
+| Implemented Scope 3 | Existing method and factor. Upstream fuel beside direct combustion stays allowed. | Verified saves now run the boundary review. Planned categories stay non-reportable. |
+| PCAF financed and facilitated | Attribution of an already aggregated tCO2e figure. Not the gas library. Corporate activity pairs are not applied. | The same financing instance updates one row. Different instance ids both count, including more than one loan to the same counterparty. A matching counterparty and formula does not establish a duplicate. A missing instance id is unresolved identity and is not dropped for that reason alone. |
+| Use of Proceeds and securitization | Methodology versions are not selectable. Reportable-save flags stay off. | Draft rows stay out of official totals. |
+
+A hard overlap is refused only when both activities share a source identity. A missing or repeated source identity stores a review hold on the new payload. The record stays in storage and is left out of the official total until a distinct source identity is saved. That hold keeps the inventory partial. Mobile and refrigerant saves use this review and are not part of the corporate conflict pairs. PCAF uses financing instance identity and does not use those pairs. Connecting the gas library to aggregated CO2e methods would be a formula change and was not done.

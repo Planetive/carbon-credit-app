@@ -47,6 +47,9 @@ import {
 import { ApiError } from "@/api/client";
 import { ESG_READINESS_ASSESSMENT_TYPE } from "@/features/esg-readiness/constants";
 import { loadEpaIpccResults } from "@/lib/epaIpccResults";
+import { listFacilities, type FacilityRow } from "@/features/workspace/api";
+import { ReportingFacilityControl } from "@/features/emission-calculator/results/ReportingFacilityControl";
+import { readSelectedFacilityId } from "@/utils/browserTenant";
 import {
   readSelectedReportingYear,
   writeSelectedReportingYear,
@@ -87,6 +90,27 @@ const Dashboard2 = () => {
   const [emissionsLoading, setEmissionsLoading] = useState<boolean>(true);
   const [emissionsRetry, setEmissionsRetry] = useState(0);
   const [reportingYear, setReportingYear] = useState(readSelectedReportingYear);
+  const [facilities, setFacilities] = useState<FacilityRow[]>([]);
+  const [facilityId, setFacilityId] = useState<string | null>(readSelectedFacilityId());
+
+  useEffect(() => {
+    setFacilityId(readSelectedFacilityId());
+    if (!currentOrganization?.id) {
+      setFacilities([]);
+      return;
+    }
+    let cancelled = false;
+    listFacilities()
+      .then((rows) => {
+        if (!cancelled) setFacilities(rows.filter((site) => site.status === "active"));
+      })
+      .catch(() => {
+        if (!cancelled) setFacilities([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [currentOrganization?.id]);
   const [emissionsSummary, setEmissionsSummary] = useState<DashboardEmissionsSummary | null>(null);
   const [financeEmissionData, setFinanceEmissionData] = useState<any>(null);
   const [facilitatedEmissionData, setFacilitatedEmissionData] = useState<any>(null);
@@ -451,9 +475,10 @@ const Dashboard2 = () => {
         return;
       }
       try {
+        const names = Object.fromEntries(facilities.map((site) => [site.id, site.name]));
         const epaResults = await loadEpaIpccResults(
           user.id,
-          dashboardStationaryContext(organizationId, reportingYear)
+          dashboardStationaryContext(organizationId, reportingYear, facilityId, names)
         );
         if (cancelled) return;
         setEmissionsSummary(summarizeDashboardEmissions(epaResults));
@@ -476,11 +501,12 @@ const Dashboard2 = () => {
     return () => {
       cancelled = true;
     };
-  }, [user, profileMissing, organizationLoading, currentOrganization?.id, emissionsRetry, reportingYear]);
+  }, [user, profileMissing, organizationLoading, currentOrganization?.id, emissionsRetry, reportingYear, facilityId, facilities]);
 
   // Fetch portfolio companies when portfolio section is active (financial institution)
   useEffect(() => {
-    if (activeSection === 'portfolio' && userType === 'financial_institution' && user && !profileMissing) {
+    setPortfolioCompanies([]);
+    if (activeSection === 'portfolio' && userType === 'financial_institution' && user && !profileMissing && currentOrganization?.id) {
       const loadPortfolioCompanies = async () => {
         try {
           setPortfolioLoading(true);
@@ -515,7 +541,7 @@ const Dashboard2 = () => {
       
       loadPortfolioCompanies();
     }
-  }, [activeSection, userType, user, profileMissing]);
+  }, [activeSection, userType, user, profileMissing, currentOrganization?.id]);
 
   // Fetch projects when My Projects section is active
   useEffect(() => {
@@ -866,6 +892,13 @@ const Dashboard2 = () => {
                   emissionsSummary={emissionsSummary}
                   emissionsLoading={emissionsLoading}
                   reportingYear={reportingYear}
+                  reportingSite={
+                    <ReportingFacilityControl
+                      facilities={facilities}
+                      facilityId={facilityId}
+                      onChange={setFacilityId}
+                    />
+                  }
                   onReportingYearChange={(year) => {
                     writeSelectedReportingYear(year);
                     setReportingYear(year);
