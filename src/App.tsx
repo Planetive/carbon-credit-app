@@ -102,6 +102,8 @@ import PrivacyPolicy from "@/features/legal/screens/PrivacyPolicyScreen";
 import DataConsent from "@/features/legal/screens/DataConsentScreen";
 import { WorkspaceRoute } from "@/features/workspace/WorkspaceLayout";
 import WorkspaceHome from "@/features/workspace/WorkspaceHome";
+import OperationsRegister from "@/features/workspace/operations/OperationsRegister";
+import { ModuleGuard } from "@/features/workspace/ModuleGuard";
 import OnboardingWizard from "@/features/workspace/OnboardingWizard";
 import WorkspaceAdmin from "@/features/workspace/WorkspaceAdmin";
 
@@ -144,6 +146,15 @@ const AppRoutes = () => {
             <CompanyProtectedRoute allowWorkspace>
               <WorkspaceRoute>
                 <OnboardingWizard />
+              </WorkspaceRoute>
+            </CompanyProtectedRoute>
+          } />
+          <Route path="/workspace/operations" element={
+            <CompanyProtectedRoute allowWorkspace>
+              <WorkspaceRoute>
+                <ModuleGuard pathname="/workspace/operations">
+                  <OperationsRegister />
+                </ModuleGuard>
               </WorkspaceRoute>
             </CompanyProtectedRoute>
           } />

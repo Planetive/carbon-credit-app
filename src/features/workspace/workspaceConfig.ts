@@ -19,7 +19,8 @@ export type WorkspaceSectionId =
   | "suggestions"
   | "completeness"
   | "reporting"
-  | "unsupported";
+  | "unsupported"
+  | "operations";
 
 const OPERATIONS = new Set([
   "corporate_stationary",
@@ -61,6 +62,7 @@ export const PATH_MODULES: Record<string, string[]> = {
     "corporate_heat_steam",
   ],
   "/finance-emission": ["pcaf_financed", "pcaf_facilitated", "pcaf_uop", "pcaf_securitization"],
+  "/workspace/operations": ["industrial_operations"],
   "/bank-portfolio": ["pcaf_financed"],
   "/emission-results": [
     "corporate_stationary",
@@ -114,6 +116,13 @@ export function workspaceSections(
   if (corporateInventory) sections.push("inventory");
   if (financeCustomer && portfolio) sections.push("portfolio");
   if (facilityCount > 0) sections.push("sites");
+  if (
+    modules.some(
+      (module) => module.code === "industrial_operations" && module.entitled && module.status === "active",
+    )
+  ) {
+    sections.push("operations");
+  }
   sections.push("suggestions", "completeness", "reporting", "unsupported");
   return sections;
 }

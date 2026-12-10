@@ -30,11 +30,14 @@ export function ModuleGuard({ pathname, children }: { pathname: string; children
     return <p className="p-8 text-sm text-muted-foreground">Checking access…</p>;
   }
   if (!allowed) {
+    const operations = pathname.startsWith("/workspace/operations");
     return (
       <div className="mx-auto max-w-lg space-y-3 p-8">
-        <h1 className="text-xl font-semibold">This calculator is not enabled</h1>
+        <h1 className="text-xl font-semibold">{operations ? "Operations is not enabled" : "This calculator is not enabled"}</h1>
         <p className="text-sm text-muted-foreground">
-          Your organization can open a calculator only after it has been authorized. A questionnaire answer does not open it.
+          {operations
+            ? "Your organization can open the equipment and meter register only after it has been authorized. A questionnaire answer does not open it."
+            : "Your organization can open a calculator only after it has been authorized. A questionnaire answer does not open it."}
         </p>
         <Link className="text-sm font-medium text-primary" to="/workspace">
           Back to the workspace

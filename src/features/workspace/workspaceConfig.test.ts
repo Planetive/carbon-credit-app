@@ -38,6 +38,18 @@ describe("workspace configuration", () => {
     );
     expect(sections).toContain("inventory");
     expect(sections).not.toContain("portfolio");
+    expect(sections).not.toContain("operations");
+  });
+
+  it("shows operations only when that module is authorized", () => {
+    const sections = workspaceSections(
+      "corporate_operator",
+      [granted("industrial_operations", "Industrial operations")],
+      1,
+    );
+    expect(sections).toContain("operations");
+    expect(pathAllowed("/workspace/operations", [granted("industrial_operations", "Industrial operations")])).toBe(true);
+    expect(pathAllowed("/workspace/operations", [granted("corporate_stationary", "Stationary")])).toBe(false);
   });
 
   it("shows both areas for a mixed organization when each grant exists", () => {

@@ -131,6 +131,13 @@ export default function WorkspaceHome() {
         </ul>
       </section>
       <div className="grid gap-4 md:grid-cols-2">
+        {sections.includes("operations") && (
+          <Section title="Operations" text="Equipment, meters, production, materials, fuel, electricity, and workbook import. This register does not calculate emissions.">
+            <Link className="text-sm font-medium text-primary" to="/workspace/operations">
+              Open the equipment and meter register
+            </Link>
+          </Section>
+        )}
         {sections.includes("inventory") && (
           <Section title="Own operations" text="Fuel, vehicles, electricity, heat, refrigerants, and the wider value chain appear here when they are authorized.">
             <ModuleList modules={modules.filter((module) => module.code.startsWith("corporate_"))} />

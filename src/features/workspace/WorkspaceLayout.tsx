@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
-import { BarChart3, Building2, Layers, LayoutDashboard, Settings, Sparkles } from "lucide-react";
+import { BarChart3, Building2, Factory, Layers, LayoutDashboard, Settings, Sparkles } from "lucide-react";
 import { useOrganization } from "@/contexts/OrganizationContext";
 import { workspaceGrantNavigationEnabled } from "@/utils/enterpriseAccess";
 import { useEffect, useState } from "react";
@@ -27,10 +27,14 @@ export function WorkspaceLayout({ children }: { children: ReactNode }) {
     };
   }, [currentOrganization?.id, location.pathname]);
 
+  const operationsEntitled = (capabilities?.modules || []).some(
+    (module) => module.code === "industrial_operations" && module.entitled && module.status === "active",
+  );
   const links = [
     { title: "Workspace", path: "/workspace", icon: LayoutDashboard },
     { title: "Setup", path: "/workspace/onboarding", icon: Sparkles },
     { title: "Organization", path: "/workspace/admin", icon: Settings },
+    ...(operationsEntitled ? [{ title: "Operations", path: "/workspace/operations", icon: Factory }] : []),
     { title: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
     { title: "ESG", path: "/esg-management", icon: Layers },
     { title: "Reports", path: "/reports", icon: BarChart3 },
