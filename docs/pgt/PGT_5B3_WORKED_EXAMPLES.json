@@ -1,0 +1,888 @@
+{
+  "package_version": "pgt-5b3-worked-examples.1",
+  "generated_at": "2026-12-16T09:36:48.805796+00:00",
+  "engine_version": "pgt-5b3-classification-engine.1",
+  "note": "Synthetic end-to-end examples for offline prototype only; not official classifications.",
+  "examples": {
+    "E1_green_success": {
+      "scenario": "successful_green_proposal",
+      "summary": {
+        "proposal_id": "6410cab4-5222-461f-af13-8e890f907562",
+        "activity_code": "E1",
+        "proposed_outcome": "green_aligned",
+        "official_terminology": {
+          "pgt_category": "Green",
+          "description": "Proposed substantial contribution under Green criteria with safeguards satisfied",
+          "official_status": "proposed_internal_only"
+        },
+        "contribution_pathway": "green",
+        "reasons": [
+          "green_contribution_and_safeguards"
+        ],
+        "dimensions": {
+          "activity_eligibility": "eligibility_met",
+          "green_substantial_contribution": "contribution_demonstrated",
+          "amber_substantial_contribution": "branch_not_applicable",
+          "exclusion_findings": "exclusion_clear",
+          "environmental_safeguards": {
+            "generic_dnsh": "safeguards_satisfied",
+            "specific_dnsh": "safeguards_satisfied"
+          },
+          "social_safeguards": "mss_satisfied",
+          "final_taxonomy_alignment_proposed": "green_aligned",
+          "final_taxonomy_alignment_official": "not_determined",
+          "review_and_approval_status": {
+            "system_proposed": true,
+            "reviewer_approved": false,
+            "approval_status": "not_approved"
+          }
+        },
+        "reportable": false,
+        "official": false,
+        "outstanding_requirements": [],
+        "blocked_criteria": [],
+        "evidence_limitations": [],
+        "numeric_inputs_and_comparisons": [],
+        "proposal_explanation": "Proposed internal outcome `green_aligned` maps to PGT category `Green` (proposed_internal_only). Reasons: green_contribution_and_safeguards. Pathway=green. This is not an official or reportable classification.",
+        "engine_version": "pgt-5b3-classification-engine.1",
+        "methodology_version": "pgt-methodology-2025.2a",
+        "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+        "immutable_snapshot_contract": {
+          "snapshot_kind": "pgt_classification_proposal_v1",
+          "mutable": false,
+          "persistable_in_5b3": false,
+          "requires_reviewer_approval_for_any_future_persistence": true
+        }
+      }
+    },
+    "E1_eligibility_failure": {
+      "scenario": "eligibility_failure",
+      "summary": {
+        "proposal_id": "8bf3cedc-f2d6-4473-ab10-4c7383ba6d9d",
+        "activity_code": "E1",
+        "proposed_outcome": "not_eligible",
+        "official_terminology": {
+          "pgt_category": "Not eligible",
+          "description": "Activity card / technology / financed purpose / scope eligibility failed",
+          "official_status": "proposed_internal_only"
+        },
+        "contribution_pathway": null,
+        "reasons": [
+          "eligibility_not_met"
+        ],
+        "dimensions": {
+          "activity_eligibility": "eligibility_not_met",
+          "green_substantial_contribution": "contribution_demonstrated",
+          "amber_substantial_contribution": "branch_not_applicable",
+          "exclusion_findings": "exclusion_clear",
+          "environmental_safeguards": {
+            "generic_dnsh": "safeguards_satisfied",
+            "specific_dnsh": "safeguards_satisfied"
+          },
+          "social_safeguards": "mss_satisfied",
+          "final_taxonomy_alignment_proposed": "not_eligible",
+          "final_taxonomy_alignment_official": "not_determined",
+          "review_and_approval_status": {
+            "system_proposed": true,
+            "reviewer_approved": false,
+            "approval_status": "not_approved"
+          }
+        },
+        "reportable": false,
+        "official": false,
+        "outstanding_requirements": [],
+        "blocked_criteria": [],
+        "evidence_limitations": [],
+        "numeric_inputs_and_comparisons": [],
+        "proposal_explanation": "Proposed internal outcome `not_eligible` maps to PGT category `Not eligible` (proposed_internal_only). Reasons: eligibility_not_met. Pathway=None. This is not an official or reportable classification.",
+        "engine_version": "pgt-5b3-classification-engine.1",
+        "methodology_version": "pgt-methodology-2025.2a",
+        "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+        "immutable_snapshot_contract": {
+          "snapshot_kind": "pgt_classification_proposal_v1",
+          "mutable": false,
+          "persistable_in_5b3": false,
+          "requires_reviewer_approval_for_any_future_persistence": true
+        }
+      }
+    },
+    "E1_missing_evidence": {
+      "scenario": "missing_evidence_undetermined",
+      "summary": {
+        "proposal_id": "7884502e-b2ad-47d0-9058-d6d68261e67c",
+        "activity_code": "E1",
+        "proposed_outcome": "undetermined",
+        "official_terminology": {
+          "pgt_category": "Undetermined",
+          "description": "Mandatory information, applicability or safeguards incomplete",
+          "official_status": "proposed_internal_only"
+        },
+        "contribution_pathway": null,
+        "reasons": [
+          "exclusion_undetermined"
+        ],
+        "dimensions": {
+          "activity_eligibility": "eligibility_met",
+          "green_substantial_contribution": "contribution_undetermined",
+          "amber_substantial_contribution": "branch_not_applicable",
+          "exclusion_findings": "exclusion_undetermined",
+          "environmental_safeguards": {
+            "generic_dnsh": "safeguards_undetermined",
+            "specific_dnsh": "safeguards_undetermined"
+          },
+          "social_safeguards": "mss_undetermined",
+          "final_taxonomy_alignment_proposed": "undetermined",
+          "final_taxonomy_alignment_official": "not_determined",
+          "review_and_approval_status": {
+            "system_proposed": true,
+            "reviewer_approved": false,
+            "approval_status": "not_approved"
+          }
+        },
+        "reportable": false,
+        "official": false,
+        "outstanding_requirements": [
+          "pgt2025:mitigation:e1:criterion:green:001",
+          "pgt2025:mitigation:e1:criterion:red:001",
+          "pgt2025:mitigation:e1:criterion:specific_dnsh:001",
+          "pgt2025:mitigation:e1:criterion:specific_dnsh:002",
+          "pgt2025:mitigation:e1:criterion:specific_dnsh:003",
+          "pgt2025:mitigation:e1:criterion:specific_dnsh:004",
+          "pgt2025:mitigation:e1:criterion:specific_dnsh:005",
+          "pgt2025:mitigation:e1:criterion:specific_dnsh:006"
+        ],
+        "blocked_criteria": [],
+        "evidence_limitations": [],
+        "numeric_inputs_and_comparisons": [],
+        "proposal_explanation": "Proposed internal outcome `undetermined` maps to PGT category `Undetermined` (proposed_internal_only). Reasons: exclusion_undetermined. Pathway=None. This is not an official or reportable classification.",
+        "engine_version": "pgt-5b3-classification-engine.1",
+        "methodology_version": "pgt-methodology-2025.2a",
+        "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+        "immutable_snapshot_contract": {
+          "snapshot_kind": "pgt_classification_proposal_v1",
+          "mutable": false,
+          "persistable_in_5b3": false,
+          "requires_reviewer_approval_for_any_future_persistence": true
+        }
+      }
+    },
+    "E2_green_success": {
+      "scenario": "successful_green_proposal",
+      "summary": {
+        "proposal_id": "238cc224-9951-4a1b-9109-8d4817cb2454",
+        "activity_code": "E2",
+        "proposed_outcome": "green_aligned",
+        "official_terminology": {
+          "pgt_category": "Green",
+          "description": "Proposed substantial contribution under Green criteria with safeguards satisfied",
+          "official_status": "proposed_internal_only"
+        },
+        "contribution_pathway": "green",
+        "reasons": [
+          "green_contribution_and_safeguards"
+        ],
+        "dimensions": {
+          "activity_eligibility": "eligibility_met",
+          "green_substantial_contribution": "contribution_demonstrated",
+          "amber_substantial_contribution": "branch_not_applicable",
+          "exclusion_findings": "exclusion_clear",
+          "environmental_safeguards": {
+            "generic_dnsh": "safeguards_satisfied",
+            "specific_dnsh": "safeguards_satisfied"
+          },
+          "social_safeguards": "mss_satisfied",
+          "final_taxonomy_alignment_proposed": "green_aligned",
+          "final_taxonomy_alignment_official": "not_determined",
+          "review_and_approval_status": {
+            "system_proposed": true,
+            "reviewer_approved": false,
+            "approval_status": "not_approved"
+          }
+        },
+        "reportable": false,
+        "official": false,
+        "outstanding_requirements": [],
+        "blocked_criteria": [],
+        "evidence_limitations": [],
+        "numeric_inputs_and_comparisons": [],
+        "proposal_explanation": "Proposed internal outcome `green_aligned` maps to PGT category `Green` (proposed_internal_only). Reasons: green_contribution_and_safeguards. Pathway=green. This is not an official or reportable classification.",
+        "engine_version": "pgt-5b3-classification-engine.1",
+        "methodology_version": "pgt-methodology-2025.2a",
+        "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+        "immutable_snapshot_contract": {
+          "snapshot_kind": "pgt_classification_proposal_v1",
+          "mutable": false,
+          "persistable_in_5b3": false,
+          "requires_reviewer_approval_for_any_future_persistence": true
+        }
+      }
+    },
+    "E2_eligibility_failure": {
+      "scenario": "eligibility_failure",
+      "summary": {
+        "proposal_id": "25027fa8-b3f8-4384-bc6d-59df93755792",
+        "activity_code": "E2",
+        "proposed_outcome": "not_eligible",
+        "official_terminology": {
+          "pgt_category": "Not eligible",
+          "description": "Activity card / technology / financed purpose / scope eligibility failed",
+          "official_status": "proposed_internal_only"
+        },
+        "contribution_pathway": null,
+        "reasons": [
+          "eligibility_not_met"
+        ],
+        "dimensions": {
+          "activity_eligibility": "eligibility_not_met",
+          "green_substantial_contribution": "contribution_demonstrated",
+          "amber_substantial_contribution": "branch_not_applicable",
+          "exclusion_findings": "exclusion_clear",
+          "environmental_safeguards": {
+            "generic_dnsh": "safeguards_satisfied",
+            "specific_dnsh": "safeguards_satisfied"
+          },
+          "social_safeguards": "mss_satisfied",
+          "final_taxonomy_alignment_proposed": "not_eligible",
+          "final_taxonomy_alignment_official": "not_determined",
+          "review_and_approval_status": {
+            "system_proposed": true,
+            "reviewer_approved": false,
+            "approval_status": "not_approved"
+          }
+        },
+        "reportable": false,
+        "official": false,
+        "outstanding_requirements": [],
+        "blocked_criteria": [],
+        "evidence_limitations": [],
+        "numeric_inputs_and_comparisons": [],
+        "proposal_explanation": "Proposed internal outcome `not_eligible` maps to PGT category `Not eligible` (proposed_internal_only). Reasons: eligibility_not_met. Pathway=None. This is not an official or reportable classification.",
+        "engine_version": "pgt-5b3-classification-engine.1",
+        "methodology_version": "pgt-methodology-2025.2a",
+        "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+        "immutable_snapshot_contract": {
+          "snapshot_kind": "pgt_classification_proposal_v1",
+          "mutable": false,
+          "persistable_in_5b3": false,
+          "requires_reviewer_approval_for_any_future_persistence": true
+        }
+      }
+    },
+    "E2_missing_evidence": {
+      "scenario": "missing_evidence_undetermined",
+      "summary": {
+        "proposal_id": "7a512f27-2943-4f3e-8044-ab578a0a23c4",
+        "activity_code": "E2",
+        "proposed_outcome": "undetermined",
+        "official_terminology": {
+          "pgt_category": "Undetermined",
+          "description": "Mandatory information, applicability or safeguards incomplete",
+          "official_status": "proposed_internal_only"
+        },
+        "contribution_pathway": null,
+        "reasons": [
+          "exclusion_undetermined"
+        ],
+        "dimensions": {
+          "activity_eligibility": "eligibility_met",
+          "green_substantial_contribution": "contribution_undetermined",
+          "amber_substantial_contribution": "branch_not_applicable",
+          "exclusion_findings": "exclusion_undetermined",
+          "environmental_safeguards": {
+            "generic_dnsh": "safeguards_undetermined",
+            "specific_dnsh": "safeguards_undetermined"
+          },
+          "social_safeguards": "mss_undetermined",
+          "final_taxonomy_alignment_proposed": "undetermined",
+          "final_taxonomy_alignment_official": "not_determined",
+          "review_and_approval_status": {
+            "system_proposed": true,
+            "reviewer_approved": false,
+            "approval_status": "not_approved"
+          }
+        },
+        "reportable": false,
+        "official": false,
+        "outstanding_requirements": [
+          "pgt2025:mitigation:e2:criterion:green:001",
+          "pgt2025:mitigation:e2:criterion:green:002",
+          "pgt2025:mitigation:e2:criterion:red:001",
+          "pgt2025:mitigation:e2:criterion:specific_dnsh:001",
+          "pgt2025:mitigation:e2:criterion:specific_dnsh:002",
+          "pgt2025:mitigation:e2:criterion:specific_dnsh:003"
+        ],
+        "blocked_criteria": [],
+        "evidence_limitations": [],
+        "numeric_inputs_and_comparisons": [],
+        "proposal_explanation": "Proposed internal outcome `undetermined` maps to PGT category `Undetermined` (proposed_internal_only). Reasons: exclusion_undetermined. Pathway=None. This is not an official or reportable classification.",
+        "engine_version": "pgt-5b3-classification-engine.1",
+        "methodology_version": "pgt-methodology-2025.2a",
+        "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+        "immutable_snapshot_contract": {
+          "snapshot_kind": "pgt_classification_proposal_v1",
+          "mutable": false,
+          "persistable_in_5b3": false,
+          "requires_reviewer_approval_for_any_future_persistence": true
+        }
+      }
+    },
+    "E4_green_success": {
+      "scenario": "successful_green_proposal",
+      "summary": {
+        "proposal_id": "c936bc01-73c7-41ca-a566-6caf5fccd8a6",
+        "activity_code": "E4",
+        "proposed_outcome": "green_aligned",
+        "official_terminology": {
+          "pgt_category": "Green",
+          "description": "Proposed substantial contribution under Green criteria with safeguards satisfied",
+          "official_status": "proposed_internal_only"
+        },
+        "contribution_pathway": "green",
+        "reasons": [
+          "green_contribution_and_safeguards"
+        ],
+        "dimensions": {
+          "activity_eligibility": "eligibility_met",
+          "green_substantial_contribution": "contribution_demonstrated",
+          "amber_substantial_contribution": "branch_not_applicable",
+          "exclusion_findings": "exclusion_clear",
+          "environmental_safeguards": {
+            "generic_dnsh": "safeguards_satisfied",
+            "specific_dnsh": "safeguards_satisfied"
+          },
+          "social_safeguards": "mss_satisfied",
+          "final_taxonomy_alignment_proposed": "green_aligned",
+          "final_taxonomy_alignment_official": "not_determined",
+          "review_and_approval_status": {
+            "system_proposed": true,
+            "reviewer_approved": false,
+            "approval_status": "not_approved"
+          }
+        },
+        "reportable": false,
+        "official": false,
+        "outstanding_requirements": [],
+        "blocked_criteria": [],
+        "evidence_limitations": [],
+        "numeric_inputs_and_comparisons": [
+          {
+            "requirement_id": "pgt2025:mitigation:e4:criterion:green:001",
+            "outcome": "threshold_met",
+            "details": {
+              "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+              "operator": "<",
+              "threshold": "100",
+              "measured_value": "90",
+              "unit": "gCO2e/kWh",
+              "measurement_boundary": "verified_lifecycle",
+              "reporting_period_matched": true,
+              "alignment_note": "numeric_predicate_is_not_alignment"
+            }
+          }
+        ],
+        "proposal_explanation": "Proposed internal outcome `green_aligned` maps to PGT category `Green` (proposed_internal_only). Reasons: green_contribution_and_safeguards. Pathway=green. This is not an official or reportable classification.",
+        "engine_version": "pgt-5b3-classification-engine.1",
+        "methodology_version": "pgt-methodology-2025.2a",
+        "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+        "immutable_snapshot_contract": {
+          "snapshot_kind": "pgt_classification_proposal_v1",
+          "mutable": false,
+          "persistable_in_5b3": false,
+          "requires_reviewer_approval_for_any_future_persistence": true
+        }
+      }
+    },
+    "E4_eligibility_failure": {
+      "scenario": "eligibility_failure",
+      "summary": {
+        "proposal_id": "4ea6bf6a-6c2d-4b32-af8b-902575551081",
+        "activity_code": "E4",
+        "proposed_outcome": "not_eligible",
+        "official_terminology": {
+          "pgt_category": "Not eligible",
+          "description": "Activity card / technology / financed purpose / scope eligibility failed",
+          "official_status": "proposed_internal_only"
+        },
+        "contribution_pathway": null,
+        "reasons": [
+          "eligibility_not_met"
+        ],
+        "dimensions": {
+          "activity_eligibility": "eligibility_not_met",
+          "green_substantial_contribution": "contribution_demonstrated",
+          "amber_substantial_contribution": "branch_not_applicable",
+          "exclusion_findings": "exclusion_clear",
+          "environmental_safeguards": {
+            "generic_dnsh": "safeguards_satisfied",
+            "specific_dnsh": "safeguards_satisfied"
+          },
+          "social_safeguards": "mss_satisfied",
+          "final_taxonomy_alignment_proposed": "not_eligible",
+          "final_taxonomy_alignment_official": "not_determined",
+          "review_and_approval_status": {
+            "system_proposed": true,
+            "reviewer_approved": false,
+            "approval_status": "not_approved"
+          }
+        },
+        "reportable": false,
+        "official": false,
+        "outstanding_requirements": [],
+        "blocked_criteria": [],
+        "evidence_limitations": [],
+        "numeric_inputs_and_comparisons": [
+          {
+            "requirement_id": "pgt2025:mitigation:e4:criterion:green:001",
+            "outcome": "threshold_met",
+            "details": {
+              "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+              "operator": "<",
+              "threshold": "100",
+              "measured_value": "90",
+              "unit": "gCO2e/kWh",
+              "measurement_boundary": "verified_lifecycle",
+              "reporting_period_matched": true,
+              "alignment_note": "numeric_predicate_is_not_alignment"
+            }
+          }
+        ],
+        "proposal_explanation": "Proposed internal outcome `not_eligible` maps to PGT category `Not eligible` (proposed_internal_only). Reasons: eligibility_not_met. Pathway=None. This is not an official or reportable classification.",
+        "engine_version": "pgt-5b3-classification-engine.1",
+        "methodology_version": "pgt-methodology-2025.2a",
+        "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+        "immutable_snapshot_contract": {
+          "snapshot_kind": "pgt_classification_proposal_v1",
+          "mutable": false,
+          "persistable_in_5b3": false,
+          "requires_reviewer_approval_for_any_future_persistence": true
+        }
+      }
+    },
+    "E4_missing_evidence": {
+      "scenario": "missing_evidence_undetermined",
+      "summary": {
+        "proposal_id": "8988612b-4c3b-406e-87e6-43d2429680b9",
+        "activity_code": "E4",
+        "proposed_outcome": "undetermined",
+        "official_terminology": {
+          "pgt_category": "Undetermined",
+          "description": "Mandatory information, applicability or safeguards incomplete",
+          "official_status": "proposed_internal_only"
+        },
+        "contribution_pathway": null,
+        "reasons": [
+          "exclusion_undetermined"
+        ],
+        "dimensions": {
+          "activity_eligibility": "eligibility_met",
+          "green_substantial_contribution": "contribution_undetermined",
+          "amber_substantial_contribution": "branch_not_applicable",
+          "exclusion_findings": "exclusion_undetermined",
+          "environmental_safeguards": {
+            "generic_dnsh": "safeguards_undetermined",
+            "specific_dnsh": "safeguards_undetermined"
+          },
+          "social_safeguards": "mss_undetermined",
+          "final_taxonomy_alignment_proposed": "undetermined",
+          "final_taxonomy_alignment_official": "not_determined",
+          "review_and_approval_status": {
+            "system_proposed": true,
+            "reviewer_approved": false,
+            "approval_status": "not_approved"
+          }
+        },
+        "reportable": false,
+        "official": false,
+        "outstanding_requirements": [
+          "pgt2025:mitigation:e4:criterion:green:001",
+          "pgt2025:mitigation:e4:criterion:red:001",
+          "pgt2025:mitigation:e4:criterion:specific_dnsh:001",
+          "pgt2025:mitigation:e4:criterion:specific_dnsh:002",
+          "pgt2025:mitigation:e4:criterion:specific_dnsh:003",
+          "pgt2025:mitigation:e4:criterion:specific_dnsh:004",
+          "pgt2025:mitigation:e4:criterion:specific_dnsh:005"
+        ],
+        "blocked_criteria": [],
+        "evidence_limitations": [],
+        "numeric_inputs_and_comparisons": [],
+        "proposal_explanation": "Proposed internal outcome `undetermined` maps to PGT category `Undetermined` (proposed_internal_only). Reasons: exclusion_undetermined. Pathway=None. This is not an official or reportable classification.",
+        "engine_version": "pgt-5b3-classification-engine.1",
+        "methodology_version": "pgt-methodology-2025.2a",
+        "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+        "immutable_snapshot_contract": {
+          "snapshot_kind": "pgt_classification_proposal_v1",
+          "mutable": false,
+          "persistable_in_5b3": false,
+          "requires_reviewer_approval_for_any_future_persistence": true
+        }
+      }
+    },
+    "E4_threshold_failure": {
+      "scenario": "threshold_failure",
+      "summary": {
+        "proposal_id": "80c2ab83-b90f-4fa7-a2d4-ab27fe803d61",
+        "activity_code": "E4",
+        "proposed_outcome": "not_aligned",
+        "official_terminology": {
+          "pgt_category": "Not aligned / does not meet Green or Amber contribution",
+          "description": "Contribution not demonstrated or exclusion triggered; not a Red inference from missing Green alone",
+          "official_status": "proposed_internal_only"
+        },
+        "contribution_pathway": "green",
+        "reasons": [
+          "green_not_demonstrated"
+        ],
+        "dimensions": {
+          "activity_eligibility": "eligibility_met",
+          "green_substantial_contribution": "contribution_not_demonstrated",
+          "amber_substantial_contribution": "branch_not_applicable",
+          "exclusion_findings": "exclusion_clear",
+          "environmental_safeguards": {
+            "generic_dnsh": "safeguards_satisfied",
+            "specific_dnsh": "safeguards_satisfied"
+          },
+          "social_safeguards": "mss_satisfied",
+          "final_taxonomy_alignment_proposed": "not_aligned",
+          "final_taxonomy_alignment_official": "not_determined",
+          "review_and_approval_status": {
+            "system_proposed": true,
+            "reviewer_approved": false,
+            "approval_status": "not_approved"
+          }
+        },
+        "reportable": false,
+        "official": false,
+        "outstanding_requirements": [],
+        "blocked_criteria": [],
+        "evidence_limitations": [],
+        "numeric_inputs_and_comparisons": [
+          {
+            "requirement_id": "pgt2025:mitigation:e4:criterion:green:001",
+            "outcome": "threshold_not_met",
+            "details": {
+              "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+              "operator": "<",
+              "threshold": "100",
+              "measured_value": "120",
+              "unit": "gCO2e/kWh",
+              "measurement_boundary": "verified_lifecycle",
+              "reporting_period_matched": true,
+              "alignment_note": "numeric_predicate_is_not_alignment"
+            }
+          }
+        ],
+        "proposal_explanation": "Proposed internal outcome `not_aligned` maps to PGT category `Not aligned / does not meet Green or Amber contribution` (proposed_internal_only). Reasons: green_not_demonstrated. Pathway=green. This is not an official or reportable classification.",
+        "engine_version": "pgt-5b3-classification-engine.1",
+        "methodology_version": "pgt-methodology-2025.2a",
+        "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+        "immutable_snapshot_contract": {
+          "snapshot_kind": "pgt_classification_proposal_v1",
+          "mutable": false,
+          "persistable_in_5b3": false,
+          "requires_reviewer_approval_for_any_future_persistence": true
+        }
+      }
+    },
+    "E1_failed_dnsh": {
+      "scenario": "failed_dnsh",
+      "summary": {
+        "proposal_id": "82d8e4b9-9560-4acc-afac-1d5bc21bc592",
+        "activity_code": "E1",
+        "proposed_outcome": "not_aligned",
+        "official_terminology": {
+          "pgt_category": "Not aligned / does not meet Green or Amber contribution",
+          "description": "Contribution not demonstrated or exclusion triggered; not a Red inference from missing Green alone",
+          "official_status": "proposed_internal_only"
+        },
+        "contribution_pathway": null,
+        "reasons": [
+          "safeguard_failed"
+        ],
+        "dimensions": {
+          "activity_eligibility": "eligibility_met",
+          "green_substantial_contribution": "contribution_demonstrated",
+          "amber_substantial_contribution": "branch_not_applicable",
+          "exclusion_findings": "exclusion_clear",
+          "environmental_safeguards": {
+            "generic_dnsh": "safeguards_satisfied",
+            "specific_dnsh": "safeguards_failed"
+          },
+          "social_safeguards": "mss_satisfied",
+          "final_taxonomy_alignment_proposed": "not_aligned",
+          "final_taxonomy_alignment_official": "not_determined",
+          "review_and_approval_status": {
+            "system_proposed": true,
+            "reviewer_approved": false,
+            "approval_status": "not_approved"
+          }
+        },
+        "reportable": false,
+        "official": false,
+        "outstanding_requirements": [],
+        "blocked_criteria": [],
+        "evidence_limitations": [],
+        "numeric_inputs_and_comparisons": [],
+        "proposal_explanation": "Proposed internal outcome `not_aligned` maps to PGT category `Not aligned / does not meet Green or Amber contribution` (proposed_internal_only). Reasons: safeguard_failed. Pathway=None. This is not an official or reportable classification.",
+        "engine_version": "pgt-5b3-classification-engine.1",
+        "methodology_version": "pgt-methodology-2025.2a",
+        "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+        "immutable_snapshot_contract": {
+          "snapshot_kind": "pgt_classification_proposal_v1",
+          "mutable": false,
+          "persistable_in_5b3": false,
+          "requires_reviewer_approval_for_any_future_persistence": true
+        }
+      }
+    },
+    "E1_failed_mss": {
+      "scenario": "failed_mss",
+      "summary": {
+        "proposal_id": "d452d1e9-f9ec-4d6f-bf83-4d9685be8b7e",
+        "activity_code": "E1",
+        "proposed_outcome": "not_aligned",
+        "official_terminology": {
+          "pgt_category": "Not aligned / does not meet Green or Amber contribution",
+          "description": "Contribution not demonstrated or exclusion triggered; not a Red inference from missing Green alone",
+          "official_status": "proposed_internal_only"
+        },
+        "contribution_pathway": null,
+        "reasons": [
+          "safeguard_failed"
+        ],
+        "dimensions": {
+          "activity_eligibility": "eligibility_met",
+          "green_substantial_contribution": "contribution_demonstrated",
+          "amber_substantial_contribution": "branch_not_applicable",
+          "exclusion_findings": "exclusion_clear",
+          "environmental_safeguards": {
+            "generic_dnsh": "safeguards_satisfied",
+            "specific_dnsh": "safeguards_satisfied"
+          },
+          "social_safeguards": "mss_failed",
+          "final_taxonomy_alignment_proposed": "not_aligned",
+          "final_taxonomy_alignment_official": "not_determined",
+          "review_and_approval_status": {
+            "system_proposed": true,
+            "reviewer_approved": false,
+            "approval_status": "not_approved"
+          }
+        },
+        "reportable": false,
+        "official": false,
+        "outstanding_requirements": [],
+        "blocked_criteria": [],
+        "evidence_limitations": [],
+        "numeric_inputs_and_comparisons": [],
+        "proposal_explanation": "Proposed internal outcome `not_aligned` maps to PGT category `Not aligned / does not meet Green or Amber contribution` (proposed_internal_only). Reasons: safeguard_failed. Pathway=None. This is not an official or reportable classification.",
+        "engine_version": "pgt-5b3-classification-engine.1",
+        "methodology_version": "pgt-methodology-2025.2a",
+        "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+        "immutable_snapshot_contract": {
+          "snapshot_kind": "pgt_classification_proposal_v1",
+          "mutable": false,
+          "persistable_in_5b3": false,
+          "requires_reviewer_approval_for_any_future_persistence": true
+        }
+      }
+    },
+    "W5_incomplete_no_positive": {
+      "scenario": "incomplete_activity_suppresses_positive_alignment",
+      "summary": {
+        "proposal_id": "8b48e3ed-b6ed-40c6-abdc-a531ea32c2ad",
+        "activity_code": "W5",
+        "proposed_outcome": "undetermined",
+        "official_terminology": {
+          "pgt_category": "Undetermined",
+          "description": "Mandatory information, applicability or safeguards incomplete",
+          "official_status": "proposed_internal_only"
+        },
+        "contribution_pathway": null,
+        "reasons": [
+          "exclusion_undetermined"
+        ],
+        "dimensions": {
+          "activity_eligibility": "eligibility_met",
+          "green_substantial_contribution": "contribution_demonstrated",
+          "amber_substantial_contribution": "contribution_undetermined",
+          "exclusion_findings": "exclusion_undetermined",
+          "environmental_safeguards": {
+            "generic_dnsh": "safeguards_satisfied",
+            "specific_dnsh": "safeguards_satisfied"
+          },
+          "social_safeguards": "mss_satisfied",
+          "final_taxonomy_alignment_proposed": "undetermined",
+          "final_taxonomy_alignment_official": "not_determined",
+          "review_and_approval_status": {
+            "system_proposed": true,
+            "reviewer_approved": false,
+            "approval_status": "not_approved"
+          }
+        },
+        "reportable": false,
+        "official": false,
+        "outstanding_requirements": [
+          "pgt2025:mitigation:w5:criterion:amber:002",
+          "pgt2025:mitigation:w5:criterion:red:001"
+        ],
+        "blocked_criteria": [],
+        "evidence_limitations": [],
+        "numeric_inputs_and_comparisons": [
+          {
+            "requirement_id": "pgt2025:mitigation:w5:criterion:green:003",
+            "outcome": "threshold_met",
+            "details": {
+              "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+              "operator": ">=",
+              "threshold": "50",
+              "measured_value": "55",
+              "unit": "percent by weight",
+              "measurement_boundary": "collected_materials_by_weight",
+              "reporting_period_matched": true,
+              "alignment_note": "numeric_predicate_is_not_alignment"
+            }
+          }
+        ],
+        "proposal_explanation": "Proposed internal outcome `undetermined` maps to PGT category `Undetermined` (proposed_internal_only). Reasons: exclusion_undetermined. Pathway=None. This is not an official or reportable classification.",
+        "engine_version": "pgt-5b3-classification-engine.1",
+        "methodology_version": "pgt-methodology-2025.2a",
+        "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+        "immutable_snapshot_contract": {
+          "snapshot_kind": "pgt_classification_proposal_v1",
+          "mutable": false,
+          "persistable_in_5b3": false,
+          "requires_reviewer_approval_for_any_future_persistence": true
+        }
+      },
+      "assert_not_in": [
+        "green_aligned",
+        "amber_aligned"
+      ]
+    },
+    "M2_blocked_outstanding_visible": {
+      "scenario": "blocked_methodology_outstanding_aggregation",
+      "summary": {
+        "proposal_id": "02136610-bf2a-46c8-9d98-a61ff7ad9f5c",
+        "activity_code": "M2",
+        "proposed_outcome": "undetermined",
+        "official_terminology": {
+          "pgt_category": "Undetermined",
+          "description": "Mandatory information, applicability or safeguards incomplete",
+          "official_status": "proposed_internal_only"
+        },
+        "contribution_pathway": null,
+        "reasons": [
+          "exclusion_undetermined"
+        ],
+        "dimensions": {
+          "activity_eligibility": "eligibility_met",
+          "green_substantial_contribution": "contribution_undetermined",
+          "amber_substantial_contribution": "contribution_undetermined",
+          "exclusion_findings": "exclusion_undetermined",
+          "environmental_safeguards": {
+            "generic_dnsh": "safeguards_undetermined",
+            "specific_dnsh": "safeguards_undetermined"
+          },
+          "social_safeguards": "mss_undetermined",
+          "final_taxonomy_alignment_proposed": "undetermined",
+          "final_taxonomy_alignment_official": "not_determined",
+          "review_and_approval_status": {
+            "system_proposed": true,
+            "reviewer_approved": false,
+            "approval_status": "not_approved"
+          }
+        },
+        "reportable": false,
+        "official": false,
+        "outstanding_requirements": [
+          "pgt2025:mitigation:m2:criterion:amber:001",
+          "pgt2025:mitigation:m2:criterion:amber:002",
+          "pgt2025:mitigation:m2:criterion:amber:003",
+          "pgt2025:mitigation:m2:criterion:amber:004",
+          "pgt2025:mitigation:m2:criterion:amber:010",
+          "pgt2025:mitigation:m2:criterion:amber:011",
+          "pgt2025:mitigation:m2:criterion:amber:012",
+          "pgt2025:mitigation:m2:criterion:amber:013",
+          "pgt2025:mitigation:m2:criterion:amber:014",
+          "pgt2025:mitigation:m2:criterion:amber:015",
+          "pgt2025:mitigation:m2:criterion:green:003",
+          "pgt2025:mitigation:m2:criterion:green:005",
+          "pgt2025:mitigation:m2:criterion:red:003",
+          "pgt2025:mitigation:m2:criterion:specific_dnsh:001",
+          "pgt2025:mitigation:m2:criterion:specific_dnsh:002",
+          "pgt2025:mitigation:m2:criterion:specific_dnsh:003"
+        ],
+        "blocked_criteria": [
+          "pgt2025:mitigation:m2:criterion:amber:001",
+          "pgt2025:mitigation:m2:criterion:amber:012"
+        ],
+        "evidence_limitations": [],
+        "numeric_inputs_and_comparisons": [],
+        "proposal_explanation": "Proposed internal outcome `undetermined` maps to PGT category `Undetermined` (proposed_internal_only). Reasons: exclusion_undetermined. Pathway=None. This is not an official or reportable classification.",
+        "engine_version": "pgt-5b3-classification-engine.1",
+        "methodology_version": "pgt-methodology-2025.2a",
+        "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+        "immutable_snapshot_contract": {
+          "snapshot_kind": "pgt_classification_proposal_v1",
+          "mutable": false,
+          "persistable_in_5b3": false,
+          "requires_reviewer_approval_for_any_future_persistence": true
+        }
+      },
+      "assert_not_in": [
+        "green_aligned",
+        "amber_aligned"
+      ],
+      "blocked_criteria_present": [
+        "pgt2025:mitigation:m2:criterion:amber:001",
+        "pgt2025:mitigation:m2:criterion:amber:012"
+      ]
+    },
+    "empty_specific_dnsh_undetermined": {
+      "scenario": "empty_requirement_set_does_not_auto_pass",
+      "outcome": "safeguards_undetermined",
+      "details": {
+        "reason": "empty_requirement_set_without_explicit_na",
+        "note": "empty_set_must_not_auto_pass"
+      }
+    },
+    "W5_explicit_na_specific_dnsh": {
+      "scenario": "explicit_non_applicability_passes_empty_scored_set",
+      "outcome": "safeguards_satisfied",
+      "details": {
+        "reason": "explicit_non_applicability_established",
+        "explicit_na_requirement_ids": [
+          "pgt2025:mitigation:w5:criterion:specific_dnsh:001"
+        ],
+        "skipped_duplicates": [],
+        "note": "empty_scored_set_passes_only_with_explicit_na"
+      }
+    },
+    "E1_valid_offline_approval": {
+      "scenario": "valid_offline_approval",
+      "approved": {
+        "approval_id": "c55a65d3-a929-45de-b9f1-d0089a0174a5",
+        "system_proposed_outcome": "green_aligned",
+        "reviewer_approved_outcome": "green_aligned",
+        "official": false,
+        "reportable": false,
+        "client_reviewed_flag_trusted": false,
+        "immutable_snapshot_contract": {
+          "snapshot_kind": "pgt_classification_approval_v1",
+          "mutable": false,
+          "persistable_in_5b3": false,
+          "bound_proposal_id": "5c4e7e95-ac6e-41cb-8aec-fa912346ef9b"
+        }
+      }
+    },
+    "invalid_approval_attempts": {
+      "self_approval": {
+        "code": "self_approval_forbidden",
+        "message": "The preparer cannot approve the same revision"
+      },
+      "stale_revision": {
+        "code": "stale_revision",
+        "message": "Proposal was prepared against a different revision"
+      }
+    }
+  }
+}

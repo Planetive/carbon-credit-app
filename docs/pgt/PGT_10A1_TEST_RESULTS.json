@@ -1,0 +1,94 @@
+{
+  "phase": "PGT.10A.1",
+  "as_of": "2026-12-17",
+  "environment": "isolated_local",
+  "reportable": false,
+  "official_classification": false,
+  "local_pilot": true,
+  "freeze": true,
+  "package_version": "pgt-evaluation-package-2025.2a.5",
+  "supersedes_package": "pgt-evaluation-package-2025.2a.4",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "pdf_source": "PGT 2025.pdf",
+  "correction_focus": [
+    "structural_heading_false_positives",
+    "B1_B3_E8_T1_pathway_reconstruction",
+    "mandatory_numeric_and_amber_sunset",
+    "non_circular_pdf_derived_tests",
+    "self_contained_runtime_bundle",
+    "reporting_year_evidence_reassessment_provenance"
+  ],
+  "unit_integration_tests": {
+    "suites": [
+      "tests/test_pgt_10a1_corrections.py",
+      "tests/test_pgt_9a_activity_coverage.py",
+      "tests/test_pgt_9b_activity_coverage.py",
+      "tests/test_pgt_9c_activity_coverage.py"
+    ],
+    "passed": 71,
+    "failed": 0,
+    "skipped": 0
+  },
+  "frontend_pgt_vitest": {
+    "command": "npx vitest run src/features/pgt",
+    "passed": 25,
+    "failed": 0,
+    "files": 4
+  },
+  "api_walkthrough": {
+    "script": "scripts/pgt_10a_local_walkthrough.py",
+    "results_file": "docs/pgt/PGT_10A_WALKTHROUGH_API.json",
+    "api_base": "http://127.0.0.1:8010",
+    "package_version_observed": "pgt-evaluation-package-2025.2a.5",
+    "success_count": 20,
+    "total": 20,
+    "negative_cases": {
+      "success_count": 3,
+      "total": 3,
+      "cases": ["dnsh_fail→not_aligned", "missing_evidence→not_eligible", "exclusion→not_aligned"]
+    },
+    "reporting_years_note": "API max reporting_year=2200; used 2141–2160 with assessment period 2029 for amber windows — labelled distinctly in exports"
+  },
+  "false_positive_rechecks": {
+    "B1_green_001": "structural_parent_or_fragment — not independently scorable",
+    "B3_green_042": "structural_parent_or_fragment — Energy sector heading demoted",
+    "E8_green_002": "structural_parent_or_fragment — intro statement demoted",
+    "T1_green_005": "structural_parent_or_fragment — ferries/water taxis examples demoted",
+    "T1_amber_001": "structural_parent_or_fragment — Land public transport heading demoted"
+  },
+  "enforcement_matrix": {
+    "file": "docs/pgt/PGT_10A1_CRITERION_ENFORCEMENT_MATRIX.csv",
+    "rows": 400,
+    "structural_count": 125,
+    "independently_scored": 248,
+    "local_mandatory_numeric": 7
+  },
+  "package_reassessment_required_live_check": {
+    "checked": true,
+    "present_in_live_overview": true,
+    "amount_pkr": "36250000.50",
+    "data_quality_flag": true
+  },
+  "exports_live": {
+    "portfolio_report_export_pdf": {"status": 200, "bytes": 5699},
+    "portfolio_report_export_xlsx": {"status": 200, "bytes": 11936}
+  },
+  "restricted_pathways_unchanged": {
+    "W3": ["green"],
+    "W4": ["amber_flaring"],
+    "E8": ["option_1b_grid_average"],
+    "M7": ["m9_heat_pump_modular_ac"]
+  },
+  "retained_incomplete": ["M2", "W5"],
+  "release_freeze": {
+    "document": "docs/pgt/PGT_10A_RELEASE_FREEZE.md",
+    "correction_report": "docs/pgt/PGT_10A1_CORRECTION_REPORT.md",
+    "official_classification": false,
+    "noventra_hold": true,
+    "no_new_activities": true,
+    "no_production_sql_migrations_commits_pushes_deploys": true
+  },
+  "review_package": {
+    "zip": "docs/pgt/PGT_FINAL_REVIEW_PACKAGE.zip"
+  }
+}

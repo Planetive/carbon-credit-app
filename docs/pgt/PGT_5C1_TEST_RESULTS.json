@@ -1,0 +1,83 @@
+{
+  "phase": "PGT.5C.1",
+  "local_pilot": true,
+  "reportable": false,
+  "official": false,
+  "walkthroughs": {
+    "E1": {
+      "assessment_id": "2736449f-3329-4958-bb0b-c7591c8b2e2c",
+      "activity_id": "9dc6fa81-bbd1-478d-b485-36d4a44b0c7d",
+      "revision_id": "2f7b7a59-2a5f-4760-938b-10257f9ac342",
+      "proposal_id": "d087df72-b103-40e5-b17f-1aa6d35a2997",
+      "proposed_outcome": "green_aligned",
+      "status": "approved_local_pilot",
+      "reportable": false,
+      "official": false,
+      "label": "Local Pilot \u2014 Not Reportable",
+      "self_approval_rejected": true,
+      "self_approval_status": 409,
+      "history_count": 1,
+      "url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/2736449f-3329-4958-bb0b-c7591c8b2e2c?step=6",
+      "activity_code": "E1",
+      "green_ok": true,
+      "approved_ok": true
+    },
+    "E2": {
+      "assessment_id": "fda015b2-6386-41f5-a979-79dc2c803e64",
+      "activity_id": "efbe172a-3103-4fe0-8b1d-7795e50d5956",
+      "revision_id": "0d0ca5a7-80a2-472d-9743-ca01a5a80f7f",
+      "proposal_id": "570ded6c-14be-4e09-9f25-9dc3297cc0a2",
+      "proposed_outcome": "green_aligned",
+      "status": "approved_local_pilot",
+      "reportable": false,
+      "official": false,
+      "label": "Local Pilot \u2014 Not Reportable",
+      "self_approval_rejected": true,
+      "self_approval_status": 409,
+      "history_count": 1,
+      "url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/fda015b2-6386-41f5-a979-79dc2c803e64?step=6",
+      "activity_code": "E2",
+      "green_ok": true,
+      "approved_ok": true
+    },
+    "E4": {
+      "assessment_id": "7ecf9ed7-e448-4b44-b9a3-9924fd96d752",
+      "activity_id": "4fc0ee31-b098-41ba-9bd5-e618adf3af56",
+      "revision_id": "83a86ea2-b0bc-4ad9-b66c-05f06fc6f933",
+      "proposal_id": "f4dd5c51-621e-4a9b-88cd-39de5179b86c",
+      "proposed_outcome": "green_aligned",
+      "status": "approved_local_pilot",
+      "reportable": false,
+      "official": false,
+      "label": "Local Pilot \u2014 Not Reportable",
+      "self_approval_rejected": true,
+      "self_approval_status": 409,
+      "history_count": 1,
+      "url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/7ecf9ed7-e448-4b44-b9a3-9924fd96d752?step=6",
+      "activity_code": "E4",
+      "green_ok": true,
+      "approved_ok": true
+    }
+  },
+  "integrity": {
+    "local_pilot_catalogue_flag": true,
+    "classification_enabled_official": false,
+    "W5_outcome": "undetermined",
+    "W5_no_positive": true,
+    "M2_outcome": "undetermined",
+    "M2_no_positive": true,
+    "unsupported_skipped": "{\"detail\":\"Listed activities must use a catalogue code\"}",
+    "stale_statuses": [
+      "superseded_stale",
+      "superseded_stale"
+    ],
+    "stale_invalidated": true,
+    "e4_period_alone_outcome": "undetermined",
+    "e4_period_alone_not_green": true,
+    "package_manifest": {
+      "package_version": "pgt-evaluation-package-2025.2a.1",
+      "ok": true,
+      "mismatches": []
+    }
+  }
+}

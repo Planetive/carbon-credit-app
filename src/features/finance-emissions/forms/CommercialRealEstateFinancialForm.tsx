@@ -3,8 +3,8 @@ import { FormattedNumberInput } from "@/components/shared/finance/FormattedNumbe
 import { FIELD_INPUT, FieldGrid, FormField, InputSection } from "./InputLayout";
 
 interface CommercialRealEstateFinancialFormProps {
-  outstandingLoan: number;
-  onUpdateOutstandingLoan: (value: number) => void;
+  outstandingLoan: number | null;
+  onUpdateOutstandingLoan: (value: number | null) => void;
 }
 
 export const CommercialRealEstateFinancialForm: React.FC<CommercialRealEstateFinancialFormProps> = ({
@@ -22,8 +22,10 @@ export const CommercialRealEstateFinancialForm: React.FC<CommercialRealEstateFin
           <FormattedNumberInput
             id="outstanding-loan"
             placeholder="0"
-            value={outstandingLoan || 0}
+            value={outstandingLoan}
             onChange={onUpdateOutstandingLoan}
+            onClear={() => onUpdateOutstandingLoan(null)}
+            placeholder="Enter amount"
             className={FIELD_INPUT}
           />
         </FormField>

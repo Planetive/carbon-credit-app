@@ -1,0 +1,2664 @@
+{
+  "package_version": "pgt-5b2-worked-assessments.1",
+  "generated_at": "2026-12-16T09:25:07.215630+00:00",
+  "executable": false,
+  "classification_enabled": false,
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "priority_order": [
+    "E1",
+    "E2",
+    "E4",
+    "W5",
+    "M2"
+  ],
+  "assessments": {
+    "E1": {
+      "activity_code": "E1",
+      "scenario": "complete_offline_demonstration_where_source_allows",
+      "alignment": "not_determined",
+      "result": {
+        "activity_code": "E1",
+        "eligibility": {
+          "layer": "eligibility",
+          "outcome": "eligibility_met",
+          "alignment": "not_determined",
+          "details": {},
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:e1:criterion:green:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "green_contribution": {
+          "layer": "green",
+          "outcome": "contribution_demonstrated",
+          "alignment": "not_determined",
+          "details": {
+            "logic": "all",
+            "recommended_not_satisfied": [],
+            "note": "recommended_failure_does_not_defeat_mandatory_demonstration"
+          },
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:e1:criterion:green:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "amber_contribution": {
+          "layer": "amber",
+          "outcome": "branch_not_applicable",
+          "alignment": "not_determined",
+          "details": {
+            "reason": "printed_not_applicable"
+          },
+          "requirement_results": []
+        },
+        "exclusion": {
+          "layer": "exclusion",
+          "outcome": "exclusion_clear",
+          "alignment": "not_determined",
+          "details": {},
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:e1:criterion:red:001",
+              "outcome": "boolean_false",
+              "alignment": "not_determined",
+              "details": {}
+            }
+          ]
+        },
+        "generic_dnsh": {
+          "layer": "generic_dnsh",
+          "outcome": "safeguards_satisfied",
+          "alignment": "not_determined",
+          "details": {
+            "skipped_duplicates": []
+          },
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:generic-dnsh:climate-change-adaptation:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:climate-change-adaptation:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:protection-of-healthy-ecosystems-and-biodiversity:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:protection-of-healthy-ecosystems-and-biodiversity:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:pollution-prevention-and-control:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:pollution-prevention-and-control:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:promotion-of-circular-economy:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:promotion-of-circular-economy:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-land-management:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:climate-change-mitigation:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "specific_dnsh": {
+          "layer": "specific_dnsh",
+          "outcome": "safeguards_satisfied",
+          "alignment": "not_determined",
+          "details": {
+            "skipped_duplicates": []
+          },
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:e1:criterion:specific_dnsh:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:e1:criterion:specific_dnsh:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:e1:criterion:specific_dnsh:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:e1:criterion:specific_dnsh:004",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:e1:criterion:specific_dnsh:005",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:e1:criterion:specific_dnsh:006",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "mss": {
+          "layer": "mss",
+          "outcome": "mss_satisfied",
+          "alignment": "not_determined",
+          "details": {},
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mss:human-rights-due-diligence",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:monitor-criteria",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:good-corporate-governance:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:occupational-health-and-safety:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:occupational-health-and-safety:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:labour-and-working-conditions:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:004",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:005",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:indigenous-and-tribal-communities:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:gender-equality:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:land-acquisition-and-involuntary-resettlement:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:land-acquisition-and-involuntary-resettlement:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:land-acquisition-and-involuntary-resettlement:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:cultural-heritage-protection:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:cultural-heritage-protection:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:non-discrimination-diversity-and-equal-opportunity:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:modern-slavery-forced-labour-bonded-labour-child-labour-huma:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "outstanding_requirements": [],
+        "blocked_criteria": [],
+        "evidence_limitations": [],
+        "source_references": {
+          "pages": [
+            68,
+            69
+          ],
+          "activity_id": "pgt2025:mitigation:e1",
+          "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+          "methodology_version": "pgt-methodology-2025.2a",
+          "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1"
+        },
+        "explanation": "Activity E1: eligibility=eligibility_met. Green contribution=contribution_demonstrated; amber contribution=branch_not_applicable. Exclusion=exclusion_clear. Generic DNSH=safeguards_satisfied; specific DNSH=safeguards_satisfied. MSS=mss_satisfied. Final taxonomy alignment remains not_determined. Numeric or qualitative demonstration is not compliance, contribution class persistence, or alignment.",
+        "alignment": "not_determined",
+        "details": {
+          "package_validation": {
+            "activity_code": "E1",
+            "pages": [
+              68,
+              69
+            ],
+            "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+            "shared_ok": true,
+            "mandatory_blocked_retained": [],
+            "issues": [],
+            "pass": true
+          },
+          "note": "final_alignment_not_determined_in_pgt_5b2"
+        },
+        "classification_enabled": false,
+        "executable": false
+      },
+      "package_validation": {
+        "activity_code": "E1",
+        "pages": [
+          68,
+          69
+        ],
+        "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+        "shared_ok": true,
+        "mandatory_blocked_retained": [],
+        "issues": [],
+        "pass": true
+      },
+      "readiness_for_5b3": {
+        "status": "conditionally_ready_for_5b3_alignment_design_offline",
+        "classification_enabled": false,
+        "alignment_persistence": false,
+        "blockers": [],
+        "notes": [
+          "Final alignment remains not_determined in PGT.5B.2.",
+          "Do not force ready status where blocked mandatory criteria remain."
+        ]
+      }
+    },
+    "E2": {
+      "activity_code": "E2",
+      "scenario": "complete_offline_demonstration_where_source_allows",
+      "alignment": "not_determined",
+      "result": {
+        "activity_code": "E2",
+        "eligibility": {
+          "layer": "eligibility",
+          "outcome": "eligibility_met",
+          "alignment": "not_determined",
+          "details": {},
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:e2:criterion:green:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "green_contribution": {
+          "layer": "green",
+          "outcome": "contribution_demonstrated",
+          "alignment": "not_determined",
+          "details": {
+            "logic": "all",
+            "recommended_not_satisfied": [],
+            "note": "recommended_failure_does_not_defeat_mandatory_demonstration"
+          },
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:e2:criterion:green:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:e2:criterion:green:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "amber_contribution": {
+          "layer": "amber",
+          "outcome": "branch_not_applicable",
+          "alignment": "not_determined",
+          "details": {
+            "reason": "printed_not_applicable"
+          },
+          "requirement_results": []
+        },
+        "exclusion": {
+          "layer": "exclusion",
+          "outcome": "exclusion_clear",
+          "alignment": "not_determined",
+          "details": {},
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:e2:criterion:red:001",
+              "outcome": "boolean_false",
+              "alignment": "not_determined",
+              "details": {}
+            }
+          ]
+        },
+        "generic_dnsh": {
+          "layer": "generic_dnsh",
+          "outcome": "safeguards_satisfied",
+          "alignment": "not_determined",
+          "details": {
+            "skipped_duplicates": []
+          },
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:generic-dnsh:climate-change-adaptation:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:climate-change-adaptation:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:protection-of-healthy-ecosystems-and-biodiversity:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:protection-of-healthy-ecosystems-and-biodiversity:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:pollution-prevention-and-control:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:pollution-prevention-and-control:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:promotion-of-circular-economy:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:promotion-of-circular-economy:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-land-management:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:climate-change-mitigation:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "specific_dnsh": {
+          "layer": "specific_dnsh",
+          "outcome": "safeguards_satisfied",
+          "alignment": "not_determined",
+          "details": {
+            "skipped_duplicates": []
+          },
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:e2:criterion:specific_dnsh:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:e2:criterion:specific_dnsh:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:e2:criterion:specific_dnsh:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "mss": {
+          "layer": "mss",
+          "outcome": "mss_satisfied",
+          "alignment": "not_determined",
+          "details": {},
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mss:human-rights-due-diligence",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:monitor-criteria",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:good-corporate-governance:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:occupational-health-and-safety:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:occupational-health-and-safety:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:labour-and-working-conditions:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:004",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:005",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:indigenous-and-tribal-communities:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:gender-equality:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:land-acquisition-and-involuntary-resettlement:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:land-acquisition-and-involuntary-resettlement:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:land-acquisition-and-involuntary-resettlement:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:cultural-heritage-protection:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:cultural-heritage-protection:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:non-discrimination-diversity-and-equal-opportunity:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:modern-slavery-forced-labour-bonded-labour-child-labour-huma:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "outstanding_requirements": [],
+        "blocked_criteria": [],
+        "evidence_limitations": [],
+        "source_references": {
+          "pages": [
+            69,
+            70
+          ],
+          "activity_id": "pgt2025:mitigation:e2",
+          "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+          "methodology_version": "pgt-methodology-2025.2a",
+          "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1"
+        },
+        "explanation": "Activity E2: eligibility=eligibility_met. Green contribution=contribution_demonstrated; amber contribution=branch_not_applicable. Exclusion=exclusion_clear. Generic DNSH=safeguards_satisfied; specific DNSH=safeguards_satisfied. MSS=mss_satisfied. Final taxonomy alignment remains not_determined. Numeric or qualitative demonstration is not compliance, contribution class persistence, or alignment.",
+        "alignment": "not_determined",
+        "details": {
+          "package_validation": {
+            "activity_code": "E2",
+            "pages": [
+              69,
+              70
+            ],
+            "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+            "shared_ok": true,
+            "mandatory_blocked_retained": [],
+            "issues": [],
+            "pass": true
+          },
+          "note": "final_alignment_not_determined_in_pgt_5b2"
+        },
+        "classification_enabled": false,
+        "executable": false
+      },
+      "package_validation": {
+        "activity_code": "E2",
+        "pages": [
+          69,
+          70
+        ],
+        "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+        "shared_ok": true,
+        "mandatory_blocked_retained": [],
+        "issues": [],
+        "pass": true
+      },
+      "readiness_for_5b3": {
+        "status": "conditionally_ready_for_5b3_alignment_design_offline",
+        "classification_enabled": false,
+        "alignment_persistence": false,
+        "blockers": [],
+        "notes": [
+          "Final alignment remains not_determined in PGT.5B.2.",
+          "Do not force ready status where blocked mandatory criteria remain."
+        ]
+      }
+    },
+    "E4": {
+      "activity_code": "E4",
+      "scenario": "complete_offline_demonstration_where_source_allows",
+      "alignment": "not_determined",
+      "result": {
+        "activity_code": "E4",
+        "eligibility": {
+          "layer": "eligibility",
+          "outcome": "eligibility_met",
+          "alignment": "not_determined",
+          "details": {},
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:e4:criterion:green:001",
+              "outcome": "threshold_met",
+              "alignment": "not_determined",
+              "details": {
+                "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+                "operator": "<",
+                "threshold": "100",
+                "measured_value": "90",
+                "unit": "gCO2e/kWh",
+                "measurement_boundary": "verified_lifecycle",
+                "reporting_period_matched": true,
+                "alignment_note": "numeric_predicate_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "green_contribution": {
+          "layer": "green",
+          "outcome": "contribution_demonstrated",
+          "alignment": "not_determined",
+          "details": {
+            "logic": "all",
+            "recommended_not_satisfied": [],
+            "note": "recommended_failure_does_not_defeat_mandatory_demonstration"
+          },
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:e4:criterion:green:001",
+              "outcome": "threshold_met",
+              "alignment": "not_determined",
+              "details": {
+                "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+                "operator": "<",
+                "threshold": "100",
+                "measured_value": "90",
+                "unit": "gCO2e/kWh",
+                "measurement_boundary": "verified_lifecycle",
+                "reporting_period_matched": true,
+                "alignment_note": "numeric_predicate_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "amber_contribution": {
+          "layer": "amber",
+          "outcome": "branch_not_applicable",
+          "alignment": "not_determined",
+          "details": {
+            "reason": "printed_not_applicable"
+          },
+          "requirement_results": []
+        },
+        "exclusion": {
+          "layer": "exclusion",
+          "outcome": "exclusion_clear",
+          "alignment": "not_determined",
+          "details": {},
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:e4:criterion:red:001",
+              "outcome": "boolean_false",
+              "alignment": "not_determined",
+              "details": {}
+            }
+          ]
+        },
+        "generic_dnsh": {
+          "layer": "generic_dnsh",
+          "outcome": "safeguards_satisfied",
+          "alignment": "not_determined",
+          "details": {
+            "skipped_duplicates": []
+          },
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:generic-dnsh:climate-change-adaptation:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:climate-change-adaptation:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:protection-of-healthy-ecosystems-and-biodiversity:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:protection-of-healthy-ecosystems-and-biodiversity:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:pollution-prevention-and-control:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:pollution-prevention-and-control:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:promotion-of-circular-economy:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:promotion-of-circular-economy:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-land-management:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:climate-change-mitigation:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "specific_dnsh": {
+          "layer": "specific_dnsh",
+          "outcome": "safeguards_satisfied",
+          "alignment": "not_determined",
+          "details": {
+            "skipped_duplicates": []
+          },
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:e4:criterion:specific_dnsh:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:e4:criterion:specific_dnsh:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:e4:criterion:specific_dnsh:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:e4:criterion:specific_dnsh:004",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:e4:criterion:specific_dnsh:005",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "mss": {
+          "layer": "mss",
+          "outcome": "mss_satisfied",
+          "alignment": "not_determined",
+          "details": {},
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mss:human-rights-due-diligence",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:monitor-criteria",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:good-corporate-governance:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:occupational-health-and-safety:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:occupational-health-and-safety:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:labour-and-working-conditions:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:004",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:005",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:indigenous-and-tribal-communities:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:gender-equality:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:land-acquisition-and-involuntary-resettlement:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:land-acquisition-and-involuntary-resettlement:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:land-acquisition-and-involuntary-resettlement:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:cultural-heritage-protection:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:cultural-heritage-protection:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:non-discrimination-diversity-and-equal-opportunity:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:modern-slavery-forced-labour-bonded-labour-child-labour-huma:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "outstanding_requirements": [],
+        "blocked_criteria": [],
+        "evidence_limitations": [],
+        "source_references": {
+          "pages": [
+            72
+          ],
+          "activity_id": "pgt2025:mitigation:e4",
+          "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+          "methodology_version": "pgt-methodology-2025.2a",
+          "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1"
+        },
+        "explanation": "Activity E4: eligibility=eligibility_met. Green contribution=contribution_demonstrated; amber contribution=branch_not_applicable. Exclusion=exclusion_clear. Generic DNSH=safeguards_satisfied; specific DNSH=safeguards_satisfied. MSS=mss_satisfied. Final taxonomy alignment remains not_determined. Numeric or qualitative demonstration is not compliance, contribution class persistence, or alignment.",
+        "alignment": "not_determined",
+        "details": {
+          "package_validation": {
+            "activity_code": "E4",
+            "pages": [
+              72
+            ],
+            "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+            "shared_ok": true,
+            "mandatory_blocked_retained": [],
+            "issues": [],
+            "pass": true
+          },
+          "note": "final_alignment_not_determined_in_pgt_5b2"
+        },
+        "classification_enabled": false,
+        "executable": false
+      },
+      "package_validation": {
+        "activity_code": "E4",
+        "pages": [
+          72
+        ],
+        "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+        "shared_ok": true,
+        "mandatory_blocked_retained": [],
+        "issues": [],
+        "pass": true
+      },
+      "readiness_for_5b3": {
+        "status": "conditionally_ready_for_5b3_alignment_design_offline_with_numeric_pilots",
+        "classification_enabled": false,
+        "alignment_persistence": false,
+        "blockers": [],
+        "notes": [
+          "Final alignment remains not_determined in PGT.5B.2.",
+          "Do not force ready status where blocked mandatory criteria remain."
+        ]
+      }
+    },
+    "W5": {
+      "activity_code": "W5",
+      "scenario": "complete_offline_demonstration_where_source_allows",
+      "alignment": "not_determined",
+      "result": {
+        "activity_code": "W5",
+        "eligibility": {
+          "layer": "eligibility",
+          "outcome": "eligibility_undetermined",
+          "alignment": "not_determined",
+          "details": {},
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:w5:criterion:green:001",
+              "outcome": "not_applicable_context",
+              "alignment": "not_determined",
+              "details": {
+                "reason": "not_independently_scored",
+                "evaluation_mode": "structural_parent_or_fragment"
+              }
+            }
+          ]
+        },
+        "green_contribution": {
+          "layer": "green",
+          "outcome": "contribution_demonstrated",
+          "alignment": "not_determined",
+          "details": {
+            "logic": "all",
+            "recommended_not_satisfied": [],
+            "note": "recommended_failure_does_not_defeat_mandatory_demonstration"
+          },
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:w5:criterion:green:003",
+              "outcome": "threshold_met",
+              "alignment": "not_determined",
+              "details": {
+                "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+                "operator": ">=",
+                "threshold": "50",
+                "measured_value": "55",
+                "unit": "percent by weight",
+                "measurement_boundary": "collected_materials_by_weight",
+                "reporting_period_matched": true,
+                "alignment_note": "numeric_predicate_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:w5:criterion:green:004",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "amber_contribution": {
+          "layer": "amber",
+          "outcome": "contribution_undetermined",
+          "alignment": "not_determined",
+          "details": {
+            "logic": "all",
+            "outstanding": [
+              "pgt2025:mitigation:w5:criterion:amber:002"
+            ]
+          },
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:w5:criterion:amber:002",
+              "outcome": "manual_judgement_required",
+              "alignment": "not_determined",
+              "details": {
+                "reason": "numeric_rule_not_in_pilot_allowlist"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:w5:criterion:amber:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "exclusion": {
+          "layer": "exclusion",
+          "outcome": "exclusion_undetermined",
+          "alignment": "not_determined",
+          "details": {
+            "outstanding": [
+              "pgt2025:mitigation:w5:criterion:red:001"
+            ]
+          },
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:w5:criterion:red:001",
+              "outcome": "manual_judgement_required",
+              "alignment": "not_determined",
+              "details": {
+                "reason": "numeric_rule_not_in_pilot_allowlist"
+              }
+            }
+          ]
+        },
+        "generic_dnsh": {
+          "layer": "generic_dnsh",
+          "outcome": "safeguards_satisfied",
+          "alignment": "not_determined",
+          "details": {
+            "skipped_duplicates": []
+          },
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:generic-dnsh:climate-change-adaptation:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:climate-change-adaptation:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:protection-of-healthy-ecosystems-and-biodiversity:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:protection-of-healthy-ecosystems-and-biodiversity:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:pollution-prevention-and-control:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:pollution-prevention-and-control:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:promotion-of-circular-economy:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:promotion-of-circular-economy:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-land-management:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:climate-change-mitigation:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "specific_dnsh": {
+          "layer": "specific_dnsh",
+          "outcome": "safeguards_satisfied",
+          "alignment": "not_determined",
+          "details": {
+            "reason": "no_applicable_dnsh_questions",
+            "skipped_duplicates": []
+          },
+          "requirement_results": []
+        },
+        "mss": {
+          "layer": "mss",
+          "outcome": "mss_satisfied",
+          "alignment": "not_determined",
+          "details": {},
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mss:human-rights-due-diligence",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:monitor-criteria",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:good-corporate-governance:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:occupational-health-and-safety:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:occupational-health-and-safety:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:labour-and-working-conditions:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:004",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:005",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:indigenous-and-tribal-communities:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:gender-equality:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:land-acquisition-and-involuntary-resettlement:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:land-acquisition-and-involuntary-resettlement:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:land-acquisition-and-involuntary-resettlement:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:cultural-heritage-protection:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:cultural-heritage-protection:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:non-discrimination-diversity-and-equal-opportunity:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:modern-slavery-forced-labour-bonded-labour-child-labour-huma:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "outstanding_requirements": [
+          "pgt2025:mitigation:w5:criterion:amber:002",
+          "pgt2025:mitigation:w5:criterion:red:001"
+        ],
+        "blocked_criteria": [],
+        "evidence_limitations": [],
+        "source_references": {
+          "pages": [
+            93
+          ],
+          "activity_id": "pgt2025:mitigation:w5",
+          "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+          "methodology_version": "pgt-methodology-2025.2a",
+          "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1"
+        },
+        "explanation": "Activity W5: eligibility=eligibility_undetermined. Green contribution=contribution_demonstrated; amber contribution=contribution_undetermined. Exclusion=exclusion_undetermined. Generic DNSH=safeguards_satisfied; specific DNSH=safeguards_satisfied. MSS=mss_satisfied. Final taxonomy alignment remains not_determined. Numeric or qualitative demonstration is not compliance, contribution class persistence, or alignment.",
+        "alignment": "not_determined",
+        "details": {
+          "package_validation": {
+            "activity_code": "W5",
+            "pages": [
+              93
+            ],
+            "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+            "shared_ok": true,
+            "mandatory_blocked_retained": [],
+            "issues": [],
+            "pass": true
+          },
+          "note": "final_alignment_not_determined_in_pgt_5b2"
+        },
+        "classification_enabled": false,
+        "executable": false
+      },
+      "package_validation": {
+        "activity_code": "W5",
+        "pages": [
+          93
+        ],
+        "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+        "shared_ok": true,
+        "mandatory_blocked_retained": [],
+        "issues": [],
+        "pass": true
+      },
+      "readiness_for_5b3": {
+        "status": "conditionally_ready_for_5b3_alignment_design_offline_with_numeric_pilots",
+        "classification_enabled": false,
+        "alignment_persistence": false,
+        "blockers": [],
+        "notes": [
+          "Final alignment remains not_determined in PGT.5B.2.",
+          "Do not force ready status where blocked mandatory criteria remain."
+        ]
+      }
+    },
+    "M2": {
+      "activity_code": "M2",
+      "scenario": "complete_offline_demonstration_where_source_allows",
+      "alignment": "not_determined",
+      "result": {
+        "activity_code": "M2",
+        "eligibility": {
+          "layer": "eligibility",
+          "outcome": "eligibility_undetermined",
+          "alignment": "not_determined",
+          "details": {},
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:m2:criterion:green:001",
+              "outcome": "not_applicable_context",
+              "alignment": "not_determined",
+              "details": {
+                "reason": "not_independently_scored",
+                "evaluation_mode": "structural_parent_or_fragment"
+              }
+            }
+          ]
+        },
+        "green_contribution": {
+          "layer": "green",
+          "outcome": "contribution_demonstrated",
+          "alignment": "not_determined",
+          "details": {
+            "logic": "all",
+            "recommended_not_satisfied": [],
+            "note": "recommended_failure_does_not_defeat_mandatory_demonstration"
+          },
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:m2:criterion:green:003",
+              "outcome": "threshold_met",
+              "alignment": "not_determined",
+              "details": {
+                "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+                "operator": "<",
+                "threshold": "0.8",
+                "measured_value": "0.7",
+                "unit": "tCO2e/t grey clinker",
+                "measurement_boundary": "net_scope_1_and_2",
+                "reporting_period_matched": true,
+                "alignment_note": "numeric_predicate_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:m2:criterion:green:005",
+              "outcome": "threshold_met",
+              "alignment": "not_determined",
+              "details": {
+                "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:005",
+                "operator": "<",
+                "threshold": "0.6",
+                "measured_value": "0.5",
+                "unit": "tCO2e/t grey cement",
+                "measurement_boundary": "net_scope_1_and_2",
+                "reporting_period_matched": true,
+                "alignment_note": "numeric_predicate_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "amber_contribution": {
+          "layer": "amber",
+          "outcome": "contribution_undetermined",
+          "alignment": "not_determined",
+          "details": {
+            "logic": "all",
+            "outstanding": [
+              "pgt2025:mitigation:m2:criterion:amber:002",
+              "pgt2025:mitigation:m2:criterion:amber:003",
+              "pgt2025:mitigation:m2:criterion:amber:004",
+              "pgt2025:mitigation:m2:criterion:amber:010",
+              "pgt2025:mitigation:m2:criterion:amber:011",
+              "pgt2025:mitigation:m2:criterion:amber:013",
+              "pgt2025:mitigation:m2:criterion:amber:014",
+              "pgt2025:mitigation:m2:criterion:amber:015"
+            ]
+          },
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:m2:criterion:amber:002",
+              "outcome": "unanswered",
+              "alignment": "not_determined",
+              "details": {
+                "obligation": "not_specified"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:m2:criterion:amber:003",
+              "outcome": "unanswered",
+              "alignment": "not_determined",
+              "details": {
+                "obligation": "not_specified"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:m2:criterion:amber:004",
+              "outcome": "unanswered",
+              "alignment": "not_determined",
+              "details": {
+                "obligation": "not_specified"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:m2:criterion:amber:010",
+              "outcome": "unanswered",
+              "alignment": "not_determined",
+              "details": {
+                "obligation": "not_specified"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:m2:criterion:amber:011",
+              "outcome": "unanswered",
+              "alignment": "not_determined",
+              "details": {
+                "obligation": "not_specified"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:m2:criterion:amber:013",
+              "outcome": "unanswered",
+              "alignment": "not_determined",
+              "details": {
+                "obligation": "not_specified"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:m2:criterion:amber:014",
+              "outcome": "unanswered",
+              "alignment": "not_determined",
+              "details": {
+                "obligation": "not_specified"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:m2:criterion:amber:015",
+              "outcome": "unanswered",
+              "alignment": "not_determined",
+              "details": {
+                "obligation": "not_specified"
+              }
+            }
+          ]
+        },
+        "exclusion": {
+          "layer": "exclusion",
+          "outcome": "exclusion_clear",
+          "alignment": "not_determined",
+          "details": {},
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:m2:criterion:red:003",
+              "outcome": "boolean_false",
+              "alignment": "not_determined",
+              "details": {}
+            }
+          ]
+        },
+        "generic_dnsh": {
+          "layer": "generic_dnsh",
+          "outcome": "safeguards_satisfied",
+          "alignment": "not_determined",
+          "details": {
+            "skipped_duplicates": []
+          },
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:generic-dnsh:climate-change-adaptation:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:climate-change-adaptation:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-use-and-protection-of-water-resources:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:protection-of-healthy-ecosystems-and-biodiversity:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:protection-of-healthy-ecosystems-and-biodiversity:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:pollution-prevention-and-control:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:pollution-prevention-and-control:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:promotion-of-circular-economy:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:promotion-of-circular-economy:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:sustainable-land-management:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:generic-dnsh:climate-change-mitigation:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "specific_dnsh": {
+          "layer": "specific_dnsh",
+          "outcome": "safeguards_satisfied",
+          "alignment": "not_determined",
+          "details": {
+            "skipped_duplicates": []
+          },
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mitigation:m2:criterion:specific_dnsh:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:m2:criterion:specific_dnsh:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mitigation:m2:criterion:specific_dnsh:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "mss": {
+          "layer": "mss",
+          "outcome": "mss_satisfied",
+          "alignment": "not_determined",
+          "details": {},
+          "requirement_results": [
+            {
+              "requirement_id": "pgt2025:mss:human-rights-due-diligence",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:monitor-criteria",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:good-corporate-governance:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:occupational-health-and-safety:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:occupational-health-and-safety:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:labour-and-working-conditions:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:004",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:community-engagement:005",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:indigenous-and-tribal-communities:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:gender-equality:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:land-acquisition-and-involuntary-resettlement:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:land-acquisition-and-involuntary-resettlement:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:land-acquisition-and-involuntary-resettlement:003",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:cultural-heritage-protection:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:cultural-heritage-protection:002",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:non-discrimination-diversity-and-equal-opportunity:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            },
+            {
+              "requirement_id": "pgt2025:mss:modern-slavery-forced-labour-bonded-labour-child-labour-huma:001",
+              "outcome": "qualitative_met",
+              "alignment": "not_determined",
+              "details": {
+                "reviewed": true,
+                "note": "qualitative_result_is_not_alignment"
+              }
+            }
+          ]
+        },
+        "outstanding_requirements": [],
+        "blocked_criteria": [
+          "pgt2025:mitigation:m2:criterion:amber:001",
+          "pgt2025:mitigation:m2:criterion:amber:012"
+        ],
+        "evidence_limitations": [],
+        "source_references": {
+          "pages": [
+            42,
+            43
+          ],
+          "activity_id": "pgt2025:mitigation:m2",
+          "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+          "methodology_version": "pgt-methodology-2025.2a",
+          "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1"
+        },
+        "explanation": "Activity M2: eligibility=eligibility_undetermined. Green contribution=contribution_demonstrated; amber contribution=contribution_undetermined. Exclusion=exclusion_clear. Generic DNSH=safeguards_satisfied; specific DNSH=safeguards_satisfied. MSS=mss_satisfied. Final taxonomy alignment remains not_determined. Blocked criteria remain in scope and prevent inappropriate determinations: pgt2025:mitigation:m2:criterion:amber:001, pgt2025:mitigation:m2:criterion:amber:012. Numeric or qualitative demonstration is not compliance, contribution class persistence, or alignment.",
+        "alignment": "not_determined",
+        "details": {
+          "package_validation": {
+            "activity_code": "M2",
+            "pages": [
+              42,
+              43
+            ],
+            "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+            "shared_ok": true,
+            "mandatory_blocked_retained": [
+              "pgt2025:mitigation:m2:criterion:amber:001",
+              "pgt2025:mitigation:m2:criterion:amber:012"
+            ],
+            "issues": [],
+            "pass": true
+          },
+          "note": "final_alignment_not_determined_in_pgt_5b2"
+        },
+        "classification_enabled": false,
+        "executable": false
+      },
+      "package_validation": {
+        "activity_code": "M2",
+        "pages": [
+          42,
+          43
+        ],
+        "shared_framework_ref": "pgt-5b1-shared-dnsh-mss.1",
+        "shared_ok": true,
+        "mandatory_blocked_retained": [
+          "pgt2025:mitigation:m2:criterion:amber:001",
+          "pgt2025:mitigation:m2:criterion:amber:012"
+        ],
+        "issues": [],
+        "pass": true
+      },
+      "readiness_for_5b3": {
+        "status": "not_ready_for_5b3_alignment_amber_blocked",
+        "classification_enabled": false,
+        "alignment_persistence": false,
+        "blockers": [
+          {
+            "type": "unresolved_regulatory_discrepancy",
+            "requirement_ids": [
+              "pgt2025:mitigation:m2:criterion:amber:001",
+              "pgt2025:mitigation:m2:criterion:amber:012"
+            ]
+          },
+          {
+            "type": "amber_branch_blocked_or_incomplete"
+          }
+        ],
+        "notes": [
+          "Final alignment remains not_determined in PGT.5B.2.",
+          "Do not force ready status where blocked mandatory criteria remain."
+        ]
+      }
+    }
+  },
+  "readiness_summary": {
+    "E1": {
+      "status": "conditionally_ready_for_5b3_alignment_design_offline",
+      "classification_enabled": false,
+      "alignment_persistence": false,
+      "blockers": [],
+      "notes": [
+        "Final alignment remains not_determined in PGT.5B.2.",
+        "Do not force ready status where blocked mandatory criteria remain."
+      ]
+    },
+    "E2": {
+      "status": "conditionally_ready_for_5b3_alignment_design_offline",
+      "classification_enabled": false,
+      "alignment_persistence": false,
+      "blockers": [],
+      "notes": [
+        "Final alignment remains not_determined in PGT.5B.2.",
+        "Do not force ready status where blocked mandatory criteria remain."
+      ]
+    },
+    "E4": {
+      "status": "conditionally_ready_for_5b3_alignment_design_offline_with_numeric_pilots",
+      "classification_enabled": false,
+      "alignment_persistence": false,
+      "blockers": [],
+      "notes": [
+        "Final alignment remains not_determined in PGT.5B.2.",
+        "Do not force ready status where blocked mandatory criteria remain."
+      ]
+    },
+    "W5": {
+      "status": "conditionally_ready_for_5b3_alignment_design_offline_with_numeric_pilots",
+      "classification_enabled": false,
+      "alignment_persistence": false,
+      "blockers": [],
+      "notes": [
+        "Final alignment remains not_determined in PGT.5B.2.",
+        "Do not force ready status where blocked mandatory criteria remain."
+      ]
+    },
+    "M2": {
+      "status": "not_ready_for_5b3_alignment_amber_blocked",
+      "classification_enabled": false,
+      "alignment_persistence": false,
+      "blockers": [
+        {
+          "type": "unresolved_regulatory_discrepancy",
+          "requirement_ids": [
+            "pgt2025:mitigation:m2:criterion:amber:001",
+            "pgt2025:mitigation:m2:criterion:amber:012"
+          ]
+        },
+        {
+          "type": "amber_branch_blocked_or_incomplete"
+        }
+      ],
+      "notes": [
+        "Final alignment remains not_determined in PGT.5B.2.",
+        "Do not force ready status where blocked mandatory criteria remain."
+      ]
+    }
+  },
+  "measurement_integrity_checks": {
+    "m2_clinker_context_confirmed_without_reporting_period": {
+      "predicate": "insufficient_information",
+      "details": {
+        "reason": "reporting_period_matched_required",
+        "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+        "note": "context_confirmed_does_not_imply_reporting_period_match"
+      },
+      "pass": true
+    }
+  },
+  "legacy_vector_replay": {
+    "pilot_vectors": 49,
+    "passed": 49
+  }
+}

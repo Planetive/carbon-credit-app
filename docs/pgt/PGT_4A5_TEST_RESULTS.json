@@ -1,0 +1,38 @@
+{
+  "base": "http://127.0.0.1:8010",
+  "unit_tests": {
+    "test_pgt_4a5_historical_pcaf_linking.py": "passed",
+    "test_pgt_61_portfolio_integrity.py": "passed",
+    "combined": "11 passed"
+  },
+  "live_checks": {
+    "login": 200,
+    "discovery": 200,
+    "unauthorized_discovery": 403,
+    "link_without_confirm": 422,
+    "confirmed_link_created_facility": "PCAF-PGT-LOCA",
+    "amounts_inferred": false,
+    "latest_effective_snapshot": null,
+    "discovery_after_link": {
+      "already_linked": 1,
+      "unlinked_linkable": 0,
+      "duplicate_or_ambiguous": 0,
+      "counterparty_conflicts": 0,
+      "missing_identifiers": 0
+    },
+    "portfolio_2025_total": "39450000.50",
+    "portfolio_reconciliation_balanced": true,
+    "exclude_synthetic_test_fixtures": true,
+    "extreme_exclusion_uses_amount_threshold": false,
+    "pgt_financing_options_includes_linked_key": true
+  },
+  "screenshots": [
+    "docs/pgt/screenshots/4a5/pgt4a5-01-discovery-summary.png",
+    "docs/pgt/screenshots/4a5/pgt4a5-02-confirm-link-form.png",
+    "docs/pgt/screenshots/4a5/pgt4a5-03-linked-facility-null-positions.png",
+    "docs/pgt/screenshots/4a5/pgt4a5-04-audit-history.png",
+    "docs/pgt/screenshots/4a5/pgt4a5-05-register-entry.png",
+    "docs/pgt/screenshots/4a5/pgt4a5-06-portfolio-provenance-filter.png",
+    "docs/pgt/screenshots/4a5/pgt4a5-07-already-linked-discovery.png"
+  ]
+}

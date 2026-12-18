@@ -1,0 +1,1050 @@
+{
+  "source_id": "PGT-SRC-09",
+  "access_note": "Parsed from Taxonomy_Compass.pdf, the 8-page pdfmake export dated 2026-12-14. This is the activity index with SDGs and pathway marks. It is not the technical-criteria body.",
+  "row_count": 149,
+  "rows": [
+    {
+      "sector": "Agriculture",
+      "title": "Animal production",
+      "official_code": "A2",
+      "sdgs_as_printed": "2, 12, 13, 15",
+      "pathway_column": "multiple_environmental_objectives"
+    },
+    {
+      "sector": "Agriculture",
+      "title": "Perennial and non-perennial crops",
+      "official_code": "A1",
+      "sdgs_as_printed": "2, 12, 13, 15",
+      "pathway_column": "multiple_environmental_objectives"
+    },
+    {
+      "sector": "Construction",
+      "title": "Acquisition or ownership of buildings",
+      "official_code": "B4",
+      "sdgs_as_printed": "11",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Construction",
+      "title": "Adaptation of existing buildings or intervention to reduce inefficiency in use of resources such as energy and water",
+      "official_code": "CA7",
+      "sdgs_as_printed": "13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Construction",
+      "title": "Building of sea walls on low-lying islands to stop coastal erosion",
+      "official_code": "CA10",
+      "sdgs_as_printed": "11, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Construction",
+      "title": "Coastal protection and reinforcement",
+      "official_code": "CA8",
+      "sdgs_as_printed": "13, 11",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Construction",
+      "title": "Construction of new buildings",
+      "official_code": "B1",
+      "sdgs_as_printed": "11, 9, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Construction",
+      "title": "Construction of wave barriers, dikes, or floodgates that physical risk assessments or other technical studies have shown…",
+      "official_code": "CA9",
+      "sdgs_as_printed": "13, 11, 9",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Construction",
+      "title": "Design and construction of bioclimatic buildings",
+      "official_code": "CA1",
+      "sdgs_as_printed": "11, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Construction",
+      "title": "Development of structures to reinforce or restore resilience of buildings affected by climate change events",
+      "official_code": "CA12",
+      "sdgs_as_printed": "11, 13, 9",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Construction",
+      "title": "Implementation of green infrastructure",
+      "official_code": "CA5",
+      "sdgs_as_printed": "11, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Construction",
+      "title": "Improvement of drainage systems (to consider changes in rainfall regimes)",
+      "official_code": "CA3",
+      "sdgs_as_printed": "11, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Construction",
+      "title": "Increase in green spaces to reduce heat accumulation, rainwater harvesting, and surface runoff",
+      "official_code": "CA4",
+      "sdgs_as_printed": "11, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Construction",
+      "title": "Individual measures and professional services",
+      "official_code": "B3",
+      "sdgs_as_printed": "9, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Construction",
+      "title": "Reinforcement and stability of buildings to withstand hurricanes and severe storms or other climate change effects",
+      "official_code": "CA2",
+      "sdgs_as_printed": "11, 9, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Construction",
+      "title": "Renovation of existing buildings",
+      "official_code": "B2",
+      "sdgs_as_printed": "11, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Construction",
+      "title": "Restoration and reinforcement of infrastructure affected by catastrophes due to extreme weather events",
+      "official_code": "CA11",
+      "sdgs_as_printed": "11, 13, 9",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Construction",
+      "title": "Water management, collection, and recycling to compensate for water scarcity",
+      "official_code": "CA6",
+      "sdgs_as_printed": "13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Disaster Risk Management",
+      "title": "Design, construction, extension, rehabilitation, upgrade, and operation of flood risk prevention and protection infrastr…",
+      "official_code": "DRA2",
+      "sdgs_as_printed": "13, 11, 9",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Disaster Risk Management",
+      "title": "Development and deployment of early warning system for heat waves to reduce associated illnesses and deaths",
+      "official_code": "DRA10",
+      "sdgs_as_printed": "3, 13, 11",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Disaster Risk Management",
+      "title": "Development of capacity based on remote sensing for monitoring changes in glaciers and snow cover and in land cover in v…",
+      "official_code": "DRA5",
+      "sdgs_as_printed": "13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Disaster Risk Management",
+      "title": "Development of policies such as affordable crop insurance schemes for disaster-related losses",
+      "official_code": "DRA8",
+      "sdgs_as_printed": "13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Disaster Risk Management",
+      "title": "Early warning systems, structural interventions, and community preparedness for Glacial Lake Outburst Floods (GLOFs)",
+      "official_code": "DRA11",
+      "sdgs_as_printed": "13, 11",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Disaster Risk Management",
+      "title": "Emergency and natural disaster monitoring and response systems",
+      "official_code": "DRA9",
+      "sdgs_as_printed": "3, 13, 11",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Disaster Risk Management",
+      "title": "Emergency services",
+      "official_code": "DRA1",
+      "sdgs_as_printed": "3, 11, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Disaster Risk Management",
+      "title": "Hydrological modelling and flood-plain mapping and zoning of the Indus River system",
+      "official_code": "DRA4",
+      "sdgs_as_printed": "11, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Disaster Risk Management",
+      "title": "Investments to ensure that infrastructure, including telecommunications, power, utilities, and transport, are resilient …",
+      "official_code": "DRA6",
+      "sdgs_as_printed": "13, 11",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Disaster Risk Management",
+      "title": "Mapping existing irrigation infrastructure",
+      "official_code": "DRA3",
+      "sdgs_as_printed": "13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Disaster Risk Management",
+      "title": "Upgrade of public evacuation shelters and provision of comprehensive awareness training to ensure their effective use",
+      "official_code": "DRA7",
+      "sdgs_as_printed": "11, 13, 3",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Bioenergy power generation (including electricity, heating, cooling)",
+      "official_code": "E5",
+      "sdgs_as_printed": "7, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Energy",
+      "title": "District heating and cooling systems",
+      "official_code": "E13",
+      "sdgs_as_printed": "7, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Electricity generation from hydrogen or its derivatives (e.g., ammonia)",
+      "official_code": "E7",
+      "sdgs_as_printed": "7, 13, 9",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Electricity generation from hydropower",
+      "official_code": "E3",
+      "sdgs_as_printed": "7, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Electricity generation from ocean energy",
+      "official_code": "E6",
+      "sdgs_as_printed": "7, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Electricity generation from wind power",
+      "official_code": "E2",
+      "sdgs_as_printed": "7, 13, 9",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Energy demand management systems",
+      "official_code": "EA5",
+      "sdgs_as_printed": "7, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Energy from solar photovoltaic and concentrated solar power (including electricity, heating, cooling)",
+      "official_code": "E1",
+      "sdgs_as_printed": "7, 13, 9",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Energy storage",
+      "official_code": "E10",
+      "sdgs_as_printed": "7, 13, 9",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Energy storage systems",
+      "official_code": "EA6",
+      "sdgs_as_printed": "7, 9, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Flood protection for utility systems",
+      "official_code": "EA4",
+      "sdgs_as_printed": "13, 9",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Geothermal energy generation (including electricity, heating, cooling)",
+      "official_code": "E4",
+      "sdgs_as_printed": "7, 13, 9",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Investments in increasing resilience of energy systems",
+      "official_code": "EA3",
+      "sdgs_as_printed": "7, 9, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Low-carbon hydrogen production",
+      "official_code": "E11",
+      "sdgs_as_printed": "7, 13, 9",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Production of heating and cooling using waste heat",
+      "official_code": "E12",
+      "sdgs_as_printed": "7, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Research and development—professional services",
+      "official_code": "E14",
+      "sdgs_as_printed": "9, 7",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Transmission and distribution of electricity",
+      "official_code": "E8",
+      "sdgs_as_printed": "7, 9",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Transmission and distribution of renewable and low- carbon gases",
+      "official_code": "E9",
+      "sdgs_as_printed": "7, 13, 9",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Underground wiring for electricity transmission and distribution systems in areas vulnerable to storms",
+      "official_code": "EA1",
+      "sdgs_as_printed": "7, 9, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Energy",
+      "title": "Water management and storage for hydroelectric plants",
+      "official_code": "EA2",
+      "sdgs_as_printed": "7, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Fishing and aquaculture",
+      "title": "Sustainable aquaculture production",
+      "official_code": "FA1",
+      "sdgs_as_printed": "1, 2, 12, 13, 14, 15",
+      "pathway_column": "multiple_environmental_objectives"
+    },
+    {
+      "sector": "Fishing and aquaculture",
+      "title": "Sustainable fishing production",
+      "official_code": "FA2",
+      "sdgs_as_printed": "1, 2, 12, 13, 14, 15",
+      "pathway_column": "multiple_environmental_objectives"
+    },
+    {
+      "sector": "Forestry",
+      "title": "Conservation, restoration, and maintenance of natural, pristine forests",
+      "official_code": "F3",
+      "sdgs_as_printed": "15, 13",
+      "pathway_column": "multiple_environmental_objectives"
+    },
+    {
+      "sector": "Forestry",
+      "title": "Forestry plantation",
+      "official_code": "F2",
+      "sdgs_as_printed": "15, 13, 12",
+      "pathway_column": "multiple_environmental_objectives"
+    },
+    {
+      "sector": "Forestry",
+      "title": "Sustainable forest management",
+      "official_code": "F.1",
+      "sdgs_as_printed": "15, 13, 12",
+      "pathway_column": "multiple_environmental_objectives"
+    },
+    {
+      "sector": "Information and",
+      "title": "Climate change research, climate change scenario modelling, urban and coastal flood simulation, climate risk analysis",
+      "official_code": "ICTA6",
+      "sdgs_as_printed": "13, 9",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Information and",
+      "title": "Climate modelling, planning, and resilience of urban infrastructure",
+      "official_code": "ICTA5",
+      "sdgs_as_printed": "11, 13, 9",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Information and",
+      "title": "and operation of climate ICT infrastructure for agricultural productivity",
+      "official_code": "ICTA8",
+      "sdgs_as_printed": "9, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Technology",
+      "title": "Data processing, storage, transmission, and management",
+      "official_code": "ICT1",
+      "sdgs_as_printed": "9, 11",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Information and",
+      "title": "Disaster warning and monitoring systems",
+      "official_code": "ICTA3",
+      "sdgs_as_printed": "13, 11",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Information and",
+      "title": "GHG-related solutions and software",
+      "official_code": "ICT2",
+      "sdgs_as_printed": "13, 9",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Information and",
+      "title": "Installation of thermal insulation in data centres to mitigate high temperatures",
+      "official_code": "ICTA7",
+      "sdgs_as_printed": "9, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Information and",
+      "title": "Intelligent data collection, monitoring, analysis, automation, climate",
+      "official_code": "ICTA4",
+      "sdgs_as_printed": "13, 9",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Information and",
+      "title": "Modernisation of water pricing",
+      "official_code": "ICTA9",
+      "sdgs_as_printed": "13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Information and",
+      "title": "Power demand management of data centres and reduction in their vulnerability to climate change",
+      "official_code": "ICTA2",
+      "sdgs_as_printed": "9, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Information and",
+      "title": "Telecommunication systems",
+      "official_code": "ICTA1",
+      "sdgs_as_printed": "9, 11",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Carbon capture, utilisation, and storage (CCUS), including transport",
+      "official_code": "M15",
+      "sdgs_as_printed": "13, 9",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Cold storage infrastructure for agricultural raw materials",
+      "official_code": "MA2",
+      "sdgs_as_printed": "9, 12",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Development and implementation of sustainable production plans",
+      "official_code": "MA4",
+      "sdgs_as_printed": "12, 9, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "General guidance for other manufacturing industries",
+      "official_code": "M14",
+      "sdgs_as_printed": "12, 9",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Implementation of sustainable procurement practices and services to increase supply chain efficiency",
+      "official_code": "MA7",
+      "sdgs_as_printed": "12, 9, 8",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Investments in industrial infrastructure resilient to floods or extreme weather events",
+      "official_code": "MA3",
+      "sdgs_as_printed": "9, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Manufacture of aluminium",
+      "official_code": "M4",
+      "sdgs_as_printed": "9, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Manufacture of basic chemicals",
+      "official_code": "M1",
+      "sdgs_as_printed": "9, 12",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Manufacture of batteries",
+      "official_code": "M6",
+      "sdgs_as_printed": "9, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Manufacture of bricks",
+      "official_code": "M12",
+      "sdgs_as_printed": "9, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Manufacture of cement",
+      "official_code": "M2",
+      "sdgs_as_printed": "9, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Manufacture of energy-efficient equipment for buildings",
+      "official_code": "M9",
+      "sdgs_as_printed": "13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Manufacture of iron and steel",
+      "official_code": "M3",
+      "sdgs_as_printed": "9, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Manufacture of low-carbon technologies for transportation",
+      "official_code": "M8",
+      "sdgs_as_printed": "9, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Manufacture of other low-carbon technologies",
+      "official_code": "M10",
+      "sdgs_as_printed": "9, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Manufacture of plastics",
+      "official_code": "M5",
+      "sdgs_as_printed": "12, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Manufacture of renewable energy technologies",
+      "official_code": "M7",
+      "sdgs_as_printed": "9, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Manufacture of textiles",
+      "official_code": "M11",
+      "sdgs_as_printed": "12, 8",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "On-site renewable energy production and reduction of grid dependence",
+      "official_code": "MA5",
+      "sdgs_as_printed": "13, 9",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Production and supply of materials and equipment needed for disaster relief.",
+      "official_code": "MA6",
+      "sdgs_as_printed": "13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Research and development—professional services",
+      "official_code": "M13",
+      "sdgs_as_printed": "9",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Manufacturing",
+      "title": "Sustainable management of river basins and protection of aquifers",
+      "official_code": "MA1",
+      "sdgs_as_printed": "12",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Tourism",
+      "title": "Construction And Operation of Climate Information and Communications Technology Infrastructure for Tourists",
+      "official_code": "N.A",
+      "sdgs_as_printed": "",
+      "pathway_column": "multiple_environmental_objectives"
+    },
+    {
+      "sector": "Tourism",
+      "title": "Development Of Tourism Infrastructure (Including Buildings and Eco-Friendly Accommodations) (Construction or renovation…",
+      "official_code": "N.A",
+      "sdgs_as_printed": "",
+      "pathway_column": "multiple_environmental_objectives"
+    },
+    {
+      "sector": "Tourism",
+      "title": "Development Of Tourism Infrastructure (Including Buildings and Eco-Friendly Accommodations) (Timber construction)",
+      "official_code": "N.A",
+      "sdgs_as_printed": "",
+      "pathway_column": "multiple_environmental_objectives"
+    },
+    {
+      "sector": "Tourism",
+      "title": "Investments Related to the Protected Area Initiative Program",
+      "official_code": "N.A",
+      "sdgs_as_printed": "",
+      "pathway_column": "multiple_environmental_objectives"
+    },
+    {
+      "sector": "Tourism",
+      "title": "Passenger Transport",
+      "official_code": "N.A",
+      "sdgs_as_printed": "",
+      "pathway_column": "multiple_environmental_objectives"
+    },
+    {
+      "sector": "Tourism",
+      "title": "Provision of Utility Services: Energy, Water, and Waste in the Tourism Sector (Construction of drinking water or",
+      "official_code": "N.A",
+      "sdgs_as_printed": "",
+      "pathway_column": "multiple_environmental_objectives"
+    },
+    {
+      "sector": "wastewa…",
+      "title": "wastewa… Tourism Provision of Utility Services: Energy, Water, and Waste in the Tourism Sector (Generation, transmission, and distributio…",
+      "official_code": "N.A",
+      "sdgs_as_printed": "",
+      "pathway_column": "multiple_environmental_objectives"
+    },
+    {
+      "sector": "Tourism",
+      "title": "Provision of Utility Services: Energy, Water, and Waste in the Tourism Sector (Management of waste)",
+      "official_code": "N.A",
+      "sdgs_as_printed": "",
+      "pathway_column": "multiple_environmental_objectives"
+    },
+    {
+      "sector": "Tourism",
+      "title": "Responsible Adventure Tourism - Sustainable Trekking",
+      "official_code": "N.A",
+      "sdgs_as_printed": "",
+      "pathway_column": "multiple_environmental_objectives"
+    },
+    {
+      "sector": "Tourism",
+      "title": "Retrofit of Coastal Tourism Properties to Increase Climate Resilience",
+      "official_code": "N.A",
+      "sdgs_as_printed": "",
+      "pathway_column": "multiple_environmental_objectives"
+    },
+    {
+      "sector": "Transport",
+      "title": "Freight and passenger air transportation",
+      "official_code": "T7",
+      "sdgs_as_printed": "9, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Transport",
+      "title": "Inland water transportation (cargo and passengers)",
+      "official_code": "T6",
+      "sdgs_as_printed": "9, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Transport",
+      "title": "Interurban transportation (cargo and passengers)",
+      "official_code": "T3",
+      "sdgs_as_printed": "9, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Transport",
+      "title": "Low-carbon transportation infrastructure",
+      "official_code": "T4",
+      "sdgs_as_printed": "9, 11, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Transport",
+      "title": "Micromobility (other land transportation)",
+      "official_code": "T2",
+      "sdgs_as_printed": "11, 13, 3",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Transport",
+      "title": "Public transportation in urban and rural areas (passengers)",
+      "official_code": "T1",
+      "sdgs_as_printed": "11, 13, 9",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Transport",
+      "title": "Research and development—professional services",
+      "official_code": "T9",
+      "sdgs_as_printed": "9, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Transport",
+      "title": "Sea and coastal water transportation (cargo and passengers)",
+      "official_code": "T5",
+      "sdgs_as_printed": "9, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Transport",
+      "title": "Transport by passenger cars and light commercial vehicles",
+      "official_code": "T8",
+      "sdgs_as_printed": "11, 13, 9",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Transportation",
+      "title": "Development of airport infrastructure in isolated areas for establishing connectivity within communities when other mode…",
+      "official_code": "TA5",
+      "sdgs_as_printed": "9, 11",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Transportation",
+      "title": "Investments in increasing the physical resilience of transport systems and infrastructure to extreme weather events",
+      "official_code": "TA1",
+      "sdgs_as_printed": "13, 9, 11",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Transportation",
+      "title": "Research and studies to determine vulnerability factors in transport networks",
+      "official_code": "TA3",
+      "sdgs_as_printed": "13, 9",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Transportation",
+      "title": "Restoration of transport infrastructure after extreme events considering the climate vulnerability",
+      "official_code": "TA2",
+      "sdgs_as_printed": "13, 11, 9",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Transportation",
+      "title": "Updating of building standards, maintenance practices, and other building elements, incorporating strategies to enhance …",
+      "official_code": "TA4",
+      "sdgs_as_printed": "9, 13, 11",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Waste",
+      "title": "Biowaste treatment: anaerobic digestion",
+      "official_code": "W3",
+      "sdgs_as_printed": "12, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Waste",
+      "title": "Biowaste treatment: composting of biowaste",
+      "official_code": "W2",
+      "sdgs_as_printed": "12, 13, 3",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Waste",
+      "title": "Collection and transportation of non-hazardous waste",
+      "official_code": "W1",
+      "sdgs_as_printed": "12, 3",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Waste",
+      "title": "Flood prevention measures in waste management plants",
+      "official_code": "WSA1",
+      "sdgs_as_printed": "11, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Waste",
+      "title": "Implementation of early warning and leakage detection systems",
+      "official_code": "WAS3",
+      "sdgs_as_printed": "3, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Waste",
+      "title": "Investments in fire and landslide reduction and control due to increases in temperature or rainfall",
+      "official_code": "WSA2",
+      "sdgs_as_printed": "11, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Waste",
+      "title": "Investments that promote use of organic waste to replace synthetic fertiliser with organic fertiliser",
+      "official_code": "WSA4",
+      "sdgs_as_printed": "12, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Waste",
+      "title": "Investments to reduce amount of plastic waste entering the marine environment",
+      "official_code": "WSA3",
+      "sdgs_as_printed": "12, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Waste",
+      "title": "Landfill gas capture and use",
+      "official_code": "W4",
+      "sdgs_as_printed": "13, 12",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Waste",
+      "title": "Material recovery facilities",
+      "official_code": "W5",
+      "sdgs_as_printed": "12, 11",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Waste",
+      "title": "Research and development—professional services",
+      "official_code": "W6",
+      "sdgs_as_printed": "12",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Waste",
+      "title": "Use of waste for biogas production to replace firewood in rural households, considering minimisation of methane leaks in…",
+      "official_code": "WSA5",
+      "sdgs_as_printed": "13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Aquifer recharge system with treated rainwater",
+      "official_code": "WA9",
+      "sdgs_as_printed": "6, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Capacity enhancement and awareness raising for water management",
+      "official_code": "WA21",
+      "sdgs_as_printed": "6, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Construction and renewal of sanitary sewer systems",
+      "official_code": "W8",
+      "sdgs_as_printed": "6, 11",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Water",
+      "title": "Construction, extension, and operation of new andexisting water collection, distribution, and treatment systems",
+      "official_code": "W7",
+      "sdgs_as_printed": "6, 11",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Water",
+      "title": "Early warning systems",
+      "official_code": "WA17",
+      "sdgs_as_printed": "13, 11",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Ecosystem improvement projects in water catchment areas (mainly in the Indus River basin)",
+      "official_code": "WA2",
+      "sdgs_as_printed": "6, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Emergency systems for water storage and distribution",
+      "official_code": "WA20",
+      "sdgs_as_printed": "6, 11, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Expansion of stormwater systems",
+      "official_code": "WA8",
+      "sdgs_as_printed": "11, 6",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Improvements in stormwater treatment infrastructure",
+      "official_code": "WA10",
+      "sdgs_as_printed": "6, 11, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Installation and operation of water management system",
+      "official_code": "WA13",
+      "sdgs_as_printed": "6,13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Investments for efficient water use",
+      "official_code": "W10",
+      "sdgs_as_printed": "6, 13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Water",
+      "title": "Investments for efficient water use",
+      "official_code": "WA1",
+      "sdgs_as_printed": "6, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Investments to increase the resilience of drinking and wastewater infrastructure",
+      "official_code": "WA19",
+      "sdgs_as_printed": "6, 13, 11",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Massification of drip irrigation systems in the agricultural sector",
+      "official_code": "WA12",
+      "sdgs_as_printed": "6, 2",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Monitoring and meteorological systems",
+      "official_code": "WA16",
+      "sdgs_as_printed": "13, 6",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Nature-based systems for prevention of and protection against drought or flooding",
+      "official_code": "WA4",
+      "sdgs_as_printed": "6, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Protection of nature and natural capital",
+      "official_code": "WA14",
+      "sdgs_as_printed": "6, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Rainwater harvesting systems",
+      "official_code": "WA7",
+      "sdgs_as_printed": "6,13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Remote water quality monitoring systems",
+      "official_code": "WA11",
+      "sdgs_as_printed": "6, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Research and development—professional services",
+      "official_code": "W11",
+      "sdgs_as_printed": "6",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Water",
+      "title": "Stormwater management",
+      "official_code": "WA3",
+      "sdgs_as_printed": "6, 11, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Sustainable Urban Drainage Systems",
+      "official_code": "WA6",
+      "sdgs_as_printed": "11, 6, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Wastewater treatment systems",
+      "official_code": "W9",
+      "sdgs_as_printed": "6,13",
+      "pathway_column": "climate_change_mitigation"
+    },
+    {
+      "sector": "Water",
+      "title": "Wastewater treatment systems with nature-based solutions",
+      "official_code": "WA18",
+      "sdgs_as_printed": "6, 13",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Water management and storage",
+      "official_code": "WA15",
+      "sdgs_as_printed": "6, 13, 2",
+      "pathway_column": "climate_change_adaptation"
+    },
+    {
+      "sector": "Water",
+      "title": "Wetland restoration",
+      "official_code": "WA5",
+      "sdgs_as_printed": "6, 13",
+      "pathway_column": "climate_change_adaptation"
+    }
+  ]
+}

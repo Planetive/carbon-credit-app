@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import { ArrowRight, Flame, Leaf, TrendingDown, TrendingUp, Zap } from "lucide-react";
-import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
+import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
 const CARD =
-  "rounded-[16px] bg-white border border-[rgba(15,23,42,0.06)] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_22px_rgba(15,23,42,0.025)] h-full min-h-[268px] grid grid-rows-[auto_1fr] px-5 py-[18px]";
+  "rounded-[16px] bg-white border border-[rgba(15,23,42,0.06)] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_22px_rgba(15,23,42,0.025)] h-full min-h-[268px] grid grid-rows-[auto_1fr] px-5 py-[18px] transition-shadow duration-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.06)]";
 
 export interface EmissionsScopeRow {
   label: string;
@@ -34,6 +34,8 @@ interface OverviewEmissionsCardProps {
   reconciliationNote?: string | null;
   headerExtra?: ReactNode;
   onRetry?: () => void;
+  /** How the centre of the donut should be read. Defaults to the official total. */
+  centerMode?: "official" | "partial" | "unavailable";
 }
 
 const scopeIcons = [Flame, Zap, Leaf] as const;
@@ -51,9 +53,11 @@ const rowStartClass = ["row-start-1", "row-start-2", "row-start-3"] as const;
 
 function formatScopeTonnes(value: number | null, missingLabel = "Unavailable"): string {
   if (value == null) return missingLabel;
-  return `${value.toLocaleString(undefined, {
-    maximumFractionDigits: 6,
-  })} tCO₂e`;
+  return `${value.toLocaleString(undefined, { maximumFractionDigits: 2 })} tCO₂e`;
+}
+
+function exactScopeTonnes(value: number): string {
+  return `${value.toLocaleString(undefined, { maximumFractionDigits: 6 })} tCO₂e`;
 }
 
 function formatDonutCenterTotal(value: number): string {
@@ -80,17 +84,22 @@ const OverviewEmissionsCard = ({
   reconciliationNote = null,
   headerExtra = null,
   onRetry,
+  centerMode = "official",
 }: OverviewEmissionsCardProps) => {
-  // Tiny scopes (e.g. 0.25 vs 338k) collapse to 0px without a minAngle,
-  // and paddingAngle alone reads as a white cut in the ring.
   const chartSlices = donutData.filter((slice) => slice.value > 0);
   const multiSlice = chartSlices.length > 1;
+  const recorded = chartSlices.reduce((sum, slice) => sum + slice.value, 0);
+  const official = centerMode !== "partial" && centerMode !== "unavailable" && !incomplete && totalEmissions != null;
+  const partialFigure = centerMode === "partial" && chartSlices.length > 0;
 
   return (
     <article className={CARD}>
       <header className="mb-2.5 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-[20px] font-semibold text-slate-900 leading-tight tracking-[-0.02em]">
+        <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900 leading-tight tracking-[-0.02em]">
           Emissions Overview
+          {centerMode === "partial" ? (
+            <span className="rounded-full bg-[#FBF6EA] px-2 py-0.5 text-[11px] font-semibold text-[#8A6A2F]">Partial inventory</span>
+          ) : null}
         </h2>
         <div className="flex items-center gap-3 shrink-0">
           {headerExtra}
@@ -174,7 +183,10 @@ const OverviewEmissionsCard = ({
               key={`${row.label}-metrics`}
               className={`col-start-2 ${rowStart} flex items-center justify-between gap-2 py-1.5 pl-0.5 min-w-0 ${divider}`}
             >
-              <p className="text-[13px] font-semibold text-slate-900 tabular-nums leading-tight whitespace-nowrap">
+              <p
+                className="text-[13px] font-semibold text-slate-900 tabular-nums leading-tight whitespace-nowrap"
+                title={row.value == null ? "Not recorded. This is not zero." : exactScopeTonnes(row.value)}
+              >
                 {formatScopeTonnes(row.value, row.missingLabel)}
               </p>
               <div className="text-right shrink-0">
@@ -222,7 +234,7 @@ const OverviewEmissionsCard = ({
                     innerRadius={68}
                     outerRadius={86}
                     paddingAngle={multiSlice ? 1 : 0}
-                    minAngle={multiSlice ? 10 : 0}
+                    minAngle={0}
                     dataKey="value"
                     stroke="none"
                   >
@@ -230,18 +242,44 @@ const OverviewEmissionsCard = ({
                       <Cell key={entry.name} fill={entry.color} />
                     ))}
                   </Pie>
+                  <Tooltip
+                    content={({ active, payload }) => {
+                      const row = payload?.[0]?.payload as DonutSlice | undefined;
+                      if (!active || !row) return null;
+                      return (
+                        <div className="rounded-lg bg-[#102C28] px-3 py-2 text-[12px] text-white shadow-lg">
+                          <p>{row.name}</p>
+                          <p className="mt-0.5 font-medium tabular-nums">{exactScopeTonnes(row.value)}</p>
+                          <p className="text-[11px] text-[#C9DDD6]">Missing scopes are not included and are not zero.</p>
+                        </div>
+                      );
+                    }}
+                  />
                 </PieChart>
               </ResponsiveContainer>
             ) : null}
-            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-0.5">
+            <div
+              className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-0.5"
+              title={
+                partialFigure
+                  ? `${exactScopeTonnes(recorded)}. Missing scopes are not included and are not zero.`
+                  : official && totalEmissions != null
+                    ? exactScopeTonnes(totalEmissions)
+                    : "Not a complete annual total"
+              }
+            >
               <p className="text-[19px] font-semibold text-slate-900 leading-none tracking-[-0.03em] tabular-nums">
-                {incomplete || totalEmissions == null ? "—" : formatDonutCenterTotal(totalEmissions)}
+                {official && totalEmissions != null
+                  ? formatDonutCenterTotal(totalEmissions)
+                  : partialFigure
+                    ? formatDonutCenterTotal(recorded)
+                    : "—"}
               </p>
               <p className="text-[10px] font-normal text-slate-400 mt-1">
-                {incomplete ? "Unavailable" : totalEmissions == null ? "Partial" : "tCO₂e"}
+                {official ? "tCO₂e" : partialFigure ? "tCO₂e recorded" : centerMode === "unavailable" || incomplete ? "Unavailable" : "Partial"}
               </p>
               <p className="text-[11px] font-medium text-slate-600 mt-0.5 leading-tight">
-                {incomplete || totalEmissions == null ? "Not a complete annual total" : "Calculated total"}
+                {official ? "Calculated total" : partialFigure ? "Partial inventory" : "Not a complete annual total"}
               </p>
             </div>
           </div>

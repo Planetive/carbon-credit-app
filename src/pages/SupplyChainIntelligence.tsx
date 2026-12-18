@@ -11,14 +11,14 @@ const SupplyChainIntelligence = () => {
               <Factory className="h-8 w-8 text-red-500" />
             </div>
             <h2 className="text-2xl font-bold text-gray-900">
-              Supply Chain intelligence access restricted
+              Value Chain Management access restricted
             </h2>
             <p className="text-sm text-red-700 max-w-md">
-              You do not currently have access to the Supply Chain intelligence module in this account.
+              You do not currently have access to Value Chain Management in this account.
             </p>
             <p className="text-sm text-gray-600 max-w-md">
               Please contact your administrator if you believe you should have access to this part of the platform.
-              Use the sidebar to return to Impact Overview or another module.
+              Use the sidebar to return to Executive Dashboard or another module.
             </p>
           </div>
         </CardContent>

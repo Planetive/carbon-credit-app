@@ -34,8 +34,12 @@ import {
 import {
   emissionCalculationToReportingRow,
   normalizeFinancedCalcKind,
+  recordedAmount,
+  storedCalculationDocuments,
+  withPersistedReportingYear,
   type FinancedCalculationRow,
 } from '@/utils/financedEmissionsReporting';
+import { reportingYearFromPeriod } from '@/features/emission-calculator/results/reportingYear';
 import {
   extractFinancingInstanceId,
   matchFinancedRecordForSave,
@@ -629,7 +633,21 @@ export class PortfolioClient {
           status: 'draft' | 'completed' | 'failed';
           created_at: string;
           updated_at: string;
-        }) => ({
+        }) => {
+          const instanceId = extractFinancingInstanceId(r);
+          const stored = storedCalculationDocuments({
+            calculation_steps: r.calculation_steps,
+            inputs: instanceId ? { [FINANCING_INSTANCE_FIELD]: instanceId } : null,
+            results: {
+              attributionFactor: r.attribution_factor,
+              financedEmissions: r.financed_emissions,
+              denominatorLabel: r.evic ? 'EVIC' : 'Total Equity + Debt',
+              denominatorValue: r.evic || r.total_equity_plus_debt,
+              loanType: r.formula_id,
+              loanLabel: r.formula_name,
+            },
+          });
+          return {
           id: r.id,
           user_id: r.user_id,
           counterparty_id: r.counterparty_id,
@@ -638,17 +656,8 @@ export class PortfolioClient {
           calculation_type: r.calculation_type === 'finance_emission' ? 'finance' : 'facilitated',
           company_type: r.company_type,
           formula_id: r.formula_id,
-          inputs: extractFinancingInstanceId(r)
-            ? { [FINANCING_INSTANCE_FIELD]: extractFinancingInstanceId(r) }
-            : {},
-          results: {
-            attributionFactor: r.attribution_factor,
-            financedEmissions: r.financed_emissions,
-            denominatorLabel: r.evic ? 'EVIC' : 'Total Equity + Debt',
-            denominatorValue: r.evic || r.total_equity_plus_debt,
-            loanType: r.formula_id,
-            loanLabel: r.formula_name
-          },
+          inputs: stored.inputs || {},
+          results: stored.results,
           financed_emissions: r.financed_emissions,
           attribution_factor: r.attribution_factor,
           evic: r.evic,
@@ -656,7 +665,8 @@ export class PortfolioClient {
           status: r.status,
           created_at: r.created_at,
           updated_at: r.updated_at
-        })) as unknown as EmissionCalculation[];
+        };
+        }) as unknown as EmissionCalculation[];
         console.log('🔍 PortfolioClient - Fallback mapped rows count:', rows.length);
       }
     }
@@ -792,6 +802,7 @@ export class PortfolioClient {
 
   // Upsert emission calculation (update if exists, insert if not)
   static async upsertEmissionCalculation(data: Omit<EmissionCalculation, 'id' | 'created_at' | 'updated_at' | 'user_id'>): Promise<EmissionCalculation> {
+    const persisted = withPersistedReportingYear(data);
     if (USE_JWT_AUTH) {
       const calcKind =
         data.calculation_type === 'facilitated' ? 'facilitated' : 'finance';
@@ -806,11 +817,11 @@ export class PortfolioClient {
       );
       if (match) {
         const updated = await patchFinancedEmission(match.id, {
-          company_type: data.company_type,
-          formula_id: data.formula_id,
-          inputs: data.inputs,
-          results: data.results,
-          financed_emissions: data.financed_emissions,
+          company_type: persisted.company_type,
+          formula_id: persisted.formula_id,
+          inputs: persisted.inputs as Record<string, unknown>,
+          results: persisted.results as Record<string, unknown>,
+          financed_emissions: persisted.financed_emissions,
           attribution_factor: data.attribution_factor,
           data_quality_score: data.data_quality_score,
           counterparty_id: data.counterparty_id,
@@ -820,7 +831,7 @@ export class PortfolioClient {
         });
         return financedToEmissionCalculation(updated);
       }
-      return PortfolioClient.createEmissionCalculation(data);
+      return PortfolioClient.createEmissionCalculation(persisted);
     }
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -859,7 +870,7 @@ export class PortfolioClient {
       const { data: updated, error: updateError } = await supabase
         .from('emission_calculations')
         .update({
-          ...data,
+          ...persisted,
           user_id: user.id,
           updated_at: new Date().toISOString()
         })
@@ -879,7 +890,7 @@ export class PortfolioClient {
       const { data: created, error: createError } = await supabase
         .from('emission_calculations')
         .insert({
-          ...data,
+          ...persisted,
           user_id: user.id
         })
         .select()
@@ -1023,21 +1034,22 @@ export class PortfolioClient {
       return rows.flatMap((row) => {
         const calcKind = normalizeFinancedCalcKind(row.calc_kind);
         if (!calcKind) return [];
+        const stored = storedCalculationDocuments(row);
         const mapped: FinancedCalculationRow = {
           id: row.id,
           counterpartyId: row.counterparty_id ?? null,
           calcKind,
           formulaId: row.formula_id ?? null,
           formulaName: row.formula_name ?? null,
-          financedEmissions: Number(row.financed_emissions ?? 0) || 0,
+          financedEmissions: recordedAmount(row.financed_emissions) ?? Number.NaN,
           status: row.status ?? 'completed',
           updatedAt: row.updated_at ?? null,
           createdAt: row.created_at ?? null,
           source: 'jwt',
-          results: row.results,
+          results: stored.results,
           dataQualityScore:
             row.data_quality_score == null ? null : Number(row.data_quality_score),
-          inputs: (row.inputs || null) as Record<string, unknown> | null,
+          inputs: stored.inputs,
           exposureId: row.exposure_id ?? null,
           attributionFactor:
             row.attribution_factor == null ? null : Number(row.attribution_factor),
@@ -1258,7 +1270,7 @@ export class PortfolioClient {
   // Save finance emission calculation to the finance_emission_calculations table
   static async saveFinanceEmissionCalculation(data: {
     counterparty_id: string;
-    outstanding_amount: number;
+    outstanding_amount: number | null;
     calculation_type: 'finance_emission' | 'facilitated_emission';
     formula_id: string;
     formula_name: string;
@@ -1270,10 +1282,13 @@ export class PortfolioClient {
       data.calculation_type === 'facilitated_emission' ? 'facilitated' : 'finance';
     const pcafFormulaId =
       typeof data.pcaf_formula_id === 'string' ? data.pcaf_formula_id : null;
-    const pcafInputs =
+    const pcafInputsRaw =
       data.pcaf_inputs && typeof data.pcaf_inputs === 'object'
         ? (data.pcaf_inputs as Record<string, unknown>)
         : null;
+    const pcafInputs = pcafInputsRaw
+      ? Object.fromEntries(Object.entries(pcafInputsRaw).filter(([key]) => key !== "outstanding_amount" && key !== "reporting_year"))
+      : null;
     const companyTypeForCalc =
       typeof data.company_type === 'string' ? data.company_type : 'unlisted';
 
@@ -1288,6 +1303,14 @@ export class PortfolioClient {
     }
 
     if (USE_JWT_AUTH) {
+      const reportingYear = reportingYearFromPeriod(String(data.reporting_year ?? ""));
+      if (reportingYear == null) {
+        throw new PcafAuthorityError(
+          "INVALID_RESPONSE",
+          "Select a reporting year before saving this calculation.",
+        );
+      }
+      const outstanding = recordedAmount(data.outstanding_amount);
       const confirmed = await resolveFinancedCalculation({
         calc_kind: calcKind,
         formula_id: pcafFormulaId,
@@ -1324,13 +1347,13 @@ export class PortfolioClient {
         financingInstanceId: instanceId,
         currentCountForFormula,
       });
-      const payload = {
+      const payload = withPersistedReportingYear({
         calc_kind: calcKind,
         company_type: data.company_type,
         formula_id: data.formula_id,
         formula_name: data.formula_name,
         inputs: {
-          outstanding_amount: data.outstanding_amount,
+          ...(outstanding == null ? {} : { outstanding_amount: outstanding }),
           total_assets: data.total_assets,
           share_price: data.share_price,
           outstanding_shares: data.outstanding_shares,
@@ -1341,6 +1364,7 @@ export class PortfolioClient {
           evic: data.evic,
           total_equity_plus_debt: data.total_equity_plus_debt,
           ...(pcafInputs || {}),
+          reporting_year: String(reportingYear),
           pcaf_formula_id: pcafFormulaId,
           ...(instanceId
             ? {
@@ -1362,7 +1386,7 @@ export class PortfolioClient {
         data_quality_score: dataQualityScoreFinal,
         counterparty_id: data.counterparty_id,
         status: (data.status as string) || 'completed',
-      };
+      });
       if (match) {
         await patchFinancedEmission(match.id, payload);
       } else {

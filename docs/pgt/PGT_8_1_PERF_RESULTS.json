@@ -1,0 +1,213 @@
+{
+  "port": 55436,
+  "hardware_note": "Host Windows workstation; disposable embedded Postgres 16 loopback",
+  "migrations": [
+    {
+      "name": "0034_pgt_taxonomy.sql",
+      "ms": 2895.09
+    },
+    {
+      "name": "0035_financing_register.sql",
+      "ms": 1187.1
+    },
+    {
+      "name": "0036_financing_register_idempotency.sql",
+      "ms": 99.29
+    },
+    {
+      "name": "0037_pgt_financing_snapshot_binding.sql",
+      "ms": 120.88
+    },
+    {
+      "name": "0038_pgt_evidence_documents.sql",
+      "ms": 703.57
+    },
+    {
+      "name": "0039_pgt_classification_local_pilot.sql",
+      "ms": 577.04
+    },
+    {
+      "name": "0040_pgt_activity_eligibility_measurement.sql",
+      "ms": 291.76
+    },
+    {
+      "name": "0041_pgt_portfolio_performance_indexes.sql",
+      "ms": 780.0
+    }
+  ],
+  "scales_before_indexes": [
+    {
+      "phase": "before_0041",
+      "facilities": 100,
+      "effective_join_count": 100,
+      "effective_join_ms": 81.07,
+      "explain_planning_ms": 23.098,
+      "explain_execution_ms": 6.477,
+      "explain_node_type": "Nested Loop",
+      "register_page_50_ms": 56.49,
+      "assessment_register_page_ms": 67.08,
+      "assessment_page_rows": 50,
+      "historical_pcaf_discovery_ms": 70.58,
+      "historical_pcaf_rows": 50,
+      "portfolio_aggregate_proxy_ms": 131.6,
+      "outstanding_sum": "10005050.00",
+      "allocations": 100,
+      "classification_proposals": 50,
+      "included_in_aggregation": true,
+      "synthetic_excluded": false,
+      "export_note": "PDF/Excel export timings require the FastAPI process; SQL proxies cover register/portfolio/PCAF discovery query costs on disposable PG.",
+      "seed_ms": 974.21
+    },
+    {
+      "phase": "before_0041",
+      "facilities": 1000,
+      "effective_join_count": 1000,
+      "effective_join_ms": 60.69,
+      "explain_planning_ms": 15.572,
+      "explain_execution_ms": 3.417,
+      "explain_node_type": "Nested Loop",
+      "register_page_50_ms": 50.87,
+      "assessment_register_page_ms": 57.21,
+      "assessment_page_rows": 50,
+      "historical_pcaf_discovery_ms": 40.93,
+      "historical_pcaf_rows": 50,
+      "portfolio_aggregate_proxy_ms": 223.01,
+      "outstanding_sum": "100500500.00",
+      "allocations": 1000,
+      "classification_proposals": 500,
+      "included_in_aggregation": true,
+      "synthetic_excluded": false,
+      "export_note": "PDF/Excel export timings require the FastAPI process; SQL proxies cover register/portfolio/PCAF discovery query costs on disposable PG.",
+      "seed_ms": 5739.67
+    },
+    {
+      "phase": "before_0041",
+      "facilities": 10000,
+      "effective_join_count": 10000,
+      "effective_join_ms": 87.02,
+      "explain_planning_ms": 19.159,
+      "explain_execution_ms": 45.048,
+      "explain_node_type": "Nested Loop",
+      "register_page_50_ms": 156.37,
+      "assessment_register_page_ms": 166.25,
+      "assessment_page_rows": 50,
+      "historical_pcaf_discovery_ms": 142.13,
+      "historical_pcaf_rows": 50,
+      "portfolio_aggregate_proxy_ms": 16525.25,
+      "outstanding_sum": "1050005000.00",
+      "allocations": 10000,
+      "classification_proposals": 5000,
+      "included_in_aggregation": true,
+      "synthetic_excluded": false,
+      "export_note": "PDF/Excel export timings require the FastAPI process; SQL proxies cover register/portfolio/PCAF discovery query costs on disposable PG.",
+      "seed_ms": 30585.12
+    }
+  ],
+  "scales_after_indexes": [
+    {
+      "phase": "after_0041",
+      "facilities": 100,
+      "effective_join_count": 100,
+      "effective_join_ms": 53.58,
+      "explain_planning_ms": 17.073,
+      "explain_execution_ms": 0.256,
+      "explain_node_type": "Hash Join",
+      "register_page_50_ms": 52.05,
+      "assessment_register_page_ms": 47.3,
+      "assessment_page_rows": 50,
+      "historical_pcaf_discovery_ms": 38.74,
+      "historical_pcaf_rows": 50,
+      "portfolio_aggregate_proxy_ms": 72.42,
+      "outstanding_sum": "10005050.00",
+      "allocations": 100,
+      "classification_proposals": 50,
+      "included_in_aggregation": true,
+      "synthetic_excluded": false,
+      "export_note": "PDF/Excel export timings require the FastAPI process; SQL proxies cover register/portfolio/PCAF discovery query costs on disposable PG.",
+      "seed_ms": 644.55
+    },
+    {
+      "phase": "after_0041",
+      "facilities": 1000,
+      "effective_join_count": 1000,
+      "effective_join_ms": 166.92,
+      "explain_planning_ms": 17.883,
+      "explain_execution_ms": 1.423,
+      "explain_node_type": "Hash Join",
+      "register_page_50_ms": 46.02,
+      "assessment_register_page_ms": 50.15,
+      "assessment_page_rows": 50,
+      "historical_pcaf_discovery_ms": 37.92,
+      "historical_pcaf_rows": 50,
+      "portfolio_aggregate_proxy_ms": 78.22,
+      "outstanding_sum": "100500500.00",
+      "allocations": 1000,
+      "classification_proposals": 500,
+      "included_in_aggregation": true,
+      "synthetic_excluded": false,
+      "export_note": "PDF/Excel export timings require the FastAPI process; SQL proxies cover register/portfolio/PCAF discovery query costs on disposable PG.",
+      "seed_ms": 2555.57
+    },
+    {
+      "phase": "after_0041",
+      "facilities": 10000,
+      "effective_join_count": 10000,
+      "effective_join_ms": 64.59,
+      "explain_planning_ms": 16.357,
+      "explain_execution_ms": 15.299,
+      "explain_node_type": "Hash Join",
+      "register_page_50_ms": 49.09,
+      "assessment_register_page_ms": 48.99,
+      "assessment_page_rows": 50,
+      "historical_pcaf_discovery_ms": 141.67,
+      "historical_pcaf_rows": 50,
+      "portfolio_aggregate_proxy_ms": 84.05,
+      "outstanding_sum": "1050005000.00",
+      "allocations": 10000,
+      "classification_proposals": 5000,
+      "included_in_aggregation": true,
+      "synthetic_excluded": false,
+      "export_note": "PDF/Excel export timings require the FastAPI process; SQL proxies cover register/portfolio/PCAF discovery query costs on disposable PG.",
+      "seed_ms": 10646.01
+    }
+  ],
+  "backup_restore": {
+    "method": "CREATE DATABASE ... TEMPLATE pgt_perf",
+    "source_counts": {
+      "financing_facility": 10000,
+      "financing_position_snapshot": 10000,
+      "financing_activity_allocation": 10000,
+      "pgt_assessment": 5000,
+      "pgt_assessment_activity": 5000,
+      "pgt_classification_proposal": 5000,
+      "financed_emissions": 50
+    },
+    "restore_counts": {
+      "financing_facility": 10000,
+      "financing_position_snapshot": 10000,
+      "financing_activity_allocation": 10000,
+      "pgt_assessment": 5000,
+      "pgt_assessment_activity": 5000,
+      "pgt_classification_proposal": 5000,
+      "financed_emissions": 50
+    },
+    "ok": true,
+    "force_rls_restored": true,
+    "pre_pgt_emissions_restored": 50
+  },
+  "indexes": [
+    "financing_facility_org_instance_idx",
+    "financing_snapshot_effective_lookup_idx",
+    "financing_snapshot_effective_position_key",
+    "financing_snapshot_facility_effective_idx",
+    "pgt_assessment_instance_year_idx",
+    "pgt_assessment_portfolio_filter_idx",
+    "pgt_classification_proposal_latest_idx"
+  ],
+  "index_note": "pgt_assessment_instance_year_idx added during PGT.8.1; portfolio_aggregate_proxy at 10k dropped from ~16.5s (before 0041) to ~84ms (after 0041) on the same disposable host.",
+  "financing_facility_force_rls": true,
+  "pre_pgt_financed_emissions_retained": 50,
+  "target_join_under_2s_at_10k": true,
+  "target_portfolio_proxy_under_2s_at_10k": true,
+  "note": "Disposable Postgres 16 on loopback. PERF-BENCH facilities are not synthetic-tagged and are included in aggregation. Portfolio figure is an SQL join/aggregate proxy; full Python portfolio_overview also loads proposals/evidence in-process. Backup used TEMPLATE clone because embedded postgres jar ships without pg_dump/pg_restore."
+}

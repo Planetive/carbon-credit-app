@@ -1,0 +1,110 @@
+{
+  "phase": "PGT.9B",
+  "as_of": "2026-12-17",
+  "environment": "isolated_local",
+  "package_version": "pgt-evaluation-package-2025.2a.3",
+  "pdf_source": "PGT 2025.pdf",
+  "reportable": false,
+  "official": false,
+  "local_pilot": true,
+  "summary": {
+    "cumulative_functional": 15,
+    "phase_9b_added": 5,
+    "phase_9b_target": 5,
+    "forced_passes": false,
+    "w5_m2_still_restricted": true,
+    "nine_a_gaps_addressed": true
+  },
+  "pytest": {
+    "test_pgt_9a_activity_coverage": {"passed": 17, "failed": 0},
+    "test_pgt_9b_activity_coverage": {"passed": 16, "failed": 0},
+    "regression_bundle": {
+      "passed": 70,
+      "failed": 0,
+      "suites": [
+        "test_pgt_9a_activity_coverage",
+        "test_pgt_9b_activity_coverage",
+        "test_pgt_5b3_classification_engine",
+        "test_pgt_5c_evaluation_fixes",
+        "test_pgt_61_portfolio_integrity",
+        "test_pgt_7_reporting_exports"
+      ]
+    }
+  },
+  "api_walkthrough": {
+    "script": "scripts/pgt_9b_local_walkthrough.py",
+    "artefact": "docs/pgt/PGT_9B_WALKTHROUGH_API.json",
+    "results": [
+      {"activity_code": "B2", "proposed_outcome": "green_aligned", "approval": "approved_local_pilot", "package_version": "pgt-evaluation-package-2025.2a.3"},
+      {"activity_code": "B3", "proposed_outcome": "green_aligned", "approval": "approved_local_pilot", "package_version": "pgt-evaluation-package-2025.2a.3"},
+      {"activity_code": "E8", "proposed_outcome": "green_aligned", "approval": "approved_local_pilot", "package_version": "pgt-evaluation-package-2025.2a.3"},
+      {"activity_code": "W3", "proposed_outcome": "green_aligned", "approval": "approved_local_pilot", "package_version": "pgt-evaluation-package-2025.2a.3"},
+      {"activity_code": "W4", "proposed_outcome": "green_aligned", "approval": "approved_local_pilot", "package_version": "pgt-evaluation-package-2025.2a.3"},
+      {"activity_code": "E10", "proposed_outcome": "green_aligned", "approval": "approved_local_pilot", "note": "9A persisted workflow re-verified"},
+      {"activity_code": "E11", "proposed_outcome": "green_aligned", "approval": "approved_local_pilot", "note": "numeric measurement + reviewer confirm"},
+      {"activity_code": "W2", "proposed_outcome": "green_aligned", "approval": "approved_local_pilot", "note": "9A persisted workflow re-verified"}
+    ]
+  },
+  "nine_a_gap_tests": {
+    "e10_parent_linkage": "pass",
+    "e11_boundary_3_t": "pass",
+    "e11_above_threshold": "pass",
+    "e11_qualitative_bypass_blocked": "pass",
+    "e12_conditional_energy_label_na": "pass",
+    "t8_amber_expires_after_2030": "pass",
+    "m7_any_logic_single_pathway": "pass",
+    "w2_green_amber_exclusion": "pass"
+  },
+  "per_activity_9b": [
+    {
+      "activity_code": "B2",
+      "name": "Renovation of existing buildings",
+      "sector": "Construction",
+      "supported_pathways": ["green"],
+      "implementation_status": "functional_local_pilot",
+      "test_results": {"green_unit": "pass", "api_green_approve": "pass", "amber": "n/a"},
+      "remaining_blockers": ["Provisional DNSH numerics via reviewed qualitative"]
+    },
+    {
+      "activity_code": "B3",
+      "name": "Individual measures and professional services",
+      "sector": "Construction",
+      "supported_pathways": ["green"],
+      "implementation_status": "functional_local_pilot",
+      "test_results": {"green_unit": "pass", "api_green_approve": "pass", "amber": "n/a"},
+      "remaining_blockers": ["Conditioned measures need technical-study evidence"]
+    },
+    {
+      "activity_code": "E8",
+      "name": "Transmission and distribution of electricity",
+      "sector": "Energy",
+      "supported_pathways": ["green", "amber"],
+      "implementation_status": "functional_local_pilot",
+      "test_results": {"green_unit": "pass", "amber_unit": "pass", "api_green_approve": "pass"},
+      "remaining_blockers": ["Incomplete PDF Option 1(b) factor wording"]
+    },
+    {
+      "activity_code": "W3",
+      "name": "Biowaste treatment: anaerobic digestion",
+      "sector": "Water and waste",
+      "supported_pathways": ["green", "amber"],
+      "implementation_status": "functional_local_pilot",
+      "test_results": {"green_unit": "pass", "amber_unit": "pass", "api_green_approve": "pass"},
+      "remaining_blockers": ["Truncated PEPA sentence in PDF"]
+    },
+    {
+      "activity_code": "W4",
+      "name": "Landfill gas capture and use",
+      "sector": "Water and waste",
+      "supported_pathways": ["green", "amber"],
+      "implementation_status": "functional_local_pilot",
+      "test_results": {"green_unit": "pass", "amber_unit": "pass", "api_green_approve": "pass"},
+      "remaining_blockers": []
+    }
+  ],
+  "screenshots_dir": "docs/pgt/screenshots/9b",
+  "spa_urls": [
+    "http://127.0.0.1:8080/pgt-taxonomy/assessments/d9ed543a-3731-4c20-a263-175b5522c2bb?step=6",
+    "http://127.0.0.1:8080/pgt-taxonomy/assessments/e158378d-afd7-483e-a99e-852f3158e951?step=6"
+  ]
+}

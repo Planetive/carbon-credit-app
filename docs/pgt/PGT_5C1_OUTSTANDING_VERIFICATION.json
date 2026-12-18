@@ -1,0 +1,51 @@
+{
+  "phase": "PGT.5C.1-outstanding",
+  "local_pilot": true,
+  "reportable": false,
+  "official": false,
+  "note": "Valid catalogue activity M1 used for unsupported allowlist proof (not invalid ZZ).",
+  "cross_organization": {
+    "status": 404,
+    "rejected": true
+  },
+  "unsupported_catalogue_m1": {
+    "http_status": 201,
+    "activity_code": "M1",
+    "catalogue_valid": true,
+    "in_classification_allowlist": false,
+    "proposed_outcome": "unsupported_activity",
+    "no_positive_classification": true,
+    "unsupported_or_blocked": true
+  },
+  "stale_on_context_change": {
+    "proposal_id": "bbf52bfc-41f5-4d14-a7f9-18d469e14d81",
+    "statuses": [
+      "superseded_stale",
+      "superseded_stale",
+      "superseded_stale",
+      "superseded_stale",
+      "superseded_stale"
+    ],
+    "stale_invalidated": true
+  },
+  "multi_activity_independence": {
+    "outcomes": {
+      "E1": "green_aligned",
+      "E2": "green_aligned"
+    },
+    "proposal_ids": {
+      "E1": "c0944f0a-619c-4dba-879e-7f46a0d5a869",
+      "E2": "0555cc82-db20-4648-92b0-a79d2c6b9d8e"
+    },
+    "history_activity_count": 2,
+    "independent_current_results": true,
+    "e1_present": true,
+    "e2_present": true
+  },
+  "reviewer_confirmation_auth": {
+    "preparer_forge_status": 403,
+    "preparer_forge_rejected": true,
+    "approver_confirmed": true,
+    "stored_reviewer_confirmed": true
+  }
+}

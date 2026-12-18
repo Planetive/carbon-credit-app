@@ -238,7 +238,7 @@ const UserAccountMenu = ({
               className="cursor-pointer"
             >
               <Grid3X3 className="mr-2 h-4 w-4" />
-              <span>Impact Overview</span>
+                  <span>Executive Dashboard</span>
             </DropdownMenuItem>
             {userType === "financial_institution" ? (
               <>
@@ -247,14 +247,14 @@ const UserAccountMenu = ({
                   className="cursor-pointer"
                 >
                   <FileText className="mr-2 h-4 w-4" />
-                  <span>My Projects</span>
+                  <span>Project & Asset Register</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => navigate("/dashboard", { state: { activeSection: "portfolio" } })}
                   className="cursor-pointer"
                 >
                   <FileText className="mr-2 h-4 w-4" />
-                  <span>My Portfolio</span>
+                  <span>PCAF Accounting</span>
                 </DropdownMenuItem>
               </>
             ) : (
@@ -263,7 +263,7 @@ const UserAccountMenu = ({
                 className="cursor-pointer"
               >
                 <FileText className="mr-2 h-4 w-4" />
-                <span>My Projects</span>
+                <span>Project & Asset Register</span>
               </DropdownMenuItem>
             )}
             <DropdownMenuItem onClick={() => navigate("/esg-management")} className="cursor-pointer">
@@ -277,13 +277,13 @@ const UserAccountMenu = ({
             {showCalculator && (
               <DropdownMenuItem onClick={() => navigate("/emission-calculator")} className="cursor-pointer">
                 <Factory className="mr-2 h-4 w-4" />
-                <span>Emission Calculator</span>
+                <span>GHG Inventory</span>
               </DropdownMenuItem>
             )}
             {!grantNavigation && userType === "corporate" && (
               <DropdownMenuItem onClick={() => navigate("/asset-monitoring")} className="cursor-pointer">
                 <Activity className="mr-2 h-4 w-4" />
-                <span>MRV Modules</span>
+                <span>MRV</span>
               </DropdownMenuItem>
             )}
             {!grantNavigation && (
@@ -292,12 +292,12 @@ const UserAccountMenu = ({
                 className="cursor-pointer"
               >
                 <Globe2 className="mr-2 h-4 w-4" />
-                <span>Supply Chain intelligence</span>
+                <span>Value Chain Management</span>
               </DropdownMenuItem>
             )}
             <DropdownMenuItem onClick={() => navigate("/reports")} className="cursor-pointer">
               <BarChart3 className="mr-2 h-4 w-4" />
-              <span>Reports &amp; Analytics</span>
+              <span>Reporting & Disclosures</span>
             </DropdownMenuItem>
           </DropdownMenuSubContent>
         </DropdownMenuSub>

@@ -1,0 +1,70 @@
+{
+  "spec_version": "pgt-methodology-2025.2a",
+  "status": "research_specification",
+  "executable": false,
+  "methodology_version": "2025 Edition",
+  "source_id": "PGT-SRC-01",
+  "catalogues": {
+    "activities": "docs/pgt/pgt-2025-activities.json",
+    "land_use_practices": "docs/pgt/pgt-2025-land-use-practices.json",
+    "screening_criteria": "docs/pgt/pgt-2025-screening-criteria.json",
+    "requirement_schema": "docs/pgt/pgt-2025-requirement-schema.json",
+    "generic_dnsh": "docs/pgt/pgt-2025-generic-dnsh.json",
+    "specific_dnsh": "docs/pgt/pgt-2025-specific-dnsh.json",
+    "minimum_social_safeguards": "docs/pgt/pgt-2025-mss.json"
+  },
+  "architecture": {
+    "pattern": "Classification register on the industrial-operations pattern. Not the PCAF engine.",
+    "activity_assessment_key": "financing_instance_id",
+    "entity_safeguard_key": "borrower or organization, reusable across financing instances while the evidence is current",
+    "tenant": "organization_id with row-level security when a table is eventually created",
+    "do_not_use_as_inputs": [
+      "exposures.amount_pkr",
+      "PCAF attributed emissions as a substitute for an activity threshold",
+      "ESRM or ESDD risk scores as a taxonomy result"
+    ]
+  },
+  "separate_results": [
+    "listed_eligibility",
+    "substantial_contribution_class",
+    "dnsh_result",
+    "mss_result",
+    "taxonomy_alignment",
+    "workflow_status"
+  ],
+  "response_states": [
+    "compliant",
+    "non_compliant",
+    "not_applicable_with_justification",
+    "insufficient_information",
+    "pending_evidence",
+    "requires_expert_review"
+  ],
+  "unanswered_is": "insufficient_information",
+  "automatic_substantial_contribution_does_not_bypass_dnsh_or_mss": true,
+  "coverage_markers_are_not_questions": true,
+  "explicit_not_applicable_dnsh_is_not_a_question": true,
+  "pathways": [
+    "climate_change_mitigation",
+    "climate_change_adaptation",
+    "land_use_multiple_objectives",
+    "tourism"
+  ],
+  "decision_order": [
+    "select the pathway from the activity card when the activity is listed",
+    "if the activity is not listed, enter the transversal adaptation route before a not-listed rejection",
+    "step 2.1 substantial contribution for that pathway, using pages 127-129 for the transversal route",
+    "step 2.2 generic DNSH and specific DNSH where the card or annex specifies it",
+    "step 2.3 entity-level minimum social safeguards",
+    "alignment only when contribution, DNSH, and safeguards are all demonstrated"
+  ],
+  "blocked_branches": {
+    "PGT-DISC-02": ["M1 amber sunset", "M4 amber sunset"],
+    "PGT-DISC-03": ["M9 windows", "M9 doors"],
+    "PGT-DISC-07": ["M1 lifecycle sentence", "M5 lifecycle sentence"],
+    "PGT-DISC-09": ["WA4 high-carbon-stock sentence"],
+    "PGT-DISC-17": ["Table 8 pass or fail"],
+    "PGT-DISC-18": ["whether the Annex 6 plan is mandatory"],
+    "PGT-DISC-20": ["Figure 4 national-strategy alignment versus Box 3 should"]
+  }
+}

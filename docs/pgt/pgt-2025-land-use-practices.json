@@ -1,0 +1,2360 @@
+{
+  "methodology_version": "2025 Edition",
+  "source_id": "PGT-SRC-01",
+  "stated_practice_count": 101,
+  "extracted_practice_count": 104,
+  "count_reconciliation": "PGT-DISC-14. The edition states 101 practices and does not publish the counting rule. This file has 104 entries: one per named practice paragraph, and one per additional-eligible, transitional, or ineligible bullet list. No entry was added or removed to force 101. Lists marked non-exhaustive stay non-exhaustive.",
+  "practices": [
+    {
+      "id": "pgt2025:land_use:a1:practice:001",
+      "parent_activity_id": "pgt2025:land_use:a1",
+      "parent_official_code": "A1",
+      "practice_label": "Crop rotation (in transitional or short-cycle crops)",
+      "description": "Crop rotation (in transitional or short-cycle crops): Seeds, seedlings, equipment, local labour management, and technical assistance to facilitate crop rotation",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, adaptation, and resilience; sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity; pollution prevention and control; promotion of circular economy; sustainable land management"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        132
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a1:practice:002",
+      "parent_activity_id": "pgt2025:land_use:a1",
+      "parent_official_code": "A1",
+      "practice_label": "Fertiliser management and efficient irrigation systems",
+      "description": "Fertiliser management and efficient irrigation systems: Equipment, tools, installations, and raw materials to produce biofertiliser; efficient irrigation systems such as responsive drip irrigation, with fertilisation systems integrated into the irrigation water (fertigation); equipment, tools, and materials for fertiliser application that allow timely, efficient, effective dosing (when the crop requires it, in the necessary quantity, with the specified quality), including replacement synthetic fertiliser prepared from organic material",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, adaptation, and resilience; sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity; pollution prevention and control; promotion of circular economy; sustainable land management"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        132
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a1:practice:003",
+      "parent_activity_id": "pgt2025:land_use:a1",
+      "parent_official_code": "A1",
+      "practice_label": "Pest and disease control",
+      "description": "Pest and disease control: Supplies for biological and physical control of pests and diseases (e.g., repellent plant seeds, traps, or nets). If use of agrochemicals is required, only pesticides and fertiliser registered and permitted in the country must be used. Capacity building for application of pest- and disease-monitoring techniques and research, development, and dissemination of mechanical and biological control methods to keep pest populations under control are eligible. The pest and disease control may include Pre-Harvest Interval requirement, Farmers should keep a record of agrochemical inventory and ensure harvesting only after the recommended pre-harvest interval days. Integrated Pest Management Plan (IPM) to prioritize biological control agents such as beneficial insects, microbial pesticides, and natural predators over chemical pesticides",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, adaptation, and resilience; sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity; pollution prevention and control; promotion of circular economy; sustainable land management"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        132
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a1:practice:004",
+      "parent_activity_id": "pgt2025:land_use:a1",
+      "parent_official_code": "A1",
+      "practice_label": "Soil conservation",
+      "description": "Soil conservation: Seeds, biofertiliser, compost, and light equipment for soil protection; equipment, materials, tools, and local labour for establishment and management of soil conservation practices; terrace construction on sloping soils or use of deep-rooting mulch (living mulch); capacity building for application of techniques and establishment of soil conservation and erosion control; and minimum soil disturbance. Practices related to low tillage of the soil or no-till farming to maintenance biomass coverage of the soil in at least 80 percent of the property.",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, adaptation, and resilience; sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity; pollution prevention and control; promotion of circular economy; sustainable land management"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        133
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a1:practice:005",
+      "parent_activity_id": "pgt2025:land_use:a1",
+      "parent_official_code": "A1",
+      "practice_label": "Water management",
+      "description": "Water management: Technologies for improvement of irrigation, storage, drainage systems, and water remediation and treatment systems; installation of efficient water management systems (rainwater harvesting systems, water rationing and recycling); and establishment of individual and community-based pumping systems associated with small-scale irrigation systems with solar energy powered with water-saving technology such as drip irrigation. High-efficiency irrigation systems are eligible.",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, adaptation, and resilience; sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity; pollution prevention and control; promotion of circular economy; sustainable land management"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        133
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a1:practice:006",
+      "parent_activity_id": "pgt2025:land_use:a1",
+      "parent_official_code": "A1",
+      "practice_label": "Shift from transient crops or pasture to agroforestry systems",
+      "description": "Shift from transient crops or pasture to agroforestry systems: Seeds, seedlings, material for nursery development, and other inputs (equipment and local labor) to shift land use toward systems with greater carbon sequestration and better soil protection",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, adaptation, and resilience; sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity; pollution prevention and control; promotion of circular economy; sustainable land management"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        133
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a1:practice:007",
+      "parent_activity_id": "pgt2025:land_use:a1",
+      "parent_official_code": "A1",
+      "practice_label": "Waste management and treatment of water contaminated with organic waste",
+      "description": "Waste management and treatment of water contaminated with organic waste: Equipment, tools, inputs, and local labour for establishment and operation of systems for treatment and final disposal of agricultural waste and wastewater; collection, treatment, and disposal of empty pesticide containers; installation of agricultural wastewater monitoring and treatment systems to remove physical, chemical and biological contaminants before final disposal Alternative crop residue management practices to mitigate environmental and economic impacts of open burning of agricultural residues (e.g., conversion of crop residues into fertiliser, biochar products and biomass pelletizers made from rice husks, wheat, cotton, and other agricultural waste). Farmers can use equipment like happy seeders, supper seeder/combine seeders for better crop residue management and to save input cost.",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, adaptation, and resilience; sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity; pollution prevention and control; promotion of circular economy; sustainable land management"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        133
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a1:practice:008",
+      "parent_activity_id": "pgt2025:land_use:a1",
+      "parent_official_code": "A1",
+      "practice_label": "Organic or green manure (mulch)",
+      "description": "Organic or green manure (mulch): Equipment, material, tools, and inputs (e.g., compost bins, seedlings, local labour, vermicompost, biozote production from composting of organic waste for use as fertiliser). Resulting organic fertiliser must comply with the National Bio-Safety Guidelines, the Organic fertiliser Standards issued by the Pakistan Standards and Quality Control Authority, and applicable provincial fertiliser acts (e.g., Punjab fertiliser Act, Sindh fertiliser Ordinance). Leguminous crops used for green manure improve soil fertility by fixing atmospheric nitrogen, enhancing organic matter, and improving soil structure. Examples include: Sesbania, Sunn hemp, Soyabean, Berseem.",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, adaptation, and resilience; sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity; pollution prevention and control; promotion of circular economy; sustainable land management"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        133
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a1:practice:009",
+      "parent_activity_id": "pgt2025:land_use:a1",
+      "parent_official_code": "A1",
+      "practice_label": "Use of sustainable production certifications or labels",
+      "description": "Use of sustainable production certifications or labels: Certified agricultural productions: Sustainable Rice Platform (for growing rice with sustainable certification), Better Cotton Initiative, Global Organic Textile, World Wildlife Fund (for growing cotton with certification), Palm Oil Innovation Group, Rainforest Alliance, Global Good Agricultural Practices, Climate Friendly Rice Certification, Smartcane Best Management Practice programme, Roundtable on Sustainable Biomaterials Standard, Sustainable Rice Platform, International Federation of Organic Agriculture Movements certification, GLOBAL G.A.P. Number GNN certified farming, Proterra Foundation, Bonsucro (sugar)",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, adaptation, and resilience; sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity; pollution prevention and control; promotion of circular economy; sustainable land management"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        133
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a1:practice:010",
+      "parent_activity_id": "pgt2025:land_use:a1",
+      "parent_official_code": "A1",
+      "practice_label": "Alternate wetting and drying techniques for saving water in rice production",
+      "description": "Alternate wetting and drying techniques for saving water in rice production: Equipment, tools and materials for implementation of alternate wetting and drying planting systems. The techniques must increase water efficiency by at least 30 percent over traditional permanent water ponding flooded without affecting crop yield. Direct seeding of rice is also an effective water-saving method, reducing water usage by up to 30 percent provided that weed control is managed efficiently.",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, adaptation, and resilience; sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity; pollution prevention and control; promotion of circular economy; sustainable land management"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        134
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a1:practice:011",
+      "parent_activity_id": "pgt2025:land_use:a1",
+      "parent_official_code": "A1",
+      "practice_label": "Introduction of polycultures or intercropping of permanent crops",
+      "description": "Introduction of polycultures or intercropping of permanent crops: Seeds, seedlings, materials, inputs, tools and equipment, local labour, and technical assistance to incorporate the polyculture system or crops associated with compatible species (preferably native timber or fruit trees)",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, adaptation, and resilience; sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity; pollution prevention and control; promotion of circular economy; sustainable land management"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        134
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a1:practice:012",
+      "parent_activity_id": "pgt2025:land_use:a1",
+      "parent_official_code": "A1",
+      "practice_label": "Biotechnology in agricultural production chains",
+      "description": "Biotechnology in agricultural production chains: Reproductive material, including in vitro plants, inputs, equipment, tools, local labour, and technical assistance to improve seeds and newly developed germplasm to increase yields and resilience to climate variability (these already exist for rice, maize, beans, and cassava); research, development, and dissemination of climate-resilient seeds and crops, including solutions such as CRISPR-Cas930; and capacity building, technical assistance, equipment, facilities, tools, materials, inputs, and local labour for processing residual agricultural biomass in production of bioinputs for different uses. (Review and consider Biosafety Guidelines of the government of Pakistan)",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, adaptation, and resilience; sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity; pollution prevention and control; promotion of circular economy; sustainable land management"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        134
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a1:practice:013",
+      "parent_activity_id": "pgt2025:land_use:a1",
+      "parent_official_code": "A1",
+      "practice_label": "Adoption and maintenance of monitoring and tracking technology",
+      "description": "Adoption and maintenance of monitoring and tracking technology: adoption of monitoring and tracking technology to detect or locate areas of crop burning, increasing predictability and precision in agricultural operations.",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, adaptation, and resilience; sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity; pollution prevention and control; promotion of circular economy; sustainable land management"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        134
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a1:practice:014",
+      "parent_activity_id": "pgt2025:land_use:a1",
+      "parent_official_code": "A1",
+      "practice_label": "Agricultural equipment powered by renewable energy",
+      "description": "Agricultural equipment powered by renewable energy: Improvement in solar energy use in irrigation to combat drought; solar pumping systems based on renewable energy such as solar or wind, not hybrid with diesel, and used only for shallow aquifers; installation of renewable energy systems and procurement of biogas- and electricity-based agricultural machinery such as biodigesters and renewable energy equipment; includes installation and technical and managerial advice. Proper management of a solar tubewell that involves precise water control, including monitoring water levels and calculating the optimal pumping duration to meet specific irrigation needs; automated systems to help adjust operational times based on water demand, ensuring efficient energy use and minimising water wastage.",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, adaptation, and resilience; sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity; pollution prevention and control; promotion of circular economy; sustainable land management"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        134
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a1:practice:015",
+      "parent_activity_id": "pgt2025:land_use:a1",
+      "parent_official_code": "A1",
+      "practice_label": null,
+      "description": "• Upgrade of Indus Basin Irrigation System rehabilitation programmes to modernize surface water distribution systems • Rural advisory services for project beneficiaries • Investments in income diversification to reduce sensitivity of rural communities as a complement to agricultural livelihoods • Affordable insurance products to increase climate resilience of agricultural • Construction and maintenance of flood and coastal erosion management measures for existing agricultural facilities • Weather monitoring and forecasting systems (e.g., early warning systems, including wildfire control measures to reduce damage from wildfires induced by heatwaves) • Policy and technological research and professional services to increase resilience in the agricultural sector. • Control of locust attacks by implementation early warning and monitoring measures, for instance alerts from Pakistan’s National Locust Control Center (NLCC); use of natural predators and barriers and community-based prevention measures.",
+      "classification": "additional_eligible_green",
+      "list_described_as_non_exhaustive": false,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, adaptation, and resilience; sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity; pollution prevention and control; promotion of circular economy; sustainable land management"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        134
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [
+        "Upgrade of Indus Basin Irrigation System rehabilitation programmes to modernize surface water distribution systems",
+        "Rural advisory services for project beneficiaries",
+        "Investments in income diversification to reduce sensitivity of rural communities as a complement to agricultural livelihoods",
+        "Affordable insurance products to increase climate resilience of agricultural",
+        "Construction and maintenance of flood and coastal erosion management measures for existing agricultural facilities",
+        "Weather monitoring and forecasting systems (e.g., early warning systems, including wildfire control measures to reduce damage from wildfires induced by heatwaves)",
+        "Policy and technological research and professional services to increase resilience in the agricultural sector.",
+        "Control of locust attacks by implementation early warning and monitoring measures, for instance alerts from Pakistan’s National Locust Control Center (NLCC); use of natural predators and barriers and community-based prevention measures."
+      ],
+      "grouped_entry": true,
+      "condition_logic": "alternative_eligible",
+      "condition_logic_note": "Additional eligible investments. Any listed investment can qualify. The bullets are not cumulative."
+    },
+    {
+      "id": "pgt2025:land_use:a1:practice:016",
+      "parent_activity_id": "pgt2025:land_use:a1",
+      "parent_official_code": "A1",
+      "practice_label": null,
+      "description": "Until 2030, nutrient management plans based solely on chemical fertiliser for soil-based cultivation are eligible if there is a plan to shift to an integrated approach wherein nitrogen oxides emissions from nitrogen in the consumption of synthetic nitrogen fertiliser is reduced. Until 2030, phytosanitary management plans based solely on chemicals are eligible if there is a plan to shift to an integrated approach wherein biological and physical control of pests and diseases are prioritized.",
+      "classification": "transitional",
+      "list_described_as_non_exhaustive": false,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, adaptation, and resilience; sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity; pollution prevention and control; promotion of circular economy; sustainable land management"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        135
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a1:practice:017",
+      "parent_activity_id": "pgt2025:land_use:a1",
+      "parent_official_code": "A1",
+      "practice_label": "Awareness raising related to open burning of crop residue",
+      "description": "Awareness raising related to open burning of crop residue: Training and technical assistance programmes related to impacts of open burning and promotion of long-term cultivation",
+      "classification": "transitional",
+      "list_described_as_non_exhaustive": false,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, adaptation, and resilience; sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity; pollution prevention and control; promotion of circular economy; sustainable land management"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        135
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a1:practice:018",
+      "parent_activity_id": "pgt2025:land_use:a1",
+      "parent_official_code": "A1",
+      "practice_label": null,
+      "description": "• Use of chemicals listed in the Updated National Implementation Plan for Phasing Out and Elimination of Persistent Organic Pollutants from Pakistan Under Stockholm Convention Article 7 (A) • Operations on land that has been defined as being of high conservation value, primary forest, or a protected or high-carbon stock area • Activities that indicate a change of land use (e.g., from forestry to livestock or agricultural land, from livestock to agricultural land) • Land that is not intended for agriculture and is best used for another activity • Activities involving deliberate open burning of crop residues, which is a major contributing factor to local and transboundary haze and air pollution.",
+      "classification": "ineligible",
+      "list_described_as_non_exhaustive": false,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, adaptation, and resilience; sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity; pollution prevention and control; promotion of circular economy; sustainable land management"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        135
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [
+        "Use of chemicals listed in the Updated National Implementation Plan for Phasing Out and Elimination of Persistent Organic Pollutants from Pakistan Under Stockholm Convention Article 7 (A)",
+        "Operations on land that has been defined as being of high conservation value, primary forest, or a protected or high-carbon stock area",
+        "Activities that indicate a change of land use (e.g., from forestry to livestock or agricultural land, from livestock to agricultural land)",
+        "Land that is not intended for agriculture and is best used for another activity",
+        "Activities involving deliberate open burning of crop residues, which is a major contributing factor to local and transboundary haze and air pollution."
+      ],
+      "grouped_entry": true,
+      "condition_logic": "any_one_triggers_ineligibility",
+      "condition_logic_note": "Any one listed practice makes the activity ineligible. The bullets are not all required to be present."
+    },
+    {
+      "id": "pgt2025:land_use:a2:practice:001",
+      "parent_activity_id": "pgt2025:land_use:a2",
+      "parent_official_code": "A2",
+      "practice_label": "Paddock division and rotation",
+      "description": "Paddock division and rotation: Electric fences, fence posts (preferably live wood or recycled material) not derived from natural forests to separate grazing areas in a defined pattern adapted to the size of the farm to maintain the regenerative capacity of the pastures",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        136
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a2:practice:002",
+      "parent_activity_id": "pgt2025:land_use:a2",
+      "parent_official_code": "A2",
+      "practice_label": "Efficient management and protection of water sources",
+      "description": "Efficient management and protection of water sources: Drinking troughs, hoses, floats, buoys, pumps, storage tanks, and piping to collect, store, and conserve water to provide livestock with clean, reliable water during seasonal and climatic variations. Harvest water and build livestock aqueducts. Projects related to protection of natural water sources, preventing direct access by livestock (e.g., by isolating riparian forest areas, planting native species for stream restoration) Crop residue use in livestock feeding projects",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        136
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a2:practice:003",
+      "parent_activity_id": "pgt2025:land_use:a2",
+      "parent_official_code": "A2",
+      "practice_label": "Physical protection of soil and increase in aboveground and groundwater biomass",
+      "description": "Physical protection of soil and increase in aboveground and groundwater biomass: Livestock agroforestry technologies through installation of windbreaks, protection belts, living fences, or single- or multi-layer hedges with multipurpose forest or fruit species; rows with local trees",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        136
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a2:practice:004",
+      "parent_activity_id": "pgt2025:land_use:a2",
+      "parent_official_code": "A2",
+      "practice_label": "Capacity building on sustainable livestock models",
+      "description": "Capacity building on sustainable livestock models: Reinforcement of capacity-building programmes on sustainable livestock models; promotion of technological development agreements with private sector and human capital formation",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        136
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a2:practice:005",
+      "parent_activity_id": "pgt2025:land_use:a2",
+      "parent_official_code": "A2",
+      "practice_label": "Livestock health improvement",
+      "description": "Livestock health improvement: Medical programmes, medicine and veterinary services, pasture- based protein banks or forage trees, harmless treatment systems for sick and dead livestock and poultry, construction of elevated beds",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        136
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a2:practice:006",
+      "parent_activity_id": "pgt2025:land_use:a2",
+      "parent_official_code": "A2",
+      "practice_label": "Reducing methanogens and improving animal diet",
+      "description": "Reducing methanogens and improving animal diet: Carbohydrates, dietary supplements, immunization materials, and technical expertise to reduce methanogens and other microbes involved in methanogenesis (e.g., incorporating 3-nitrooxypropanol into the animal diet to reduce emission of methane)",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        136
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a2:practice:007",
+      "parent_activity_id": "pgt2025:land_use:a2",
+      "parent_official_code": "A2",
+      "practice_label": "Pasture and fodder management",
+      "description": "Pasture and fodder management: Purchase and sowing of seeds of improved or natural varieties of grasses and native creeping legumes, selected according to soil and climatic conditions in the region; network of nurseries (including on-site nurseries) of native or focal tree material; equipment for planting trees and shrubs that provide fruits and leaves for livestock, accelerating soil recovery and favouring the wildlife population",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        136
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a2:practice:008",
+      "parent_activity_id": "pgt2025:land_use:a2",
+      "parent_official_code": "A2",
+      "practice_label": "Diversification of productive activities",
+      "description": "Diversification of productive activities: Livestock agroforestry technologies such as grazing in perennial crop plantations or forest plantations; family gardens with backyard livestock",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        136
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a2:practice:009",
+      "parent_activity_id": "pgt2025:land_use:a2",
+      "parent_official_code": "A2",
+      "practice_label": "Intensive silvopastoral systems",
+      "description": "Intensive silvopastoral systems: Purchase and stocking of species tested under various regions and conditions; adaptation of paddocks, shade, drinking fountains, and related inputs; fodder banks, mixed fodder banks, and fodder hedgerows, allowing for greater variety of species, high protein benefits, nutrient recycling, soil moisture retention, and biodiversity",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        137
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a2:practice:010",
+      "parent_activity_id": "pgt2025:land_use:a2",
+      "parent_official_code": "A2",
+      "practice_label": "Organic and green manure, manure and effluent use",
+      "description": "Organic and green manure, manure and effluent use: good management of manure, urine, and other organic residue using equipment, materials, tools, and inputs (e.g., compost, seedlings, seeds, local labour, vermicompost); biochar production and biodigesters for organic waste management; construction of facilities for storage, treatment, and use of livestock and poultry waste",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        137
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a2:practice:011",
+      "parent_activity_id": "pgt2025:land_use:a2",
+      "parent_official_code": "A2",
+      "practice_label": "Improved breeds",
+      "description": "Improved breeds: Research, development, and dissemination of livestock breeds to increase productivity and resilience and reduce GHGs (resistant to heat and water stress), including conventional breeding and biotechnology; eligible inputs: local breeds, conventional breeding (crossbreeding) giving preference to local breeds, biotechnological tools (review and consider Biosafety Guidelines of the government of Pakistan)",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        137
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a2:practice:012",
+      "parent_activity_id": "pgt2025:land_use:a2",
+      "parent_official_code": "A2",
+      "practice_label": "Use of sustainable livestock production certifications or labels",
+      "description": "Use of sustainable livestock production certifications or labels: Certified livestock productions: Global Roundtable for Sustainable Beef, Sustainable Poultry Network, PoultryCARE Monitoring and treatment services to prevent, monitor, and treat climate-related pathogens and diseases in ruminant livestock, poultry, and swine Construction of physical structures and installation of equipment to protect livestock against heat stress",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        137
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:a2:practice:013",
+      "parent_activity_id": "pgt2025:land_use:a2",
+      "parent_official_code": "A2",
+      "practice_label": null,
+      "description": "• Until 2030, nutrient management plans (grazing crops) based solely on chemical fertiliser for soil- based cultivation are eligible if there is a plan to shift to an integrated approach wherein nitrogen oxides emissions from nitrogen in consumption of synthetic nitrogen fertiliser is reduced. • Until 2030, phytosanitary management plans (grazing crops) based solely on chemicals are eligible if there is a plan to shift to an integrated approach that prioritises biological and physical control of pests and diseases.",
+      "classification": "transitional",
+      "list_described_as_non_exhaustive": false,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        137
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [
+        "Until 2030, nutrient management plans (grazing crops) based solely on chemical fertiliser for soil- based cultivation are eligible if there is a plan to shift to an integrated approach wherein nitrogen oxides emissions from nitrogen in consumption of synthetic nitrogen fertiliser is reduced.",
+        "Until 2030, phytosanitary management plans (grazing crops) based solely on chemicals are eligible if there is a plan to shift to an integrated approach that prioritises biological and physical control of pests and diseases."
+      ],
+      "grouped_entry": true,
+      "condition_logic": "alternative_eligible",
+      "condition_logic_note": "Two transitional paths. Each is eligible on its own plan. Both plans are not required."
+    },
+    {
+      "id": "pgt2025:land_use:a2:practice:014",
+      "parent_activity_id": "pgt2025:land_use:a2",
+      "parent_official_code": "A2",
+      "practice_label": "• Use of feed related to ineligible operations under perennial and non-perennial crop activity. • Operations on continuous wooded areas",
+      "description": "• Use of feed related to ineligible operations under perennial and non-perennial crop activity. • Operations on continuous wooded areas: Land of more than 1 hectare with trees more than 5 m high and a canopy cover of more than 30 percent or trees capable of reaching these thresholds in situ • Operations on wetlands: Land covered or saturated with water permanently or for a significant part of the year (e.g., mangroves, floodplains) • Activities that indicate change of land use (e.g., from forestry to livestock or agricultural land, livestock to agricultural land) • Land that is not intended for livestock farming and whose best use is for forestry (e.g., by slope)",
+      "classification": "ineligible",
+      "list_described_as_non_exhaustive": false,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        137
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [
+        "Use of feed related to ineligible operations under perennial and non-perennial crop activity.",
+        "Operations on continuous wooded areas: Land of more than 1 hectare with trees more than 5 m high and a canopy cover of more than 30 percent or trees capable of reaching these thresholds in situ",
+        "Operations on wetlands: Land covered or saturated with water permanently or for a significant part of the year (e.g., mangroves, floodplains)",
+        "Activities that indicate change of land use (e.g., from forestry to livestock or agricultural land, livestock to agricultural land)",
+        "Land that is not intended for livestock farming and whose best use is for forestry (e.g., by slope)"
+      ],
+      "grouped_entry": true,
+      "condition_logic": "any_one_triggers_ineligibility",
+      "condition_logic_note": "Any one listed operation is ineligible."
+    },
+    {
+      "id": "pgt2025:land_use:f1:practice:001",
+      "parent_activity_id": "pgt2025:land_use:f1",
+      "parent_official_code": "F.1",
+      "practice_label": "Nurseries required for adoption of integrated farm management practices",
+      "description": "Nurseries required for adoption of integrated farm management practices: Infrastructure, services, and materials needed to operate nurseries, including water, energy, and organic fertiliser and biofertiliser for biocontrol; high-quality seeds and plants to guarantee sustainability of managed forests",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        139
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f1:practice:002",
+      "parent_activity_id": "pgt2025:land_use:f1",
+      "parent_official_code": "F.1",
+      "practice_label": "Monitoring systems",
+      "description": "Monitoring systems: Adoption and maintenance of monitoring technology that enables tracking of forest extracts and forest conservation status; software, hardware, analysis services, and communication equipment",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        139
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f1:practice:003",
+      "parent_activity_id": "pgt2025:land_use:f1",
+      "parent_official_code": "F.1",
+      "practice_label": "Conservation and maintenance of forests",
+      "description": "Conservation and maintenance of forests: Control and risk reduction, reinforcements for rangers and forestry officials or similar schemes, support for the forestry community and regional forest protection",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        139
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f1:practice:004",
+      "parent_activity_id": "pgt2025:land_use:f1",
+      "parent_official_code": "F.1",
+      "practice_label": "Forest management and control",
+      "description": "Forest management and control: Support of community forestry and regional projects related to forest protection and management, implementation of plans to monitor physical and functional condition of forests at a scale that allows for local action, control systems to protect forest integrity",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        139
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f1:practice:005",
+      "parent_activity_id": "pgt2025:land_use:f1",
+      "parent_official_code": "F.1",
+      "practice_label": "Support of national programmes designed to conserve existing forests and increase the area under forest cover",
+      "description": "Support of national programmes designed to conserve existing forests and increase the area under forest cover: Technical and financial support to national programmes established in the NDC (e.g., Billion Trees Afforestation Project, Ten Billion Tree Tsunami Programme, and others that demonstrate an increase in forest cover, improvement of interconnected areas, and presence of native species)",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        139
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f1:practice:006",
+      "parent_activity_id": "pgt2025:land_use:f1",
+      "parent_official_code": "F.1",
+      "practice_label": "Cultivation and conservation of honeybees (apiculture)",
+      "description": "Cultivation and conservation of honeybees (apiculture): cultivation and conservation of honeybees (apiculture) plays a vital role in forest management by enhancing pollination, which supports biodiversity and ecosystem stability. Sustainable forest management practices, such as preserving nectar-rich flora, provide ideal habitats for honeybee colonies, ensuring their survival and productivity.",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        139
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f1:practice:007",
+      "parent_activity_id": "pgt2025:land_use:f1",
+      "parent_official_code": "F.1",
+      "practice_label": "Ecosystem services",
+      "description": "Ecosystem services: Activities for technical support and diffusion that increase carbon stocks or reduce the impact of forestry activities through associated management and information systems and other technologies; support for formation and strengthening of community-based organizations that support integration and sustainable use of ecosystem goods and services Land acquisition and refinancing if sustainable forest management practices are being conducted or being implemented as certified by credible national programmes or international schemes",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        139
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f1:practice:008",
+      "parent_activity_id": "pgt2025:land_use:f1",
+      "parent_official_code": "F.1",
+      "practice_label": "Forest management norms",
+      "description": "Forest management norms: Improvement of the regulatory framework and forest governance to strengthen the environment.",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        139
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f1:practice:009",
+      "parent_activity_id": "pgt2025:land_use:f1",
+      "parent_official_code": "F.1",
+      "practice_label": "Shelter belt technology",
+      "description": "Shelter belt technology: Establishment of windbreaks with suitable tree species to protect forests and farmland from erosion and extreme weather",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        139
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f1:practice:010",
+      "parent_activity_id": "pgt2025:land_use:f1",
+      "parent_official_code": "F.1",
+      "practice_label": null,
+      "description": "Equipment Activities related to pre- and post-extraction, including primary processing that is powered using renewable energy or is among the most energy efficient in the country as certified by or based on local energy efficiency standards and rating systems",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        140
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f1:practice:011",
+      "parent_activity_id": "pgt2025:land_use:f1",
+      "parent_official_code": "F.1",
+      "practice_label": "Restoration",
+      "description": "Restoration: A process of supporting an ecosystem that has been damaged, degraded, or destroyed in engaging a path of recovery to a reference state that ensures its health, integrity, and sustainability. Reforestation and afforestation increase connectivity between and improve the conditions of various ecosystems through new plantations in places where there is no forest (afforestation) or by salvaging degraded forest ecosystems through forest plantation processes (reforestation). All practices for restoration of forests are eligible. Certification schemes that are eligible for sustainable forest management • Forest Stewardship Council. • Programme for the Endorsement of Forest Certification • Rainforest Alliance",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        140
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [
+        "Forest Stewardship Council.",
+        "Programme for the Endorsement of Forest Certification",
+        "Rainforest Alliance"
+      ],
+      "grouped_entry": true,
+      "condition_logic": "alternative_eligible",
+      "condition_logic_note": "The named certification schemes are alternatives. Holding every scheme is not required."
+    },
+    {
+      "id": "pgt2025:land_use:f1:practice:012",
+      "parent_activity_id": "pgt2025:land_use:f1",
+      "parent_official_code": "F.1",
+      "practice_label": "Non-timber forest products and related services",
+      "description": "Non-timber forest products and related services: Activities related to structuring and implementation of bio-business, including business advisory and planning, construction of basic infrastructure and facilities, and marketing mechanisms",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        140
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f1:practice:013",
+      "parent_activity_id": "pgt2025:land_use:f1",
+      "parent_official_code": "F.1",
+      "practice_label": "Green technologies for forestry",
+      "description": "Green technologies for forestry: Biodigesters, biofuels, solar and wind energy systems, other renewable energy systems that meet criteria established in the energy sector of the Taxonomy, water management and treatment plants, other systems and practices focused on increasing energy and water efficiency Use of early warning systems or wildfire control measures (to reduce damage from wildfires) Use of regeneration material (species and ecotypes) that is less sensitive to strong winds, timely management of seedling stands, and timely thinning (to reduce damage to forest stands from increased wind)",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        140
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f1:practice:014",
+      "parent_activity_id": "pgt2025:land_use:f1",
+      "parent_official_code": "F.1",
+      "practice_label": null,
+      "description": "• Land acquisition with the purpose of adopting sustainable forest management practices as defined and certified by credible national schemes • Extraction of timber products to be used as biomass or feedstock for heat generation and biofuels (phase out by 2030)",
+      "classification": "transitional",
+      "list_described_as_non_exhaustive": false,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        140
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [
+        "Extraction of timber products to be used as biomass or feedstock for heat generation and biofuels (phase out by 2030)"
+      ],
+      "grouped_entry": true,
+      "condition_logic": "single_printed_item",
+      "condition_logic_note": "One transitional item. Not an AND group."
+    },
+    {
+      "id": "pgt2025:land_use:f1:practice:015",
+      "parent_activity_id": "pgt2025:land_use:f1",
+      "parent_official_code": "F.1",
+      "practice_label": null,
+      "description": "• Exploitation of timber and non-timber products from any species that would lead to or further its threatened conservation status • Operations on land that have been defined as high conservation value or primary forest or as a protected or high-carbon stock area • Activities that indicate change of land use or forest degradation • Use of fire for land clearing",
+      "classification": "ineligible",
+      "list_described_as_non_exhaustive": false,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        140
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [
+        "Operations on land that have been defined as high conservation value or primary forest or as a protected or high-carbon stock area",
+        "Activities that indicate change of land use or forest degradation",
+        "Use of fire for land clearing"
+      ],
+      "grouped_entry": true,
+      "condition_logic": "any_one_triggers_ineligibility",
+      "condition_logic_note": "Any one listed practice is ineligible."
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:001",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": "Forest management and control",
+      "description": "Forest management and control: Use of organic and biofertiliser (only relevant for restoration or replanting of natural forest) according to type of plantation and monitoring of soil fertility and nutritional status of trees based on local conditions; use of physical and biocontrol of pathogens, pests, and weeds; fertiliser application equipment and materials that allow timely dosing",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        141
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:002",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": "Conservation and maintenance of forests",
+      "description": "Conservation and maintenance of forests: Control and risk reduction, reinforcements of rangers and forestry officials or similar schemes, support for the forestry community, regional forest protection.",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        141
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:003",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": "Monitoring systems for natural forests control",
+      "description": "Monitoring systems for natural forests control: Adoption and maintenance of monitoring technology that enables tracking of forest extracts and the forest’s conservation status, software, hardware, analytical services, and communication equipment.",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        141
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:004",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": "Forest management and control",
+      "description": "Forest management and control: Support of community forestry and regional projects related to forest protection and management.",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        141
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:005",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": "Promotion of tree plantation and conservation in urban areas",
+      "description": "Promotion of tree plantation and conservation in urban areas: Investment in studies, consultancies and capacity building for development of urban forestry plans, contributing to greening cities and spaces in urban areas and protecting roadsides. With effective planning and management, urban trees and forests will improve air quality, reduce urban heat island effect, and enhance biodiversity. Urban forests also contribute to mental well-being and mitigate climate change by sequestering carbon.",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        141
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:006",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": "Establishment of forest",
+      "description": "Establishment of forest: Planting, deliberate seeding, or natural regeneration of non-forested land that was under a different land use or not used (afforestation)",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        141
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:007",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": "Nurseries required for adoption of integrated farm management practices",
+      "description": "Nurseries required for adoption of integrated farm management practices: Infrastructure, services, materials needed to operate nurseries, including water, energy, and biofertilisers for biocontrol, highlighting the importance of native, climate-resilient species to prevent monoculture risks and enhance biodiversity",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        141
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:008",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": "Forest regulations",
+      "description": "Forest regulations: Improving the regulatory framework and forest governance to strengthen the environment; developing studies, consultancies, and training in forestry plantation (afforestation and reforestation)",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        142
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:009",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": "Windbreak, fire and frost barriers, and living fences for commercial plantations",
+      "description": "Windbreak, fire and frost barriers, and living fences for commercial plantations: Investments that physically and biologically protect plantations using trees and shrubs that protect against wind, fire, frost, floods, and pests and creation of biological corridors in protection and conservation areas within commercial plantations",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        142
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:010",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": "Soil conservation and water management for commercial plantations",
+      "description": "Soil conservation and water management for commercial plantations: Construction and procurement of equipment that allows efficient water management; planting of trees, which allows penetration and conservation of water",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        142
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:011",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": "Block plantation of hybrid species",
+      "description": "Block plantation of hybrid species: Establishment of plantations with fast-growing hybrids to ensure rapid biomass production while maintaining soil stability",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        142
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:012",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": "Agroforestry integration",
+      "description": "Agroforestry integration: Combining timber and fruit trees with seasonal crops to diversify farmer income and improve soil health Equipment Activities related to pre- and post-extraction, including primary processing that is powered using renewable energy or is among the most energy efficient in the country as certified by or based on local energy efficiency standards and rating systems",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        142
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:013",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": "Restoration",
+      "description": "Restoration: Activities related to reestablishing forest areas on previously forested land, including activities focused on naturally regenerating forest after an extreme event in line with the Intergovernmental Panel on Climate Change definition or after a wildfire is defined by national law or equivalent",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        142
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:014",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": "Terrace farming",
+      "description": "Terrace farming: Development of terraces in sloped areas to manage water runoff and prevent soil erosion",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        142
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:015",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": "Rhodes grass for hay",
+      "description": "Rhodes grass for hay: Introduction of drought-resistant Rhodes grass into plantation systems for economic and ecological benefits Certification schemes for sustainable forest management • Forest Stewardship Council • Programme for the Endorsement of Forest Certification • Rainforest Alliance • National certifications",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        142
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [
+        "Forest Stewardship Council",
+        "Programme for the Endorsement of Forest Certification",
+        "Rainforest Alliance",
+        "National certifications"
+      ],
+      "grouped_entry": true,
+      "condition_logic": "alternative_eligible",
+      "condition_logic_note": "The certification schemes, including national certifications, are alternatives. Rhodes grass is a separate practice in the same catalogue entry, not a condition of the schemes."
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:016",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": "Non-timber forest products and related services",
+      "description": "Non-timber forest products and related services: Activities related to structuring and implementing bio-businesses, including business advisory and planning, construction of basic infrastructure and facilities, and marketing mechanisms.",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        142
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:017",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": "Green technologies for forestry",
+      "description": "Green technologies for forestry: Biodigesters, wind energy, biofuels, solar energy, photovoltaic systems, water management plants, and other systems and practices focused on increasing energy and water efficiency",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        142
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:018",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": null,
+      "description": "• Until 2030, nutrient management plans based solely on chemical fertilisers are eligible if there is a plan to shift to an integrated approach wherein nitrogen oxides emissions from nitrogen in the consumption of synthetic nitrogen fertilisers is reduced. • Until 2030, phytosanitary management plans based solely on chemicals are eligible if there is a plan to shift to an integrated approach wherein biological and physical control of pests and diseases is prioritised.",
+      "classification": "transitional",
+      "list_described_as_non_exhaustive": false,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        142
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [
+        "Until 2030, nutrient management plans based solely on chemical fertilisers are eligible if there is a plan to shift to an integrated approach wherein nitrogen oxides emissions from nitrogen in the consumption of synthetic nitrogen fertilisers is reduced.",
+        "Until 2030, phytosanitary management plans based solely on chemicals are eligible if there is a plan to shift to an integrated approach wherein biological and physical control of pests and diseases is prioritised."
+      ],
+      "grouped_entry": true,
+      "condition_logic": "alternative_eligible",
+      "condition_logic_note": "Two transitional paths. Both plans are not required."
+    },
+    {
+      "id": "pgt2025:land_use:f2:practice:019",
+      "parent_activity_id": "pgt2025:land_use:f2",
+      "parent_official_code": "F2",
+      "practice_label": null,
+      "description": "• Use of chemicals listed in the Updated National Implementation Plan for Phasing out and Elimination of Persistent Organic Pollutants from Pakistan Under Stockholm Convention Article 7 (A) • Operations on land that has been defined as of high conservation value or primary forest or as a protected or high-carbon-stock area • Exploitation of timber and non-timber products from any species that would lead to or further its threatened conservation status • Activities that indicate change of land use or forest degradation",
+      "classification": "ineligible",
+      "list_described_as_non_exhaustive": false,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        143
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [
+        "Use of chemicals listed in the Updated National Implementation Plan for Phasing out and Elimination of Persistent Organic Pollutants from Pakistan Under Stockholm Convention Article 7 (A)",
+        "Operations on land that has been defined as of high conservation value or primary forest or as a protected or high-carbon-stock area",
+        "Exploitation of timber and non-timber products from any species that would lead to or further its threatened conservation status",
+        "Activities that indicate change of land use or forest degradation"
+      ],
+      "grouped_entry": true,
+      "condition_logic": "any_one_triggers_ineligibility",
+      "condition_logic_note": "Any one listed practice is ineligible."
+    },
+    {
+      "id": "pgt2025:land_use:f3:practice:001",
+      "parent_activity_id": "pgt2025:land_use:f3",
+      "parent_official_code": "F3",
+      "practice_label": "Conservation and maintenance of forests",
+      "description": "Conservation and maintenance of forests: Control and risk reduction, reinforcements to rangers and forestry officials or similar schemes, support for forestry community and regional forest protection, conservation projects for protection or remediation of degraded ecosystems, construction and maintenance of ecological function areas",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        143
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f3:practice:002",
+      "parent_activity_id": "pgt2025:land_use:f3",
+      "parent_official_code": "F3",
+      "practice_label": "Management of natural forests",
+      "description": "Management of natural forests: Use of organic and biofertilisers (relevant only for restoration or replanting of natural forest); use of physical and biocontrol of pathogens, pests, and weeds",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        143
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f3:practice:003",
+      "parent_activity_id": "pgt2025:land_use:f3",
+      "parent_official_code": "F3",
+      "practice_label": "Nurseries with integrated farm management practices",
+      "description": "Nurseries with integrated farm management practices: Development of buildings, services, and materials required to operate nurseries, including energy and water use, and use of seeds and seedlings sourced from native species in sustainably managed areas",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        143
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f3:practice:004",
+      "parent_activity_id": "pgt2025:land_use:f3",
+      "parent_official_code": "F3",
+      "practice_label": "Adoption and maintenance of monitoring technology",
+      "description": "Adoption and maintenance of monitoring technology: Adoption and maintenance of monitoring technology that enables tracking of forest extracts and its conservation status, software, hardware, analytical services, and communication equipment",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        144
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f3:practice:005",
+      "parent_activity_id": "pgt2025:land_use:f3",
+      "parent_official_code": "F3",
+      "practice_label": "Forest management and control",
+      "description": "Forest management and control: Support community forestry and regional projects related to pristine forest protection and management",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        144
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f3:practice:006",
+      "parent_activity_id": "pgt2025:land_use:f3",
+      "parent_official_code": "F3",
+      "practice_label": "Support of national programmes aimed at conserving forests in protected areas",
+      "description": "Support of national programmes aimed at conserving forests in protected areas: Technical and financial support of national programmess established in the NDCs (e.g., Protected Areas Initiative and others that demonstrate conservation of pristine forests)",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        144
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f3:practice:007",
+      "parent_activity_id": "pgt2025:land_use:f3",
+      "parent_official_code": "F3",
+      "practice_label": "Rehabilitation and restoration of forests",
+      "description": "Rehabilitation and restoration of forests: Supporting an ecosystem that has been damaged, degraded, or destroyed by engaging a path of recovery to a reference state that ensures its health, integrity, and sustainability. Activities aligned with national policies, the Restoration Initiative or the Convention on Biological Diversity are also eligible.",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        144
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f3:practice:008",
+      "parent_activity_id": "pgt2025:land_use:f3",
+      "parent_official_code": "F3",
+      "practice_label": "Ecosystem services",
+      "description": "Ecosystem services: Facilitation and promotion of schemes for valuing biodiversity and ecosystem services such as Payments for Ecosystem Services, carbon sequestration, cultural values, (Reduced Emissions from Deforestation and Forest Degradation activities; services related to design and development of projects and for certification, verification, and validation of projects Support for the formation and strengthening of organisations and communities that support integration and use of sustainable assets and ecosystem services",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        144
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f3:practice:009",
+      "parent_activity_id": "pgt2025:land_use:f3",
+      "parent_official_code": "F3",
+      "practice_label": "Financial investments",
+      "description": "Financial investments: Land acquisition with the purpose of conservation, restoration, and maintenance of forests",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        144
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f3:practice:010",
+      "parent_activity_id": "pgt2025:land_use:f3",
+      "parent_official_code": "F3",
+      "practice_label": "Forest management norms",
+      "description": "Forest management norms: Investments in improvement of regulatory frameworks and forest governance to strengthen the environment, developing studies, consultancies, and training.",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        144
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f3:practice:011",
+      "parent_activity_id": "pgt2025:land_use:f3",
+      "parent_official_code": "F3",
+      "practice_label": "Reforestation",
+      "description": "Reforestation: Activities related to establishing forest areas on previously forested land, include activities focused on naturally regenerating forests after an extreme event in line with the Intergovernmental Panel on Climate Change definition, or after a wildfire, as it is defined by national laws or regulations. Studies and consultancies in the process of reforestation of natural forests are eligible.",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        144
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:f3:practice:012",
+      "parent_activity_id": "pgt2025:land_use:f3",
+      "parent_official_code": "F3",
+      "practice_label": null,
+      "description": "Activities that indicate change of land use and occurring in forest degradation.",
+      "classification": "ineligible",
+      "list_described_as_non_exhaustive": false,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        143
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa1:practice:001",
+      "parent_activity_id": "pgt2025:land_use:fa1",
+      "parent_official_code": "FA1",
+      "practice_label": "Development of national sustainable aquaculture policies and plans",
+      "description": "Development of national sustainable aquaculture policies and plans: Projects related to improving the strategic or coherent approach and accountability for management of aquaculture activity, including appropriate policies and regulations planned and enforced by a lead agency with the capacity and capability to plan sustainable aquaculture",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        146
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa1:practice:002",
+      "parent_activity_id": "pgt2025:land_use:fa1",
+      "parent_official_code": "FA1",
+      "practice_label": "Water quality monitoring and evaluation",
+      "description": "Water quality monitoring and evaluation: Restorative aquaculture projects to improve water quality and invest in new restoration techniques (e.g., artificial habitat restoration structures using biodegradable potato starch and coral reef restoration) Investments in information systems, technology, and instruments deployed for measuring, tracking, and reporting physical and chemical indicators of the water body to achieve sustainable aquaculture management (review and consider the Environmental Quality Standards for wastewater treatment systems in Pakistan)",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        146
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa1:practice:003",
+      "parent_activity_id": "pgt2025:land_use:fa1",
+      "parent_official_code": "FA1",
+      "practice_label": "Water management",
+      "description": "Water management: Technologies that reduce water footprint and increase water conservation",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        146
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa1:practice:004",
+      "parent_activity_id": "pgt2025:land_use:fa1",
+      "parent_official_code": "FA1",
+      "practice_label": "Feed improvement",
+      "description": "Feed improvement: Research and development of alternative (not wild-caught) feeds for aquaculture",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        146
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa1:practice:005",
+      "parent_activity_id": "pgt2025:land_use:fa1",
+      "parent_official_code": "FA1",
+      "practice_label": "Waste management",
+      "description": "Waste management: Technological tools for treatment of aquaculture waste (e.g., biodigesters and treatment plants)",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        146
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa1:practice:006",
+      "parent_activity_id": "pgt2025:land_use:fa1",
+      "parent_official_code": "FA1",
+      "practice_label": "Seed improvement",
+      "description": "Seed improvement: Scientific research or investments for animal seeds improvements to increase resilience",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        147
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa1:practice:007",
+      "parent_activity_id": "pgt2025:land_use:fa1",
+      "parent_official_code": "FA1",
+      "practice_label": "Pest and disease control",
+      "description": "Pest and disease control: Scientific research or implementation of measures to reduce pests and diseases in aquaculture production",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        147
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa1:practice:008",
+      "parent_activity_id": "pgt2025:land_use:fa1",
+      "parent_official_code": "FA1",
+      "practice_label": "Seaweed farming",
+      "description": "Seaweed farming: Practices that mitigate the effects of strong tides, mitigate destructive effects, capture harmful metals, or help with bioremediation",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        147
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa1:practice:009",
+      "parent_activity_id": "pgt2025:land_use:fa1",
+      "parent_official_code": "FA1",
+      "practice_label": "Integrated multi-trophic aquaculture (IMTA)",
+      "description": "Integrated multi-trophic aquaculture (IMTA): Systems in which different species from different trophic levels are farmed together, with the waste produced by one species providing nutrients for another, enhancing efficiency",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        147
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa1:practice:010",
+      "parent_activity_id": "pgt2025:land_use:fa1",
+      "parent_official_code": "FA1",
+      "practice_label": "Wastewater treatment",
+      "description": "Wastewater treatment: Collection and treatment of effluents for removal of contaminants such as nitrogen, phosphorous, oil, grease, and solids discarded as part of cultivation and processing; technological tools for wastewater management for aquaculture, including construction and operation of facilities treating aquaculture wastewater",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        147
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa1:practice:011",
+      "parent_activity_id": "pgt2025:land_use:fa1",
+      "parent_official_code": "FA1",
+      "practice_label": "Recirculation systems",
+      "description": "Recirculation systems: Projects related to recirculation systems that allow reuse of water in aquaculture and thus reduce discharge of wastewater into the environment",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        147
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa1:practice:012",
+      "parent_activity_id": "pgt2025:land_use:fa1",
+      "parent_official_code": "FA1",
+      "practice_label": "Use of sustainable aquaculture production certifications or labels",
+      "description": "Use of sustainable aquaculture production certifications or labels: Certified aquaculture productions: Aquaculture Stewardship Council certification standard, Friend of the Sea, best aquaculture practices, Global Good Agricultural Practices.",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        147
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa1:practice:013",
+      "parent_activity_id": "pgt2025:land_use:fa1",
+      "parent_official_code": "FA1",
+      "practice_label": "Spatial planning for new aquaculture developments",
+      "description": "Spatial planning for new aquaculture developments: Identification of new production areas, ensuring that aquaculture takes place in appropriate areas and minimises conflict with other resource users through zoning and site selection Nature-based tools for sustainable aquaculture production demonstrate greater efficiency or ecosystem resilience (e.g., aquatic plant-based wastewater treatment systems and sustainable algae farming)",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        147
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa1:practice:014",
+      "parent_activity_id": "pgt2025:land_use:fa1",
+      "parent_official_code": "FA1",
+      "practice_label": "Marine ecosystem restoration",
+      "description": "Marine ecosystem restoration: Investments in equipment such as drones, autonomous underwater vehicles, and ocean buoys for measuring and reporting indicators about water body quality, thereby achieving sustainable aquaculture management Mangrove planting, restoration, and conservation to protect coastal areas from flooding Additional sectoral emissions come from product transport, and emission reductions are possible [70]. See the transport sector taxonomy for more information on fuel efficiency in transport.",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources, protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        147
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa2:practice:001",
+      "parent_activity_id": "pgt2025:land_use:fa2",
+      "parent_official_code": "FA2",
+      "practice_label": "Wastewater treatment",
+      "description": "Wastewater treatment: Collection and treatment of effluents and contaminants in water such as nitrogen, phosphorous, oil, grease, and solids discarded as part of the treatment process; technological tools for wastewater management for fisheries",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        148
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa2:practice:002",
+      "parent_activity_id": "pgt2025:land_use:fa2",
+      "parent_official_code": "FA2",
+      "practice_label": "Selective fishing techniques and improved gear in artisanal fisheries",
+      "description": "Selective fishing techniques and improved gear in artisanal fisheries: As in artisanal activity, manual practices are predominantly used in multispecies tasks (more than one species fished simultaneously); more-selective fishing gear and extraction systems allow for greater efficiency in the capture of target species by reducing bycatch of non-target species (examples of fishing methods with less environmental impact: collecting, diving, squid jigging).",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        148
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa2:practice:003",
+      "parent_activity_id": "pgt2025:land_use:fa2",
+      "parent_official_code": "FA2",
+      "practice_label": "Energy efficiency in industrial processing",
+      "description": "Energy efficiency in industrial processing: Evaluation of energy consumption in cookers, evaporators, dryers, boilers, steam distribution lines, motors, and pumps enables companies to reduce energy consumption and GHG emissions.",
+      "classification": "basic",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        148
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa2:practice:004",
+      "parent_activity_id": "pgt2025:land_use:fa2",
+      "parent_official_code": "FA2",
+      "practice_label": "Cultivation of seaweed to mitigate destructive effects of waves",
+      "description": "Cultivation of seaweed to mitigate destructive effects of waves: Seaweed has a structure and flexibility that allows it to act as a natural barrier against waves. Growing seaweed in coastal areas is vulnerable to erosion and the destructive effects of waves can reduce wave action and protect the coastline, preserving marine habitat and coastal fishing infrastructure.",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        148
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa2:practice:005",
+      "parent_activity_id": "pgt2025:land_use:fa2",
+      "parent_official_code": "FA2",
+      "practice_label": "Cogeneration of energy and reuse of waste heat",
+      "description": "Cogeneration of energy and reuse of waste heat: Because of the nature of the production processes of fishmeal and other fishery products, electrical energy and useful thermal energy can be obtained simultaneously.",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        148
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa2:practice:006",
+      "parent_activity_id": "pgt2025:land_use:fa2",
+      "parent_official_code": "FA2",
+      "practice_label": "Coastal ecosystem rehabilitation programmes",
+      "description": "Coastal ecosystem rehabilitation programmes: Prevent habitat loss while enhancing economic activities such as fishing. These programmes improve breeding grounds for fish, increase carbon storage, and prevent soil erosion. (e.g., Mangrove Rehabilitation Programme, which focuses on restoring mangrove forests to achieve these environmental and economic benefits)",
+      "classification": "intermediate",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        148
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa2:practice:007",
+      "parent_activity_id": "pgt2025:land_use:fa2",
+      "parent_official_code": "FA2",
+      "practice_label": "Sustainable fishing production certifications or labels",
+      "description": "Sustainable fishing production certifications or labels: Marine Stewardship Council certification standard, Fairtrade Fisheries Standard, Natural Capital Protocol 2016.",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        149
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa2:practice:008",
+      "parent_activity_id": "pgt2025:land_use:fa2",
+      "parent_official_code": "FA2",
+      "practice_label": "Renewable energy",
+      "description": "Renewable energy: Implementation of technology for development of tidal renewable energy for processing plants Environmentally friendly fishery projects such as carbon sink fishery and clean water fishery, rice- fish systems, and comprehensive use of saline-alkaline water for fisheries Technologies for sustainable fisheries production increase the efficiency or resilience of the ecosystem (e.g., selective fishing techniques and better gear in artisanal fisheries, jigging systems, conversion of wooden fleets from artisanal fisheries to fiberglass fleets) Technologies for conservation of marine ecosystems in sustainable fisheries production that increase the efficiency or resilience of the ecosystem (e.g., electronic identification devices, real- time monitoring and tracking systems, early warning systems for early response to extreme weather events)",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        149
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa2:practice:009",
+      "parent_activity_id": "pgt2025:land_use:fa2",
+      "parent_official_code": "FA2",
+      "practice_label": "Sustainable fisheries management to prevent overfishing",
+      "description": "Sustainable fisheries management to prevent overfishing: Establishment of scientifically determined catch limits and enforcement of no-take zones to practice fishing (e.g., wind energy project area), use of selective fishing gear to reduce bycatch, strengthening of monitoring and surveillance to ensure compliance",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        149
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa2:practice:010",
+      "parent_activity_id": "pgt2025:land_use:fa2",
+      "parent_official_code": "FA2",
+      "practice_label": "Marine ecosystem restoration",
+      "description": "Marine ecosystem restoration: Investments in instruments such as drones, autonomous underwater vehicles, and ocean buoys for measuring and reporting on indicators about water bodies, thereby achieving sustainable fishery management.",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        149
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa2:practice:011",
+      "parent_activity_id": "pgt2025:land_use:fa2",
+      "parent_official_code": "FA2",
+      "practice_label": "Mangrove planting, restoration, and conservation to enhance fisheries",
+      "description": "Mangrove planting, restoration, and conservation to enhance fisheries: Investments in conservation and restoration of mangroves, especially in areas close to human populations that provide a higher return on investment with respect to fisheries enhancement or increase resilience of coastal areas Many sectoral emissions come from product transport, and emission reductions are possible [70]. Refer to the transport sector taxonomy for more information on fuel efficiency in transport.",
+      "classification": "advanced",
+      "list_described_as_non_exhaustive": true,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        149
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [],
+      "grouped_entry": false,
+      "condition_logic": "single_practice"
+    },
+    {
+      "id": "pgt2025:land_use:fa2:practice:012",
+      "parent_activity_id": "pgt2025:land_use:fa2",
+      "parent_official_code": "FA2",
+      "practice_label": null,
+      "description": "• Destructive and illegal fishing practices (overfishing; deep-sea trawling; fish bombing; blast fishing, unreported, and unregulated Fishing [71] • Species on the International Union for Conservation of Nature Red List for Endangered, Threatened, or Protected Species or regulated under the Convention on International Trade in Endangered Species of Wild Fauna and Flora • Drift net fishing, deep sea bottom trawling, and fishing with the use of explosives or cyanide are not eligible.",
+      "classification": "ineligible",
+      "list_described_as_non_exhaustive": false,
+      "environmental_objectives": {
+        "status": "specified",
+        "value": "Climate change mitigation, climate change, adaptation, and resilience, sustainable use and protection of water resources; protection of healthy ecosystems and biodiversity, pollution prevention and control"
+      },
+      "source_id": "PGT-SRC-01",
+      "printed_pages": [
+        149
+      ],
+      "methodology_version": "2025 Edition",
+      "extraction_status": "extracted",
+      "assessable_conditions": [
+        "Species on the International Union for Conservation of Nature Red List for Endangered, Threatened, or Protected Species or regulated under the Convention on International Trade in Endangered Species of Wild Fauna and Flora",
+        "Drift net fishing, deep sea bottom trawling, and fishing with the use of explosives or cyanide are not eligible."
+      ],
+      "grouped_entry": true,
+      "condition_logic": "any_one_triggers_ineligibility",
+      "condition_logic_note": "Any one listed fishing practice is ineligible."
+    }
+  ],
+  "page_reference_note": "Each practice printed_pages value is the page on which the practice text was found inside the parent card span. Grouped entries keep one practice record and list assessable_conditions.",
+  "pgt2a_condition_logic": "Grouped bullets are not an AND unless the entry says condition_logic cumulative_mandatory. No entry was given that value."
+}

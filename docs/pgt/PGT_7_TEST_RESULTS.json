@@ -1,0 +1,33 @@
+{
+  "label": "Local Pilot \u2014 Not Reportable",
+  "samples": [
+    {
+      "path": "exports/7/pgt7-portfolio-2025-PKR-local-pilot.pdf",
+      "bytes": 5452,
+      "kind": "portfolio_pdf"
+    },
+    {
+      "path": "exports/7/pgt7-portfolio-2025-PKR-local-pilot.xlsx",
+      "bytes": 11656,
+      "kind": "portfolio_xlsx"
+    },
+    {
+      "path": "exports/7/pgt7-assessment-E1-1f19eb74-local-pilot.pdf",
+      "bytes": 6446,
+      "kind": "assessment_pdf",
+      "assessment_id": "1f19eb74-5bef-4dbf-a9b7-62ab024ebe89"
+    },
+    {
+      "path": "exports/7/pgt7-assessment-E1-1f19eb74-local-pilot.xlsx",
+      "bytes": 13347,
+      "kind": "assessment_xlsx",
+      "assessment_id": "1f19eb74-5bef-4dbf-a9b7-62ab024ebe89"
+    }
+  ],
+  "export_requires_auth": true,
+  "totals_match_overview": true,
+  "approved_green": "36250000.50",
+  "total": "39450000.50",
+  "reconciliation_balanced": true,
+  "ok": true
+}

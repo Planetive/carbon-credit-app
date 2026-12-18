@@ -103,6 +103,17 @@ import DataConsent from "@/features/legal/screens/DataConsentScreen";
 import { WorkspaceRoute } from "@/features/workspace/WorkspaceLayout";
 import WorkspaceHome from "@/features/workspace/WorkspaceHome";
 import OperationsRegister from "@/features/workspace/operations/OperationsRegister";
+import { PgtGuard } from "@/features/pgt/PgtGuard";
+import AssessmentRegister from "@/features/pgt/AssessmentRegister";
+import ActivityCatalogue from "@/features/pgt/ActivityCatalogue";
+import PortfolioOverview from "@/features/pgt/PortfolioOverview";
+import DraftPage from "@/features/pgt/DraftPage";
+import AssessmentWizard from "@/features/pgt/AssessmentWizard";
+import { FinancingRegisterGuard } from "@/features/financing-register/FinancingRegisterGuard";
+import FacilityRegister from "@/features/financing-register/FacilityRegister";
+import NewFacilityPage from "@/features/financing-register/NewFacilityPage";
+import HistoricalPcafLinkingPage from "@/features/financing-register/HistoricalPcafLinkingPage";
+import FacilityDetailPage from "@/features/financing-register/FacilityDetailPage";
 import { ModuleGuard } from "@/features/workspace/ModuleGuard";
 import OnboardingWizard from "@/features/workspace/OnboardingWizard";
 import WorkspaceAdmin from "@/features/workspace/WorkspaceAdmin";
@@ -156,6 +167,69 @@ const AppRoutes = () => {
                   <OperationsRegister />
                 </ModuleGuard>
               </WorkspaceRoute>
+            </CompanyProtectedRoute>
+          } />
+          <Route path="/financing-register" element={
+            <CompanyProtectedRoute member>
+              <FinancingRegisterGuard>
+                <FacilityRegister />
+              </FinancingRegisterGuard>
+            </CompanyProtectedRoute>
+          } />
+          <Route path="/financing-register/new" element={
+            <CompanyProtectedRoute member>
+              <FinancingRegisterGuard edit>
+                <NewFacilityPage />
+              </FinancingRegisterGuard>
+            </CompanyProtectedRoute>
+          } />
+          <Route path="/financing-register/historical-pcaf" element={
+            <CompanyProtectedRoute member>
+              <FinancingRegisterGuard edit>
+                <HistoricalPcafLinkingPage />
+              </FinancingRegisterGuard>
+            </CompanyProtectedRoute>
+          } />
+          <Route path="/financing-register/:facilityId" element={
+            <CompanyProtectedRoute member>
+              <FinancingRegisterGuard>
+                <FacilityDetailPage />
+              </FinancingRegisterGuard>
+            </CompanyProtectedRoute>
+          } />
+          <Route path="/pgt-taxonomy" element={
+            <CompanyProtectedRoute member>
+              <PgtGuard>
+                <AssessmentRegister />
+              </PgtGuard>
+            </CompanyProtectedRoute>
+          } />
+          <Route path="/pgt-taxonomy/portfolio" element={
+            <CompanyProtectedRoute member>
+              <PgtGuard>
+                <PortfolioOverview />
+              </PgtGuard>
+            </CompanyProtectedRoute>
+          } />
+          <Route path="/pgt-taxonomy/catalogue" element={
+            <CompanyProtectedRoute member>
+              <PgtGuard>
+                <ActivityCatalogue />
+              </PgtGuard>
+            </CompanyProtectedRoute>
+          } />
+          <Route path="/pgt-taxonomy/new" element={
+            <CompanyProtectedRoute member>
+              <PgtGuard>
+                <DraftPage />
+              </PgtGuard>
+            </CompanyProtectedRoute>
+          } />
+          <Route path="/pgt-taxonomy/assessments/:assessmentId" element={
+            <CompanyProtectedRoute member>
+              <PgtGuard>
+                <AssessmentWizard />
+              </PgtGuard>
             </CompanyProtectedRoute>
           } />
           <Route path="/workspace/admin" element={

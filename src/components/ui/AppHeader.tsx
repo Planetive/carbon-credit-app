@@ -321,7 +321,7 @@ const AppHeader = () => {
                   className="cursor-pointer"
                 >
                   <Grid3X3 className="mr-2 h-4 w-4" />
-                  <span>Impact Overview</span>
+                  <span>Executive Dashboard</span>
                 </DropdownMenuItem>
                 {userType === "financial_institution" ? (
                   <>
@@ -330,14 +330,14 @@ const AppHeader = () => {
                       className="cursor-pointer"
                     >
                       <FileText className="mr-2 h-4 w-4" />
-                      <span>My Projects</span>
+                      <span>Project & Asset Register</span>
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       onClick={() => navigate("/dashboard", { state: { activeSection: "portfolio" } })}
                       className="cursor-pointer"
                     >
                       <FileText className="mr-2 h-4 w-4" />
-                      <span>My Portfolio</span>
+                      <span>PCAF Accounting</span>
                     </DropdownMenuItem>
                   </>
                 ) : (
@@ -347,7 +347,7 @@ const AppHeader = () => {
                       className="cursor-pointer"
                     >
                       <FileText className="mr-2 h-4 w-4" />
-                      <span>My Projects</span>
+                      <span>Project & Asset Register</span>
                     </DropdownMenuItem>
                   </>
                 )}
@@ -371,7 +371,7 @@ const AppHeader = () => {
                     className="cursor-pointer"
                   >
                     <Factory className="mr-2 h-4 w-4" />
-                    <span>Emission Calculator</span>
+                    <span>GHG Inventory</span>
                   </DropdownMenuItem>
                 )}
                 {!grantNavigation && userType === "corporate" && (
@@ -380,7 +380,7 @@ const AppHeader = () => {
                     className="cursor-pointer"
                   >
                     <Activity className="mr-2 h-4 w-4" />
-                    <span>MRV Modules</span>
+                    <span>MRV</span>
                   </DropdownMenuItem>
                 )}
                 {!grantNavigation && (
@@ -389,7 +389,7 @@ const AppHeader = () => {
                     className="cursor-pointer"
                   >
                     <Globe2 className="mr-2 h-4 w-4" />
-                    <span>Supply Chain intelligence</span>
+                    <span>Value Chain Management</span>
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuItem
@@ -397,7 +397,7 @@ const AppHeader = () => {
                   className="cursor-pointer"
                 >
                   <BarChart3 className="mr-2 h-4 w-4" />
-                  <span>Reports &amp; Analytics</span>
+                  <span>Reporting & Disclosures</span>
                 </DropdownMenuItem>
               </DropdownMenuSubContent>
             </DropdownMenuSub>
@@ -556,7 +556,7 @@ const AppHeader = () => {
                               }`}
                             >
                               <Grid3X3 className="h-4 w-4" />
-                              <span>Impact Overview</span>
+                              <span>Executive Dashboard</span>
                             </button>
                             {userType === "financial_institution" ? (
                               <>
@@ -575,7 +575,7 @@ const AppHeader = () => {
                                   }`}
                                 >
                                   <FileText className="h-4 w-4" />
-                                  <span>My Projects</span>
+                                  <span>Project & Asset Register</span>
                                 </button>
                                 <button
                                   type="button"
@@ -592,7 +592,7 @@ const AppHeader = () => {
                                   }`}
                                 >
                                   <FileText className="h-4 w-4" />
-                                  <span>My Portfolio</span>
+                                  <span>PCAF Accounting</span>
                                 </button>
                               </>
                             ) : (
@@ -612,7 +612,7 @@ const AppHeader = () => {
                                   }`}
                                 >
                                   <FileText className="h-4 w-4" />
-                                  <span>My Projects</span>
+                                  <span>Project & Asset Register</span>
                                 </button>
                               </>
                             )}
@@ -660,7 +660,7 @@ const AppHeader = () => {
                                 }`}
                               >
                                 <Factory className="h-4 w-4" />
-                                <span>Emission Calculator</span>
+                                <span>GHG Inventory</span>
                               </button>
                             )}
                             {!grantNavigation && userType === "corporate" && (
@@ -677,7 +677,7 @@ const AppHeader = () => {
                                 }`}
                               >
                                 <Activity className="h-4 w-4" />
-                                <span>MRV Modules</span>
+                                <span>MRV</span>
                               </button>
                             )}
                             {!grantNavigation && (
@@ -694,7 +694,7 @@ const AppHeader = () => {
                                 }`}
                               >
                                 <Globe2 className="h-4 w-4" />
-                                <span>Supply Chain intelligence</span>
+                                <span>Value Chain Management</span>
                               </button>
                             )}
                             <button
@@ -710,7 +710,7 @@ const AppHeader = () => {
                               }`}
                             >
                               <BarChart3 className="h-4 w-4" />
-                              <span>Reports &amp; Analytics</span>
+                              <span>Reporting & Disclosures</span>
                             </button>
                           </div>
                         )}

@@ -1,0 +1,289 @@
+{
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.1",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "executable": false,
+  "classification_enabled": false,
+  "note": "Expected outcomes are requirement or contribution-branch results traced to PGT-SRC-01/02. They are not automated alignment results.",
+  "cases": [
+    {
+      "id": "PGT5A-TC-M1-GREEN-INTENSITY-BOUNDARY",
+      "pilot": "M1 Manufacture of basic chemicals",
+      "pathway": "climate_change_mitigation",
+      "focus": "Green intensity threshold boundary for high-value chemicals",
+      "requirement_id": "pgt2025:mitigation:m1:criterion:green:003",
+      "inputs": {
+        "measured_intensity": "0.693",
+        "unit": "tCO2e/t HVC"
+      },
+      "expected_requirement_state": "insufficient_information_or_non_compliant_pending_operator_confirmation",
+      "trace": "Card prints less-than 0.693 tCO2e/t HVC. Equality at the printed bound is not invented as pass.",
+      "source": {
+        "source_id": "PGT-SRC-01",
+        "pages": [
+          41
+        ]
+      }
+    },
+    {
+      "id": "PGT5A-TC-M1-AMBER-SUNSET-BLOCKED",
+      "pilot": "M1",
+      "pathway": "climate_change_mitigation",
+      "focus": "Amber sunset conflict card 2030 vs footnote 2035",
+      "discrepancy_ids": [
+        "PGT-DISC-02"
+      ],
+      "expected_requirement_state": "methodology_blocked",
+      "trace": "Discrepancy register blocks automated Amber end-date assessment for M1/M4.",
+      "source": {
+        "source_id": "PGT-SRC-01",
+        "pages": [
+          23,
+          42
+        ]
+      }
+    },
+    {
+      "id": "PGT5A-TC-M9-UVALUE-WINDOWS-BLOCKED",
+      "pilot": "M9",
+      "pathway": "climate_change_mitigation",
+      "focus": "Printed U-value greater-than for windows conflicts with Annex 5 lower-is-better",
+      "discrepancy_ids": [
+        "PGT-DISC-03"
+      ],
+      "expected_requirement_state": "methodology_blocked",
+      "trace": "Neither reversing nor encoding U > 0.7 is authorised.",
+      "source": {
+        "source_id": "PGT-SRC-01",
+        "pages": [
+          50,
+          169,
+          171
+        ]
+      }
+    },
+    {
+      "id": "PGT5A-TC-E3-POWER-DENSITY-BRANCH",
+      "pilot": "E3 Electricity generation from hydropower",
+      "pathway": "climate_change_mitigation",
+      "focus": "Power density above 5 W/m2 exempt from lifecycle; below requires under 100 gCO2e/kWh",
+      "inputs": {
+        "power_density_w_per_m2": "5.0"
+      },
+      "expected_requirement_state": "insufficient_information",
+      "trace": "Printed branches use above/below 5 W/m2. Equality handling is not invented; missing branch choice stays insufficient.",
+      "source": {
+        "source_id": "PGT-SRC-01",
+        "pages": [
+          71
+        ]
+      }
+    },
+    {
+      "id": "PGT5A-TC-W7-INTENSITY-SCHEDULE",
+      "pilot": "W7 Water collection, distribution, and treatment",
+      "pathway": "climate_change_mitigation",
+      "focus": "Amber declining kWh/m3 schedule 2028/2030/2035",
+      "inputs": {
+        "net_energy_kwh_per_m3": "0.7",
+        "reference_year": 2030
+      },
+      "expected_requirement_state": "compliant_if_operator_and_year_match_printed_schedule",
+      "trace": "Three intensities remain three thresholds. Not collapsed to one sunset (PGT-DISC-02 water note).",
+      "source": {
+        "source_id": "PGT-SRC-01",
+        "pages": [
+          96
+        ]
+      }
+    },
+    {
+      "id": "PGT5A-TC-WAS3-AUTO-ELIGIBLE-CONTRIBUTION-ONLY",
+      "pilot": "WAS3",
+      "pathway": "climate_change_adaptation",
+      "focus": "Automatically eligible contribution does not skip DNSH or MSS",
+      "expected_contribution": "demonstrated_by_automatic_eligibility_statement",
+      "expected_alignment": "not_determined",
+      "trace": "Automatic eligibility is a contribution result only. Generic DNSH and entity MSS still apply.",
+      "source": {
+        "source_id": "PGT-SRC-01",
+        "pages": [
+          126
+        ]
+      }
+    },
+    {
+      "id": "PGT5A-TC-WA4-HCS-SENTENCE-BLOCKED",
+      "pilot": "WA4",
+      "pathway": "climate_change_adaptation",
+      "focus": "High-carbon-stock 'does degrade' sentence",
+      "discrepancy_ids": [
+        "PGT-DISC-09"
+      ],
+      "expected_requirement_state": "methodology_blocked",
+      "trace": "Missing negation is not inserted. EIA requirement can be recorded without a pass/fail encoding.",
+      "source": {
+        "source_id": "PGT-SRC-01",
+        "pages": [
+          107
+        ]
+      }
+    },
+    {
+      "id": "PGT5A-TC-LAND-USE-TABLE8-NOT-AUTO",
+      "pilot": "A1 / FA1 land-use",
+      "pathway": "land_use_multiple_objectives",
+      "focus": "Annex 6 Table 8 compliance title vs guide wording",
+      "discrepancy_ids": [
+        "PGT-DISC-17",
+        "PGT-DISC-18"
+      ],
+      "expected_requirement_state": "requires_expert_review",
+      "trace": "Table 8 is not an automatic pass or fail. Annex 6 plan is not automatic pass or fail.",
+      "source": {
+        "source_id": "PGT-SRC-01",
+        "pages": [
+          148,
+          172
+        ]
+      }
+    },
+    {
+      "id": "PGT5A-TC-TOURISM-DEFORESTATION-MANDATORY",
+      "pilot": "TO1–TO7",
+      "pathway": "tourism",
+      "focus": "Box 3 deforestation mandatory; strategy alignment not a closed pass/fail",
+      "discrepancy_ids": [
+        "PGT-DISC-20"
+      ],
+      "expected_deforestation_state": "mandatory_demonstration_required",
+      "expected_strategy_alignment_state": "requires_expert_review_or_insufficient_information",
+      "trace": "Deforestation must be demonstrated. Four named strategies remain examples under 'such as'.",
+      "source": {
+        "source_id": "PGT-SRC-01",
+        "pages": [
+          38,
+          151
+        ]
+      }
+    },
+    {
+      "id": "PGT5A-TC-TRANSVERSAL-NOT-LISTED",
+      "pilot": "Unlisted activity using transversal adaptation",
+      "pathway": "climate_change_adaptation",
+      "entry_route": "transversal_adaptation",
+      "focus": "Pages 127–129 criteria; pass does not create a listed card",
+      "expected_listed_eligibility": false,
+      "expected_alignment": "not_determined",
+      "trace": "Annex 3 Step 1 remains listed eligibility. Transversal pass is not alignment.",
+      "source": {
+        "source_id": "PGT-SRC-01",
+        "pages": [
+          126,
+          127,
+          128,
+          129,
+          162
+        ]
+      }
+    },
+    {
+      "id": "PGT5A-TC-MSS-MONITORING-RECOMMENDED",
+      "pilot": "Entity safeguards",
+      "pathway": "entity_mss",
+      "focus": "Recommended monitoring vs mandatory due diligence",
+      "discrepancy_ids": [
+        "PGT-DISC-16"
+      ],
+      "expected_monitoring_obligation": "recommended",
+      "expected_due_diligence_obligation": "mandatory",
+      "trace": "Recommended monitoring does not waive pillars or due diligence.",
+      "source": {
+        "source_id": "PGT-SRC-01",
+        "pages": [
+          25,
+          26,
+          162
+        ]
+      }
+    },
+    {
+      "id": "PGT5A-TC-MISSING-INPUTS",
+      "pilot": "Any quantitative Green criterion",
+      "focus": "Missing measured value and unit",
+      "inputs": {},
+      "expected_requirement_state": "insufficient_information",
+      "trace": "Missing information never becomes compliant or non-compliant.",
+      "source": {
+        "source_id": "PGT-SRC-01",
+        "pages": [
+          162
+        ]
+      }
+    },
+    {
+      "id": "PGT5A-TC-DOCUMENT-UPLOAD-ALONE",
+      "pilot": "Any criterion with evidence",
+      "focus": "Upload or review of a document without answering the criterion",
+      "expected_requirement_state": "insufficient_information_or_pending_evidence",
+      "trace": "PGT.4B evidence linking does not satisfy a regulatory criterion by itself.",
+      "source": {
+        "source_id": "PGT-SRC-01",
+        "pages": [
+          162
+        ]
+      }
+    },
+    {
+      "id": "PGT5A-TC-FAILED-SAFEGUARD",
+      "pilot": "Entity with Green contribution and failed MSS pillar",
+      "focus": "Alignment blocked by MSS non-compliance",
+      "expected_contribution": "green_or_amber_possible",
+      "expected_mss": "non_compliant",
+      "expected_alignment": "no",
+      "trace": "Alignment requires contribution, DNSH, and MSS. Failed MSS keeps alignment no.",
+      "source": {
+        "source_id": "PGT-SRC-01",
+        "pages": [
+          162
+        ]
+      }
+    },
+    {
+      "id": "PGT5A-TC-M2-PARTICULATE-DUAL",
+      "pilot": "M2 Manufacture of cement",
+      "pathway": "climate_change_mitigation",
+      "focus": "300 mg/Nm3 applicable vs 30 mg/Nm3 recommendable",
+      "discrepancy_ids": [
+        "PGT-DISC-10"
+      ],
+      "expected_applicable_limit": "300 mg/Nm3",
+      "expected_recommended_limit": "30 mg/Nm3",
+      "expected_requirement_state": "requires_expert_review_to_record_both_without_substitution",
+      "trace": "Do not replace 300 with 30. Do not ignore the recommendation.",
+      "source": {
+        "source_id": "PGT-SRC-01",
+        "pages": [
+          43
+        ]
+      }
+    },
+    {
+      "id": "PGT5A-TC-T4-WASTE-FLOOR",
+      "pilot": "T4",
+      "pathway": "climate_change_mitigation",
+      "focus": "20 percent ensure floor vs rising should schedule",
+      "discrepancy_ids": [
+        "PGT-DISC-19"
+      ],
+      "expected_mandatory_floor": "20 percent by weight",
+      "expected_schedule": "recommended_should_increase",
+      "trace": "Schedule is not substituted for the ensure floor.",
+      "source": {
+        "source_id": "PGT-SRC-01",
+        "pages": [
+          62
+        ]
+      }
+    }
+  ]
+}

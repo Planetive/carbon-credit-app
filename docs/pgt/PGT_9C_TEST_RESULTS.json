@@ -1,0 +1,111 @@
+{
+  "phase": "PGT.9C",
+  "as_of": "2026-12-17",
+  "environment": "isolated_local",
+  "reportable": false,
+  "official_classification": false,
+  "local_pilot": true,
+  "package_version": "pgt-evaluation-package-2025.2a.4",
+  "supersedes": "pgt-evaluation-package-2025.2a.3",
+  "pdf_source": "PGT 2025.pdf",
+  "cumulative_functional_count": 20,
+  "target_functional_minimum": 20,
+  "phase_9c_added": ["B1", "E5", "T1", "M6", "M8"],
+  "restricted_pathways": {
+    "W3": ["green"],
+    "W4": ["amber_flaring"],
+    "E8": ["option_1b_grid_average"],
+    "M7": ["m9_heat_pump_modular_ac"]
+  },
+  "retained_incomplete": ["M2", "W5"],
+  "unit_integration_tests": {
+    "suites": [
+      "tests/test_pgt_9c_activity_coverage.py",
+      "tests/test_pgt_9b_activity_coverage.py",
+      "tests/test_pgt_9a_activity_coverage.py",
+      "tests/test_pgt_5b3_classification_engine.py",
+      "tests/test_pgt_5b2_contribution_safeguards.py",
+      "tests/test_pgt_5c_evaluation_fixes.py"
+    ],
+    "passed": 116,
+    "failed": 0,
+    "note": "Broader classification regression after 9C package + approval OR-sibling fix"
+  },
+  "api_walkthrough": {
+    "script": "scripts/pgt_9c_local_walkthrough.py",
+    "results_file": "docs/pgt/PGT_9C_WALKTHROUGH_API.json",
+    "api_base": "http://127.0.0.1:8010",
+    "success_count": 9,
+    "total": 9,
+    "per_activity": [
+      {"activity_code": "B1", "proposed_outcome": "green_aligned", "approval": "approved_local_pilot"},
+      {"activity_code": "E5", "proposed_outcome": "green_aligned", "approval": "approved_local_pilot"},
+      {"activity_code": "T1", "proposed_outcome": "green_aligned", "approval": "approved_local_pilot"},
+      {"activity_code": "M6", "proposed_outcome": "green_aligned", "approval": "approved_local_pilot"},
+      {"activity_code": "M8", "proposed_outcome": "green_aligned", "approval": "approved_local_pilot"},
+      {"activity_code": "W3", "proposed_outcome": "amber_aligned", "approval": "approved_local_pilot", "note": "Green blocked (incomplete PEPA); Amber pathway approved"},
+      {"activity_code": "W4", "proposed_outcome": "green_aligned", "approval": "approved_local_pilot", "note": "Amber flaring blocked (overlap with Red)"},
+      {"activity_code": "E8", "proposed_outcome": "green_aligned", "approval": "approved_local_pilot", "note": "Option 1(b) blocked; other OR path used"},
+      {"activity_code": "B2", "proposed_outcome": "green_aligned", "approval": "approved_local_pilot", "note": "pathway_groups nested alternatives"}
+    ]
+  },
+  "methodology_corrections_verified": [
+    "B2 nested residential/commercial/certification pathway_groups; cert name alone not sufficient",
+    "B3 conditioned measures + heat-pump GWP<=675 local_numeric",
+    "E8 >67% capacity restored; Option 1(b) blocked without inventing threshold",
+    "W3 incomplete PEPA sentence preserved and blocks Green; Amber digestate nested_any",
+    "W4 Amber↔Red flaring overlap: Amber branch blocked; Green usable",
+    "M7 M9-linked pathway blocked (DISC-03); other OR paths OK",
+    "E5 lifecycle <100 gCO2e/kWh local_numeric cannot be qualitatively bypassed",
+    "Approval allows demonstrated pathway despite unused blocked sibling alternatives"
+  ],
+  "deliverables": [
+    "docs/pgt/PGT_9C_METHODOLOGY_VALIDATION.md",
+    "docs/pgt/PGT_9C_IMPLEMENTATION.md",
+    "docs/pgt/PGT_9C_TEST_RESULTS.json",
+    "docs/pgt/PGT_9C_METHODOLOGY_BLOCKERS.md",
+    "docs/pgt/PGT_9_FINAL_CRITERION_VALIDATION_MATRIX.csv",
+    "docs/pgt/PGT_9_ACTIVITY_COVERAGE.json",
+    "docs/pgt/PGT_9_ACTIVITY_EXPANSION_ROADMAP.md",
+    "docs/pgt/PGT_9C_WALKTHROUGH_API.json",
+    "carbon-credit-backend/fastapi_app/pgt/evaluation/runtime_packages/pgt-evaluation-package-2025.2a.4/"
+  ],
+  "browser_screenshots": {
+    "status": "partial",
+    "note": "Authenticated API workflows completed for all 9 walkthrough activities. SPA browser session on :8080 was not bound to the isolated JWT login used by the walkthrough; assessment SPA URLs are recorded in PGT_9C_WALKTHROUGH_API.json for manual visual review.",
+    "spa_urls_sample": [
+      "http://127.0.0.1:8080/pgt-taxonomy/assessments/3e6ab5b5-bd28-45ea-bc41-aee7adc7904d?step=6",
+      "http://127.0.0.1:8080/pgt-taxonomy/assessments/5fcf9366-5b31-487f-a233-669eb7fc6f9d?step=6"
+    ]
+  },
+  "remaining_blockers": [
+    {
+      "id": "PGT-DISC-9C-E8-GRID-AVERAGE-THRESHOLD",
+      "activity": "E8",
+      "impact": "Option 1(b) Green branch blocked; other Green/Amber paths functional"
+    },
+    {
+      "id": "PGT-DISC-9C-W3-INCOMPLETE-PEPA",
+      "activity": "W3",
+      "impact": "Green blocked; Amber functional until 2030"
+    },
+    {
+      "id": "PGT-DISC-9C-W4-AMBER-RED-FLARING-OVERLAP",
+      "activity": "W4",
+      "impact": "Amber flaring blocked; Green functional"
+    },
+    {
+      "id": "PGT-DISC-03",
+      "activity": "M7",
+      "impact": "M9-referenced heat-pump manufacture pathway blocked; other M7 paths functional"
+    },
+    {
+      "id": "M2",
+      "impact": "retained incomplete — no positive classification"
+    },
+    {
+      "id": "W5",
+      "impact": "retained incomplete — no positive classification"
+    }
+  ]
+}

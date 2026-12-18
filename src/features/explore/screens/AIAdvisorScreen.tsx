@@ -399,7 +399,7 @@ const AIAdvisor = () => {
               <Bot className="h-7 w-7" />
             </div>
             <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[#94A3B8]">
-              AI Assistant
+              Rethink Intelligence
             </p>
             <h1 className="max-w-3xl text-[34px] font-bold leading-tight tracking-[-0.03em] text-[#0F172A] sm:text-[42px]">
               Find the right carbon project for your goals

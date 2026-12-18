@@ -10,6 +10,7 @@ import { buildReportingTotals } from "./reportingTotals";
 import { EpaReportingYearControl } from "./EpaReportingYearControl";
 import { ReportingFacilityControl } from "./ReportingFacilityControl";
 import { readSelectedReportingYear, writeSelectedReportingYear } from "./reportingYear";
+import { useReportingYearSync } from "@/components/enterprise/ReportingPeriodControl";
 import { getOnboarding, listFacilities, type FacilityRow } from "@/features/workspace/api";
 import { readSelectedFacilityId } from "@/utils/browserTenant";
 import { buildEpaResultsCsv, reportableScope2Rows } from "./resultsExport";
@@ -63,6 +64,7 @@ const EpaIpccResultsScreen = () => {
   const { user } = useAuth();
   const { currentOrganization } = useOrganization();
   const [reportingYear, setReportingYear] = useState(readSelectedReportingYear);
+  useReportingYearSync(setReportingYear);
   const [facilities, setFacilities] = useState<FacilityRow[]>([]);
   const [activityAnswers, setActivityAnswers] = useState<Record<string, boolean | null>>({});
   const [facilityId, setFacilityId] = useState<string | null>(readSelectedFacilityId());

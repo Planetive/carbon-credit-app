@@ -43,8 +43,9 @@ export type PortfolioPdfReportInput = {
   organizationName: string;
   displayName: string;
   generatedAt: string;
-  financeEmissions: number;
-  facilitatedEmissions: number;
+  financeEmissions: number | null;
+  facilitatedEmissions: number | null;
+  reportingYear?: number | null;
   companies: PortfolioCompanyRow[];
 };
 
@@ -71,6 +72,14 @@ const escapeHtml = (unsafe: string): string =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
+
+export function formatReportedEmissions(value: number | null, digits = 2): string {
+  if (value == null || !Number.isFinite(value)) return "Not available";
+  return value.toLocaleString(undefined, {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+}
 
 const fmt = (value: number, digits = 2) =>
   (Number(value) || 0).toLocaleString(undefined, {
@@ -312,7 +321,7 @@ const getReportContent = (data: PortfolioPdfReportData): string => {
 
       ${page(`
         <div class="section-title">Executive Summary</div>
-        <div class="sub-title">Generated on ${escapeHtml(
+        <div class="sub-title">${data.reportingYear ? `Reporting year ${escapeHtml(String(data.reportingYear))}. ` : ""}Generated on ${escapeHtml(
           generatedDate.toLocaleString(undefined, {
             year: "numeric",
             month: "long",
@@ -324,13 +333,13 @@ const getReportContent = (data: PortfolioPdfReportData): string => {
         <div class="kpis">
           <div class="kpi"><div class="kpi-label">Total Companies</div><div class="kpi-value">${fmt(data.totalCompanies, 0)}</div></div>
           <div class="kpi"><div class="kpi-label">Total Portfolio Exposure (PKR)</div><div class="kpi-value">${fmtInt(data.totalExposure)}</div></div>
-          <div class="kpi"><div class="kpi-label">Finance Emissions (tCO2e)</div><div class="kpi-value">${fmt(data.financeEmissions, 2)}</div></div>
-          <div class="kpi"><div class="kpi-label">Facilitated Emissions (tCO2e)</div><div class="kpi-value">${fmt(data.facilitatedEmissions, 2)}</div></div>
+          <div class="kpi"><div class="kpi-label">Finance Emissions (tCO2e)</div><div class="kpi-value">${formatReportedEmissions(data.financeEmissions, 2)}</div></div>
+          <div class="kpi"><div class="kpi-label">Facilitated Emissions (tCO2e)</div><div class="kpi-value">${formatReportedEmissions(data.facilitatedEmissions, 2)}</div></div>
           <div class="kpi"><div class="kpi-label">Average PD (%)</div><div class="kpi-value">${fmt(data.avgProbabilityOfDefault, 2)}</div></div>
           <div class="kpi"><div class="kpi-label">Average LGD (%)</div><div class="kpi-value">${fmt(data.avgLossGivenDefault, 2)}</div></div>
         </div>
         <div class="note-box">
-          This summary consolidates current portfolio records and latest non-failed finance/facilitated calculations for the active user account.
+          This summary uses the same reporting-year selector as the executive dashboard. A missing financed or facilitated total is not shown as zero. Undated calculations are unassigned. Use of Proceeds and securitisation results stay out while reportable save is closed.
           Data quality scores (1 = highest data quality) in the company table come from saved aggregate calculation results.
         </div>
       `)}

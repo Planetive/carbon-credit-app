@@ -1,8 +1,9 @@
 import type { LucideIcon } from "lucide-react";
+import { useId } from "react";
 import { Building2, Leaf, Users } from "lucide-react";
 
 const CARD =
-  "rounded-[16px] bg-white border border-[rgba(15,23,42,0.06)] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_22px_rgba(15,23,42,0.025)] h-full min-h-[268px] grid grid-rows-[auto_1fr] px-4 py-[15px]";
+  "rounded-[16px] bg-white border border-[rgba(15,23,42,0.06)] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_22px_rgba(15,23,42,0.025)] h-full min-h-[268px] grid grid-rows-[auto_1fr] px-4 py-[15px] transition-shadow duration-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.06)]";
 
 const TRACK = "#E9EEF2";
 const EMERALD = "#1D9E75";
@@ -19,15 +20,15 @@ function impactFill(label: string, fallback: string) {
 
 export interface EsgImpactArea {
   label: string;
-  pct: number;
+  pct: number | null;
   color: string;
   icon: LucideIcon;
 }
 
 interface OverviewEsgProgressCardProps {
-  esgScore: number;
+  esgScore: number | null;
   readinessLabel: string;
-  assessmentProgress: number;
+  assessmentProgress: number | null;
   impactAreas: EsgImpactArea[];
   onViewAssessment: () => void;
 }
@@ -39,6 +40,7 @@ const OverviewEsgProgressCard = ({
   impactAreas,
   onViewAssessment,
 }: OverviewEsgProgressCardProps) => {
+  const gradientId = `esg-readiness-${useId().replace(/:/g, "")}`;
   return (
     <article className={CARD}>
       <header className="grid grid-cols-[1fr_auto] items-baseline gap-2 mb-2">
@@ -59,26 +61,29 @@ const OverviewEsgProgressCard = ({
           <p className="text-[12px] font-medium text-[#64748B] mb-1 w-full text-center leading-tight">
             Readiness Score
           </p>
-          <div className="relative w-[96px] h-[96px] shrink-0">
+          <div className="relative w-[120px] h-[120px] shrink-0">
             <svg viewBox="0 0 36 36" className="w-full h-full -rotate-90" aria-hidden>
-              <path
-                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+              <defs>
+                <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#7ED9C4" />
+                  <stop offset="100%" stopColor="#1D9E75" />
+                </linearGradient>
+              </defs>
+              <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#F1F5F4" strokeWidth="3.2" />
+              <circle
+                cx="18"
+                cy="18"
+                r="15.9155"
                 fill="none"
-                stroke={TRACK}
-                strokeWidth="2.3"
-              />
-              <path
-                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                fill="none"
-                stroke={EMERALD}
-                strokeWidth="2.3"
+                stroke={`url(#${gradientId})`}
+                strokeWidth="3.2"
                 strokeLinecap="round"
-                strokeDasharray={`${esgScore}, 100`}
+                strokeDasharray={`${esgScore == null ? 0 : Math.max(0, Math.min(100, esgScore))} 100`}
               />
             </svg>
             <div className="absolute inset-0 flex items-center justify-center px-1">
-              <span className="text-[22px] font-semibold text-[#0F172A] tabular-nums leading-none tracking-[-0.02em]">
-                {Math.round(esgScore)}%
+              <span className="text-[26px] font-semibold text-[#0F172A] tabular-nums leading-none tracking-[-0.03em]">
+                {esgScore == null ? "—" : `${Math.round(esgScore)}%`}
               </span>
             </div>
           </div>
@@ -92,13 +97,13 @@ const OverviewEsgProgressCard = ({
                 Assessment progress
               </span>
               <span className="text-[13px] font-semibold text-[#0F172A] tabular-nums">
-                {assessmentProgress}%
+                {assessmentProgress == null ? "—" : `${assessmentProgress}%`}
               </span>
             </div>
-            <div className="h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: TRACK }}>
+            <div className="h-2 rounded-full overflow-hidden" style={{ backgroundColor: TRACK }}>
               <div
                 className="h-full rounded-full"
-                style={{ width: `${assessmentProgress}%`, backgroundColor: EMERALD }}
+                style={{ width: `${assessmentProgress == null ? 0 : assessmentProgress}%`, backgroundColor: EMERALD }}
               />
             </div>
           </div>
@@ -123,13 +128,13 @@ const OverviewEsgProgressCard = ({
                         </span>
                       </span>
                       <span className="text-[13px] font-semibold text-[#0F172A] tabular-nums shrink-0">
-                        {area.pct}%
+                        {area.pct == null ? "—" : `${Math.round(area.pct)}%`}
                       </span>
                     </div>
-                    <div className="h-1.5 rounded-full overflow-hidden w-full" style={{ backgroundColor: TRACK }}>
+                    <div className="h-2 rounded-full overflow-hidden w-full" style={{ backgroundColor: TRACK }}>
                       <div
                         className="h-full rounded-full"
-                        style={{ width: `${area.pct}%`, backgroundColor: fill }}
+                        style={{ width: `${area.pct == null ? 0 : area.pct}%`, backgroundColor: fill }}
                       />
                     </div>
                   </div>

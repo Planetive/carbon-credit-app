@@ -1,0 +1,159 @@
+{
+  "phase": "PGT.10A.1",
+  "as_of": "2026-12-17",
+  "environment": "isolated_local",
+  "reportable": false,
+  "official_classification": false,
+  "local_pilot": true,
+  "freeze": true,
+  "package_version": "pgt-evaluation-package-2025.2a.5",
+  "supersedes_package": "pgt-evaluation-package-2025.2a.4",
+  "see_also": "docs/pgt/PGT_10A1_TEST_RESULTS.json",
+
+  "methodology_version": "pgt-methodology-2025.2a",
+  "pdf_source": "PGT 2025.pdf",
+  "cumulative_functional_count": 20,
+  "target_functional_minimum": 20,
+  "restricted_pathways": {
+    "W3": ["green"],
+    "W4": ["amber_flaring"],
+    "E8": ["option_1b_grid_average"],
+    "M7": ["m9_heat_pump_modular_ac"]
+  },
+  "retained_incomplete": ["M2", "W5"],
+  "methodology_verdict": {
+    "document": "docs/pgt/PGT_10A_METHODOLOGY_FINAL_VERIFICATION.md",
+    "verdict": "PASS with documented gaps",
+    "gaps": [
+      "E8 activity-level restricted_pathways stamp incomplete vs peers (behaviour OK)",
+      "SPA per-assessment package-superseded banner polish remains minimal; portfolio bucket is authoritative"
+    ]
+  },
+  "unit_integration_tests": {
+    "suites": [
+      "tests/test_pgt_9a_activity_coverage.py",
+      "tests/test_pgt_9b_activity_coverage.py",
+      "tests/test_pgt_9c_activity_coverage.py",
+      "tests/test_pgt_5b3_classification_engine.py",
+      "tests/test_pgt_5b2_contribution_safeguards.py",
+      "tests/test_pgt_61_portfolio_integrity.py",
+      "tests/test_pgt_6_portfolio_analytics.py"
+    ],
+    "passed": 124,
+    "failed": 0,
+    "skipped": 0,
+    "note": "Focused PGT classification + portfolio suites re-executed 2026-12-17."
+  },
+  "backend_full_suite": {
+    "command": "python -m pytest tests -q",
+    "passed": 551,
+    "skipped": 1,
+    "errors": 1,
+    "error_note": "test_phase_c1_postgres::test_roles_membership_and_coverage errored under full-suite -x contention; re-ran file alone → 3/3 passed",
+    "skipped_test": {
+      "id": "tests/test_pgt_document_storage.py::test_uuid_path_cannot_read_or_overwrite_a_symlink",
+      "reason": "Symlink creation is not available to this OS user (Windows privilege / Developer Mode)"
+    },
+    "emission_calculator_timeouts": {
+      "prior_report": "PGT_8_1_BLOCKER_RESOLUTION.md cited 5 unrelated FE emission-calculator vitest timeouts",
+      "status_10a": "resolved_or_absent",
+      "frontend_vitest": "557 passed / 0 failed / 0 timed out"
+    }
+  },
+  "frontend": {
+    "vitest": {"passed": 557, "failed": 0, "files": 69},
+    "vite_production_build": {"ok": true, "duration_s": 11.63},
+    "tsc_app": {
+      "ok": false,
+      "note": "Pre-existing non-PGT errors in src/integrations/supabase/portfolioClient.ts and related financed-emissions types; Vite build succeeds. Out of PGT freeze scope."
+    }
+  },
+  "api_walkthrough": {
+    "script": "scripts/pgt_10a_local_walkthrough.py",
+    "results_file": "docs/pgt/PGT_10A_WALKTHROUGH_API.json",
+    "api_base": "http://127.0.0.1:8010",
+    "success_count": 20,
+    "total": 20,
+    "negative_cases": {
+      "success_count": 3,
+      "total": 3,
+      "cases": ["dnsh_fail→not_aligned", "missing_evidence→not_eligible", "exclusion→not_aligned"]
+    },
+    "reporting_years_note": "API max reporting_year=2200; used 2141–2160 with assessment period 2029 for amber windows",
+    "per_activity_summary": {
+      "green_aligned_approved": ["E1", "E2", "E4", "E10", "E11", "E12", "T2", "T8", "M7", "W2", "B2", "B3", "E8", "W4", "B1", "E5", "T1", "M6", "M8"],
+      "amber_aligned_approved": ["W3"]
+    }
+  },
+  "browser_authenticated_screenshots": {
+    "directory": "docs/pgt/screenshots/10a",
+    "auth_method": "CDP login + localStorage rc_access_token (pgt.local@example.com)",
+    "files": [
+      "pgt10a-01-e1-green-approved.png",
+      "pgt10a-02-w3-amber-approved.png",
+      "pgt10a-03-portfolio-overview.png"
+    ],
+    "notes": [
+      "E1 Evidence & Review shows Local Pilot — Not Reportable and approved Green pathway",
+      "W3 Evidence & Review shows Amber classification after approval",
+      "Portfolio Overview shows Local Pilot — Not Reportable banner, PDF/Excel export controls, and classification buckets"
+    ]
+  },
+  "package_reassessment_required_live_check": {
+    "checked": true,
+    "present_in_live_overview": true,
+    "amount_pkr": "36250000.50",
+    "data_quality_flag": true,
+    "source_code_has_bucket": true,
+    "action_taken": "Restarted isolated API on :8010; live overview now exposes package_reassessment_required"
+  },
+  "exports_live": {
+    "portfolio_report_export_pdf": {"status": 200, "bytes": 5621},
+    "portfolio_report_export_xlsx": {"status": 200, "bytes": 11876},
+    "sample_dir": "docs/pgt/exports/10a"
+  },
+  "performance": {
+    "script": "scripts/pgt_10a_fastapi_perf_export.py",
+    "results_file": "docs/pgt/PGT_10A_PERF_RESULTS.json",
+    "measurement": "FastAPI TestClient route wall times (not SQL-only)",
+    "ten_thousand_backend": "in-memory",
+    "scales_ms": {
+      "100": {"overview": 30.28, "pdf": 38.8, "xlsx": 132.31},
+      "1000": {"overview": 115.06, "pdf": 97.27, "xlsx": 172.29},
+      "10000": {"overview": 1197.97, "pdf": 760.87, "xlsx": 899.65}
+    },
+    "live_probe_ms": {
+      "overview": 369.73,
+      "pdf": 135.19,
+      "xlsx": 199.94,
+      "note": "Existing live PG data volume; not seeded to 10k"
+    }
+  },
+  "release_freeze": {
+    "document": "docs/pgt/PGT_10A_RELEASE_FREEZE.md",
+    "official_classification": false,
+    "noventra_hold": true,
+    "package_reassessment_required": true,
+    "no_new_activities": true,
+    "no_production_sql_migrations_commits_pushes_deploys": true
+  },
+  "review_package": {
+    "script": "scripts/build_pgt_final_review_package.py",
+    "zip": "docs/pgt/PGT_FINAL_REVIEW_PACKAGE.zip",
+    "excludes": [".env", "api.env", "credentials", "secrets", "customer PII"]
+  },
+  "deliverables": [
+    "docs/pgt/PGT_10A_RELEASE_FREEZE.md",
+    "docs/pgt/PGT_10A_TEST_RESULTS.json",
+    "docs/pgt/PGT_10A_WALKTHROUGH_API.json",
+    "docs/pgt/PGT_10A_PERF_RESULTS.json",
+    "docs/pgt/PGT_10A_METHODOLOGY_FINAL_VERIFICATION.md",
+    "docs/pgt/PGT_9_ACTIVITY_COVERAGE.json",
+    "docs/pgt/screenshots/10a/",
+    "docs/pgt/exports/10a/",
+    "docs/pgt/PGT_FINAL_REVIEW_PACKAGE.zip",
+    "carbon-credit-backend/scripts/pgt_10a_local_walkthrough.py",
+    "carbon-credit-backend/scripts/pgt_10a_fastapi_perf_export.py",
+    "carbon-credit-backend/scripts/build_pgt_final_review_package.py"
+  ]
+}

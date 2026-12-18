@@ -11,9 +11,15 @@ import { useToast } from '@/hooks/use-toast';
 import { USE_JWT_AUTH } from '@/api/config';
 import {
   emissionCalculationToReportingRow,
+  officialReportedTotal,
+  recordedAmount,
+  rowReportingCalendarYear,
   selectCompanyDisplayRow,
+  summarizeFinancedPortfolio,
   type FinancedCalculationRow,
 } from '@/utils/financedEmissionsReporting';
+import { useReportingYearSync } from '@/components/enterprise/ReportingPeriodControl';
+import { readSelectedReportingYear } from '@/features/emission-calculator/results/reportingYear';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FinancedScopeBreakdownPanel } from '@/features/finance-emissions/components/FinancedScopeBreakdownPanel';
 import {
@@ -163,6 +169,9 @@ const CompanyDetail: React.FC = () => {
   // State for emission calculations
   const [emissionCalculations, setEmissionCalculations] = useState<EmissionCalculation[]>([]);
   const [loading, setLoading] = useState(true);
+  const [reportingYear, setReportingYear] = useState(readSelectedReportingYear);
+  useReportingYearSync(setReportingYear);
+  const reportingOptions = { reportingYear: String(reportingYear) };
   const [expandedBreakdown, setExpandedBreakdown] = useState<'finance' | 'facilitated' | null>(null);
   const [breakdownTab, setBreakdownTab] = useState<'context' | 'inputs' | 'results'>('context');
 
@@ -277,7 +286,7 @@ const CompanyDetail: React.FC = () => {
   };
 
   const getFinanceEmissionResult = () => {
-    const display = selectCompanyDisplayRow(toReportingRows(), 'finance');
+    const display = selectCompanyDisplayRow(toReportingRows(), 'finance', reportingOptions);
     if (display) {
       return displayRowToCalculation(display);
     }
@@ -307,7 +316,7 @@ const CompanyDetail: React.FC = () => {
                   ? parsed.dataQualityScore
                   : null
             },
-            financed_emissions: parsed.financed_emissions || 0,
+            financed_emissions: parsed.financed_emissions == null ? null : Number(parsed.financed_emissions),
             attribution_factor: parsed.attribution_factor || 0,
             data_quality_score:
               typeof parsed.dataQualityScore === 'number' && isFinite(parsed.dataQualityScore)
@@ -327,7 +336,7 @@ const CompanyDetail: React.FC = () => {
   };
 
   const getFacilitatedEmissionResult = () => {
-    const display = selectCompanyDisplayRow(toReportingRows(), 'facilitated');
+    const display = selectCompanyDisplayRow(toReportingRows(), 'facilitated', reportingOptions);
     if (display) {
       return displayRowToCalculation(display);
     }
@@ -357,7 +366,7 @@ const CompanyDetail: React.FC = () => {
                   ? parsed.dataQualityScore
                   : null
             },
-            financed_emissions: parsed.financed_emissions || 0,
+            financed_emissions: parsed.financed_emissions == null ? null : Number(parsed.financed_emissions),
             attribution_factor: parsed.attribution_factor || 0,
             data_quality_score:
               typeof parsed.dataQualityScore === 'number' && isFinite(parsed.dataQualityScore)
@@ -376,8 +385,8 @@ const CompanyDetail: React.FC = () => {
     return undefined;
   };
 
-  const formatEmissionValue = (value: number | null) => {
-    if (!value || !isFinite(value)) return '0';
+  const formatEmissionValue = (value: number | null | undefined) => {
+    if (value == null || !Number.isFinite(value)) return "—";
     return value.toLocaleString(undefined, { maximumFractionDigits: 2 });
   };
 
@@ -435,31 +444,34 @@ const CompanyDetail: React.FC = () => {
     const mapped = rows
       .filter((r: any) => r && (r.label || r.type))
       .map((r: any) => {
-        const financedEmissions = Number(r.financedEmissions || 0);
+        const financedEmissions = recordedAmount(r.financedEmissions);
         return {
           label: String(r.label || r.type || 'Loan'),
           type: String(r.type || ''),
           financingInstanceId:
             typeof r.financingInstanceId === 'string' ? r.financingInstanceId : null,
-          attributionFactor: Number(r.attributionFactor || 0),
+          attributionFactor: recordedAmount(r.attributionFactor),
           financedEmissions,
           dataQualityScore:
             typeof r.dataQualityScore === 'number' && isFinite(r.dataQualityScore) ? r.dataQualityScore : null,
-          scopeBreakdown: parseScopeBreakdown(r as Record<string, unknown>, financedEmissions),
+          scopeBreakdown:
+            financedEmissions == null
+              ? undefined
+              : parseScopeBreakdown(r as Record<string, unknown>, financedEmissions),
         };
       });
     if (mapped.length > 0) return mapped;
     if (!calc) return [];
-    const total = Number(calc.financed_emissions || 0);
+    const total = recordedAmount(calc.financed_emissions);
     return [
       {
         label: String(calc.formula_id || 'Financed emissions'),
         type: String(calc.formula_id || ''),
         financingInstanceId: null as string | null,
-        attributionFactor: Number(calc.attribution_factor || 0),
+        attributionFactor: recordedAmount(calc.attribution_factor),
         financedEmissions: total,
         dataQualityScore: calc.data_quality_score ?? null,
-        scopeBreakdown: parseScopeBreakdown(calc.results as Record<string, unknown>, total),
+        scopeBreakdown: total == null ? undefined : parseScopeBreakdown(calc.results as Record<string, unknown>, total),
       },
     ];
   };
@@ -532,6 +544,11 @@ const CompanyDetail: React.FC = () => {
 
   const financeResult = getFinanceEmissionResult();
   const facilitatedResult = getFacilitatedEmissionResult();
+  const unassignedSummary = summarizeFinancedPortfolio(
+    toReportingRows().filter((row) => rowReportingCalendarYear(row) == null),
+  );
+  const unassignedFinance = officialReportedTotal(unassignedSummary, "finance");
+  const unassignedFacilitated = officialReportedTotal(unassignedSummary, "facilitated");
   const financeBreakdown = getBreakdownRows(financeResult);
   const facilitatedBreakdown = getBreakdownRows(facilitatedResult);
 
@@ -833,6 +850,10 @@ const CompanyDetail: React.FC = () => {
                   <Calculator className="h-7 w-7 text-white" />
                 </div>
                 <span className="text-sm font-semibold text-[#0A4D3E]">Finance Emission</span>
+                <span className="text-xs text-[#1C7A53]">
+                  Reporting year {reportingYear}
+                  {unassignedFinance != null ? ` · Unassigned ${formatEmissionValue(unassignedFinance)} tCO₂e` : ""}
+                </span>
               </div>
               
               {loading ? (
@@ -963,6 +984,10 @@ const CompanyDetail: React.FC = () => {
                   <BarChart3 className="h-7 w-7 text-white" />
                 </div>
                 <span className="text-sm font-semibold text-[#0A4D3E]">Facilitated Emission</span>
+                <span className="text-xs text-[#1C7A53]">
+                  Reporting year {reportingYear}
+                  {unassignedFacilitated != null ? ` · Unassigned ${formatEmissionValue(unassignedFacilitated)} tCO₂e` : ""}
+                </span>
               </div>
               
               {loading ? (
@@ -1201,8 +1226,8 @@ const CompanyDetail: React.FC = () => {
                                         <span className="text-gray-400 text-xs">—</span>
                                       )}
                                     </td>
-                                    <td className="px-4 py-2.5 text-right text-gray-700 font-semibold">{(row.attributionFactor * 100).toFixed(2)}%</td>
-                                    <td className="px-4 py-2.5 text-right font-bold text-gray-900">{row.financedEmissions.toFixed(2)} tCO₂e</td>
+                                    <td className="px-4 py-2.5 text-right text-gray-700 font-semibold">{row.attributionFactor == null ? "—" : `${(row.attributionFactor * 100).toFixed(2)}%`}</td>
+                                    <td className="px-4 py-2.5 text-right font-bold text-gray-900">{row.financedEmissions == null ? "—" : `${row.financedEmissions.toFixed(2)} tCO₂e`}</td>
                                     <td className="px-4 py-2.5 text-right">
                                       <Button
                                         type="button"
@@ -1238,10 +1263,12 @@ const CompanyDetail: React.FC = () => {
                                 {(expandedBreakdown === 'finance' ? financeBreakdown : facilitatedBreakdown).length > 1 && (
                                   <p className="text-xs font-semibold text-gray-500 mb-1">{row.label}</p>
                                 )}
-                                <FinancedScopeBreakdownPanel
-                                  breakdown={row.scopeBreakdown}
-                                  totalTco2e={row.financedEmissions}
-                                />
+                                {row.scopeBreakdown && row.financedEmissions != null ? (
+                                  <FinancedScopeBreakdownPanel
+                                    breakdown={row.scopeBreakdown}
+                                    totalTco2e={row.financedEmissions}
+                                  />
+                                ) : null}
                               </div>
                             ))}
                           </div>

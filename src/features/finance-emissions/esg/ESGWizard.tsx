@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { readSelectedReportingYear } from '@/features/emission-calculator/results/reportingYear';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -1550,6 +1551,12 @@ export const ESGWizard: React.FC = () => {
             resultsWithDataQualityScores.length
           : null;
 
+      const reportingYear = readSelectedReportingYear();
+      if (!Number.isFinite(reportingYear)) {
+        throw new Error("Select a reporting year before saving this calculation.");
+      }
+      const outstandingAmount = sanitizeNumericValue(formData?.outstandingLoan);
+
       // Save individual records for each loan type (for detailed tracking)
       for (const result of calculationResults) {
         const instanceId =
@@ -1557,7 +1564,8 @@ export const ESGWizard: React.FC = () => {
         const identity = identityFieldsForSave(instanceId, result.instanceKey, result.type);
         await PortfolioClient.saveFinanceEmissionCalculation({
           counterparty_id: counterpartyId,
-          outstanding_amount: sanitizeNumericValue(formData?.outstandingLoan || 0),
+          outstanding_amount: outstandingAmount,
+          reporting_year: String(reportingYear),
           calculation_type: mode === 'finance' ? 'finance_emission' : 'facilitated_emission',
           formula_id: result.type,
           formula_name: result.label,
@@ -1616,7 +1624,8 @@ export const ESGWizard: React.FC = () => {
           scope2Emissions: formData?.scope2Emissions,
           scope3Emissions: formData?.scope3Emissions,
           verifierName: formData?.verifierName,
-          outstandingLoan: formData?.outstandingLoan,
+          outstandingLoan: outstandingAmount,
+          reporting_year: String(reportingYear),
           sharePrice: formData?.sharePrice,
           outstandingShares: formData?.outstandingShares,
           totalDebt: formData?.totalDebt,
@@ -1707,7 +1716,8 @@ export const ESGWizard: React.FC = () => {
             scope2Emissions: formData?.scope2Emissions,
             scope3Emissions: formData?.scope3Emissions,
             verifierName: formData?.verifierName,
-            outstandingLoan: formData?.outstandingLoan,
+            outstandingLoan: outstandingAmount,
+            reporting_year: String(reportingYear),
             sharePrice: formData?.sharePrice,
             outstandingShares: formData?.outstandingShares,
             totalDebt: formData?.totalDebt,

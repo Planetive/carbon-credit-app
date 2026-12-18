@@ -122,4 +122,18 @@ describe("Scope 3 Category 15 import candidates", () => {
       scope3ImportLinkPayload({ id: "fec-1", source: "finance_emission_calculations" }),
     ).toEqual({ linked_finance_emission_calculation_id: "fec-1" });
   });
+
+  it("keeps an undated calculation out of the selected reporting year", () => {
+    const listed = mapPortfolioCalculationsForScope3(
+      [
+        row({ id: "dated", financedEmissions: 9, inputs: { reporting_year: "2026-06" } }),
+        row({ id: "blank", financedEmissions: 4 }),
+        row({ id: "prior", financedEmissions: 2, inputs: { reporting_year: "2025-12" } }),
+      ],
+      "finance",
+      names,
+      { reportingYear: "2026" },
+    );
+    expect(listed.map((item) => item.id)).toEqual(["dated"]);
+  });
 });

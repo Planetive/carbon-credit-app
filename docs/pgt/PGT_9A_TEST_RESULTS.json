@@ -1,0 +1,142 @@
+{
+  "phase": "PGT.9A",
+  "as_of": "2026-12-17",
+  "environment": "isolated_local",
+  "package_version": "pgt-evaluation-package-2025.2a.2",
+  "reportable": false,
+  "official": false,
+  "local_pilot": true,
+  "summary": {
+    "phase_9a_green_success": 7,
+    "phase_9a_target": 7,
+    "cumulative_functional": 10,
+    "forced_passes": false,
+    "w5_m2_still_restricted": true
+  },
+  "pytest": {
+    "test_pgt_9a_activity_coverage": {
+      "passed": 17,
+      "failed": 0,
+      "command": "pytest tests/test_pgt_9a_activity_coverage.py -q"
+    },
+    "regression_bundle": {
+      "passed": 154,
+      "failed": 0,
+      "command": "pytest tests/test_pgt_5b1_requirement_evaluation.py tests/test_pgt_5b2_contribution_safeguards.py tests/test_pgt_5b3_classification_engine.py tests/test_pgt_5c_classification_integration.py tests/test_pgt_5c_evaluation_fixes.py tests/test_pgt_61_portfolio_integrity.py tests/test_pgt_6_portfolio_analytics.py tests/test_pgt_7_reporting_exports.py tests/test_pgt_9a_activity_coverage.py tests/test_pgt_81_isolated_guards.py -q",
+      "note": "Includes portfolio attribution/reconciliation and PDF/Excel reporting regression suites"
+    }
+  },
+  "per_activity": [
+    {
+      "activity_code": "E10",
+      "name": "Energy storage",
+      "sector": "Energy",
+      "supported_pathways": ["green"],
+      "implementation_status": "functional_local_pilot",
+      "test_results": {
+        "green_success": "pass",
+        "incomplete_safeguards": "pass",
+        "dnsh_failure_probe": "not_aligned",
+        "amber": "n/a"
+      },
+      "remaining_blockers": [
+        "Confirm storage linkage to Taxonomy-eligible parent activity (reviewer)"
+      ]
+    },
+    {
+      "activity_code": "E11",
+      "name": "Low-carbon hydrogen production",
+      "sector": "Energy",
+      "supported_pathways": ["green"],
+      "implementation_status": "functional_local_pilot",
+      "test_results": {
+        "green_success": "pass",
+        "incomplete_safeguards": "pass",
+        "amber": "n/a",
+        "measurement_profile": "present_for_disclosure"
+      },
+      "remaining_blockers": [
+        "Lifecycle intensity evidence is reviewed qualitative/measurement context, not auto-pilot"
+      ]
+    },
+    {
+      "activity_code": "E12",
+      "name": "Production of heating and cooling using waste heat",
+      "sector": "Energy",
+      "supported_pathways": ["green"],
+      "implementation_status": "functional_local_pilot",
+      "test_results": {
+        "green_success": "pass",
+        "incomplete_safeguards": "pass",
+        "amber": "n/a",
+        "dnsh_scoring": "candidate_child_specific_dnsh_002"
+      },
+      "remaining_blockers": [
+        "Conditional energy-label DNSH ('where relevant')"
+      ]
+    },
+    {
+      "activity_code": "T2",
+      "name": "Micromobility (other land transport)",
+      "sector": "Transport",
+      "supported_pathways": ["green"],
+      "implementation_status": "functional_local_pilot",
+      "test_results": {
+        "green_success": "pass",
+        "incomplete_safeguards": "pass",
+        "amber": "n/a"
+      },
+      "remaining_blockers": []
+    },
+    {
+      "activity_code": "T8",
+      "name": "Transport by passenger cars and light commercial vehicles",
+      "sector": "Transport",
+      "supported_pathways": ["green", "amber"],
+      "implementation_status": "functional_local_pilot",
+      "test_results": {
+        "green_success": "pass",
+        "incomplete_safeguards": "pass",
+        "amber_success_probe": "amber_aligned"
+      },
+      "remaining_blockers": [
+        "Air/noise limit citations left to applicable standards"
+      ]
+    },
+    {
+      "activity_code": "M7",
+      "name": "Manufacture of renewable energy technologies",
+      "sector": "Manufacturing",
+      "supported_pathways": ["green"],
+      "implementation_status": "functional_local_pilot",
+      "test_results": {
+        "green_success": "pass",
+        "incomplete_safeguards": "pass",
+        "amber": "n/a"
+      },
+      "remaining_blockers": []
+    },
+    {
+      "activity_code": "W2",
+      "name": "Biowaste treatment: composting of biowaste",
+      "sector": "Water and waste",
+      "supported_pathways": ["green", "amber"],
+      "implementation_status": "functional_local_pilot",
+      "test_results": {
+        "green_success": "pass",
+        "incomplete_safeguards": "pass",
+        "amber_success_probe": "amber_aligned"
+      },
+      "remaining_blockers": []
+    }
+  ],
+  "eligibility_gate": {
+    "activity_code": "E10",
+    "empty_eligibility": "not_eligible",
+    "result": "pass"
+  },
+  "restricted": {
+    "W5": "cannot_positive_classify",
+    "M2": "cannot_positive_classify"
+  }
+}

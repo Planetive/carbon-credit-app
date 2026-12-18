@@ -94,3 +94,9 @@ e2e/*.log
 e2e/.ssp-e2e-*.json
 e2e/test-results/
 
+# Regulatory source files and unrelated documents. Research copies stay out of Git.
+# The identity document in src/pgt document/ must not be committed.
+docs/pgt/sources/
+src/pgt document/
+
+.vercel

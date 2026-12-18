@@ -1,0 +1,46 @@
+{
+  "package_version": "pgt-5a1-independent-review-overlay.1",
+  "base_candidate_version": "pgt-decision-rules-2025.2a-candidate.1",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "source_pdf_sha256": "a594b58aa9b58b6bf4b352be72137a7b0c56bb1600373de71da572856618e3b5",
+  "base_candidate_sha256": "3a5038cb694fa677b9c64ba5aa9736fc9a3022413428beea820b8ce7cbea66be",
+  "review_scope": "All 72 original automatically_evaluable candidates checked against 33 source pages in supplied PGT 2025 PDF; eight rendered pages inspected; 1,593 records structurally linted, not individually semantically validated. Supplemental omissions and structural corrections are selected, not exhaustive.",
+  "classification_enabled": false,
+  "executable": false,
+  "counts": {
+    "original_records": 1593,
+    "automatic_candidates_reviewed": 72,
+    "dispositions": {
+      "confirm_component": 33,
+      "correct_component": 17,
+      "split_compound": 14,
+      "reconstruct": 4,
+      "non_question": 2,
+      "branch_selector": 2
+    },
+    "pilot_numeric_comparisons": 7,
+    "blocked_rules": 29,
+    "flagged_records": 250,
+    "flag_counts": {
+      "possible_heading_or_parent_not_question": 77,
+      "automatic_missing_structured_applicability": 72,
+      "automatic_obligation_requires_context": 35,
+      "possible_truncated_end": 22,
+      "possible_continuation_lowercase_start": 60,
+      "possible_definition_footnote_or_fragment": 4,
+      "blocked_response_options_need_restriction": 29,
+      "automatic_missing_unit": 8
+    },
+    "test_vectors": 78
+  },
+  "global_constraints": [
+    "Do not flip executable or classification_enabled.",
+    "All candidate automatic modes are provisional pending promotion review.",
+    "Blocked/unverified results cannot be compliant, non_compliant or user-declared N/A as bypass.",
+    "Manual judgement is not an override of issuer ambiguity.",
+    "No raw PDF row or structural fragment may be a standalone scored question.",
+    "No automatic remapping of old responses.",
+    "Numeric predicates are not compliance, contribution, or alignment.",
+    "No runtime dependency on editable research files."
+  ]
+}

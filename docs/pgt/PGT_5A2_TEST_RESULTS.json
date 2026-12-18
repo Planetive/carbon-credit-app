@@ -1,0 +1,810 @@
+{
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "vector_tests": 78,
+  "vector_passed": 78,
+  "vector_failed": 0,
+  "defect_regression_tests": [
+    {
+      "id": "defect:candidate_version_all_rules",
+      "pass": true
+    },
+    {
+      "id": "defect:schema_validation_zero_errors",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "id": "defect:w7_canonical_three_milestones",
+      "pass": true,
+      "detail": 3
+    },
+    {
+      "id": "defect:w9_canonical_three_capacity_bands",
+      "pass": true,
+      "detail": 3
+    },
+    {
+      "id": "defect:no_semantic_duplicate_components",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "defect:unique_rule_ids",
+      "pass": true
+    },
+    {
+      "id": "defect:parent_child_refs_intact",
+      "pass": true
+    },
+    {
+      "id": "defect:no_cycles",
+      "pass": true
+    },
+    {
+      "id": "defect:lineage_complete",
+      "pass": true
+    },
+    {
+      "id": "defect:blocked_response_consistency",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "defect:compound_parents_linked_or_marked",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "defect:non_question_modes_not_scored",
+      "pass": true
+    },
+    {
+      "id": "defect:fragment_flags_not_scored",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "id": "defect:structured_requires_typed_conditions",
+      "pass": true
+    },
+    {
+      "id": "defect:pilots_separately_allowlisted",
+      "pass": true
+    },
+    {
+      "id": "defect:candidate1_and_2_preserved",
+      "pass": true
+    },
+    {
+      "id": "defect:matrix_row_count_matches_rules",
+      "pass": true
+    },
+    {
+      "id": "defect:threshold_research_states_representable",
+      "pass": true
+    },
+    {
+      "id": "defect:w7_blocked_historical_remain_blocked",
+      "pass": true
+    },
+    {
+      "id": "defect:flagging_not_claimed_as_reconstruction",
+      "pass": true
+    }
+  ],
+  "defect_failed": 0,
+  "overall_pass": true,
+  "results": [
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+      "case": "below",
+      "expected_numeric_predicate": "threshold_met",
+      "actual_numeric_predicate": "threshold_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+      "case": "equal",
+      "expected_numeric_predicate": "threshold_not_met",
+      "actual_numeric_predicate": "threshold_not_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+      "case": "above",
+      "expected_numeric_predicate": "threshold_not_met",
+      "actual_numeric_predicate": "threshold_not_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+      "case": "missing_value",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+      "case": "missing_unit",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+      "case": "wrong_unit",
+      "expected_numeric_predicate": "invalid_measurement_context",
+      "actual_numeric_predicate": "invalid_measurement_context",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+      "case": "missing_context",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:005",
+      "case": "below",
+      "expected_numeric_predicate": "threshold_met",
+      "actual_numeric_predicate": "threshold_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:005",
+      "case": "equal",
+      "expected_numeric_predicate": "threshold_not_met",
+      "actual_numeric_predicate": "threshold_not_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:005",
+      "case": "above",
+      "expected_numeric_predicate": "threshold_not_met",
+      "actual_numeric_predicate": "threshold_not_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:005",
+      "case": "missing_value",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:005",
+      "case": "missing_unit",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:005",
+      "case": "wrong_unit",
+      "expected_numeric_predicate": "invalid_measurement_context",
+      "actual_numeric_predicate": "invalid_measurement_context",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:005",
+      "case": "missing_context",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m3:criterion:green:002",
+      "case": "below",
+      "expected_numeric_predicate": "threshold_not_met",
+      "actual_numeric_predicate": "threshold_not_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m3:criterion:green:002",
+      "case": "equal",
+      "expected_numeric_predicate": "threshold_met",
+      "actual_numeric_predicate": "threshold_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m3:criterion:green:002",
+      "case": "above",
+      "expected_numeric_predicate": "threshold_met",
+      "actual_numeric_predicate": "threshold_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m3:criterion:green:002",
+      "case": "missing_value",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m3:criterion:green:002",
+      "case": "missing_unit",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m3:criterion:green:002",
+      "case": "wrong_unit",
+      "expected_numeric_predicate": "invalid_measurement_context",
+      "actual_numeric_predicate": "invalid_measurement_context",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m3:criterion:green:002",
+      "case": "missing_context",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m9:criterion:green:005",
+      "case": "below",
+      "expected_numeric_predicate": "threshold_met",
+      "actual_numeric_predicate": "threshold_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m9:criterion:green:005",
+      "case": "equal",
+      "expected_numeric_predicate": "threshold_not_met",
+      "actual_numeric_predicate": "threshold_not_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m9:criterion:green:005",
+      "case": "above",
+      "expected_numeric_predicate": "threshold_not_met",
+      "actual_numeric_predicate": "threshold_not_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m9:criterion:green:005",
+      "case": "missing_value",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m9:criterion:green:005",
+      "case": "missing_unit",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m9:criterion:green:005",
+      "case": "wrong_unit",
+      "expected_numeric_predicate": "invalid_measurement_context",
+      "actual_numeric_predicate": "invalid_measurement_context",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m9:criterion:green:005",
+      "case": "missing_context",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+      "case": "below",
+      "expected_numeric_predicate": "threshold_met",
+      "actual_numeric_predicate": "threshold_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+      "case": "equal",
+      "expected_numeric_predicate": "threshold_not_met",
+      "actual_numeric_predicate": "threshold_not_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+      "case": "above",
+      "expected_numeric_predicate": "threshold_not_met",
+      "actual_numeric_predicate": "threshold_not_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+      "case": "missing_value",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+      "case": "missing_unit",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+      "case": "wrong_unit",
+      "expected_numeric_predicate": "invalid_measurement_context",
+      "actual_numeric_predicate": "invalid_measurement_context",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+      "case": "missing_context",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e7:criterion:green:002",
+      "case": "below",
+      "expected_numeric_predicate": "threshold_met",
+      "actual_numeric_predicate": "threshold_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e7:criterion:green:002",
+      "case": "equal",
+      "expected_numeric_predicate": "threshold_not_met",
+      "actual_numeric_predicate": "threshold_not_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e7:criterion:green:002",
+      "case": "above",
+      "expected_numeric_predicate": "threshold_not_met",
+      "actual_numeric_predicate": "threshold_not_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e7:criterion:green:002",
+      "case": "missing_value",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e7:criterion:green:002",
+      "case": "missing_unit",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e7:criterion:green:002",
+      "case": "wrong_unit",
+      "expected_numeric_predicate": "invalid_measurement_context",
+      "actual_numeric_predicate": "invalid_measurement_context",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e7:criterion:green:002",
+      "case": "missing_context",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+      "case": "below",
+      "expected_numeric_predicate": "threshold_not_met",
+      "actual_numeric_predicate": "threshold_not_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+      "case": "equal",
+      "expected_numeric_predicate": "threshold_met",
+      "actual_numeric_predicate": "threshold_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+      "case": "above",
+      "expected_numeric_predicate": "threshold_met",
+      "actual_numeric_predicate": "threshold_met",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+      "case": "missing_value",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+      "case": "missing_unit",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+      "case": "wrong_unit",
+      "expected_numeric_predicate": "invalid_measurement_context",
+      "actual_numeric_predicate": "invalid_measurement_context",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+      "case": "missing_context",
+      "expected_numeric_predicate": "insufficient_information",
+      "actual_numeric_predicate": "insufficient_information",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m1:criterion:green:020",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m1:criterion:amber:001",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m2:criterion:amber:001",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m2:criterion:amber:012",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m4:criterion:amber:001",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m5:criterion:green:005",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m9:criterion:green:003",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m9:criterion:green:004",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:w7:criterion:amber:003",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:w7:criterion:amber:004",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:w7:criterion:amber:005",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:adaptation:wa4:criterion:adaptation_activity_specific:007",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:annex6:plan",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:annex6:table8-framing",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:protection-of-healthy-ec:01",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:protection-of-healthy-ec:02",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:protection-of-healthy-ec:03",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:protection-of-healthy-ec:04",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:protection-of-healthy-ec:05",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:pollution-prevention-and:01",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:sustainable-use-and-prot:01",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:sustainable-use-and-prot:02",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:sustainable-use-and-prot:03",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:sustainable-use-and-prot:04",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:sustainable-use-and-prot:05",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:promotion-of-circular-ec:01",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:promotion-of-circular-ec:02",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:promotion-of-circular-ec:03",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:promotion-of-circular-ec:04",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected_numeric_predicate": "methodology_blocked",
+      "actual_numeric_predicate": "methodology_blocked",
+      "expected_alignment": "not_determined",
+      "actual_alignment": "not_determined",
+      "pass": true
+    }
+  ],
+  "integrity_summary": {
+    "rules": 1634,
+    "schema_errors": 0,
+    "w7_components": 3,
+    "w9_components": 3,
+    "canonical_parents": 3,
+    "duplicate_components": 0,
+    "blocked_inconsistencies": 0
+  }
+}

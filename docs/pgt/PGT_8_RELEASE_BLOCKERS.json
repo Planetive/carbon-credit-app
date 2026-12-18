@@ -1,0 +1,87 @@
+{
+  "phase": "PGT.8.1",
+  "generated_at": "2026-12-17",
+  "environment": "isolated_local_only",
+  "official_classification": false,
+  "categories": {
+    "ready_for_deployment_preparation": [
+      "PGT taxonomy + Financing Register schema 0034–0041 with FORCE RLS on tenant tables (verified on disposable pgt_perf and prior pgt_local)",
+      "Local-pilot classification hard-stops (reportable=false / official=false) at DB CHECK + API + catalogue flags",
+      "Classification pilot flag fail-closed outside authorized isolated environments",
+      "Historical PCAF discovery/link entitlement (identity access) and null-amount linking",
+      "Portfolio reconciliation + provenance-based synthetic fixture exclusion",
+      "Fail-closed synthetic seed guards (PGT_ALLOW_SYNTHETIC_SEEDS + PGT_ISOLATED_ENVIRONMENT + non-prod APP_ENV)",
+      "Excel formula-injection neutralisation and >15-digit money text cells",
+      "Frontend production Vite build succeeds; PGT/FR vitest coverage retained",
+      "0040 and 0041 rollback SQL present",
+      "E1 success-path regression resolved (fixture drift) with positive/negative coverage",
+      "Portfolio snapshot loading reduced from per-facility N+1 to two bulk queries",
+      "Disposable migration 0034–0041 + TEMPLATE backup/restore row-count verification"
+    ],
+    "requires_infrastructure_configuration": [
+      "Private encrypted S3-compatible evidence bucket + IAM (boto3); multi-host cannot use local root",
+      "Production ClamAV clamd with current signatures (not loopback stub); StreamMaxLength ≥ upload limits",
+      "Dedicated evidence volume ACLs / encryption-at-rest if remaining on local storage for single-host",
+      "Backup/restore runbooks for Postgres + evidence objects (pg_dump preferred when client tools available; TEMPLATE clone verified on embedded binaries)",
+      "Monitoring: health for DB, clamd reachability, evidence put/get errors, unscanned queue depth (/health/pgt-evidence implemented)",
+      "Optional dependency install: boto3 for S3 adapter",
+      "Local Docker/Podman unavailable on verification host — real ClamAV + MinIO container proofs deferred"
+    ],
+    "requires_methodology_validation": [
+      "E1/E2/E4 remain Local Pilot — Not Reportable only",
+      "W5, M2 and remaining catalogue activities must not receive unsupported positive classifications",
+      "Any expansion of supported activities needs methodology sign-off before engine allowlist changes",
+      "Portfolio coverage metrics must never be described as SBP alignment ratios"
+    ],
+    "requires_management_or_regulatory_confirmation": [
+      "Decision to enable FINANCING_REGISTER_ENABLED / PGT_TAXONOMY_ENABLED / PGT_CLASSIFICATION_ENABLED in any non-isolated environment",
+      "Confirmation that local-pilot results will not be disclosed as official taxonomy classifications",
+      "Retention / legal hold policy for evidence documents (no automatic purge job today)",
+      "Approval to apply migrations 0034–0041 outside pgt_local (headers currently mark isolated-only)"
+    ],
+    "blocks_production_release": [
+      {
+        "id": "BLK-EVIDENCE-S3-LIVE",
+        "description": "S3 adapter and S3 orphan reconciler are implemented but not exercised against a real private encrypted bucket in this phase (Docker/MinIO unavailable; no paid infra / no prod credentials).",
+        "severity": "high",
+        "status": "open"
+      },
+      {
+        "id": "BLK-CLAMAV-REAL",
+        "description": "No Docker/Podman or clamd on the verification host; production scanning path validated via protocol client + stub/fail-unscanned behaviour and /health/pgt-evidence probe only.",
+        "severity": "high",
+        "status": "open"
+      },
+      {
+        "id": "BLK-MIGRATION-RELEASE-PROCESS",
+        "description": "Shared/production migration apply is intentionally blocked; no signed release process, backup gate, or dual-control change ticket exists yet. Disposable 0034–0041 + TEMPLATE restore verified locally only.",
+        "severity": "critical",
+        "status": "open"
+      },
+      {
+        "id": "BLK-PERF-PG-INDEX",
+        "description": "Disposable PG 10k verified: effective join ~65ms, portfolio SQL proxy ~84ms after 0041 (under 2s). Python N+1 snapshot load fixed. Full in-process portfolio_overview with evidence/proposal hydration not timed at 10k on FastAPI; PDF/Excel export timings still require API process.",
+        "severity": "medium",
+        "status": "mitigated_partial"
+      },
+      {
+        "id": "BLK-ORPHAN-RETENTION",
+        "description": "Orphan reconciler supports local and S3-compatible dry-run/apply; no scheduled retention/purge job or production object-store proof.",
+        "severity": "medium",
+        "status": "mitigated_partial"
+      },
+      {
+        "id": "BLK-SYNTHETIC-SEED-GUARD",
+        "description": "Fail-closed env guards implemented and unit-tested; still requires deployment config so production never sets PGT_ALLOW_SYNTHETIC_SEEDS / PGT_ISOLATED_ENVIRONMENT.",
+        "severity": "high",
+        "status": "mitigated_partial"
+      },
+      {
+        "id": "BLK-OFFICIAL-CLASSIFICATION",
+        "description": "Official/reportable classification is correctly disabled; enabling it would be a product/regulatory change outside PGT.8.1.",
+        "severity": "critical",
+        "status": "open"
+      }
+    ]
+  }
+}

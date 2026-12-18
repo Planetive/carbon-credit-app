@@ -1,0 +1,44 @@
+{
+  "phase": "PGT.6",
+  "local_pilot": true,
+  "reportable": false,
+  "official": false,
+  "http_status": 200,
+  "label": "Local Pilot \u2014 Not Reportable",
+  "financing": {
+    "total": "1975308642024691357.82",
+    "assessed": "987654321012345678.91",
+    "unassessed": "987654321012345678.91",
+    "coverage_ratio": "0.5000",
+    "facility_count": 2,
+    "known_amount_facilities": 2,
+    "zero_amount_facilities": 0,
+    "missing_amount_facilities": 0
+  },
+  "classification_local_pilot": {
+    "label": "Local Pilot \u2014 Not Reportable",
+    "approved_green": "0.00",
+    "approved_amber": "0.00",
+    "not_aligned": "0.00",
+    "undetermined": "0.00",
+    "unsupported": "0.00",
+    "methodology_blocked": "0.00",
+    "pending_review": "0.00",
+    "unallocated": "0.00",
+    "eligible": "0.00",
+    "note": null
+  },
+  "fx_conversion_supported": false,
+  "synthetic_assessment_count": 1,
+  "data_quality": {
+    "stale_approvals_excluded": true,
+    "pcaf_never_substituted": true,
+    "committed_never_substituted_for_outstanding": true,
+    "objectives_do_not_multiply_financing": true,
+    "zero_distinct_from_missing": true
+  },
+  "ok": true,
+  "committed_buckets_hidden": true,
+  "usd_status": 200,
+  "usd_total": "0.00"
+}

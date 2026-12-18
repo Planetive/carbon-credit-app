@@ -30,6 +30,15 @@ export default {
 				custom: {
 					green: '#6AA261',
 				},
+				rc: {
+					forest: '#1C4540',
+					primary: '#22634E',
+					emerald: '#38B58B',
+					workspace: '#F3F5F7',
+					line: '#E4E8EC',
+					ink: '#14221F',
+					muted: '#5E6F6A',
+				},
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
 					foreground: 'hsl(var(--primary-foreground))'

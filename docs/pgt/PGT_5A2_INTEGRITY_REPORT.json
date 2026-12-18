@@ -1,0 +1,71 @@
+{
+  "title": "PGT.5A.2 candidate.3 integrity report",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "overall_pass": true,
+  "final_rule_counts": {
+    "historical_requirements": 1593,
+    "rules_including_review_components": 1634,
+    "canonical_shared_parents": 3,
+    "review_components_added": 38,
+    "automatic_candidates_reviewed": 72,
+    "structurally_flagged": 250,
+    "similar_pattern_extras": 59,
+    "by_evaluation_mode": {
+      "reconstructed_manual_or_blocked_operator": 27,
+      "blocked": 29,
+      "structural_parent_or_fragment": 194,
+      "provisionally_automatically_evaluable": 73,
+      "manual_judgement": 1136,
+      "non_question": 141,
+      "compound_parent": 32,
+      "branch_applicability_selector": 2
+    },
+    "blocked_requirement_ids": 29,
+    "pilot_numeric_comparisons": 7,
+    "counts_as_question_true": 1203
+  },
+  "integrity": {
+    "schema_errors": 0,
+    "schema_error_samples": [],
+    "duplicate_rule_ids": [],
+    "broken_refs": [],
+    "cycles": [],
+    "semantic_duplicate_components": [],
+    "lineage_gaps": [],
+    "blocked_inconsistencies": [],
+    "compound_without_children": [],
+    "scored_non_questions": [],
+    "flagged_non_question_flags_still_questions": [],
+    "structured_without_typed": [],
+    "w7_dated_schedule_components": 3,
+    "w9_capacity_components": 3,
+    "canonical_rules": 3,
+    "child_components": 38
+  },
+  "vector_passed": 78,
+  "vector_total": 78,
+  "defect_regression_passed": 20,
+  "defect_regression_total": 20,
+  "pilots_allowlisted": [
+    "numeric:pgt2025:mitigation:m2:criterion:green:003",
+    "numeric:pgt2025:mitigation:m2:criterion:green:005",
+    "numeric:pgt2025:mitigation:m3:criterion:green:002",
+    "numeric:pgt2025:mitigation:m9:criterion:green:005",
+    "numeric:pgt2025:mitigation:e4:criterion:green:001",
+    "numeric:pgt2025:mitigation:e7:criterion:green:002",
+    "numeric:pgt2025:mitigation:w5:criterion:green:003"
+  ],
+  "deliverables": {
+    "candidate": "docs\\pgt\\PGT_5A_RULE_CANDIDATE_3.json",
+    "schema": "docs\\pgt\\PGT_5A_DECISION_RULE_SCHEMA_3.json",
+    "matrix": "docs\\pgt\\PGT_5A_RULE_VALIDATION_MATRIX_3.csv",
+    "correction_register": "docs/pgt/PGT_5A2_CORRECTION_REGISTER.json",
+    "test_results": "docs/pgt/PGT_5A2_TEST_RESULTS.json"
+  },
+  "notes": [
+    "candidate.1 and candidate.2 preserved.",
+    "W7 dated schedule and W9 capacity bands reconstructed as single canonical parents with three thresholds each.",
+    "Structural flagging marked flagged_incomplete_not_reconstructed; not claimed as reconstruction.",
+    "Classification remains disabled; pilots remain separately allowlisted and non-executable."
+  ]
+}

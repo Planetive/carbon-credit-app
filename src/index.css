@@ -61,6 +61,15 @@ All colors MUST be HSL.
     --type-kpi-label: 11px;
     --type-sidebar: 14px;
     --type-body: 14px;
+
+    /* Enterprise shell. Exact brand colours for the application frame. */
+    --rc-forest: #1c4540;
+    --rc-primary: #22634e;
+    --rc-emerald: #38b58b;
+    --rc-workspace: #f3f5f7;
+    --rc-sidebar-width: 248px;
+    --rc-sidebar-collapsed: 64px;
+    --rc-radius: 10px;
   }
 
   .dark {
@@ -109,6 +118,17 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground font-sans text-sm font-normal antialiased;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-shell *,
+  .rc-shell *::before,
+  .rc-shell *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

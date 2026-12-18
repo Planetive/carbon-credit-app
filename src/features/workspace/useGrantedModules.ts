@@ -8,16 +8,19 @@ export function useGrantedModules() {
   const { currentOrganization } = useOrganization();
   const enabled = workspaceGrantNavigationEnabled();
   const [modules, setModules] = useState<WorkspaceModule[] | null>(null);
+  const [accessMode, setAccessMode] = useState<string | null>(null);
 
   useEffect(() => {
     if (!enabled || !currentOrganization) {
       setModules(null);
+      setAccessMode(null);
       return;
     }
     let cancelled = false;
     getCapabilities()
       .then((payload) => {
         if (!cancelled) {
+          setAccessMode(payload.access_mode);
           setModules(
             payload.modules.map((module) => ({
               code: module.code,
@@ -29,14 +32,17 @@ export function useGrantedModules() {
         }
       })
       .catch(() => {
-        if (!cancelled) setModules([]);
+        if (!cancelled) {
+          setModules([]);
+          setAccessMode(null);
+        }
       });
     return () => {
       cancelled = true;
     };
   }, [enabled, currentOrganization?.id]);
 
-  return { enabled, modules };
+  return { enabled, modules, accessMode };
 }
 
 export function calculatorLinkVisible(enabled: boolean, modules: WorkspaceModule[] | null): boolean {

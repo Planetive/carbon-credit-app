@@ -17,7 +17,6 @@ import {
   LineChart as LineChartIcon,
   Plus,
   UserPlus,
-  Users,
 } from "lucide-react";
 import { EpaReportingYearControl } from "@/features/emission-calculator/results/EpaReportingYearControl";
 import OverviewEmissionsCard, {
@@ -262,7 +261,6 @@ const CompanyOverviewScreen = ({
     : { value: "Incomplete", sub: "Totals were not shown" };
 
   const envScore = Math.round(impactEnvironmentPercent);
-  const socialScore = Math.round(impactSocialPercent);
   const govScore = Math.round(impactGovernancePercent);
 
   const donutData = useMemo(() => {
@@ -312,10 +310,9 @@ const CompanyOverviewScreen = ({
   const esgImpactAreas = useMemo(
     () => [
       { label: "Environment", pct: envScore, color: "bg-[#1D9E75]", icon: Leaf },
-      { label: "Social", pct: socialScore, color: "bg-violet-500", icon: Users },
       { label: "Governance", pct: govScore, color: "bg-sky-500", icon: Building2 },
     ],
-    [envScore, socialScore, govScore]
+    [envScore, govScore]
   );
 
   const aiInsight = useMemo(() => {

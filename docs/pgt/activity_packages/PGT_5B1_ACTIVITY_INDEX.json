@@ -1,0 +1,156 @@
+{
+  "package_version": "pgt-5b1-activity-index.1",
+  "generated_at": "2026-12-16T09:13:52.415918+00:00",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "executable": false,
+  "classification_enabled": false,
+  "shared_framework": "pgt-5b1-shared-dnsh-mss.1",
+  "shared_framework_validation_pass": true,
+  "activities": {
+    "E1": {
+      "activity_code": "E1",
+      "overall": "conditionally_ready_for_offline_manual_package_review",
+      "classification_enabled": false,
+      "executable": false,
+      "branches": {
+        "eligibility_and_green": "offline_manual_ready_not_classifying",
+        "amber": "offline_manual_ready_not_classifying",
+        "red_or_exclusion": "offline_manual_ready_not_classifying",
+        "specific_dnsh": "offline_manual_ready_not_classifying",
+        "generic_dnsh": "shared_framework_verified_reusable",
+        "entity_level_mss": "shared_framework_verified_reusable"
+      },
+      "blocked_mandatory_requirement_ids": [],
+      "incomplete_mandatory_requirement_ids": [],
+      "allowlisted_numeric_pilots": [],
+      "notes": [
+        "Numeric pilot success does not determine compliance, contribution class, or alignment.",
+        "Blocked or incomplete mandatory requirements are retained; packages are not approved by omission.",
+        "Shared DNSH/MSS framework validated once and referenced, not duplicated as divergent copies."
+      ]
+    },
+    "E2": {
+      "activity_code": "E2",
+      "overall": "conditionally_ready_for_offline_manual_package_review",
+      "classification_enabled": false,
+      "executable": false,
+      "branches": {
+        "eligibility_and_green": "offline_manual_ready_not_classifying",
+        "amber": "offline_manual_ready_not_classifying",
+        "red_or_exclusion": "offline_manual_ready_not_classifying",
+        "specific_dnsh": "offline_manual_ready_not_classifying",
+        "generic_dnsh": "shared_framework_verified_reusable",
+        "entity_level_mss": "shared_framework_verified_reusable"
+      },
+      "blocked_mandatory_requirement_ids": [],
+      "incomplete_mandatory_requirement_ids": [],
+      "allowlisted_numeric_pilots": [],
+      "notes": [
+        "Numeric pilot success does not determine compliance, contribution class, or alignment.",
+        "Blocked or incomplete mandatory requirements are retained; packages are not approved by omission.",
+        "Shared DNSH/MSS framework validated once and referenced, not duplicated as divergent copies."
+      ]
+    },
+    "E4": {
+      "activity_code": "E4",
+      "overall": "conditionally_ready_for_offline_pilot_plus_manual_package_review",
+      "classification_enabled": false,
+      "executable": false,
+      "branches": {
+        "eligibility_and_green": "offline_partial_numeric_pilot_ready_not_classifying",
+        "amber": "offline_manual_ready_not_classifying",
+        "red_or_exclusion": "offline_manual_ready_not_classifying",
+        "specific_dnsh": "offline_manual_ready_not_classifying",
+        "generic_dnsh": "shared_framework_verified_reusable",
+        "entity_level_mss": "shared_framework_verified_reusable"
+      },
+      "blocked_mandatory_requirement_ids": [],
+      "incomplete_mandatory_requirement_ids": [],
+      "allowlisted_numeric_pilots": [
+        "numeric:pgt2025:mitigation:e4:criterion:green:001"
+      ],
+      "notes": [
+        "Numeric pilot success does not determine compliance, contribution class, or alignment.",
+        "Blocked or incomplete mandatory requirements are retained; packages are not approved by omission.",
+        "Shared DNSH/MSS framework validated once and referenced, not duplicated as divergent copies."
+      ]
+    },
+    "M2": {
+      "activity_code": "M2",
+      "overall": "green_partial_pilot_ready_amber_blocked",
+      "classification_enabled": false,
+      "executable": false,
+      "branches": {
+        "eligibility_and_green": "offline_partial_numeric_pilot_ready_not_classifying",
+        "amber": "blocked_mandatory_present",
+        "red_or_exclusion": "offline_manual_ready_not_classifying",
+        "specific_dnsh": "offline_manual_ready_not_classifying",
+        "generic_dnsh": "shared_framework_verified_reusable",
+        "entity_level_mss": "shared_framework_verified_reusable"
+      },
+      "blocked_mandatory_requirement_ids": [
+        "pgt2025:mitigation:m2:criterion:amber:001",
+        "pgt2025:mitigation:m2:criterion:amber:012"
+      ],
+      "incomplete_mandatory_requirement_ids": [],
+      "allowlisted_numeric_pilots": [
+        "numeric:pgt2025:mitigation:m2:criterion:green:003",
+        "numeric:pgt2025:mitigation:m2:criterion:green:005"
+      ],
+      "notes": [
+        "Numeric pilot success does not determine compliance, contribution class, or alignment.",
+        "Blocked or incomplete mandatory requirements are retained; packages are not approved by omission.",
+        "Shared DNSH/MSS framework validated once and referenced, not duplicated as divergent copies."
+      ]
+    },
+    "W5": {
+      "activity_code": "W5",
+      "overall": "conditionally_ready_for_offline_pilot_plus_manual_package_review",
+      "classification_enabled": false,
+      "executable": false,
+      "branches": {
+        "eligibility_and_green": "offline_partial_numeric_pilot_ready_not_classifying",
+        "amber": "offline_manual_ready_not_classifying",
+        "red_or_exclusion": "offline_manual_ready_not_classifying",
+        "specific_dnsh": "offline_manual_ready_not_classifying",
+        "generic_dnsh": "shared_framework_verified_reusable",
+        "entity_level_mss": "shared_framework_verified_reusable"
+      },
+      "blocked_mandatory_requirement_ids": [],
+      "incomplete_mandatory_requirement_ids": [],
+      "allowlisted_numeric_pilots": [
+        "numeric:pgt2025:mitigation:w5:criterion:green:003"
+      ],
+      "notes": [
+        "Numeric pilot success does not determine compliance, contribution class, or alignment.",
+        "Blocked or incomplete mandatory requirements are retained; packages are not approved by omission.",
+        "Shared DNSH/MSS framework validated once and referenced, not duplicated as divergent copies."
+      ]
+    }
+  },
+  "reconciled_register_requirements": 19,
+  "reconciled_requirement_ids": [
+    "pgt2025:mitigation:m1:criterion:green:003",
+    "pgt2025:mitigation:m1:criterion:green:004",
+    "pgt2025:mitigation:m1:criterion:green:005",
+    "pgt2025:mitigation:m1:criterion:green:006",
+    "pgt2025:mitigation:m1:criterion:green:007",
+    "pgt2025:mitigation:m1:criterion:green:008",
+    "pgt2025:mitigation:m3:criterion:green:004",
+    "pgt2025:mitigation:m3:criterion:green:005",
+    "pgt2025:mitigation:m3:criterion:green:006",
+    "pgt2025:mitigation:m3:criterion:green:007",
+    "pgt2025:mitigation:m3:criterion:green:008",
+    "pgt2025:mitigation:m3:criterion:green:009",
+    "pgt2025:mitigation:m12:criterion:green:003",
+    "pgt2025:mitigation:m12:criterion:green:005",
+    "pgt2025:mitigation:m12:criterion:green:006",
+    "pgt2025:mitigation:t5:criterion:amber:001",
+    "pgt2025:mitigation:w9:criterion:green:020",
+    "pgt2025:land_use:a2:practice:014:criterion",
+    "pgt2025:land_use:a2:practice:014:condition:001"
+  ],
+  "frozen_methodology_sha256": "e57b5989278d787b5248e733b8167311f4710b29f21cb93c60c1d3c26887e7b3",
+  "candidate3_sha256": "c6c18380c6007803dc52002dbb08c08bea156d17e8d2ce3b2261ec5f9a88dd98"
+}

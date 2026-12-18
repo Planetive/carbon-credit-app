@@ -20,6 +20,9 @@ export const SHARED_SCOPE_WITHHELD_REASON =
 
 const SESSION_KEY = "epaReportingYear";
 
+/** Fired after the selected reporting year is written. Shell and screens stay on this key. */
+export const REPORTING_YEAR_EVENT = "rc-reporting-year";
+
 export function reportingYearFromPeriod(value: unknown): number | null {
   if (typeof value !== "string") return null;
   const match = /^(\d{4})(?:-(0[1-9]|1[0-2]))?$/.exec(value.trim());
@@ -65,6 +68,9 @@ export function readSelectedReportingYear(): number {
 export function writeSelectedReportingYear(year: number): void {
   if (typeof sessionStorage === "undefined") return;
   sessionStorage.setItem(SESSION_KEY, String(year));
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(REPORTING_YEAR_EVENT, { detail: year }));
+  }
 }
 
 export function reportingYearChoices(selected: number): number[] {

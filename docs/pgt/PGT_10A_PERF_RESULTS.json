@@ -1,0 +1,91 @@
+{
+  "phase": "PGT.10A",
+  "as_of": "2026-12-17",
+  "measurement_mode": "FastAPI TestClient path timings (in-memory DB)",
+  "ten_thousand_backend": "in-memory",
+  "scales": [
+    {
+      "facilities": 100,
+      "backend": "TestClient+UopMemorySession",
+      "database": "in-memory (not PostgreSQL)",
+      "seed_ms": 12.45,
+      "portfolio_overview_ms": 30.28,
+      "portfolio_overview_status": 200,
+      "export_pdf_ms": 38.8,
+      "export_pdf_status": 200,
+      "export_pdf_bytes": 5225,
+      "export_xlsx_ms": 132.31,
+      "export_xlsx_status": 200,
+      "export_xlsx_bytes": 11148,
+      "portfolio_total": "104950.00",
+      "paths_measured": [
+        "GET /api/v1/pgt-taxonomy/portfolio/overview",
+        "GET /api/v1/pgt-taxonomy/portfolio/report/export?format=pdf",
+        "GET /api/v1/pgt-taxonomy/portfolio/report/export?format=xlsx"
+      ],
+      "sample_exports": null,
+      "note": "Wall times are FastAPI route handlers via TestClient (includes portfolio_report + build_portfolio_pdf/xlsx). Not SQL-only proxies. 10k uses in-memory session."
+    },
+    {
+      "facilities": 1000,
+      "backend": "TestClient+UopMemorySession",
+      "database": "in-memory (not PostgreSQL)",
+      "seed_ms": 185.28,
+      "portfolio_overview_ms": 115.06,
+      "portfolio_overview_status": 200,
+      "export_pdf_ms": 97.27,
+      "export_pdf_status": 200,
+      "export_pdf_bytes": 5229,
+      "export_xlsx_ms": 172.29,
+      "export_xlsx_status": 200,
+      "export_xlsx_bytes": 11151,
+      "portfolio_total": "1499500.00",
+      "paths_measured": [
+        "GET /api/v1/pgt-taxonomy/portfolio/overview",
+        "GET /api/v1/pgt-taxonomy/portfolio/report/export?format=pdf",
+        "GET /api/v1/pgt-taxonomy/portfolio/report/export?format=xlsx"
+      ],
+      "sample_exports": {
+        "pdf": "C:\\Users\\Fahad\\Desktop\\planetive resources\\Sara_website\\carbon-credit-app-main\\docs\\pgt\\exports\\10a\\pgt10a-portfolio-n1000-local-pilot.pdf",
+        "xlsx": "C:\\Users\\Fahad\\Desktop\\planetive resources\\Sara_website\\carbon-credit-app-main\\docs\\pgt\\exports\\10a\\pgt10a-portfolio-n1000-local-pilot.xlsx"
+      },
+      "note": "Wall times are FastAPI route handlers via TestClient (includes portfolio_report + build_portfolio_pdf/xlsx). Not SQL-only proxies. 10k uses in-memory session."
+    },
+    {
+      "facilities": 10000,
+      "backend": "TestClient+UopMemorySession",
+      "database": "in-memory (not PostgreSQL)",
+      "seed_ms": 7797.66,
+      "portfolio_overview_ms": 1197.97,
+      "portfolio_overview_status": 200,
+      "export_pdf_ms": 760.87,
+      "export_pdf_status": 200,
+      "export_pdf_bytes": 5230,
+      "export_xlsx_ms": 899.65,
+      "export_xlsx_status": 200,
+      "export_xlsx_bytes": 11153,
+      "portfolio_total": "59995000.00",
+      "paths_measured": [
+        "GET /api/v1/pgt-taxonomy/portfolio/overview",
+        "GET /api/v1/pgt-taxonomy/portfolio/report/export?format=pdf",
+        "GET /api/v1/pgt-taxonomy/portfolio/report/export?format=xlsx"
+      ],
+      "sample_exports": null,
+      "note": "Wall times are FastAPI route handlers via TestClient (includes portfolio_report + build_portfolio_pdf/xlsx). Not SQL-only proxies. 10k uses in-memory session."
+    }
+  ],
+  "live_probe": {
+    "enabled": true,
+    "api_base": "http://127.0.0.1:8010",
+    "database": "live PostgreSQL (isolated local)",
+    "portfolio_overview_ms": 369.73,
+    "portfolio_overview_status": 200,
+    "note": "Live probe only \u2014 does not seed 100/1000/10000 facilities into PG.",
+    "portfolio_total": "39450000.50",
+    "export_pdf_ms": 135.19,
+    "export_pdf_status": 200,
+    "export_xlsx_ms": 199.94,
+    "export_xlsx_status": 200
+  },
+  "note": "Local Pilot \u2014 Not Reportable. Timings are wall-clock for FastAPI routes."
+}

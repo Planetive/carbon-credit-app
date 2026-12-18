@@ -1,0 +1,92 @@
+{
+  "package_version": "pgt-5b2-readiness.1",
+  "generated_at": "2026-12-16T09:25:07.215630+00:00",
+  "activities": {
+    "E1": {
+      "status": "conditionally_ready_for_5b3_alignment_design_offline",
+      "classification_enabled": false,
+      "alignment_persistence": false,
+      "blockers": [],
+      "notes": [
+        "Final alignment remains not_determined in PGT.5B.2.",
+        "Do not force ready status where blocked mandatory criteria remain."
+      ]
+    },
+    "E2": {
+      "status": "conditionally_ready_for_5b3_alignment_design_offline",
+      "classification_enabled": false,
+      "alignment_persistence": false,
+      "blockers": [],
+      "notes": [
+        "Final alignment remains not_determined in PGT.5B.2.",
+        "Do not force ready status where blocked mandatory criteria remain."
+      ]
+    },
+    "E4": {
+      "status": "conditionally_ready_for_5b3_alignment_design_offline_with_numeric_pilots",
+      "classification_enabled": false,
+      "alignment_persistence": false,
+      "blockers": [],
+      "notes": [
+        "Final alignment remains not_determined in PGT.5B.2.",
+        "Do not force ready status where blocked mandatory criteria remain."
+      ]
+    },
+    "W5": {
+      "status": "conditionally_ready_for_5b3_alignment_design_offline_with_numeric_pilots",
+      "classification_enabled": false,
+      "alignment_persistence": false,
+      "blockers": [],
+      "notes": [
+        "Final alignment remains not_determined in PGT.5B.2.",
+        "Do not force ready status where blocked mandatory criteria remain."
+      ]
+    },
+    "M2": {
+      "status": "not_ready_for_5b3_alignment_amber_blocked",
+      "classification_enabled": false,
+      "alignment_persistence": false,
+      "blockers": [
+        {
+          "type": "unresolved_regulatory_discrepancy",
+          "requirement_ids": [
+            "pgt2025:mitigation:m2:criterion:amber:001",
+            "pgt2025:mitigation:m2:criterion:amber:012"
+          ]
+        },
+        {
+          "type": "amber_branch_blocked_or_incomplete"
+        }
+      ],
+      "notes": [
+        "Final alignment remains not_determined in PGT.5B.2.",
+        "Do not force ready status where blocked mandatory criteria remain."
+      ]
+    }
+  },
+  "ready_for_5b3": {
+    "E1": true,
+    "E2": true,
+    "E4": true,
+    "W5": true,
+    "M2": false
+  },
+  "methodology_blockers": {
+    "M2": [
+      {
+        "type": "unresolved_regulatory_discrepancy",
+        "requirement_ids": [
+          "pgt2025:mitigation:m2:criterion:amber:001",
+          "pgt2025:mitigation:m2:criterion:amber:012"
+        ]
+      },
+      {
+        "type": "amber_branch_blocked_or_incomplete"
+      }
+    ],
+    "global": [
+      "Alignment persistence and production classification remain out of scope until PGT.5B.3 design gate.",
+      "Candidate.3 and frozen methodology-2025.2a must remain unchanged."
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pgt-methodology-2025.2a.requirement",
+  "x-executable": false,
+  "title": "PGT requirement",
+  "description": "Shape of one methodology requirement for a future questionnaire. Evaluating this schema does not classify an activity.",
+  "type": "object",
+  "required": [
+    "id",
+    "official_text",
+    "obligation",
+    "logic",
+    "verification_basis",
+    "resolution_status"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "parent_id": { "type": ["string", "null"] },
+    "official_text": { "type": "string" },
+    "source_id": { "type": "string" },
+    "printed_pages": { "type": "array", "items": { "type": "integer" } },
+    "pathway": { "type": "string" },
+    "assessment_boundary": { "enum": ["activity", "entity", "financing_facility"] },
+    "environmental_objectives": { "type": "array", "items": { "type": "string" } },
+    "obligation": {
+      "enum": ["mandatory", "recommended", "conditional", "illustrative", "explicitly_not_applicable", "not_specified"]
+    },
+    "logic": {
+      "description": "How children combine. any and one_of are alternatives. all is cumulative. A grouped land-use list uses the practice condition_logic and is not forced to all.",
+      "enum": ["all", "any", "one_of", "one_of_risk_level", "all_named", "not_specified"]
+    },
+    "applies_when": { "type": ["string", "null"] },
+    "children": { "type": "array", "items": { "$ref": "#" } },
+    "response": {
+      "type": "object",
+      "properties": {
+        "kind": { "enum": ["choice", "number", "text", "evidence", "none"] },
+        "states": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "compliant",
+              "non_compliant",
+              "not_applicable_with_justification",
+              "insufficient_information",
+              "pending_evidence",
+              "requires_expert_review"
+            ]
+          }
+        },
+        "number": {
+          "type": "object",
+          "properties": {
+            "operator_as_printed": { "type": ["string", "null"] },
+            "value": { "type": ["number", "null"] },
+            "unit": { "type": ["string", "null"] },
+            "do_not_reverse": { "const": true },
+            "compare": { "const": false, "description": "A stored number is not compared to a class in this release." }
+          }
+        }
+      }
+    },
+    "official_evidence": { "type": "array", "items": { "type": "string" } },
+    "proposed_platform_control": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Not official evidence. Cannot satisfy the requirement."
+    },
+    "referenced_activity_codes": { "type": "array", "items": { "type": "string" } },
+    "includes_referenced_specific_dnsh": { "type": "boolean" },
+    "blocked_branch": { "type": "boolean" },
+    "discrepancy_ids": { "type": "array", "items": { "type": "string" } },
+    "verification_basis": {
+      "enum": ["text_verified", "visually_verified", "expert_reviewed", "unresolved"]
+    },
+    "resolution_status": {
+      "enum": ["printed_text_retained", "unresolved", "expert_interpretation_open"]
+    },
+    "contribution_class": {
+      "description": "Green and Amber stay separate. This field does not store alignment.",
+      "enum": ["green", "amber", "red", "not_a_traffic_light", null]
+    }
+  }
+}

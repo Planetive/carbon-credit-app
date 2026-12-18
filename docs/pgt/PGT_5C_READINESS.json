@@ -1,0 +1,53 @@
+{
+  "package_version": "pgt-5c-readiness.1",
+  "generated_at": "2026-12-16T10:20:00+00:00",
+  "phase": "PGT.5C",
+  "engine_version": "pgt-5b3-classification-engine.1",
+  "package_version_runtime": "pgt-evaluation-package-2025.2a.1",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "local_pilot_only": true,
+  "reportable": false,
+  "official": false,
+  "feature_flags": {
+    "PGT_CLASSIFICATION_ENABLED_default": false,
+    "VITE_PGT_CLASSIFICATION_ENABLED_default": false,
+    "catalogue_classification_enabled": false,
+    "catalogue_classification_local_pilot_enabled_when_flag_on": true
+  },
+  "activities": {
+    "E1": {
+      "local_pilot_integration": true,
+      "positive_proposals_supported": true,
+      "status": "ready_for_local_pilot_use"
+    },
+    "E2": {
+      "local_pilot_integration": true,
+      "positive_proposals_supported": true,
+      "status": "ready_for_local_pilot_use"
+    },
+    "E4": {
+      "local_pilot_integration": true,
+      "positive_proposals_supported": true,
+      "status": "ready_for_local_pilot_use"
+    },
+    "W5": {
+      "local_pilot_integration": true,
+      "positive_proposals_supported": false,
+      "status": "incomplete_activity_retained"
+    },
+    "M2": {
+      "local_pilot_integration": true,
+      "positive_proposals_supported": false,
+      "status": "incomplete_activity_retained"
+    }
+  },
+  "remaining_blockers": [
+    "Green success still requires explicit eligibility fields (description/technology/purpose/scope) in revision context",
+    "Numeric pilots require period-covering linked documents for measurement context",
+    "W5/M2 cannot receive positive local-pilot classification until methodology gaps close",
+    "Feature flags must remain off outside the isolated local stack",
+    "No production/shared DB migration, portfolio ratios, or reportable outputs"
+  ],
+  "overall_pass": true
+}

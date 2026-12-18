@@ -47,6 +47,7 @@ import { tryLoadFactorSheetViaApi } from "@/api/factorDualRead";
 import { smartConvertUnit } from '../utils/unitConversions';
 import { formatNumberWithCommas, parseFormattedNumber, handleFormattedNumberChange } from '../utils/numberFormatting';
 import { FormattedNumberInput } from "@/components/shared/finance/FormattedNumberInput";
+import { ReportingPeriodControl } from "@/components/enterprise/ReportingPeriodControl";
 import { FieldTooltip } from "@/components/shared/finance/FieldTooltip";
 import { ComputedBox, FIELD_INPUT, FieldGrid, FormField, InputSection } from "../forms/InputLayout";
 import { methodDisplayLabel } from "../utils/methodDisplayLabels";
@@ -61,6 +62,19 @@ import {
   identityFieldsForSave,
 } from "@/utils/financedExposureIdentity";
 
+function recordedOutstanding(value: unknown): number | null {
+  if (value == null || value === "") return null;
+  const amount = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(amount) ? amount : null;
+}
+
+function outstandingFinancingMessage(value: unknown): string | null {
+  const amount = recordedOutstanding(value);
+  if (amount == null) return "Outstanding financing is missing.";
+  if (amount <= 0) return "Outstanding financing must be greater than 0.";
+  return null;
+}
+
 /** Map persisted financed-emissions inputs back into calculator form fields. */
 function formDataFromSavedInputs(inputs: Record<string, unknown> | null | undefined): Record<string, unknown> {
   const src = inputs || {};
@@ -69,7 +83,7 @@ function formDataFromSavedInputs(inputs: Record<string, unknown> | null | undefi
     return Number.isFinite(n) ? n : 0;
   };
   return {
-    outstandingLoan: num(src.outstandingLoan ?? src.outstanding_amount),
+    outstandingLoan: recordedOutstanding(src.outstandingLoan ?? src.outstanding_amount),
     sharePrice: num(src.sharePrice ?? src.share_price),
     outstandingShares: num(src.outstandingShares ?? src.outstanding_shares),
     totalDebt: num(src.totalDebt ?? src.total_debt),
@@ -330,7 +344,7 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
   
   const [formData, setFormData] = useState({
     totalAssetsValue: 0,
-    outstandingLoan: 0,
+    outstandingLoan: null as number | null,
     totalEmission: 0,
     sharePrice: 0,
     outstandingShares: 0,
@@ -878,7 +892,7 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
     });
     setFormData((prev) => ({
       ...prev,
-      outstandingLoan: 0,
+      outstandingLoan: null as number | null,
       verified_emissions: verified,
       unverified_emissions: unverified,
       emissions: returnedTotalEmissions,
@@ -1308,11 +1322,12 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
 
       // Validate based on loan type
       if (loanType === 'mortgage') {
-        if (loanData.outstandingLoan === 0 || !loanData.outstandingLoan) {
+        const outstandingMessage = outstandingFinancingMessage(loanData.outstandingLoan);
+        if (outstandingMessage) {
           errors.push({
             loanKey: inst.key,
             loanLabel,
-            error: `Outstanding loan amount is required for ${loanLabel}`
+            error: `${outstandingMessage} (${loanLabel})`
           });
         }
         const totalPropertyValue = mortgagePropertiesFor(inst.key).reduce(
@@ -1343,11 +1358,12 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
           errors.push({ loanKey: inst.key, loanLabel, error: `Building type, building count, and grid EF are required for ${loanLabel} (Score 5)` });
         }
       } else if (loanType === 'commercial-real-estate') {
-        if (loanData.outstandingLoan === 0 || !loanData.outstandingLoan) {
+        const outstandingMessage = outstandingFinancingMessage(loanData.outstandingLoan);
+        if (outstandingMessage) {
           errors.push({
             loanKey: inst.key,
             loanLabel,
-            error: `Outstanding loan amount is required for ${loanLabel}`
+            error: `${outstandingMessage} (${loanLabel})`
           });
         }
         const totalPropertyValue = crePropertiesFor(inst.key).reduce(
@@ -1378,11 +1394,12 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
           errors.push({ loanKey: inst.key, loanLabel, error: `Building type, building count, and grid EF are required for ${loanLabel} (Score 5)` });
         }
       } else if (loanType === 'motor-vehicle-loan') {
-        if (loanData.outstandingLoan === 0 || !loanData.outstandingLoan) {
+        const outstandingMessage = outstandingFinancingMessage(loanData.outstandingLoan);
+        if (outstandingMessage) {
           errors.push({
             loanKey: inst.key,
             loanLabel,
-            error: `Outstanding loan amount is required for ${loanLabel}`
+            error: `${outstandingMessage} (${loanLabel})`
           });
         }
         if (loanData.total_value_at_origination === 0 || !loanData.total_value_at_origination) {
@@ -1400,11 +1417,12 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
           });
         }
       } else if (loanType === 'sovereign-debt') {
-        if (loanData.outstandingLoan === 0 || !loanData.outstandingLoan) {
+        const outstandingMessage = outstandingFinancingMessage(loanData.outstandingLoan);
+        if (outstandingMessage) {
           errors.push({
             loanKey: inst.key,
             loanLabel,
-            error: `Outstanding loan amount is required for ${loanLabel}`
+            error: `${outstandingMessage} (${loanLabel})`
           });
         }
         if (!loanData.sovereign_country_name && (!loanData.pp_adjusted_gdp || loanData.pp_adjusted_gdp === 0)) {
@@ -1467,11 +1485,12 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
           }
         }
       } else if (loanType === 'project-finance') {
-        if (loanData.outstandingLoan === 0 || !loanData.outstandingLoan) {
+        const outstandingMessage = outstandingFinancingMessage(loanData.outstandingLoan);
+        if (outstandingMessage) {
           errors.push({
             loanKey: inst.key,
             loanLabel,
-            error: `Outstanding loan amount is required for ${loanLabel}`
+            error: `${outstandingMessage} (${loanLabel})`
           });
         }
         const pfFormula = getAvailableFormulasForLoan(loanType).find((f) => f.id === selectedId);
@@ -1511,11 +1530,12 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
         }
       } else {
         // For corporate-bond, business-loan, etc.
-        if (loanData.outstandingLoan === 0 || !loanData.outstandingLoan) {
+        const outstandingMessage = outstandingFinancingMessage(loanData.outstandingLoan);
+        if (outstandingMessage) {
           errors.push({
             loanKey: inst.key,
             loanLabel,
-            error: `Outstanding loan amount is required for ${loanLabel}`
+            error: `${outstandingMessage} (${loanLabel})`
           });
         }
 
@@ -1632,7 +1652,8 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
     // Validate minimal fields per type (keep existing validations brief here)
     if (loanTypeKey === 'mortgage') {
       if (totalPropertyValueAtOrigination === 0) throw new Error('Property value at origination must be greater than 0.');
-      if ((loanFormData.outstandingLoan || 0) === 0) throw new Error('Outstanding loan amount must be greater than 0.');
+      const outstandingMessage = outstandingFinancingMessage(loanFormData.outstandingLoan);
+      if (outstandingMessage) throw new Error(outstandingMessage);
     }
 
     if (isCreActualEnergyOption(loanTypeKey, selectedId)) {
@@ -1892,8 +1913,9 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
         if (totalPropertyValueAtOrigination === 0) {
           throw new Error('Property value at origination must be greater than 0. Please enter property values.');
         }
-        if (formData.outstandingLoan === 0) {
-          throw new Error('Outstanding loan amount must be greater than 0. Please enter the loan amount.');
+        const outstandingMessage = outstandingFinancingMessage(formData.outstandingLoan);
+        if (outstandingMessage) {
+          throw new Error(outstandingMessage);
         }
         
         const formula = getCurrentFormula();
@@ -1928,8 +1950,9 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
         if (totalPropertyValue === 0) {
           throw new Error('At least one property with value at origination is required. Please enter property values.');
         }
-        if (formData.outstandingLoan === 0) {
-          throw new Error('Outstanding loan amount must be greater than 0. Please enter the loan amount.');
+        const outstandingMessage = outstandingFinancingMessage(formData.outstandingLoan);
+        if (outstandingMessage) {
+          throw new Error(outstandingMessage);
         }
         
         const formula = getCurrentFormula();
@@ -1974,9 +1997,10 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
           console.log('❌ MOTOR VEHICLE LOAN VALIDATION - Total Value at Origination validation failed!');
           throw new Error('Total value at origination must be greater than 0. Please enter the vehicle value.');
         }
-        if (formData.outstandingLoan === 0) {
+        const outstandingMessage = outstandingFinancingMessage(formData.outstandingLoan);
+        if (outstandingMessage) {
           console.log('❌ MOTOR VEHICLE LOAN VALIDATION - Outstanding Loan validation failed!');
-          throw new Error('Outstanding loan amount must be greater than 0. Please enter the loan amount.');
+          throw new Error(outstandingMessage);
         }
         if (formData.total_vehicle_emissions === 0 || !formData.total_vehicle_emissions) {
           console.log('❌ MOTOR VEHICLE LOAN VALIDATION - Total Vehicle Emissions validation failed!');
@@ -1997,9 +2021,10 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
           console.log('❌ SOVEREIGN DEBT VALIDATION - Country / PPP-GDP validation failed!');
           throw new Error('Select a sovereign country with PPP-adjusted GDP data.');
         }
-        if (formData.outstandingLoan === 0) {
+        const outstandingMessage = outstandingFinancingMessage(formData.outstandingLoan);
+        if (outstandingMessage) {
           console.log('❌ SOVEREIGN DEBT VALIDATION - Outstanding Loan validation failed!');
-          throw new Error('Outstanding loan amount must be greater than 0. Please enter the loan amount.');
+          throw new Error(outstandingMessage);
         }
         
         const formula = getCurrentFormula();
@@ -3100,9 +3125,10 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
             >
               <FormattedNumberInput
                 id="outstanding-loan"
-                placeholder="0"
-                value={formData.outstandingLoan || 0}
+                placeholder="Enter amount"
+                value={formData.outstandingLoan}
                 onChange={(value) => updateFormData('outstandingLoan', value)}
+                onClear={() => updateFormData('outstandingLoan', null)}
                 className={FIELD_INPUT}
               />
             </FormField>
@@ -3266,7 +3292,11 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
         );
       })()}
 
-      <div className="flex flex-col items-center pt-2">
+      <div className="flex flex-col items-center gap-3 pt-2">
+        <div className="flex w-full items-center justify-between gap-3 rounded-lg border border-[#D7E3DC] bg-white px-3 py-2">
+          <span className="text-sm text-[#1C4540]">Reporting year for this calculation</span>
+          <ReportingPeriodControl />
+        </div>
         {(() => {
           const validation = expandedLoanTypes.length > 1 ? validateAllLoanForms() : { isValid: true };
           const isDisabled = !selectedFormula || (expandedLoanTypes.length > 1 && !validation.isValid);

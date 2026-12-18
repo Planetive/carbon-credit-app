@@ -1,0 +1,2325 @@
+{
+  "package_version": "pgt-5a1-independent-review-overlay.1",
+  "base_candidate_version": "pgt-decision-rules-2025.2a-candidate.1",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "source_pdf_sha256": "a594b58aa9b58b6bf4b352be72137a7b0c56bb1600373de71da572856618e3b5",
+  "base_candidate_sha256": "3a5038cb694fa677b9c64ba5aa9736fc9a3022413428beea820b8ce7cbea66be",
+  "review_scope": "All 72 original automatically_evaluable candidates checked against 33 source pages in supplied PGT 2025 PDF; eight rendered pages inspected; 1,593 records structurally linted, not individually semantically validated. Supplemental omissions and structural corrections are selected, not exhaustive.",
+  "classification_enabled": false,
+  "executable": false,
+  "counts": {
+    "original_records": 1593,
+    "automatic_candidates_reviewed": 72,
+    "dispositions": {
+      "confirm_component": 33,
+      "correct_component": 17,
+      "split_compound": 14,
+      "reconstruct": 4,
+      "non_question": 2,
+      "branch_selector": 2
+    },
+    "pilot_numeric_comparisons": 7,
+    "blocked_rules": 29,
+    "flagged_records": 250,
+    "flag_counts": {
+      "possible_heading_or_parent_not_question": 77,
+      "automatic_missing_structured_applicability": 72,
+      "automatic_obligation_requires_context": 35,
+      "possible_truncated_end": 22,
+      "possible_continuation_lowercase_start": 60,
+      "possible_definition_footnote_or_fragment": 4,
+      "blocked_response_options_need_restriction": 29,
+      "automatic_missing_unit": 8
+    },
+    "test_vectors": 78
+  },
+  "global_constraints": [
+    "Do not flip executable or classification_enabled.",
+    "All candidate automatic modes are provisional pending promotion review.",
+    "Blocked/unverified results cannot be compliant, non_compliant or user-declared N/A as bypass.",
+    "Manual judgement is not an override of issuer ambiguity.",
+    "No raw PDF row or structural fragment may be a standalone scored question.",
+    "No automatic remapping of old responses.",
+    "Numeric predicates are not compliance, contribution, or alignment.",
+    "No runtime dependency on editable research files."
+  ],
+  "rule_corrections": [
+    {
+      "audit_index": 1,
+      "requirement_id": "pgt2025:mitigation:m1:criterion:green:003",
+      "rule_id": "rule:pgt2025:mitigation:m1:criterion:green:003",
+      "activity": "M1",
+      "printed_pages": [
+        41
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "<",
+      "original_value": "0.693",
+      "original_unit": "tonnes of CO2 equivalent (tCO2e)/tonne (t) of high-value chemical (HVC)",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "High-value chemical production intensity",
+      "operator": "<",
+      "value": "0.693",
+      "unit": "tCO2e/t of specified product or yield",
+      "applicability_and_context": "M1 organic chemical production emissions branch; correct product and denominator; verify emissions boundary and applicability; alternative renewable-feedstock branch separate.",
+      "implementation_note": "Inherits strict less-than from parent on p41; equality fails the arithmetic check. Do not treat every product as applicable.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 2,
+      "requirement_id": "pgt2025:mitigation:m1:criterion:green:004",
+      "rule_id": "rule:pgt2025:mitigation:m1:criterion:green:004",
+      "activity": "M1",
+      "printed_pages": [
+        41
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "<",
+      "original_value": "0.0072",
+      "original_unit": "tCO2e/t",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Aromatic complex weighted yield intensity",
+      "operator": "<",
+      "value": "0.0072",
+      "unit": "tCO2e/t of specified product or yield",
+      "applicability_and_context": "M1 organic chemical production emissions branch; correct product and denominator; verify emissions boundary and applicability; alternative renewable-feedstock branch separate.",
+      "implementation_note": "Inherits strict less-than from parent on p41; equality fails the arithmetic check. Do not treat every product as applicable.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 3,
+      "requirement_id": "pgt2025:mitigation:m1:criterion:green:005",
+      "rule_id": "rule:pgt2025:mitigation:m1:criterion:green:005",
+      "activity": "M1",
+      "printed_pages": [
+        41
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "<",
+      "original_value": "0.171",
+      "original_unit": "tCO2e/t",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Vinyl chloride production intensity",
+      "operator": "<",
+      "value": "0.171",
+      "unit": "tCO2e/t of specified product or yield",
+      "applicability_and_context": "M1 organic chemical production emissions branch; correct product and denominator; verify emissions boundary and applicability; alternative renewable-feedstock branch separate.",
+      "implementation_note": "Inherits strict less-than from parent on p41; equality fails the arithmetic check. Do not treat every product as applicable.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 4,
+      "requirement_id": "pgt2025:mitigation:m1:criterion:green:006",
+      "rule_id": "rule:pgt2025:mitigation:m1:criterion:green:006",
+      "activity": "M1",
+      "printed_pages": [
+        41
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "<",
+      "original_value": "0.419",
+      "original_unit": "tCO2e/t",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Styrene production intensity",
+      "operator": "<",
+      "value": "0.419",
+      "unit": "tCO2e/t of specified product or yield",
+      "applicability_and_context": "M1 organic chemical production emissions branch; correct product and denominator; verify emissions boundary and applicability; alternative renewable-feedstock branch separate.",
+      "implementation_note": "Inherits strict less-than from parent on p41; equality fails the arithmetic check. Do not treat every product as applicable.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 5,
+      "requirement_id": "pgt2025:mitigation:m1:criterion:green:007",
+      "rule_id": "rule:pgt2025:mitigation:m1:criterion:green:007",
+      "activity": "M1",
+      "printed_pages": [
+        41
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "<",
+      "original_value": "0.314",
+      "original_unit": "tCO2e/t",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Ethylene oxide or ethylene glycol production intensity",
+      "operator": "<",
+      "value": "0.314",
+      "unit": "tCO2e/t of specified product or yield",
+      "applicability_and_context": "M1 organic chemical production emissions branch; correct product and denominator; verify emissions boundary and applicability; alternative renewable-feedstock branch separate.",
+      "implementation_note": "Inherits strict less-than from parent on p41; equality fails the arithmetic check. Do not treat every product as applicable.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 6,
+      "requirement_id": "pgt2025:mitigation:m1:criterion:green:008",
+      "rule_id": "rule:pgt2025:mitigation:m1:criterion:green:008",
+      "activity": "M1",
+      "printed_pages": [
+        41
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "<",
+      "original_value": "0.32",
+      "original_unit": "tCO2e/t",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Adipic acid production intensity",
+      "operator": "<",
+      "value": "0.32",
+      "unit": "tCO2e/t of specified product or yield",
+      "applicability_and_context": "M1 organic chemical production emissions branch; correct product and denominator; verify emissions boundary and applicability; alternative renewable-feedstock branch separate.",
+      "implementation_note": "Inherits strict less-than from parent on p41; equality fails the arithmetic check. Do not treat every product as applicable.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 7,
+      "requirement_id": "pgt2025:mitigation:m1:criterion:amber:003",
+      "rule_id": "rule:pgt2025:mitigation:m1:criterion:amber:003",
+      "activity": "M1",
+      "printed_pages": [
+        42
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "50",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Products manufactured on in-scope list",
+      "operator": ">=",
+      "value": "50",
+      "unit": "percent",
+      "applicability_and_context": "M1 Amber; transition plan also required; sunset conflict PGT-DISC-02.",
+      "implementation_note": "Do not infer denominator by mass or product count; clarify before evaluating.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 8,
+      "requirement_id": "pgt2025:mitigation:m2:criterion:green:003",
+      "rule_id": "rule:pgt2025:mitigation:m2:criterion:green:003",
+      "activity": "M2",
+      "printed_pages": [
+        42
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": "<",
+      "original_value": "0.8",
+      "original_unit": "tCO2e/t",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Grey clinker production net Scope 1 and 2 emissions intensity",
+      "operator": "<",
+      "value": "0.8",
+      "unit": "tCO2e/t grey clinker",
+      "applicability_and_context": "M2 clinker production; net Scope 1 and 2; matching production and reporting period.",
+      "implementation_note": "Strict threshold; no activity classification.",
+      "pilot_numeric_comparison": true,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 9,
+      "requirement_id": "pgt2025:mitigation:m2:criterion:green:005",
+      "rule_id": "rule:pgt2025:mitigation:m2:criterion:green:005",
+      "activity": "M2",
+      "printed_pages": [
+        42
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": "<",
+      "original_value": "0.6",
+      "original_unit": "tCO2e/t",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Grey cement production net Scope 1 and 2 emissions intensity",
+      "operator": "<",
+      "value": "0.6",
+      "unit": "tCO2e/t grey cement",
+      "applicability_and_context": "M2 cement production; net Scope 1 and 2; matching production and reporting period.",
+      "implementation_note": "Strict threshold; separate from clinker denominator.",
+      "pilot_numeric_comparison": true,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 10,
+      "requirement_id": "pgt2025:mitigation:m3:criterion:green:002",
+      "rule_id": "rule:pgt2025:mitigation:m3:criterion:green:002",
+      "activity": "M3",
+      "printed_pages": [
+        44
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": ">=",
+      "original_value": "90",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Iron content from scrap steel in final product",
+      "operator": ">=",
+      "value": "90",
+      "unit": "percent",
+      "applicability_and_context": "Steel produced in electric arc furnace; no other contribution thresholds on this branch; safeguards remain.",
+      "implementation_note": "Do not use scrap as percent of whole product mass; denominator is iron content.",
+      "pilot_numeric_comparison": true,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 11,
+      "requirement_id": "pgt2025:mitigation:m3:criterion:green:004",
+      "rule_id": "rule:pgt2025:mitigation:m3:criterion:green:004",
+      "activity": "M3",
+      "printed_pages": [
+        44
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "=",
+      "original_value": "1.331",
+      "original_unit": "tCO2e/t",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "correct_component",
+      "metric": "Hot metal production Scope 1 and 2 intensity",
+      "operator": "<=",
+      "value": "1.331",
+      "unit": "tCO2e/t of specified product",
+      "applicability_and_context": "M3 process-specific emissions branch; parent says do not exceed; Note 1 says below for new green steel or combined new and recycled production.",
+      "implementation_note": "Equals sign is benchmark assignment, not comparator. Preserve separate Note 1 context; do not infer equality handling for overlapping Note 1 cases.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 12,
+      "requirement_id": "pgt2025:mitigation:m3:criterion:green:005",
+      "rule_id": "rule:pgt2025:mitigation:m3:criterion:green:005",
+      "activity": "M3",
+      "printed_pages": [
+        44
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "=",
+      "original_value": "0.163",
+      "original_unit": "tCO2e/t",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "correct_component",
+      "metric": "Sintered ore production Scope 1 and 2 intensity",
+      "operator": "<=",
+      "value": "0.163",
+      "unit": "tCO2e/t of specified product",
+      "applicability_and_context": "M3 process-specific emissions branch; parent says do not exceed; Note 1 says below for new green steel or combined new and recycled production.",
+      "implementation_note": "Equals sign is benchmark assignment, not comparator. Preserve separate Note 1 context; do not infer equality handling for overlapping Note 1 cases.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 13,
+      "requirement_id": "pgt2025:mitigation:m3:criterion:green:006",
+      "rule_id": "rule:pgt2025:mitigation:m3:criterion:green:006",
+      "activity": "M3",
+      "printed_pages": [
+        44
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "=",
+      "original_value": "0.144",
+      "original_unit": "tCO2e/t",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "correct_component",
+      "metric": "Coke excluding lignite coke production Scope 1 and 2 intensity",
+      "operator": "<=",
+      "value": "0.144",
+      "unit": "tCO2e/t of specified product",
+      "applicability_and_context": "M3 process-specific emissions branch; parent says do not exceed; Note 1 says below for new green steel or combined new and recycled production.",
+      "implementation_note": "Equals sign is benchmark assignment, not comparator. Preserve separate Note 1 context; do not infer equality handling for overlapping Note 1 cases.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 14,
+      "requirement_id": "pgt2025:mitigation:m3:criterion:green:007",
+      "rule_id": "rule:pgt2025:mitigation:m3:criterion:green:007",
+      "activity": "M3",
+      "printed_pages": [
+        44
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "=",
+      "original_value": "0.299",
+      "original_unit": "tCO2e/t",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "correct_component",
+      "metric": "Iron casting production Scope 1 and 2 intensity",
+      "operator": "<=",
+      "value": "0.299",
+      "unit": "tCO2e/t of specified product",
+      "applicability_and_context": "M3 process-specific emissions branch; parent says do not exceed; Note 1 says below for new green steel or combined new and recycled production.",
+      "implementation_note": "Equals sign is benchmark assignment, not comparator. Preserve separate Note 1 context; do not infer equality handling for overlapping Note 1 cases.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 15,
+      "requirement_id": "pgt2025:mitigation:m3:criterion:green:008",
+      "rule_id": "rule:pgt2025:mitigation:m3:criterion:green:008",
+      "activity": "M3",
+      "printed_pages": [
+        44
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "=",
+      "original_value": "0.266",
+      "original_unit": "tCO2e/t",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "correct_component",
+      "metric": "Electric arc furnace high alloy steel production Scope 1 and 2 intensity",
+      "operator": "<=",
+      "value": "0.266",
+      "unit": "tCO2e/t of specified product",
+      "applicability_and_context": "M3 process-specific emissions branch; parent says do not exceed; Note 1 says below for new green steel or combined new and recycled production.",
+      "implementation_note": "Equals sign is benchmark assignment, not comparator. Preserve separate Note 1 context; do not infer equality handling for overlapping Note 1 cases.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 16,
+      "requirement_id": "pgt2025:mitigation:m3:criterion:green:009",
+      "rule_id": "rule:pgt2025:mitigation:m3:criterion:green:009",
+      "activity": "M3",
+      "printed_pages": [
+        44
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "=",
+      "original_value": "0.209",
+      "original_unit": "tCO2e/t",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "correct_component",
+      "metric": "Electric arc furnace carbon steel production Scope 1 and 2 intensity",
+      "operator": "<=",
+      "value": "0.209",
+      "unit": "tCO2e/t of specified product",
+      "applicability_and_context": "M3 process-specific emissions branch; parent says do not exceed; Note 1 says below for new green steel or combined new and recycled production.",
+      "implementation_note": "Equals sign is benchmark assignment, not comparator. Preserve separate Note 1 context; do not infer equality handling for overlapping Note 1 cases.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 17,
+      "requirement_id": "pgt2025:mitigation:m3:criterion:amber:003",
+      "rule_id": "rule:pgt2025:mitigation:m3:criterion:amber:003",
+      "activity": "M3",
+      "printed_pages": [
+        44
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": ">=",
+      "original_value": "20",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Industrial facility emissions captured by CCUS",
+      "operator": ">=",
+      "value": "20",
+      "unit": "percent",
+      "applicability_and_context": "M3 Amber: CCUS from onset OR designed to meet Green by 2030; AND Paris 1.5C transition plan.",
+      "implementation_note": "Not standalone eligibility.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 18,
+      "requirement_id": "pgt2025:mitigation:m5:criterion:green:007",
+      "rule_id": "rule:pgt2025:mitigation:m5:criterion:green:007",
+      "activity": "M5",
+      "printed_pages": [
+        46
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "90",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Produced plastic not knowingly used for single-use consumer products",
+      "operator": ">=",
+      "value": "90",
+      "unit": "percent",
+      "applicability_and_context": "M5 Green additional criterion AND one of preceding feedstock/recycling alternatives.",
+      "implementation_note": "Do not bypass lifecycle discrepancy in applicable branch.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 19,
+      "requirement_id": "pgt2025:mitigation:m5:criterion:amber:002",
+      "rule_id": "rule:pgt2025:mitigation:m5:criterion:amber:002",
+      "activity": "M5",
+      "printed_pages": [
+        46
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "70",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Produced plastic not intended for single-use consumer products",
+      "operator": ">=",
+      "value": "70",
+      "unit": "percent",
+      "applicability_and_context": "M5 Amber one alternative until 2030; preserve time wording.",
+      "implementation_note": "No inferred sunset inclusivity.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 20,
+      "requirement_id": "pgt2025:mitigation:m5:criterion:amber:003",
+      "rule_id": "rule:pgt2025:mitigation:m5:criterion:amber:003",
+      "activity": "M5",
+      "printed_pages": [
+        46
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "50",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Recycled plastic content of plastic bottles",
+      "operator": ">=",
+      "value": "50",
+      "unit": "percent",
+      "applicability_and_context": "M5 Amber bottle-manufacturing alternative; cited local regulation.",
+      "implementation_note": "Do not apply to every plastic product.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 21,
+      "requirement_id": "pgt2025:mitigation:m9:criterion:green:005",
+      "rule_id": "rule:pgt2025:mitigation:m9:criterion:green:005",
+      "activity": "M9",
+      "printed_pages": [
+        50
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": "<",
+      "original_value": "0.045",
+      "original_unit": null,
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "correct_component",
+      "metric": "Insulation thermal conductivity lambda",
+      "operator": "<",
+      "value": "0.045",
+      "unit": "W/mK",
+      "applicability_and_context": "M9 insulation products only; distinct from disputed window and door U-values.",
+      "implementation_note": "Source explicitly prints W/mK.",
+      "pilot_numeric_comparison": true,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 22,
+      "requirement_id": "pgt2025:mitigation:m11:criterion:green:003",
+      "rule_id": "rule:pgt2025:mitigation:m11:criterion:green:003",
+      "activity": "M11",
+      "printed_pages": [
+        52
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "<",
+      "original_value": "30",
+      "original_unit": "percent",
+      "original_obligation": "illustrative",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "split_compound",
+      "metric": "Sustainable/recycled material fraction OR apparel Higg MSI",
+      "operator": null,
+      "value": null,
+      "unit": null,
+      "applicability_and_context": "M11 Green energy criterion AND material criterion; verified recycled or sustainable fibres >=30% OR apparel materials Higg MSI <25.",
+      "implementation_note": "Examples of certifications are illustrative, material criterion is not. Separate fields; no percent comparison for MSI.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 23,
+      "requirement_id": "pgt2025:mitigation:m11:criterion:amber:001",
+      "rule_id": "rule:pgt2025:mitigation:m11:criterion:amber:001",
+      "activity": "M11",
+      "printed_pages": [
+        52
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "<",
+      "original_value": "15",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "split_compound",
+      "metric": "Sustainable/recycled material fraction OR apparel Higg MSI",
+      "operator": null,
+      "value": null,
+      "unit": null,
+      "applicability_and_context": "M11 Amber verified recycled or sustainable fibres >=15% OR apparel materials Higg MSI <40.",
+      "implementation_note": "Use separate alternatives; not <15%.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 24,
+      "requirement_id": "pgt2025:mitigation:m12:criterion:green:003",
+      "rule_id": "rule:pgt2025:mitigation:m12:criterion:green:003",
+      "activity": "M12",
+      "printed_pages": [
+        53
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "<",
+      "original_value": "20",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "reconstruct",
+      "metric": "Zig-zag kiln emissions benchmark",
+      "operator": null,
+      "value": "83",
+      "unit": "gCO2/kg fired brick",
+      "applicability_and_context": "M12 Green kiln-specific figure; parent and kiln replacement conditions must be reconstructed.",
+      "implementation_note": "20% lower is explanatory comparison to baseline 103, not <20%. Printed benchmark lacks standalone inequality; do not infer one.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 25,
+      "requirement_id": "pgt2025:mitigation:m12:criterion:green:005",
+      "rule_id": "rule:pgt2025:mitigation:m12:criterion:green:005",
+      "activity": "M12",
+      "printed_pages": [
+        53
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "<",
+      "original_value": "20",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "reconstruct",
+      "metric": "Vertical shaft kiln emissions benchmark",
+      "operator": null,
+      "value": "56",
+      "unit": "gCO2/kg fired brick",
+      "applicability_and_context": "M12 Green kiln-specific figure; join next fragment with baseline 70.",
+      "implementation_note": "20% lower is explanatory; no invented comparison operator.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 26,
+      "requirement_id": "pgt2025:mitigation:m12:criterion:green:006",
+      "rule_id": "rule:pgt2025:mitigation:m12:criterion:green:006",
+      "activity": "M12",
+      "printed_pages": [
+        53
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "=",
+      "original_value": "70",
+      "original_unit": null,
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "non_question",
+      "metric": "Vertical shaft kiln CCAC baseline",
+      "operator": null,
+      "value": "70",
+      "unit": "gCO2/kg fired brick (context from preceding line)",
+      "applicability_and_context": "Continuation of green:005 on p53.",
+      "implementation_note": "Baseline reference, not a requirement; preserve historical ID as alias.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 27,
+      "requirement_id": "pgt2025:mitigation:m12:criterion:amber:017",
+      "rule_id": "rule:pgt2025:mitigation:m12:criterion:amber:017",
+      "activity": "M12",
+      "printed_pages": [
+        54
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "30",
+      "original_unit": "%",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Brick manufacturing energy savings",
+      "operator": ">=",
+      "value": "30",
+      "unit": "percent",
+      "applicability_and_context": "M12 Amber energy efficiency measures, eligible capex until 2030.",
+      "implementation_note": "Match process energy baseline and period; no automatic transition eligibility.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 28,
+      "requirement_id": "pgt2025:mitigation:m12:criterion:specific_dnsh:004",
+      "rule_id": "rule:pgt2025:mitigation:m12:criterion:specific_dnsh:004",
+      "activity": "M12",
+      "printed_pages": [
+        54
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "20",
+      "original_unit": "percent",
+      "original_obligation": "illustrative",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "correct_component",
+      "metric": "Recycled input material fraction",
+      "operator": ">=",
+      "value": "20",
+      "unit": "percent",
+      "applicability_and_context": "M12 DNSH circular economy; examples of recycled materials are illustrative, threshold itself is not.",
+      "implementation_note": "Do not invent mass/volume basis if absent; confirm input basis before operational evaluation.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 29,
+      "requirement_id": "pgt2025:mitigation:m15:criterion:green:002",
+      "rule_id": "rule:pgt2025:mitigation:m15:criterion:green:002",
+      "activity": "M15",
+      "printed_pages": [
+        56
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "90",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Industrial process CO2 captured",
+      "operator": ">=",
+      "value": "90",
+      "unit": "percent",
+      "applicability_and_context": "M15 point capture complementary to taxonomy manufacturing activities; other conditions remain.",
+      "implementation_note": "CO2 capture fraction not avoided CO2e credits.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 30,
+      "requirement_id": "pgt2025:mitigation:m15:criterion:green:011",
+      "rule_id": "rule:pgt2025:mitigation:m15:criterion:green:011",
+      "activity": "M15",
+      "printed_pages": [
+        57
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": "<",
+      "original_value": "0.5",
+      "original_unit": "percent",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "split_compound",
+      "metric": "CO2 transport leakage",
+      "operator": "<",
+      "value": "0.5",
+      "unit": "percent",
+      "applicability_and_context": "M15 CO2 transport head-end to injection point; per tonne transported; AND delivery to eligible activity; monitoring and controls.",
+      "implementation_note": "Compare leakage only, retain delivery condition.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 31,
+      "requirement_id": "pgt2025:mitigation:t1:criterion:amber:002",
+      "rule_id": "rule:pgt2025:mitigation:t1:criterion:amber:002",
+      "activity": "T1",
+      "printed_pages": [
+        58
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "<",
+      "original_value": "30",
+      "original_unit": "percent",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "correct_component",
+      "metric": "Direct passenger transport emissions intensity",
+      "operator": "<",
+      "value": "20",
+      "unit": "gCO2e/passenger-km",
+      "applicability_and_context": "T1 land public transport Amber until end of 2030.",
+      "implementation_note": "30% national EV target is context, not this threshold.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 32,
+      "requirement_id": "pgt2025:mitigation:t1:criterion:amber:005",
+      "rule_id": "rule:pgt2025:mitigation:t1:criterion:amber:005",
+      "activity": "T1",
+      "printed_pages": [
+        58
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": ">=",
+      "original_value": "50",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Fuel energy from zero-direct-emission sources or plug-in energy",
+      "operator": ">=",
+      "value": "50",
+      "unit": "percent",
+      "applicability_and_context": "T1 water transport hybrid/double-fuel ships, normal operation, through 2030-12-31.",
+      "implementation_note": "Energy fraction, not fuel mass or vessel count.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 33,
+      "requirement_id": "pgt2025:mitigation:t5:criterion:amber:001",
+      "rule_id": "rule:pgt2025:mitigation:t5:criterion:amber:001",
+      "activity": "T5",
+      "printed_pages": [
+        63
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": "<",
+      "original_value": "50",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "reconstruct",
+      "metric": "Reduction in direct vessel CO2 intensity against heavy-duty vehicle reference",
+      "operator": null,
+      "value": "50",
+      "unit": "percent lower",
+      "applicability_and_context": "T5 river vessels; EEOI, gCO2/tonne-km; optional if Green technically/economically infeasible; through 2030-12-31.",
+      "implementation_note": "Printed 50 percent lower, not <50 percent; confirm reference and interpretation before comparison.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 34,
+      "requirement_id": "pgt2025:mitigation:e3:criterion:green:006",
+      "rule_id": "rule:pgt2025:mitigation:e3:criterion:green:006",
+      "activity": "E3",
+      "printed_pages": [
+        71
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "<",
+      "original_value": "100",
+      "original_unit": "gCO2e/kWh",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "split_compound",
+      "metric": "Hydropower power density and lifecycle intensity",
+      "operator": null,
+      "value": null,
+      "unit": null,
+      "applicability_and_context": "E3 reservoir >5 W/m2 direct contribution route; <5 W/m2 requires lifecycle <100 gCO2e/kWh; run-of-river no artificial reservoir separate.",
+      "implementation_note": "Exactly 5 W/m2 not assigned to either printed branch. Keep evidence standards; no automatic alignment.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 35,
+      "requirement_id": "pgt2025:mitigation:e3:criterion:green:007",
+      "rule_id": "rule:pgt2025:mitigation:e3:criterion:green:007",
+      "activity": "E3",
+      "printed_pages": [
+        71
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "<",
+      "original_value": "100",
+      "original_unit": "gCO2/kWh",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "split_compound",
+      "metric": "Pumped storage charging-source emissions intensity",
+      "operator": "<",
+      "value": "100",
+      "unit": "gCO2/kWh",
+      "applicability_and_context": "E3 pumped storage AND above applicable hydropower requirements.",
+      "implementation_note": "Source prints CO2 rather than CO2e here; retain and do not silently equate.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 36,
+      "requirement_id": "pgt2025:mitigation:e4:criterion:green:001",
+      "rule_id": "rule:pgt2025:mitigation:e4:criterion:green:001",
+      "activity": "E4",
+      "printed_pages": [
+        72
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": "<",
+      "original_value": "100",
+      "original_unit": "gCO2e/kWh",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Power plant lifecycle emissions intensity",
+      "operator": "<",
+      "value": "100",
+      "unit": "gCO2e/kWh",
+      "applicability_and_context": "E4 activity, verified lifecycle boundary, not PCAF-attributed emissions.",
+      "implementation_note": "Only numerical comparison.",
+      "pilot_numeric_comparison": true,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 37,
+      "requirement_id": "pgt2025:mitigation:e7:criterion:green:002",
+      "rule_id": "rule:pgt2025:mitigation:e7:criterion:green:002",
+      "activity": "E7",
+      "printed_pages": [
+        74
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": "<",
+      "original_value": "100",
+      "original_unit": "gCO2e/kWh",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Power plant lifecycle emissions intensity",
+      "operator": "<",
+      "value": "100",
+      "unit": "gCO2e/kWh",
+      "applicability_and_context": "E7 electricity from hydrogen; renewable energy priority and other conditions; verified lifecycle boundary.",
+      "implementation_note": "Only numerical comparison.",
+      "pilot_numeric_comparison": true,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 38,
+      "requirement_id": "pgt2025:mitigation:e8:criterion:green:005",
+      "rule_id": "rule:pgt2025:mitigation:e8:criterion:green:005",
+      "activity": "E8",
+      "printed_pages": [
+        75
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">",
+      "original_value": "67",
+      "original_unit": "percent",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "split_compound",
+      "metric": "Share of connected generation capacity below lifecycle threshold",
+      "operator": ">",
+      "value": "67",
+      "unit": "percent",
+      "applicability_and_context": "E8 new systems from 2021, lifecycle <100 gCO2e/kWh, 5-year average; alternative grid factor branch; direct connection exclusions.",
+      "implementation_note": "Join continuation; require capacity and five-year context.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 39,
+      "requirement_id": "pgt2025:mitigation:e8:criterion:red:002",
+      "rule_id": "rule:pgt2025:mitigation:e8:criterion:red:002",
+      "activity": "E8",
+      "printed_pages": [
+        75
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">",
+      "original_value": "100",
+      "original_unit": "gCO2e/kWh",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Connected generation plant lifecycle emissions intensity",
+      "operator": ">",
+      "value": "100",
+      "unit": "gCO2e/kWh",
+      "applicability_and_context": "E8 direct connection creation/expansion to substation or grid.",
+      "implementation_note": "This is an ineligibility trigger, not a compliance pass. Equality is not proof of Green.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 40,
+      "requirement_id": "pgt2025:mitigation:e9:criterion:green:002",
+      "rule_id": "rule:pgt2025:mitigation:e9:criterion:green:002",
+      "activity": "E9",
+      "printed_pages": [
+        76
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": "<",
+      "original_value": "100",
+      "original_unit": "gCO2e/kWh",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Lifecycle emissions intensity of hydrogen/other low-carbon gases",
+      "operator": "<",
+      "value": "100",
+      "unit": "gCO2e/kWh",
+      "applicability_and_context": "E9 new dedicated transmission/distribution networks; alternative routes exist.",
+      "implementation_note": "Verify gas lifecycle metric per energy unit; not network emissions intensity.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 41,
+      "requirement_id": "pgt2025:mitigation:b1:criterion:green:010",
+      "rule_id": "rule:pgt2025:mitigation:b1:criterion:green:010",
+      "activity": "B1",
+      "printed_pages": [
+        81
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "20",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Building energy savings over applicable code baseline",
+      "operator": ">=",
+      "value": "20",
+      "unit": "percent",
+      "applicability_and_context": "B1 specified commercial/hotel/education/hospital/office/public uses with printed size/room conditions.",
+      "implementation_note": "B1 use and scope required; no forced applicability to every building.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 42,
+      "requirement_id": "pgt2025:mitigation:b1:criterion:green:021",
+      "rule_id": "rule:pgt2025:mitigation:b1:criterion:green:021",
+      "activity": "B1",
+      "printed_pages": [
+        81
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "20",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "split_compound",
+      "metric": "Certified building energy savings",
+      "operator": ">=",
+      "value": "20",
+      "unit": "percent",
+      "applicability_and_context": "B1 residential/commercial certification alternative; named standard baseline and recognized certification, independent verification for future certifications.",
+      "implementation_note": "Numeric value alone not certification.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 43,
+      "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:013",
+      "rule_id": "rule:pgt2025:mitigation:b1:criterion:specific_dnsh:013",
+      "activity": "B1",
+      "printed_pages": [
+        82
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "20",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "split_compound",
+      "metric": "Water appliance savings against baseline",
+      "operator": ">=",
+      "value": "20",
+      "unit": "percent",
+      "applicability_and_context": "B1 DNSH all relevant appliances OR alternative water-saving measures meeting national standards if threshold not met.",
+      "implementation_note": "Failure of numeric branch is not DNSH failure if alternative demonstrated.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 44,
+      "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:016",
+      "rule_id": "rule:pgt2025:mitigation:b1:criterion:specific_dnsh:016",
+      "activity": "B1",
+      "printed_pages": [
+        82
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "20",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "split_compound",
+      "metric": "Recycled or sustainable building materials",
+      "operator": ">=",
+      "value": "20",
+      "unit": "percent",
+      "applicability_and_context": "B1 DNSH 2026 goal AND sustainable purchasing plan; materials meet manufacturing taxonomy criteria.",
+      "implementation_note": "Do not extrapolate goal to other years or invent denominator measurement basis.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 45,
+      "requirement_id": "pgt2025:mitigation:b1:criterion:specific_dnsh:023",
+      "rule_id": "rule:pgt2025:mitigation:b1:criterion:specific_dnsh:023",
+      "activity": "B1",
+      "printed_pages": [
+        82
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "15",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Recycled, reused or certified sustainable wood products",
+      "operator": ">=",
+      "value": "15",
+      "unit": "percent",
+      "applicability_and_context": "B1 new construction framing/cladding/finishes; accredited third-party forest certification for sustainable source.",
+      "implementation_note": "Use all relevant wood products denominator, not total building materials.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 46,
+      "requirement_id": "pgt2025:mitigation:b2:criterion:green:008",
+      "rule_id": "rule:pgt2025:mitigation:b2:criterion:green:008",
+      "activity": "B2",
+      "printed_pages": [
+        83
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "10",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Additional final-energy-demand savings from renewable generation",
+      "operator": ">=",
+      "value": "10",
+      "unit": "percent",
+      "applicability_and_context": "B2 commercial renovation; additional to savings over specified code baseline.",
+      "implementation_note": "Do not treat total 10% saving as additional; residential wording separately reviewed.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 47,
+      "requirement_id": "pgt2025:mitigation:b2:criterion:green:010",
+      "rule_id": "rule:pgt2025:mitigation:b2:criterion:green:010",
+      "activity": "B2",
+      "printed_pages": [
+        83
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "20",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "split_compound",
+      "metric": "Certified renovation energy savings",
+      "operator": ">=",
+      "value": "20",
+      "unit": "percent",
+      "applicability_and_context": "B2 residential/commercial certification route; specified baseline and certification.",
+      "implementation_note": "Numeric check not certification.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 48,
+      "requirement_id": "pgt2025:mitigation:b2:criterion:specific_dnsh:002",
+      "rule_id": "rule:pgt2025:mitigation:b2:criterion:specific_dnsh:002",
+      "activity": "B2",
+      "printed_pages": [
+        84
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "20",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "split_compound",
+      "metric": "Relevant water appliance savings",
+      "operator": ">=",
+      "value": "20",
+      "unit": "percent",
+      "applicability_and_context": "B2 DNSH appliances OR alternate measures meeting national standards.",
+      "implementation_note": "Do not classify DNSH based solely on first branch.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 49,
+      "requirement_id": "pgt2025:mitigation:b2:criterion:specific_dnsh:004",
+      "rule_id": "rule:pgt2025:mitigation:b2:criterion:specific_dnsh:004",
+      "activity": "B2",
+      "printed_pages": [
+        84
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "20",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Construction waste reused/recycled",
+      "operator": ">=",
+      "value": "20",
+      "unit": "percent",
+      "applicability_and_context": "B2 DNSH renovation; waste management plan required.",
+      "implementation_note": "No implicit evidence waiver.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 50,
+      "requirement_id": "pgt2025:mitigation:b4:criterion:green:003",
+      "rule_id": "rule:pgt2025:mitigation:b4:criterion:green:003",
+      "activity": "B4",
+      "printed_pages": [
+        87
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">",
+      "original_value": "15",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "correct_component",
+      "metric": "Energy demand savings relative to applicable baseline",
+      "operator": ">=",
+      "value": "15",
+      "unit": "percent",
+      "applicability_and_context": "B4 buildings built between 2015-12-31 and 2020-12-31; confirm endpoints where needed.",
+      "implementation_note": "At least 15 percent, not >15%.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 51,
+      "requirement_id": "pgt2025:mitigation:b4:criterion:green:004",
+      "rule_id": "rule:pgt2025:mitigation:b4:criterion:green:004",
+      "activity": "B4",
+      "printed_pages": [
+        87
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">",
+      "original_value": "10",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "correct_component",
+      "metric": "Energy demand savings relative to applicable baseline",
+      "operator": ">=",
+      "value": "10",
+      "unit": "percent",
+      "applicability_and_context": "B4 buildings built before 2015-12-31.",
+      "implementation_note": "At least 10 percent, not >10%.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 52,
+      "requirement_id": "pgt2025:mitigation:w3:criterion:amber:004",
+      "rule_id": "rule:pgt2025:mitigation:w3:criterion:amber:004",
+      "activity": "W3",
+      "printed_pages": [
+        91
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": "<",
+      "original_value": "3",
+      "original_unit": null,
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "correct_component",
+      "metric": "Biogas flaring transition programme duration",
+      "operator": "<",
+      "value": "3",
+      "unit": "years",
+      "applicability_and_context": "W3 Amber only with transition to other uses; until 2030; other applicable criteria remain.",
+      "implementation_note": "Missing unit restored; programme start/end and sunset interpretation required.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 53,
+      "requirement_id": "pgt2025:mitigation:w4:criterion:amber:001",
+      "rule_id": "rule:pgt2025:mitigation:w4:criterion:amber:001",
+      "activity": "W4",
+      "printed_pages": [
+        92
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": "<",
+      "original_value": "3",
+      "original_unit": null,
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "correct_component",
+      "metric": "Biogas flaring transition programme duration",
+      "operator": "<",
+      "value": "3",
+      "unit": "years",
+      "applicability_and_context": "W4 Amber only with transition to other uses; until 2030; other applicable criteria remain.",
+      "implementation_note": "Missing unit restored; programme start/end and sunset interpretation required.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 54,
+      "requirement_id": "pgt2025:mitigation:w5:criterion:green:003",
+      "rule_id": "rule:pgt2025:mitigation:w5:criterion:green:003",
+      "activity": "W5",
+      "printed_pages": [
+        93
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "50",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Weight of collected materials converted to secondary raw materials",
+      "operator": ">=",
+      "value": "50",
+      "unit": "percent by weight",
+      "applicability_and_context": "W5 Green qualifying material recovery process; all other printed criteria remain.",
+      "implementation_note": "Numerical comparison only.",
+      "pilot_numeric_comparison": true,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 55,
+      "requirement_id": "pgt2025:mitigation:w5:criterion:amber:002",
+      "rule_id": "rule:pgt2025:mitigation:w5:criterion:amber:002",
+      "activity": "W5",
+      "printed_pages": [
+        93
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "40",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Material recovery efficiency",
+      "operator": ">=",
+      "value": "40",
+      "unit": "percent",
+      "applicability_and_context": "W5 Amber; all facilities meet Green criteria after 2030.",
+      "implementation_note": "Do not infer recovery efficiency denominator from Green weight criterion.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 56,
+      "requirement_id": "pgt2025:mitigation:w5:criterion:red:001",
+      "rule_id": "rule:pgt2025:mitigation:w5:criterion:red:001",
+      "activity": "W5",
+      "printed_pages": [
+        93
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": "<",
+      "original_value": "40",
+      "original_unit": "percent",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Material recovery efficiency",
+      "operator": "<",
+      "value": "40",
+      "unit": "percent",
+      "applicability_and_context": "W5 Red trigger.",
+      "implementation_note": "True arithmetic predicate indicates trigger, not compliant; preserve polarity.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 57,
+      "requirement_id": "pgt2025:mitigation:w7:criterion:green:007",
+      "rule_id": "rule:pgt2025:mitigation:w7:criterion:green:007",
+      "activity": "W7",
+      "printed_pages": [
+        96
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": ">=",
+      "original_value": "20",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Reduction in average energy consumption per treated water supplied",
+      "operator": ">=",
+      "value": "20",
+      "unit": "percent",
+      "applicability_and_context": "W7 existing abstraction/treatment plants; kWh/m3; reference average over three years.",
+      "implementation_note": "Require equivalent baseline, no default baseline.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 58,
+      "requirement_id": "pgt2025:mitigation:w7:criterion:green:008",
+      "rule_id": "rule:pgt2025:mitigation:w7:criterion:green:008",
+      "activity": "W7",
+      "printed_pages": [
+        96
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": ">=",
+      "original_value": "20",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Infrastructure Leakage Index reduction",
+      "operator": ">=",
+      "value": "20",
+      "unit": "percent",
+      "applicability_and_context": "W7 existing distribution/supply systems; network segment; previous three-year reference; ILI = annual real losses/unavoidable annual real losses.",
+      "implementation_note": "Not volumetric water loss percentage.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 59,
+      "requirement_id": "pgt2025:mitigation:w9:criterion:green:005",
+      "rule_id": "rule:pgt2025:mitigation:w9:criterion:green:005",
+      "activity": "W9",
+      "printed_pages": [
+        98
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "20",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "GHG savings versus replaced treatment system",
+      "operator": ">=",
+      "value": "20",
+      "unit": "percent",
+      "applicability_and_context": "W9 new replacement of high-GHG-emission treatment system; matched baseline.",
+      "implementation_note": "Alternative to net energy branch; anaerobic additional criteria remain.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 60,
+      "requirement_id": "pgt2025:mitigation:w9:criterion:green:015",
+      "rule_id": "rule:pgt2025:mitigation:w9:criterion:green:015",
+      "activity": "W9",
+      "printed_pages": [
+        98
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "20",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "split_compound",
+      "metric": "Energy consumption reduction",
+      "operator": ">=",
+      "value": "20",
+      "unit": "percent",
+      "applicability_and_context": "W9 existing systems; kWh/m3 against three-year reference OR taxonomy-eligible renewable energy.",
+      "implementation_note": "Do not fail alternative from numerical branch alone.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 61,
+      "requirement_id": "pgt2025:mitigation:w9:criterion:green:020",
+      "rule_id": "rule:pgt2025:mitigation:w9:criterion:green:020",
+      "activity": "W9",
+      "printed_pages": [
+        98
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": "=",
+      "original_value": "60",
+      "original_unit": null,
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "non_question",
+      "metric": "Population equivalent definition",
+      "operator": null,
+      "value": "60",
+      "unit": "g biochemical oxygen demand per day",
+      "applicability_and_context": "W9 printed footnote defines 1 PE.",
+      "implementation_note": "Definition, not threshold; preserve printed BDO5 spelling as source; no formula substitution.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 62,
+      "requirement_id": "pgt2025:mitigation:w9:criterion:amber:002",
+      "rule_id": "rule:pgt2025:mitigation:w9:criterion:amber:002",
+      "activity": "W9",
+      "printed_pages": [
+        99
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": "<",
+      "original_value": "3",
+      "original_unit": null,
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "correct_component",
+      "metric": "Biogas flaring transition programme duration",
+      "operator": "<",
+      "value": "3",
+      "unit": "years",
+      "applicability_and_context": "W9 Amber only with transition to other uses; until 2030; other applicable criteria remain.",
+      "implementation_note": "Missing unit restored; programme start/end and sunset interpretation required.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 63,
+      "requirement_id": "pgt2025:mitigation:w10:criterion:green:002",
+      "rule_id": "rule:pgt2025:mitigation:w10:criterion:green:002",
+      "activity": "W10",
+      "printed_pages": [
+        100
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "25",
+      "original_unit": "percent",
+      "original_obligation": "illustrative",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "correct_component",
+      "metric": "Annual water consumption reduction",
+      "operator": ">=",
+      "value": "25",
+      "unit": "percent",
+      "applicability_and_context": "W10 Green activity/systems/technologies alternative; sector examples illustrative, reduction criterion substantive.",
+      "implementation_note": "Use annual comparable baseline; distribution-loss note remains separate.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 64,
+      "requirement_id": "pgt2025:mitigation:w10:criterion:green:005",
+      "rule_id": "rule:pgt2025:mitigation:w10:criterion:green:005",
+      "activity": "W10",
+      "printed_pages": [
+        100
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": "<",
+      "original_value": "10",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Network segment distribution loss",
+      "operator": "<",
+      "value": "10",
+      "unit": "percent",
+      "applicability_and_context": "W10 Green note applicable to network segment.",
+      "implementation_note": "Do not apply network metric to non-network activity without applicability review.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 65,
+      "requirement_id": "pgt2025:mitigation:w10:criterion:amber:002",
+      "rule_id": "rule:pgt2025:mitigation:w10:criterion:amber:002",
+      "activity": "W10",
+      "printed_pages": [
+        100
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "15",
+      "original_unit": "percent",
+      "original_obligation": "illustrative",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "correct_component",
+      "metric": "Annual water consumption reduction",
+      "operator": ">=",
+      "value": "15",
+      "unit": "percent",
+      "applicability_and_context": "W10 Amber until 2030; examples illustrative, criterion substantive.",
+      "implementation_note": "Keep separate closed-system and per-product alternatives.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 66,
+      "requirement_id": "pgt2025:mitigation:w10:criterion:amber:005",
+      "rule_id": "rule:pgt2025:mitigation:w10:criterion:amber:005",
+      "activity": "W10",
+      "printed_pages": [
+        100
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": "<",
+      "original_value": "20",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "confirm_component",
+      "metric": "Network segment distribution loss",
+      "operator": "<",
+      "value": "20",
+      "unit": "percent",
+      "applicability_and_context": "W10 Amber network segment, until 2030.",
+      "implementation_note": "Do not infer applicability for non-network activities.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 67,
+      "requirement_id": "pgt2025:adaptation:wa1:criterion:adaptation_activity_specific:002",
+      "rule_id": "rule:pgt2025:adaptation:wa1:criterion:adaptation_activity_specific:002",
+      "activity": "WA1",
+      "printed_pages": [
+        105
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "25",
+      "original_unit": "percent",
+      "original_obligation": "illustrative",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "correct_component",
+      "metric": "Annual water consumption reduction",
+      "operator": ">=",
+      "value": "25",
+      "unit": "percent",
+      "applicability_and_context": "WA1 adaptation qualifying activity; examples illustrative, threshold substantive.",
+      "implementation_note": "Other alternatives and DNSH remain.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 68,
+      "requirement_id": "pgt2025:adaptation:wa3:criterion:adaptation_activity_specific:001",
+      "rule_id": "rule:pgt2025:adaptation:wa3:criterion:adaptation_activity_specific:001",
+      "activity": "WA3",
+      "printed_pages": [
+        107
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": ">",
+      "original_value": "1",
+      "original_unit": null,
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "branch_selector",
+      "metric": "Population served",
+      "operator": ">",
+      "value": "1500",
+      "unit": "inhabitants",
+      "applicability_and_context": "WA3 large-scale branch.",
+      "implementation_note": "Applicability only; equality unresolved.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 69,
+      "requirement_id": "pgt2025:adaptation:wa3:criterion:adaptation_activity_specific:004",
+      "rule_id": "rule:pgt2025:adaptation:wa3:criterion:adaptation_activity_specific:004",
+      "activity": "WA3",
+      "printed_pages": [
+        107
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text and rendered page",
+      "original_operator": "<",
+      "original_value": "1",
+      "original_unit": null,
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "branch_selector",
+      "metric": "Population served",
+      "operator": "<",
+      "value": "1500",
+      "unit": "inhabitants",
+      "applicability_and_context": "WA3 small-scale branch, WA6 cross-reference.",
+      "implementation_note": "Applicability only; equality unresolved.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 70,
+      "requirement_id": "pgt2025:land_use:a1:practice:004:criterion",
+      "rule_id": "rule:pgt2025:land_use:a1:practice:004:criterion",
+      "activity": "A1",
+      "printed_pages": [
+        133
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">=",
+      "original_value": "80",
+      "original_unit": "percent",
+      "original_obligation": "mandatory",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "split_compound",
+      "metric": "Property area with maintained biomass cover",
+      "operator": ">=",
+      "value": "80",
+      "unit": "percent of property",
+      "applicability_and_context": "A1 soil conservation; low/no-till practice and biomass coverage.",
+      "implementation_note": "Numeric component only; do not flatten all soil conservation measures into one threshold.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 71,
+      "requirement_id": "pgt2025:land_use:a2:practice:014:criterion",
+      "rule_id": "rule:pgt2025:land_use:a2:practice:014:criterion",
+      "activity": "A2",
+      "printed_pages": [
+        137
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">",
+      "original_value": "30",
+      "original_unit": "percent",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "reconstruct",
+      "metric": "Ineligible A2 activities",
+      "operator": null,
+      "value": null,
+      "unit": null,
+      "applicability_and_context": "A2 Red practice contains multiple distinct prohibitions; wooded-area predicate separate.",
+      "implementation_note": "Do not evaluate entire list using canopy cover alone.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    },
+    {
+      "audit_index": 72,
+      "requirement_id": "pgt2025:land_use:a2:practice:014:condition:001",
+      "rule_id": "rule:pgt2025:land_use:a2:practice:014:condition:001",
+      "activity": "A2",
+      "printed_pages": [
+        137
+      ],
+      "source_id": "PGT-SRC-01",
+      "review_basis": "PDF text layer and surrounding card",
+      "original_operator": ">",
+      "original_value": "30",
+      "original_unit": "percent",
+      "original_obligation": "not_specified",
+      "original_evaluation_mode": "automatically_evaluable",
+      "disposition": "split_compound",
+      "metric": "Continuous wooded area definition",
+      "operator": null,
+      "value": null,
+      "unit": null,
+      "applicability_and_context": "A2 Red: area >1 hectare AND trees >5 m AND canopy >30% OR trees capable of reaching thresholds in situ; confirm grouping as printed.",
+      "implementation_note": "Do not classify from canopy alone; retain operations-on-area condition.",
+      "pilot_numeric_comparison": false,
+      "execution_authorized": false
+    }
+  ],
+  "supplemental_source_findings": [
+    {
+      "requirement_ids": [
+        "pgt2025:mitigation:m11:criterion:green:002"
+      ],
+      "printed_pages": [
+        52
+      ],
+      "kind": "omitted_numeric_component",
+      "components": [
+        {
+          "metric": "Manufacturing process energy emissions intensity",
+          "operator": "<",
+          "value": "100",
+          "unit": "gCO2e/kWh",
+          "condition": ""
+        }
+      ],
+      "notes": "Green energy criterion AND material alternative. Do not substitute total company emissions intensity.",
+      "execution_authorized": false
+    },
+    {
+      "requirement_ids": [
+        "pgt2025:mitigation:m11:criterion:green:003"
+      ],
+      "printed_pages": [
+        52
+      ],
+      "kind": "split_alternatives",
+      "components": [
+        {
+          "metric": "Verified recycled material or sustainable fibre fraction",
+          "operator": ">=",
+          "value": "30",
+          "unit": "percent",
+          "condition": ""
+        },
+        {
+          "metric": "Apparel material Higg MSI",
+          "operator": "<",
+          "value": "25",
+          "unit": "MSI score",
+          "condition": ""
+        }
+      ],
+      "notes": "OR alternatives; verification of sustainable sources required where applicable. Green material condition AND energy condition.",
+      "execution_authorized": false
+    },
+    {
+      "requirement_ids": [
+        "pgt2025:mitigation:m11:criterion:amber:001"
+      ],
+      "printed_pages": [
+        52
+      ],
+      "kind": "split_alternatives",
+      "components": [
+        {
+          "metric": "Verified recycled material or sustainable fibre fraction",
+          "operator": ">=",
+          "value": "15",
+          "unit": "percent",
+          "condition": ""
+        },
+        {
+          "metric": "Apparel material Higg MSI",
+          "operator": "<",
+          "value": "40",
+          "unit": "MSI score",
+          "condition": ""
+        }
+      ],
+      "notes": "OR alternatives; verification of sustainable sources required where applicable. Green material condition AND energy condition.",
+      "execution_authorized": false
+    },
+    {
+      "requirement_ids": [
+        "pgt2025:mitigation:t1:criterion:amber:003"
+      ],
+      "printed_pages": [
+        58
+      ],
+      "kind": "omitted_numeric_component",
+      "components": [
+        {
+          "metric": "Diesel-hybrid bus efficiency improvement",
+          "operator": ">=",
+          "value": "20",
+          "unit": "percent",
+          "condition": "Compared with conventional diesel buses, until end of 2030"
+        }
+      ],
+      "notes": "Separate land transport alternative.",
+      "execution_authorized": false
+    },
+    {
+      "requirement_ids": [
+        "pgt2025:mitigation:e3:criterion:green:006",
+        "pgt2025:mitigation:e3:criterion:green:007"
+      ],
+      "printed_pages": [
+        71
+      ],
+      "kind": "branch_structure",
+      "components": [
+        {
+          "metric": "Reservoir power density",
+          "operator": ">",
+          "value": "5",
+          "unit": "W/m2",
+          "condition": "Direct contribution branch"
+        },
+        {
+          "metric": "Reservoir power density",
+          "operator": "<",
+          "value": "5",
+          "unit": "W/m2",
+          "condition": "Lifecycle test required"
+        },
+        {
+          "metric": "Hydropower lifecycle intensity",
+          "operator": "<",
+          "value": "100",
+          "unit": "gCO2e/kWh",
+          "condition": "Density below 5"
+        },
+        {
+          "metric": "Pumped storage charging energy emissions",
+          "operator": "<",
+          "value": "100",
+          "unit": "gCO2/kWh",
+          "condition": "AND above applicable requirements"
+        }
+      ],
+      "notes": "Exactly 5 unresolved. Run-of-river without artificial reservoir separate. DNSH/MSS always separate.",
+      "execution_authorized": false
+    },
+    {
+      "requirement_ids": [
+        "pgt2025:mitigation:w7:criterion:amber:001",
+        "pgt2025:mitigation:w7:criterion:amber:002",
+        "pgt2025:mitigation:w7:criterion:amber:003",
+        "pgt2025:mitigation:w7:criterion:amber:004",
+        "pgt2025:mitigation:w7:criterion:amber:005",
+        "pgt2025:mitigation:w7:criterion:amber:006"
+      ],
+      "printed_pages": [
+        96
+      ],
+      "kind": "dated_schedule",
+      "components": [
+        {
+          "metric": "Net average energy consumption",
+          "operator": "<=",
+          "value": "1.5",
+          "unit": "kWh/m3 produced water supply",
+          "condition": "Printed milestone: by 2028"
+        },
+        {
+          "metric": "Net average energy consumption",
+          "operator": "<=",
+          "value": "0.7",
+          "unit": "kWh/m3 produced water supply",
+          "condition": "Printed milestone: by 2030"
+        },
+        {
+          "metric": "Net average energy consumption",
+          "operator": "<=",
+          "value": "0.5",
+          "unit": "kWh/m3 produced water supply",
+          "condition": "Printed milestone: by 2035"
+        }
+      ],
+      "notes": "Preserve deadline wording. No invented interpolation, pre-milestone or post-2035 rule. Explicit milestone tests only.",
+      "execution_authorized": false
+    },
+    {
+      "requirement_ids": [
+        "pgt2025:mitigation:w9:criterion:green:006",
+        "pgt2025:mitigation:w9:criterion:green:007",
+        "pgt2025:mitigation:w9:criterion:green:008",
+        "pgt2025:mitigation:w9:criterion:green:009",
+        "pgt2025:mitigation:w9:criterion:green:010",
+        "pgt2025:mitigation:w9:criterion:green:011",
+        "pgt2025:mitigation:w9:criterion:green:012"
+      ],
+      "printed_pages": [
+        98
+      ],
+      "kind": "capacity_branches",
+      "components": [
+        {
+          "metric": "Net wastewater treatment energy",
+          "operator": "<=",
+          "value": "35",
+          "unit": "kWh/PE/year",
+          "condition": "Capacity <10,000 PE/year"
+        },
+        {
+          "metric": "Net wastewater treatment energy",
+          "operator": "<=",
+          "value": "25",
+          "unit": "kWh/PE/year",
+          "condition": "Capacity between 10,000 and 100,000 PE/year; confirm exact endpoint interpretation"
+        },
+        {
+          "metric": "Net wastewater treatment energy",
+          "operator": "<=",
+          "value": "20",
+          "unit": "kWh/PE/year",
+          "condition": "Capacity >100,000 PE/year"
+        }
+      ],
+      "notes": "Merge fragmented capacity labels; new systems branch; do not choose endpoints without documented interpretation.",
+      "execution_authorized": false
+    },
+    {
+      "requirement_ids": [
+        "pgt2025:mitigation:w9:criterion:amber:001"
+      ],
+      "printed_pages": [
+        99
+      ],
+      "kind": "omitted_numeric_component",
+      "components": [
+        {
+          "metric": "Net wastewater treatment energy",
+          "operator": "<=",
+          "value": "68",
+          "unit": "kWh/PE/year",
+          "condition": "All plant capacities; until 2030"
+        }
+      ],
+      "notes": "Keep date wording; separate flaring transition condition.",
+      "execution_authorized": false
+    },
+    {
+      "requirement_ids": [
+        "pgt2025:mitigation:e7:criterion:amber:003"
+      ],
+      "printed_pages": [
+        74
+      ],
+      "kind": "omitted_numeric_component",
+      "components": [
+        {
+          "metric": "Hydrogen capability",
+          "operator": ">=",
+          "value": "50",
+          "unit": "volume percent",
+          "condition": "New power plants"
+        }
+      ],
+      "notes": "Technology readiness and eligibility alternatives remain separate.",
+      "execution_authorized": false
+    },
+    {
+      "requirement_ids": [
+        "pgt2025:mitigation:e9:criterion:amber:002",
+        "pgt2025:mitigation:e9:criterion:amber:003"
+      ],
+      "printed_pages": [
+        76
+      ],
+      "kind": "omitted_numeric_components",
+      "components": [
+        {
+          "metric": "Low-carbon gas transported",
+          "operator": ">=",
+          "value": "50",
+          "unit": "volume percent",
+          "condition": ""
+        },
+        {
+          "metric": "Low-carbon gas retrofit capability",
+          "operator": ">=",
+          "value": "50",
+          "unit": "volume percent",
+          "condition": ""
+        }
+      ],
+      "notes": "Separate OR branches; actual composition versus capability.",
+      "execution_authorized": false
+    },
+    {
+      "requirement_ids": [
+        "pgt2025:mitigation:m1:criterion:green:001",
+        "pgt2025:mitigation:m1:criterion:green:002",
+        "pgt2025:mitigation:m1:criterion:green:003",
+        "pgt2025:mitigation:m1:criterion:green:004",
+        "pgt2025:mitigation:m1:criterion:green:005",
+        "pgt2025:mitigation:m1:criterion:green:006",
+        "pgt2025:mitigation:m1:criterion:green:007",
+        "pgt2025:mitigation:m1:criterion:green:008",
+        "pgt2025:mitigation:m1:criterion:green:009",
+        "pgt2025:mitigation:m1:criterion:green:010",
+        "pgt2025:mitigation:m1:criterion:green:011",
+        "pgt2025:mitigation:m1:criterion:green:012",
+        "pgt2025:mitigation:m1:criterion:green:013",
+        "pgt2025:mitigation:m1:criterion:green:014",
+        "pgt2025:mitigation:m1:criterion:green:015",
+        "pgt2025:mitigation:m1:criterion:green:016",
+        "pgt2025:mitigation:m1:criterion:green:017",
+        "pgt2025:mitigation:m1:criterion:green:018",
+        "pgt2025:mitigation:m1:criterion:green:019",
+        "pgt2025:mitigation:m1:criterion:green:020",
+        "pgt2025:mitigation:m1:criterion:green:021"
+      ],
+      "printed_pages": [
+        41
+      ],
+      "kind": "questionnaire_reconstruction",
+      "components": [],
+      "notes": "Group 001 as OR parent; 002 as product-specific intensity parent; 003–008 product metrics; 009 renewable-feedstock branch; 010 biomass condition; reconstruct 011–014 into traceability, forestry compliance, independent certification/chain of custody, prohibition of irrigated forest biomass; join 015–016 as industrial/municipal biowaste condition; reconstruct 017–020 into waste regulations/plans, municipal complementarity and lifecycle comparison (blocked DISC-07); 021 source note, retain as context and applicable third-party evidence. Preserve original IDs in many-to-many lineage; no automatic carry-forward of fragmented responses.",
+      "execution_authorized": false
+    },
+    {
+      "requirement_ids": [
+        "pgt2025:mitigation:m12:criterion:green:003",
+        "pgt2025:mitigation:m12:criterion:green:004",
+        "pgt2025:mitigation:m12:criterion:green:005",
+        "pgt2025:mitigation:m12:criterion:green:006"
+      ],
+      "printed_pages": [
+        53
+      ],
+      "kind": "questionnaire_reconstruction",
+      "components": [],
+      "notes": "Rejoin kiln benchmark and baseline lines; 83 and 56 gCO2/kg fired brick; baseline 103 and 70 respectively. No invented <= operator; 20% explanatory. Confirm actual compliance test.",
+      "execution_authorized": false
+    },
+    {
+      "requirement_ids": [
+        "pgt2025:mitigation:m2:criterion:amber:001",
+        "pgt2025:mitigation:m2:criterion:amber:012"
+      ],
+      "printed_pages": [
+        42,
+        43
+      ],
+      "kind": "discrepancy_scope_review",
+      "components": [],
+      "notes": "Page 42 explicitly gives before 2035. Candidate tags M2 with DISC-02 despite unresolved note saying conflict applies to M1/M4. Review second occurrence on p43 and footnote p23; keep blocked until source-level scope review signed off.",
+      "execution_authorized": false
+    }
+  ],
+  "blocked_requirement_ids": [
+    "pgt2025:mitigation:m1:criterion:green:020",
+    "pgt2025:mitigation:m1:criterion:amber:001",
+    "pgt2025:mitigation:m2:criterion:amber:001",
+    "pgt2025:mitigation:m2:criterion:amber:012",
+    "pgt2025:mitigation:m4:criterion:amber:001",
+    "pgt2025:mitigation:m5:criterion:green:005",
+    "pgt2025:mitigation:m9:criterion:green:003",
+    "pgt2025:mitigation:m9:criterion:green:004",
+    "pgt2025:mitigation:w7:criterion:amber:003",
+    "pgt2025:mitigation:w7:criterion:amber:004",
+    "pgt2025:mitigation:w7:criterion:amber:005",
+    "pgt2025:adaptation:wa4:criterion:adaptation_activity_specific:007",
+    "pgt2025:land-use-dnsh:annex6:plan",
+    "pgt2025:land-use-dnsh:annex6:table8-framing",
+    "pgt2025:land-use-dnsh:table8:protection-of-healthy-ec:01",
+    "pgt2025:land-use-dnsh:table8:protection-of-healthy-ec:02",
+    "pgt2025:land-use-dnsh:table8:protection-of-healthy-ec:03",
+    "pgt2025:land-use-dnsh:table8:protection-of-healthy-ec:04",
+    "pgt2025:land-use-dnsh:table8:protection-of-healthy-ec:05",
+    "pgt2025:land-use-dnsh:table8:pollution-prevention-and:01",
+    "pgt2025:land-use-dnsh:table8:sustainable-use-and-prot:01",
+    "pgt2025:land-use-dnsh:table8:sustainable-use-and-prot:02",
+    "pgt2025:land-use-dnsh:table8:sustainable-use-and-prot:03",
+    "pgt2025:land-use-dnsh:table8:sustainable-use-and-prot:04",
+    "pgt2025:land-use-dnsh:table8:sustainable-use-and-prot:05",
+    "pgt2025:land-use-dnsh:table8:promotion-of-circular-ec:01",
+    "pgt2025:land-use-dnsh:table8:promotion-of-circular-ec:02",
+    "pgt2025:land-use-dnsh:table8:promotion-of-circular-ec:03",
+    "pgt2025:land-use-dnsh:table8:promotion-of-circular-ec:04"
+  ],
+  "pilot_numeric_comparisons": [
+    {
+      "requirement_id": "pgt2025:mitigation:m2:criterion:green:003",
+      "metric": "Grey clinker production net Scope 1 and 2 emissions intensity",
+      "operator": "<",
+      "value": "0.8",
+      "unit": "tCO2e/t grey clinker",
+      "applicability_and_context": "M2 clinker production; net Scope 1 and 2; matching production and reporting period.",
+      "printed_pages": [
+        42
+      ],
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+      "execution_authorized": false,
+      "requires_reviewed_measurement_context": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m2:criterion:green:005",
+      "metric": "Grey cement production net Scope 1 and 2 emissions intensity",
+      "operator": "<",
+      "value": "0.6",
+      "unit": "tCO2e/t grey cement",
+      "applicability_and_context": "M2 cement production; net Scope 1 and 2; matching production and reporting period.",
+      "printed_pages": [
+        42
+      ],
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:005",
+      "execution_authorized": false,
+      "requires_reviewed_measurement_context": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m3:criterion:green:002",
+      "metric": "Iron content from scrap steel in final product",
+      "operator": ">=",
+      "value": "90",
+      "unit": "percent",
+      "applicability_and_context": "Steel produced in electric arc furnace; no other contribution thresholds on this branch; safeguards remain.",
+      "printed_pages": [
+        44
+      ],
+      "pilot_id": "numeric:pgt2025:mitigation:m3:criterion:green:002",
+      "execution_authorized": false,
+      "requires_reviewed_measurement_context": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m9:criterion:green:005",
+      "metric": "Insulation thermal conductivity lambda",
+      "operator": "<",
+      "value": "0.045",
+      "unit": "W/mK",
+      "applicability_and_context": "M9 insulation products only; distinct from disputed window and door U-values.",
+      "printed_pages": [
+        50
+      ],
+      "pilot_id": "numeric:pgt2025:mitigation:m9:criterion:green:005",
+      "execution_authorized": false,
+      "requires_reviewed_measurement_context": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:e4:criterion:green:001",
+      "metric": "Power plant lifecycle emissions intensity",
+      "operator": "<",
+      "value": "100",
+      "unit": "gCO2e/kWh",
+      "applicability_and_context": "E4 activity, verified lifecycle boundary, not PCAF-attributed emissions.",
+      "printed_pages": [
+        72
+      ],
+      "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+      "execution_authorized": false,
+      "requires_reviewed_measurement_context": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:e7:criterion:green:002",
+      "metric": "Power plant lifecycle emissions intensity",
+      "operator": "<",
+      "value": "100",
+      "unit": "gCO2e/kWh",
+      "applicability_and_context": "E7 electricity from hydrogen; renewable energy priority and other conditions; verified lifecycle boundary.",
+      "printed_pages": [
+        74
+      ],
+      "pilot_id": "numeric:pgt2025:mitigation:e7:criterion:green:002",
+      "execution_authorized": false,
+      "requires_reviewed_measurement_context": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:w5:criterion:green:003",
+      "metric": "Weight of collected materials converted to secondary raw materials",
+      "operator": ">=",
+      "value": "50",
+      "unit": "percent by weight",
+      "applicability_and_context": "W5 Green qualifying material recovery process; all other printed criteria remain.",
+      "printed_pages": [
+        93
+      ],
+      "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+      "execution_authorized": false,
+      "requires_reviewed_measurement_context": true
+    }
+  ]
+}

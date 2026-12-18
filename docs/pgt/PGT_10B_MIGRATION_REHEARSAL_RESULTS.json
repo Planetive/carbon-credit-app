@@ -1,0 +1,104 @@
+{
+  "phase": "PGT.10B",
+  "as_of": "2026-12-17",
+  "package_version": "pgt-evaluation-package-2025.2a.5",
+  "official_classification": false,
+  "noventra": "deferred",
+  "production_sql_executed": false,
+  "rehearsal_target": "127.0.0.1:55435/rethinkcarbon_rehearsal",
+  "demo_target_untouched": "127.0.0.1:55434/pgt_local",
+  "inventory": {
+    "backup_path": "C:\\Users\\Fahad\\Documents\\rethinkcarbon_pre_pgt_2026-12-17.backup",
+    "backup_bytes": 4207606,
+    "pg_restore": "pg_restore (PostgreSQL) 18.4",
+    "toc_entries": 1200,
+    "archive_header": [
+      ";",
+      "; Archive created at 2026-12-17 15:09:38",
+      ";     dbname: rethinkcarbon",
+      ";     TOC Entries: 1204",
+      ";     Compression: gzip",
+      ";     Dump Version: 1.16-0",
+      ";     Format: CUSTOM",
+      ";     Integer: 4 bytes",
+      ";     Offset: 8 bytes",
+      ";     Dumped from database version: 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)",
+      ";     Dumped by pg_dump version: 18.4",
+      ";"
+    ],
+    "schemas": [
+      "app",
+      "auth",
+      "catalog",
+      "ref"
+    ],
+    "table_count": 115,
+    "has_pgt_tables": false,
+    "has_financing_tables": false,
+    "has_industrial_tables": false,
+    "has_schema_migrations": true,
+    "has_organizations": true,
+    "has_counterparties": true,
+    "has_financed_emissions_app": true,
+    "has_organization_profiles": false,
+    "package_version_target": "pgt-evaluation-package-2025.2a.5",
+    "rehearsal_port": 55435,
+    "rehearsal_database": "rethinkcarbon_rehearsal",
+    "demo_port_untouched": 55434
+  },
+  "preflight_post_apply": {
+    "schema_migrations_count": 35,
+    "has_0012": true,
+    "has_0019": true,
+    "rethink_roles": [
+      "rethink_app:super=false:bypass=false",
+      "rethink_migrate:super=false:bypass=false",
+      "rethink_rls_definer:super=false:bypass=true"
+    ],
+    "pgt_force": "16",
+    "fr_force": "4",
+    "industrial_present": false
+  },
+  "verify": {
+    "rethink_app": "rethink_app:super=false:bypass=false",
+    "rls_flags": [
+      "counterparties:true:true",
+      "financing_facility:true:true",
+      "financing_position_snapshot:true:true",
+      "organizations:true:true",
+      "pgt_assessment:true:true",
+      "pgt_classification_proposal:true:true",
+      "pgt_document:true:true"
+    ],
+    "isolation_probe": {
+      "org_sample_count": 2,
+      "facilities_visible_as_org_a": "1",
+      "facilities_visible_as_org_b": "0",
+      "tenant_isolation_ok": true,
+      "probe_output_lines": [
+        "visible_a=1",
+        "visible_b=0"
+      ]
+    },
+    "synthetic_user_rows": 2,
+    "total_user_rows": 26,
+    "demo_note": "Production-restored user rows remain in this isolated DB; demo cluster 55434/pgt_local is separate.",
+    "package_version": "pgt-evaluation-package-2025.2a.5",
+    "pgt_tables_present": true,
+    "fr_tables_present": true,
+    "industrial_tables_present": false,
+    "noventra_deferred": true
+  },
+  "ghg_pcaf_row_counts_unchanged": {
+    "company_emissions": 6,
+    "app.financed_emissions": 36,
+    "app.emission_assessments": 14
+  },
+  "rehearsal_status": "passed_with_blockers_documented",
+  "blockers": [
+    "Canonical 0024_enterprise_rls.sql fails when public.financed_emissions is a VIEW. Production must use view-safe resume (scripts/sql/pgt_10b_0024_enterprise_rls_view_safe_resume.sql) or an upstream-fixed 0024.",
+    "membership_can_edit is defined in 0029 industrial migration; use 0029b bridge for PGT/FR without releasing Noventra.",
+    "Restored rehearsal DB contains production-derived rows - keep isolated from synthetic demo 55434/pgt_local."
+  ],
+  "tenant_isolation_ok": true
+}

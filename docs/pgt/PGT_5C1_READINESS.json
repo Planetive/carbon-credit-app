@@ -1,0 +1,42 @@
+{
+  "phase": "PGT.5C.1",
+  "generated_at": "2026-12-16T15:55:00+05:00",
+  "local_pilot": true,
+  "reportable": false,
+  "official": false,
+  "portfolio_analytics_ready": false,
+  "portfolio_analytics_blocker": "Local-pilot classifications are intentionally non-reportable and non-official; portfolio ratios and production classification remain disabled.",
+  "eligibility_inputs": {
+    "wizard_fields": true,
+    "persisted_in_revision": true,
+    "no_auto_confirm_from_activity_or_financing": true
+  },
+  "e4_measurement": {
+    "lifecycle_intensity": true,
+    "measurement_boundary": true,
+    "reporting_period": true,
+    "supporting_evidence_and_reviewer_confirmation": true,
+    "document_period_alone_insufficient": true
+  },
+  "walkthroughs": {
+    "E1": "green_aligned_approved_local_pilot",
+    "E2": "green_aligned_approved_local_pilot",
+    "E4": "green_aligned_approved_local_pilot"
+  },
+  "integrity": {
+    "stale_on_change": true,
+    "self_approval_rejected": true,
+    "w5_m2_no_positive": true,
+    "package_manifest_ok": true,
+    "classification_disabled_outside_isolated_env": true,
+    "official_classification_enabled": false
+  },
+  "screenshots": "docs/pgt/screenshots/5c1/",
+  "test_results": "docs/pgt/PGT_5C1_TEST_RESULTS.json",
+  "restrictions_honoured": [
+    "no_unrelated_module_changes",
+    "no_shared_database_migrations",
+    "no_production_classification_enablement",
+    "no_commit_push_deploy"
+  ]
+}

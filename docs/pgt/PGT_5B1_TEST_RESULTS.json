@@ -1,0 +1,698 @@
+{
+  "generated_at": "2026-12-16T09:14:17.927234+00:00",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "executable": false,
+  "classification_enabled": false,
+  "pytest_file": "tests/test_pgt_5b1_requirement_evaluation.py",
+  "pytest_summary": {
+    "passed": 47,
+    "failed": 0
+  },
+  "supplied_vectors": {
+    "total": 78,
+    "passed": 78,
+    "failed": 0
+  },
+  "integrity_regressions": 20,
+  "worked_examples": [
+    {
+      "id": "m2-clinker-below-threshold",
+      "expected": "threshold_met",
+      "actual": "threshold_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "id": "m2-cement-equal-threshold",
+      "expected": "threshold_not_met",
+      "actual": "threshold_not_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "id": "e4-lifecycle-reject-pcaf",
+      "expected": "invalid_measurement_context",
+      "actual": "invalid_measurement_context",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "id": "w5-recovery-above-threshold",
+      "expected": "threshold_met",
+      "actual": "threshold_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "id": "m2-amber-blocked-bypass",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    }
+  ],
+  "pilots_allowlisted": [
+    "numeric:pgt2025:mitigation:m2:criterion:green:003",
+    "numeric:pgt2025:mitigation:m2:criterion:green:005",
+    "numeric:pgt2025:mitigation:m3:criterion:green:002",
+    "numeric:pgt2025:mitigation:m9:criterion:green:005",
+    "numeric:pgt2025:mitigation:e4:criterion:green:001",
+    "numeric:pgt2025:mitigation:e7:criterion:green:002",
+    "numeric:pgt2025:mitigation:w5:criterion:green:003"
+  ],
+  "activity_readiness": {
+    "E1": "conditionally_ready_for_offline_manual_package_review",
+    "E2": "conditionally_ready_for_offline_manual_package_review",
+    "E4": "conditionally_ready_for_offline_pilot_plus_manual_package_review",
+    "M2": "green_partial_pilot_ready_amber_blocked",
+    "W5": "conditionally_ready_for_offline_pilot_plus_manual_package_review"
+  },
+  "reconciled_register_requirements": 19,
+  "vector_results": [
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+      "case": "below",
+      "expected": "threshold_met",
+      "actual": "threshold_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+      "case": "equal",
+      "expected": "threshold_not_met",
+      "actual": "threshold_not_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+      "case": "above",
+      "expected": "threshold_not_met",
+      "actual": "threshold_not_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+      "case": "missing_value",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+      "case": "missing_unit",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+      "case": "wrong_unit",
+      "expected": "invalid_measurement_context",
+      "actual": "invalid_measurement_context",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+      "case": "missing_context",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:005",
+      "case": "below",
+      "expected": "threshold_met",
+      "actual": "threshold_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:005",
+      "case": "equal",
+      "expected": "threshold_not_met",
+      "actual": "threshold_not_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:005",
+      "case": "above",
+      "expected": "threshold_not_met",
+      "actual": "threshold_not_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:005",
+      "case": "missing_value",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:005",
+      "case": "missing_unit",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:005",
+      "case": "wrong_unit",
+      "expected": "invalid_measurement_context",
+      "actual": "invalid_measurement_context",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:005",
+      "case": "missing_context",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m3:criterion:green:002",
+      "case": "below",
+      "expected": "threshold_not_met",
+      "actual": "threshold_not_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m3:criterion:green:002",
+      "case": "equal",
+      "expected": "threshold_met",
+      "actual": "threshold_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m3:criterion:green:002",
+      "case": "above",
+      "expected": "threshold_met",
+      "actual": "threshold_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m3:criterion:green:002",
+      "case": "missing_value",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m3:criterion:green:002",
+      "case": "missing_unit",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m3:criterion:green:002",
+      "case": "wrong_unit",
+      "expected": "invalid_measurement_context",
+      "actual": "invalid_measurement_context",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m3:criterion:green:002",
+      "case": "missing_context",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m9:criterion:green:005",
+      "case": "below",
+      "expected": "threshold_met",
+      "actual": "threshold_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m9:criterion:green:005",
+      "case": "equal",
+      "expected": "threshold_not_met",
+      "actual": "threshold_not_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m9:criterion:green:005",
+      "case": "above",
+      "expected": "threshold_not_met",
+      "actual": "threshold_not_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m9:criterion:green:005",
+      "case": "missing_value",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m9:criterion:green:005",
+      "case": "missing_unit",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m9:criterion:green:005",
+      "case": "wrong_unit",
+      "expected": "invalid_measurement_context",
+      "actual": "invalid_measurement_context",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:m9:criterion:green:005",
+      "case": "missing_context",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+      "case": "below",
+      "expected": "threshold_met",
+      "actual": "threshold_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+      "case": "equal",
+      "expected": "threshold_not_met",
+      "actual": "threshold_not_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+      "case": "above",
+      "expected": "threshold_not_met",
+      "actual": "threshold_not_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+      "case": "missing_value",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+      "case": "missing_unit",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+      "case": "wrong_unit",
+      "expected": "invalid_measurement_context",
+      "actual": "invalid_measurement_context",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+      "case": "missing_context",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e7:criterion:green:002",
+      "case": "below",
+      "expected": "threshold_met",
+      "actual": "threshold_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e7:criterion:green:002",
+      "case": "equal",
+      "expected": "threshold_not_met",
+      "actual": "threshold_not_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e7:criterion:green:002",
+      "case": "above",
+      "expected": "threshold_not_met",
+      "actual": "threshold_not_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e7:criterion:green:002",
+      "case": "missing_value",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e7:criterion:green:002",
+      "case": "missing_unit",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e7:criterion:green:002",
+      "case": "wrong_unit",
+      "expected": "invalid_measurement_context",
+      "actual": "invalid_measurement_context",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:e7:criterion:green:002",
+      "case": "missing_context",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+      "case": "below",
+      "expected": "threshold_not_met",
+      "actual": "threshold_not_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+      "case": "equal",
+      "expected": "threshold_met",
+      "actual": "threshold_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+      "case": "above",
+      "expected": "threshold_met",
+      "actual": "threshold_met",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+      "case": "missing_value",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+      "case": "missing_unit",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+      "case": "wrong_unit",
+      "expected": "invalid_measurement_context",
+      "actual": "invalid_measurement_context",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+      "case": "missing_context",
+      "expected": "insufficient_information",
+      "actual": "insufficient_information",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m1:criterion:green:020",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m1:criterion:amber:001",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m2:criterion:amber:001",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m2:criterion:amber:012",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m4:criterion:amber:001",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m5:criterion:green:005",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m9:criterion:green:003",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:m9:criterion:green:004",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:w7:criterion:amber:003",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:w7:criterion:amber:004",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:mitigation:w7:criterion:amber:005",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:adaptation:wa4:criterion:adaptation_activity_specific:007",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:annex6:plan",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:annex6:table8-framing",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:protection-of-healthy-ec:01",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:protection-of-healthy-ec:02",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:protection-of-healthy-ec:03",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:protection-of-healthy-ec:04",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:protection-of-healthy-ec:05",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:pollution-prevention-and:01",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:sustainable-use-and-prot:01",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:sustainable-use-and-prot:02",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:sustainable-use-and-prot:03",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:sustainable-use-and-prot:04",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:sustainable-use-and-prot:05",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:promotion-of-circular-ec:01",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:promotion-of-circular-ec:02",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:promotion-of-circular-ec:03",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    },
+    {
+      "requirement_id": "pgt2025:land-use-dnsh:table8:promotion-of-circular-ec:04",
+      "case": "blocked_even_if_user_asserts_compliant",
+      "expected": "methodology_blocked",
+      "actual": "methodology_blocked",
+      "alignment": "not_determined",
+      "pass": true
+    }
+  ],
+  "overall_pass": true
+}

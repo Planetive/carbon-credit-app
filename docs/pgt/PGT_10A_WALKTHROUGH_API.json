@@ -1,0 +1,454 @@
+{
+  "phase": "PGT.10A",
+  "api_base": "http://127.0.0.1:8010",
+  "package_expected": "pgt-evaluation-package-2025.2a.5",
+  "success_count": 20,
+  "total": 20,
+  "reporting_years": {
+    "classifiable": {
+      "E1": 2141,
+      "E2": 2142,
+      "E4": 2143,
+      "E10": 2144,
+      "E11": 2145,
+      "E12": 2146,
+      "T2": 2147,
+      "T8": 2148,
+      "M7": 2149,
+      "W2": 2150,
+      "B2": 2151,
+      "B3": 2152,
+      "E8": 2153,
+      "W3": 2154,
+      "W4": 2155,
+      "B1": 2156,
+      "E5": 2157,
+      "T1": 2158,
+      "M6": 2159,
+      "M8": 2160
+    },
+    "negative_cases": {
+      "dnsh_fail": 2131,
+      "missing_evidence": 2132,
+      "exclusion": 2133
+    },
+    "assessment_period": "2029-01-01/2029-12-31",
+    "note": "Requested unique years 2201+; API rejects reporting_year > 2200 (fastapi_app/pgt/service.py). Used 2141\u20132160 (+ 2131\u20132133 negatives). Period fixed at 2029 so amber pathway_windows (valid_until 2030) remain open."
+  },
+  "results": [
+    {
+      "activity_code": "E1",
+      "pathway_target": "green",
+      "assessment_id": "00eaacda-62c8-4623-8e37-5b126dd98955",
+      "activity_id": "585dddd7-0a0d-4a6f-abf6-3ad9179880fc",
+      "reporting_year": 2141,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/00eaacda-62c8-4623-8e37-5b126dd98955?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "E2",
+      "pathway_target": "green",
+      "assessment_id": "6036bd40-90f0-4542-9ccc-2bd4d9d16d15",
+      "activity_id": "3c832040-9067-4687-bfd1-bbd81c32a34f",
+      "reporting_year": 2142,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/6036bd40-90f0-4542-9ccc-2bd4d9d16d15?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "E4",
+      "pathway_target": "green",
+      "assessment_id": "6b01257c-6a1e-4feb-be47-17cf3e4f2682",
+      "activity_id": "0da52acf-1c97-46c4-921a-803996bfe3bf",
+      "reporting_year": 2143,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/6b01257c-6a1e-4feb-be47-17cf3e4f2682?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "E10",
+      "pathway_target": "green",
+      "assessment_id": "781acbed-fb1c-498f-8c92-4c696bf769e3",
+      "activity_id": "cd98a8cf-d408-422d-ae0e-a18a126f1208",
+      "reporting_year": 2144,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/781acbed-fb1c-498f-8c92-4c696bf769e3?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "E11",
+      "pathway_target": "green",
+      "assessment_id": "a1af64dc-8891-4d91-b11c-3e64e20931e6",
+      "activity_id": "781d974d-e8a5-45dd-80b3-b41cb5ca38ed",
+      "reporting_year": 2145,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/a1af64dc-8891-4d91-b11c-3e64e20931e6?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "E12",
+      "pathway_target": "green",
+      "assessment_id": "b4eba029-7402-44d5-965b-91340c6bbfbc",
+      "activity_id": "be35179c-0446-43a4-a58e-b846edad793d",
+      "reporting_year": 2146,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/b4eba029-7402-44d5-965b-91340c6bbfbc?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "T2",
+      "pathway_target": "green",
+      "assessment_id": "86be9640-85c8-404b-b96e-d7435c2a0bb6",
+      "activity_id": "4ac5c9f3-0e10-4205-bf79-714d096cac03",
+      "reporting_year": 2147,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/86be9640-85c8-404b-b96e-d7435c2a0bb6?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "T8",
+      "pathway_target": "green",
+      "assessment_id": "26e0e4d3-b915-462c-a19c-2b3c1a0dd8e5",
+      "activity_id": "00cebf94-31a4-410d-a631-f5552ca86068",
+      "reporting_year": 2148,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/26e0e4d3-b915-462c-a19c-2b3c1a0dd8e5?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "M7",
+      "pathway_target": "green",
+      "assessment_id": "ccca5bb8-af96-4f1b-a12c-8194bcca6d06",
+      "activity_id": "1c7acc78-21e9-4954-a0bb-2439c0ca3d1d",
+      "reporting_year": 2149,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/ccca5bb8-af96-4f1b-a12c-8194bcca6d06?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "W2",
+      "pathway_target": "green",
+      "assessment_id": "0fc0f79b-e764-40cd-9292-6e02f17f22be",
+      "activity_id": "0f7b4184-0f53-407d-a29f-7ab5b474fb8c",
+      "reporting_year": 2150,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/0fc0f79b-e764-40cd-9292-6e02f17f22be?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "B2",
+      "pathway_target": "green",
+      "assessment_id": "606ba29a-622f-4422-a2a5-ac2dcf85616c",
+      "activity_id": "a06ea5f6-ae33-46f1-983c-6a6d28febd9b",
+      "reporting_year": 2151,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/606ba29a-622f-4422-a2a5-ac2dcf85616c?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "B3",
+      "pathway_target": "green",
+      "assessment_id": "3362af6e-4d9a-47d7-ba1e-4ea9804c5050",
+      "activity_id": "82c0ccd3-7328-47f0-902b-a1614450ffdb",
+      "reporting_year": 2152,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/3362af6e-4d9a-47d7-ba1e-4ea9804c5050?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "E8",
+      "pathway_target": "green",
+      "assessment_id": "e7503f8e-83eb-451c-bb0d-8d07c88e2624",
+      "activity_id": "5d156cdb-6745-4b08-8d93-2b0b5bd0064d",
+      "reporting_year": 2153,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/e7503f8e-83eb-451c-bb0d-8d07c88e2624?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "W3",
+      "pathway_target": "amber",
+      "assessment_id": "bec883e9-6db7-4a02-a2fb-c70a7da2e113",
+      "activity_id": "29d1dd95-3ef6-4081-bb4b-9fc42f4f2de9",
+      "reporting_year": 2154,
+      "proposed_outcome": "amber_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/bec883e9-6db7-4a02-a2fb-c70a7da2e113?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "W4",
+      "pathway_target": "green",
+      "assessment_id": "9eb42f69-088a-4ec7-b50c-9b635a1441df",
+      "activity_id": "867c43c9-b19e-426e-b597-3c17fa8906c9",
+      "reporting_year": 2155,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/9eb42f69-088a-4ec7-b50c-9b635a1441df?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "B1",
+      "pathway_target": "green",
+      "assessment_id": "f1ecab87-c251-480f-8e40-8e55e39784a4",
+      "activity_id": "11d2945e-1882-4279-b1f7-4da67a0d8b28",
+      "reporting_year": 2156,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/f1ecab87-c251-480f-8e40-8e55e39784a4?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "E5",
+      "pathway_target": "green",
+      "assessment_id": "6f6c0517-60fb-468f-8e6c-5b25327219d7",
+      "activity_id": "c42120e9-8aec-413c-b7ab-a96b4fb8a372",
+      "reporting_year": 2157,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/6f6c0517-60fb-468f-8e6c-5b25327219d7?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "T1",
+      "pathway_target": "green",
+      "assessment_id": "3c7ae39a-28ff-4ce8-aa80-6a67266b647a",
+      "activity_id": "1444ef64-d7ce-4ee2-9df6-f528b61b1615",
+      "reporting_year": 2158,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/3c7ae39a-28ff-4ce8-aa80-6a67266b647a?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "M6",
+      "pathway_target": "green",
+      "assessment_id": "3b662a1a-e03a-407a-a40a-419a14487816",
+      "activity_id": "62463005-ac33-44cd-8f79-75528274e50d",
+      "reporting_year": 2159,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/3b662a1a-e03a-407a-a40a-419a14487816?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    },
+    {
+      "activity_code": "M8",
+      "pathway_target": "green",
+      "assessment_id": "364a145b-0ccf-42ef-a3c2-8b7256dba4f9",
+      "activity_id": "9536d80a-d387-4762-ae29-8a6a8365e67c",
+      "reporting_year": 2160,
+      "proposed_outcome": "green_aligned",
+      "approval_status": 200,
+      "approval_body": {
+        "status": "approved_local_pilot",
+        "reportable": false,
+        "official": false
+      },
+      "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/364a145b-0ccf-42ef-a3c2-8b7256dba4f9?step=6",
+      "reportable": false,
+      "local_pilot": true,
+      "package_version": "pgt-evaluation-package-2025.2a.5"
+    }
+  ],
+  "negative_cases": {
+    "success_count": 3,
+    "total": 3,
+    "cases": [
+      {
+        "case": "dnsh_fail",
+        "activity_code": "E1",
+        "assessment_id": "c7aed546-2a9a-46a4-92c9-e723c1c67eac",
+        "activity_id": "520786fe-3743-45a6-8b40-27ad64a0dc47",
+        "reporting_year": 2131,
+        "proposed_outcome": "not_aligned",
+        "expected_outcomes": [
+          "not_aligned"
+        ],
+        "pass": true,
+        "package_version": "pgt-evaluation-package-2025.2a.5",
+        "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/c7aed546-2a9a-46a4-92c9-e723c1c67eac?step=6",
+        "note": "Negative spot-check \u2014 no approval attempted"
+      },
+      {
+        "case": "missing_evidence",
+        "activity_code": "E1",
+        "assessment_id": "c2344613-4d7c-43d1-ac6a-8e59c896a1de",
+        "activity_id": "24bf2ecd-11f7-47aa-919f-661545610daf",
+        "reporting_year": 2132,
+        "proposed_outcome": "not_eligible",
+        "expected_outcomes": [
+          "not_eligible",
+          "undetermined"
+        ],
+        "pass": true,
+        "package_version": "pgt-evaluation-package-2025.2a.5",
+        "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/c2344613-4d7c-43d1-ac6a-8e59c896a1de?step=6",
+        "note": "Negative spot-check \u2014 no approval attempted"
+      },
+      {
+        "case": "exclusion",
+        "activity_code": "E1",
+        "assessment_id": "9c33ec72-6493-428e-9185-9a4af3470d79",
+        "activity_id": "5cc82744-6e2c-4939-83d0-a90a17e231c5",
+        "reporting_year": 2133,
+        "proposed_outcome": "not_aligned",
+        "expected_outcomes": [
+          "not_aligned"
+        ],
+        "pass": true,
+        "package_version": "pgt-evaluation-package-2025.2a.5",
+        "spa_url": "http://127.0.0.1:8080/pgt-taxonomy/assessments/9c33ec72-6493-428e-9185-9a4af3470d79?step=6",
+        "note": "Negative spot-check \u2014 no approval attempted"
+      }
+    ]
+  },
+  "note": "Local Pilot \u2014 Not Reportable",
+  "api_restart_note": "If portfolio package_reassessment_required behaviour is missing for older package_version approvals, restart the isolated API process so it loads the current portfolio.py (PGT.10A)."
+}

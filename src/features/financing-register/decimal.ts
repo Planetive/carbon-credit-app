@@ -1,0 +1,60 @@
+import type { Money } from "./types";
+
+function units(value: string, scale: number): bigint {
+  const [whole, fraction = ""] = value.split(".");
+  return BigInt(`${whole}${fraction.padEnd(scale, "0")}`);
+}
+
+function fromUnits(value: bigint, scale: number): string {
+  const sign = value < 0n ? "-" : "";
+  const digits = (value < 0n ? -value : value).toString().padStart(scale + 1, "0");
+  return `${sign}${digits.slice(0, -scale)}.${digits.slice(-scale)}`;
+}
+
+export function moneyOrNull(raw: string): string | null {
+  const value = raw.trim();
+  if (!value) return null;
+  if (!/^\d+(?:\.\d{1,2})?$/.test(value)) {
+    throw new Error("Enter a non-negative amount with at most two decimal places.");
+  }
+  const amount = units(value, 2);
+  if (amount > 99999999999999999999n) throw new Error("The amount is too large.");
+  return fromUnits(amount, 2);
+}
+
+export function shareOrNull(raw: string): string | null {
+  const value = raw.trim();
+  if (!value) return null;
+  if (!/^\d+(?:\.\d{1,8})?$/.test(value) || units(value, 8) > 100000000n) {
+    throw new Error("Enter a share from 0 to 1 with at most eight decimal places.");
+  }
+  return value;
+}
+
+export function greaterThan(a: string | null, b: string | null): boolean {
+  return a !== null && b !== null && units(a, 2) > units(b, 2);
+}
+
+export function formatMoney(value: Money, currency?: string): string {
+  if (value == null) return "—";
+  const [whole, fraction = ""] = value.split(".");
+  const text = `${whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}.${fraction.padEnd(2, "0")}`;
+  return currency ? `${text} ${currency}` : text;
+}
+
+/** Missing lines are not zero: the recorded subtotal is only a lower bound. */
+export function allocationTotals(values: Money[], ceiling: Money, kind: "amount" | "share") {
+  const scale = kind === "amount" ? 2 : 8;
+  let total = 0n;
+  let missing = false;
+  for (const value of values) {
+    if (value == null) missing = true;
+    else total += units(value, scale);
+  }
+  const render = (value: bigint) => kind === "amount" ? fromUnits(value, 2) : `${fromUnits(value, 6).replace(/0+$/, "").replace(/\.$/, "")}%`;
+  return {
+    allocated: missing && values.every((value) => value == null) ? null : render(total),
+    partial: missing,
+    remaining: ceiling == null || missing ? null : render(units(ceiling, scale) - total),
+  };
+}

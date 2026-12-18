@@ -45,6 +45,7 @@ import {
   readSelectedReportingYear,
   writeSelectedReportingYear,
 } from "@/features/emission-calculator/results/reportingYear";
+import { useReportingYearSync } from "@/components/enterprise/ReportingPeriodControl";
 import {
   blockEpaCompanySnapshot,
   blockEpaWizardHandoff,
@@ -148,6 +149,7 @@ const EmissionCalculatorEPA = () => {
   const { user } = useAuth();
   const { currentOrganization, loading: organizationLoading } = useOrganization();
   const [reportingYear, setReportingYear] = useState(readSelectedReportingYear);
+  useReportingYearSync(setReportingYear);
   const { toast } = useToast();
   const defaultManualCategory = "scope1Screening";
 

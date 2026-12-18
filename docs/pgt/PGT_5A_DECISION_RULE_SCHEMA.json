@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://planetive.local/schemas/pgt-5a-decision-rule-candidate.schema.json",
+  "title": "PGT.5A candidate decision rule",
+  "description": "Versioned candidate decision-rule shape for PGT.5A. Evaluating or storing a rule does not classify an activity and does not enable automation.",
+  "type": "object",
+  "required": [
+    "rule_id",
+    "requirement_id",
+    "methodology_version",
+    "candidate_version",
+    "official_text",
+    "obligation",
+    "evaluation_mode",
+    "executable",
+    "classification_enabled"
+  ],
+  "properties": {
+    "rule_id": {
+      "type": "string"
+    },
+    "requirement_id": {
+      "type": "string"
+    },
+    "methodology_version": {
+      "const": "pgt-methodology-2025.2a"
+    },
+    "candidate_version": {
+      "type": "string"
+    },
+    "layer": {
+      "enum": [
+        "screening",
+        "generic_dnsh",
+        "specific_dnsh",
+        "mss"
+      ]
+    },
+    "official_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pathway": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "obligation": {
+      "enum": [
+        "mandatory",
+        "recommended",
+        "conditional",
+        "illustrative",
+        "explicitly_not_applicable",
+        "not_specified",
+        "ambiguous"
+      ]
+    },
+    "logic": {
+      "enum": [
+        "all",
+        "any",
+        "one_of",
+        "one_of_risk_level",
+        "all_named",
+        "not_specified"
+      ]
+    },
+    "evaluation_mode": {
+      "enum": [
+        "automatically_evaluable",
+        "manual_judgement",
+        "blocked",
+        "unverified",
+        "non_question"
+      ]
+    },
+    "official_text": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "source_id": {
+          "type": "string"
+        },
+        "printed_pages": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "scientific": {
+      "type": "object",
+      "properties": {
+        "measure_kind": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "threshold": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "formula": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "emissions_boundary": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "do_not_use_pcaf_attributed_emissions": {
+          "const": true
+        },
+        "do_not_invent_emission_factors": {
+          "const": true
+        },
+        "do_not_reverse_printed_operator": {
+          "const": true
+        }
+      }
+    },
+    "response_states_allowed": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "compliant",
+          "non_compliant",
+          "not_applicable_with_justification",
+          "insufficient_information",
+          "pending_evidence",
+          "requires_expert_review"
+        ]
+      }
+    },
+    "executable": {
+      "const": false
+    },
+    "classification_enabled": {
+      "const": false
+    },
+    "classification_effects": {
+      "type": "object",
+      "properties": {
+        "satisfies_requirement_only": {
+          "const": true
+        },
+        "does_not_set_alignment": {
+          "const": true
+        },
+        "does_not_set_contribution_class": {
+          "const": true
+        },
+        "green_and_amber_remain_distinct": {
+          "const": true
+        }
+      }
+    }
+  }
+}

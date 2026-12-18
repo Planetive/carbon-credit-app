@@ -1,0 +1,63 @@
+{
+  "generated_at": "2026-12-16T09:36:57.273640+00:00",
+  "phase": "PGT.5B.3",
+  "executable": false,
+  "classification_enabled_offline_prototype": true,
+  "api_routes": false,
+  "persistence": false,
+  "reportable": false,
+  "pytest": {
+    "exit_code": 0,
+    "passed": 94,
+    "failed": 0,
+    "summary_line": "94 passed in 5.96s"
+  },
+  "integrity_checks": {
+    "eligibility_separated_from_contribution": true,
+    "empty_dnsh_set_does_not_auto_pass": true,
+    "w5_explicit_na_specific_dnsh": true,
+    "m2_outstanding_includes_blocked": true,
+    "generic_dnsh_objectives_validated": true,
+    "w5_m2_no_positive_alignment": true,
+    "client_reviewed_flag_not_authorization": true
+  },
+  "worked_example_outcomes": {
+    "E1_green_success": "green_aligned",
+    "E1_eligibility_failure": "not_eligible",
+    "E1_missing_evidence": "undetermined",
+    "E2_green_success": "green_aligned",
+    "E2_eligibility_failure": "not_eligible",
+    "E2_missing_evidence": "undetermined",
+    "E4_green_success": "green_aligned",
+    "E4_eligibility_failure": "not_eligible",
+    "E4_missing_evidence": "undetermined",
+    "E4_threshold_failure": "not_aligned",
+    "E1_failed_dnsh": "not_aligned",
+    "E1_failed_mss": "not_aligned",
+    "W5_incomplete_no_positive": "undetermined",
+    "M2_blocked_outstanding_visible": "undetermined",
+    "empty_specific_dnsh_undetermined": "safeguards_undetermined",
+    "W5_explicit_na_specific_dnsh": "safeguards_satisfied",
+    "E1_valid_offline_approval": "green_aligned"
+  },
+  "ready_for_5c_local_integration": {
+    "backend_service_contract": true,
+    "frontend_review_ui_contract": true,
+    "e1": true,
+    "e2": true,
+    "e4": true,
+    "w5": false,
+    "m2": false,
+    "persistence": false,
+    "api_routes": false,
+    "reportable_results": false
+  },
+  "remaining_blockers": [
+    "W5 incomplete \u2014 no positive classification until methodology/eligibility gaps closed",
+    "M2 amber DISC unresolved \u2014 blocked criteria remain outstanding",
+    "No API mount, persistence, or portfolio ratio computation in 5B.3",
+    "Reviewer approval is offline prototype only; not official/reportable",
+    "Candidate.3 and frozen methodology-2025.2a must remain unchanged"
+  ],
+  "overall_pass": true
+}

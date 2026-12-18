@@ -1,54 +1,16 @@
-import { Link, Outlet, useLocation } from "react-router-dom";
-import AppHeader from "./AppHeader";
+import { Link, Outlet } from "react-router-dom";
 import { useScrollToTop } from "@/hooks/use-scroll-to-top";
-import DashboardSidebar from "@/components/DashboardSidebar";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
+import { EnterpriseShell } from "@/components/enterprise/EnterpriseShell";
 
 const FIRST_LOGIN_LEGAL_KEY_PREFIX = "first-login-legal-dismissed";
 
 const MainLayout = () => {
-  // Scroll to top when navigating to any page - applies globally
   useScrollToTop();
-  const location = useLocation();
   const { user } = useAuth();
-  const [activeSection, setActiveSection] = useState<string>('overview');
+  const [activeSection, setActiveSection] = useState<string>("overview");
   const [showFirstLoginLegal, setShowFirstLoginLegal] = useState(false);
-
-  // Routes that should show the sidebar (keep shell aligned with DashboardSidebar destinations)
-  const sidebarRoutes = [
-    '/dashboard',
-    '/bank-portfolio',
-    '/esg-management',
-    '/esg-health-check',
-    '/project-wizard',
-    '/reports',
-    '/asset-monitoring',
-    '/supply-chain-intelligence',
-    '/ai-advisor',
-  ];
-
-  const shouldShowSidebar = sidebarRoutes.some(route => location.pathname.startsWith(route));
-  const isAssetMonitoringRoute = location.pathname.startsWith("/asset-monitoring");
-  const isFullBleedContentRoute =
-    isAssetMonitoringRoute ||
-    location.pathname.startsWith("/reports") ||
-    location.pathname.startsWith("/esg-management") ||
-    location.pathname.startsWith("/ai-advisor");
-
-  // Check if navigation state has activeSection and set it
-  useEffect(() => {
-    const sectionFromState = (location.state as { activeSection?: string } | null)?.activeSection;
-    if (sectionFromState) {
-      setActiveSection(sectionFromState);
-      return;
-    }
-    if (location.pathname === "/bank-portfolio") {
-      setActiveSection("portfolio");
-    }
-    // Do not force "overview" on every /dashboard visit without state — that
-    // wiped the section after history.replaceState cleared navigation state.
-  }, [location.state, location.pathname]);
 
   useEffect(() => {
     if (!user?.id) {
@@ -58,11 +20,7 @@ const MainLayout = () => {
 
     const dismissedKey = `${FIRST_LOGIN_LEGAL_KEY_PREFIX}:${user.id}`;
     const isDismissed = localStorage.getItem(dismissedKey) === "true";
-    if (isDismissed) {
-      setShowFirstLoginLegal(false);
-      return;
-    }
-    setShowFirstLoginLegal(true);
+    setShowFirstLoginLegal(!isDismissed);
   }, [user]);
 
   const dismissFirstLoginLegal = () => {
@@ -73,63 +31,42 @@ const MainLayout = () => {
   };
 
   const legalNoticeCard = showFirstLoginLegal ? (
-    <div className="fixed left-4 bottom-4 z-[60] w-[calc(100vw-2rem)] max-w-sm rounded-xl border border-[#BFE3D3] bg-white/95 shadow-xl backdrop-blur p-4">
-      <p className="text-sm font-semibold text-gray-900">Before you continue</p>
-      <p className="mt-1 text-xs text-gray-600">
+    <div className="fixed bottom-4 left-4 z-[60] w-[calc(100vw-2rem)] max-w-sm rounded-[10px] border border-rc-line bg-white p-4 shadow-xl">
+      <p className="text-sm font-semibold text-rc-ink">Before you continue</p>
+      <p className="mt-1 text-xs leading-relaxed text-rc-muted">
         To help protect your organization’s data, please review our Terms, Privacy Policy, and Data Consent before continuing.
       </p>
       <div className="mt-3 flex flex-wrap gap-2 text-xs">
-        <Link to="/terms-and-conditions" className="text-[#0F6E56] hover:underline">Terms</Link>
-        <span className="text-gray-300">|</span>
-        <Link to="/privacy-policy" className="text-[#0F6E56] hover:underline">Privacy</Link>
-        <span className="text-gray-300">|</span>
-        <Link to="/data-consent" className="text-[#0F6E56] hover:underline">Data Consent</Link>
+        <Link to="/terms-and-conditions" className="text-rc-primary hover:underline">
+          Terms
+        </Link>
+        <span className="text-[#C5D0D4]">|</span>
+        <Link to="/privacy-policy" className="text-rc-primary hover:underline">
+          Privacy
+        </Link>
+        <span className="text-[#C5D0D4]">|</span>
+        <Link to="/data-consent" className="text-rc-primary hover:underline">
+          Data Consent
+        </Link>
       </div>
       <button
+        type="button"
         onClick={dismissFirstLoginLegal}
-        className="mt-3 w-full rounded-md bg-[#1D9E75] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#22B87E] transition-colors"
+        className="mt-3 w-full rounded-lg bg-rc-primary px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#1B5342] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rc-emerald"
       >
         Got it
       </button>
     </div>
   ) : null;
 
-  if (!shouldShowSidebar) {
-    return (
-      <>
-        <AppHeader />
-        <main className="flex-1">
-          <Outlet context={{ activeSection, setActiveSection }} />
-        </main>
-        {legalNoticeCard}
-      </>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-[#F3F5F4] flex flex-col lg:h-screen lg:max-h-screen lg:overflow-hidden">
-      <div className="lg:hidden flex-shrink-0">
-        <AppHeader />
-      </div>
-      <div className="flex flex-1 min-h-0 overflow-hidden">
-        <div className="hidden lg:flex flex-shrink-0 sticky top-0 self-start h-full lg:h-screen lg:max-h-screen z-30">
-          <DashboardSidebar activeSection={activeSection} onSectionChange={setActiveSection} />
-        </div>
-        <div className="flex flex-1 flex-col min-h-0 min-w-0 overflow-hidden">
-          <main
-            className={
-              isFullBleedContentRoute
-                ? "flex-1 min-h-0 overflow-y-auto custom-scrollbar bg-[#F8FAF8] p-0"
-                : "flex-1 min-h-0 overflow-y-auto custom-scrollbar pt-4 px-[18px] pb-5"
-            }
-          >
-            <Outlet context={{ activeSection, setActiveSection }} />
-          </main>
-        </div>
-      </div>
+    <>
+      <EnterpriseShell activeSection={activeSection} onSectionChange={setActiveSection}>
+        <Outlet context={{ activeSection, setActiveSection }} />
+      </EnterpriseShell>
       {legalNoticeCard}
-    </div>
+    </>
   );
 };
 
-export default MainLayout; 
+export default MainLayout;

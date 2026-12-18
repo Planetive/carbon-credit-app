@@ -1,3 +1,6 @@
+import { reportingYearFromPeriod } from "@/features/emission-calculator/results/reportingYear";
+import { canSaveReportableSsp } from "@/features/finance-emissions/ssp/reportableGuard";
+import { canSaveReportableUop } from "@/features/finance-emissions/uop/reportableGuard";
 import { extractFinancingInstanceId } from "@/utils/financedExposureIdentity";
 
 /**
@@ -156,8 +159,9 @@ export function isUopUnderlyingReportingRow(row: FinancedCalculationRow): boolea
 export function hasUnresolvedUopOverlap(row: FinancedCalculationRow): boolean {
   const results = resultsRecord(row.results);
   const overlap = results?.overlap;
-  if (overlap && typeof overlap === "object" && (overlap as Record<string, unknown>).status === "review_required") {
-    return true;
+  if (overlap && typeof overlap === "object") {
+    const record = overlap as Record<string, unknown>;
+    if (record.status === "review_required" || record.detected === true) return true;
   }
   return String(row.status ?? "").trim().toLowerCase() === "review_required";
 }
@@ -202,6 +206,11 @@ function sumEmissions(rows: FinancedCalculationRow[]): number {
  */
 export type FinancedSelectionOptions = {
   reportingYear?: string | null;
+  /**
+   * Overrides the Use of Proceeds and securitisation release flags.
+   * Production callers leave this unset so the flags decide.
+   */
+  includeRestrictedStructures?: boolean;
 };
 
 export function rowReportingYear(row: FinancedCalculationRow): string | null {
@@ -212,9 +221,97 @@ export function rowReportingYear(row: FinancedCalculationRow): string | null {
   return fromInputs || fromResults || null;
 }
 
+/** Calendar year of an explicit YYYY or YYYY-MM stamp. A blank period is unassigned. created_at is not a year. */
+export function rowReportingCalendarYear(row: FinancedCalculationRow): number | null {
+  return reportingYearFromPeriod(rowReportingYear(row) || "");
+}
+
+export function recordedAmount(value: unknown): number | null {
+  if (value == null || value === "") return null;
+  const amount = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(amount) ? amount : null;
+}
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  return value as Record<string, unknown>;
+}
+
+/** Four-digit calendar year from an explicit YYYY or YYYY-MM stamp. */
+export function reportingYearStamp(value: unknown): string | null {
+  const year = reportingYearFromPeriod(value == null ? "" : String(value));
+  return year == null ? null : String(year);
+}
+
+function stampFromRecord(record: Record<string, unknown> | null): string | null {
+  if (!record) return null;
+  return reportingYearStamp(record.reporting_year || record.reportingYear);
+}
+
+/**
+ * Copy an explicit reporting year onto both stored JSON documents.
+ * A missing year is left missing. created_at is never used.
+ */
+export function withPersistedReportingYear<T extends { inputs?: unknown; results?: unknown }>(data: T): T {
+  const inputs = asRecord(data.inputs);
+  const results = asRecord(data.results);
+  const stamp = stampFromRecord(inputs) || stampFromRecord(results);
+  if (!stamp) return data;
+  return {
+    ...data,
+    inputs: { ...(inputs || {}), reporting_year: stamp },
+    results: { ...(results || {}), reporting_year: stamp },
+  };
+}
+
+/** Read a year back from a stored JWT row or a legacy Supabase row. */
+export function storedCalculationDocuments(source: {
+  inputs?: unknown;
+  results?: unknown;
+  reporting_year?: unknown;
+  calculation_steps?: unknown;
+}): { inputs: Record<string, unknown> | null; results: unknown } {
+  const inputs = asRecord(source.inputs);
+  const results = asRecord(source.results);
+  const steps = asRecord(source.calculation_steps);
+  const stamp =
+    stampFromRecord(inputs) ||
+    stampFromRecord(results) ||
+    stampFromRecord(steps) ||
+    reportingYearStamp(source.reporting_year);
+  if (!stamp) {
+    return {
+      inputs,
+      results: source.results,
+    };
+  }
+  return {
+    inputs: { ...(inputs || {}), reporting_year: stamp },
+    results: { ...(results || {}), reporting_year: stamp },
+  };
+}
+
+function requestedCalendarYear(value: string): number | null {
+  return reportingYearFromPeriod(value) ?? null;
+}
+
+function matchesRequestedYear(row: FinancedCalculationRow, wantedYear: string): boolean {
+  if (!wantedYear) return true;
+  const calendar = rowReportingCalendarYear(row);
+  const wanted = requestedCalendarYear(wantedYear);
+  return calendar != null && wanted != null && calendar === wanted;
+}
+
+function structureIsReportable(formulaId: string | null | undefined, options?: FinancedSelectionOptions): boolean {
+  if (options?.includeRestrictedStructures === true) return true;
+  if (options?.includeRestrictedStructures === false) return false;
+  if (isUopParentFormulaId(formulaId)) return canSaveReportableUop();
+  if (isSspParentFormulaId(formulaId)) return canSaveReportableSsp();
+  return false;
+}
+
 function yearRank(row: FinancedCalculationRow): number {
-  const year = Number(rowReportingYear(row) || 0);
-  return Number.isFinite(year) ? year : 0;
+  return rowReportingCalendarYear(row) ?? 0;
 }
 
 function collapseSameFinancingInstance(rows: FinancedCalculationRow[]): FinancedCalculationRow[] {
@@ -243,9 +340,7 @@ export function selectFinancedGroup(
   const wantedYear = String(options?.reportingYear || "").trim();
   const eligible = rows.filter((row) => {
     if (!isEligibleFinancedRow(row)) return false;
-    if (!wantedYear) return true;
-    const year = rowReportingYear(row);
-    return !year || year === wantedYear;
+    return matchesRequestedYear(row, wantedYear);
   });
   const calcKind = eligible[0]?.calcKind ?? rows[0]?.calcKind ?? "finance";
   const counterpartyId = eligible[0]?.counterpartyId ?? rows[0]?.counterpartyId ?? null;
@@ -273,7 +368,7 @@ export function selectFinancedGroup(
   }
 
   const specialParents = collapseSameFinancingInstance(
-    working.filter((row) => isSpecialParentFormulaId(row.formulaId)),
+    working.filter((row) => isSpecialParentFormulaId(row.formulaId) && structureIsReportable(row.formulaId, options)),
   );
   const general = working.filter((row) => !isSpecialParentFormulaId(row.formulaId));
   const aggregates = general.filter((row) => isAggregateFormulaId(row.formulaId));
@@ -351,6 +446,16 @@ export function summarizeFinancedPortfolio(
   };
 }
 
+/** Null when that part has no reportable calculation. A stored zero stays zero. */
+export function officialReportedTotal(
+  summary: FinancedPortfolioSummary,
+  calcKind: FinancedCalcKind,
+): number | null {
+  const active = summary.groups.some((group) => group.calcKind === calcKind && group.reason !== "empty");
+  if (!active) return null;
+  return calcKind === "finance" ? summary.financeTotal : summary.facilitatedTotal;
+}
+
 /**
  * Category 15 / facilitated import candidates.
  * One logical total per counterparty: the aggregate when present, otherwise
@@ -369,8 +474,9 @@ export function selectImportableFinancedRows(
 export function selectCompanyDisplayRow(
   rows: FinancedCalculationRow[],
   calcKind: FinancedCalcKind,
+  options?: FinancedSelectionOptions,
 ): FinancedCalculationRow | null {
-  const group = selectFinancedGroups(rows, calcKind).find(
+  const group = selectFinancedGroups(rows, calcKind, options).find(
     (item) => item.calcKind === calcKind && item.reason !== "empty",
   );
   if (!group) return null;
@@ -412,6 +518,7 @@ export function emissionCalculationToReportingRow(
     results?: unknown;
     data_quality_score?: number | null;
     inputs?: Record<string, unknown> | null;
+    reporting_year?: unknown;
     exposure_id?: string | null;
     attribution_factor?: number | null;
     formula_name?: string | null;
@@ -421,20 +528,21 @@ export function emissionCalculationToReportingRow(
 ): FinancedCalculationRow | null {
   const calcKind = normalizeFinancedCalcKind(calc.calculation_type);
   if (!calcKind) return null;
+  const stored = storedCalculationDocuments(calc);
   return {
     id: String(calc.id),
     counterpartyId: calc.counterparty_id ?? null,
     calcKind,
     formulaId: calc.formula_id ?? null,
     formulaName: calc.formula_name ?? null,
-    financedEmissions: financedEmissionsNumber(calc.financed_emissions),
+    financedEmissions: recordedAmount(calc.financed_emissions) ?? Number.NaN,
     status: calc.status ?? "completed",
     updatedAt: calc.updated_at ?? null,
     createdAt: calc.created_at ?? null,
     source,
-    results: calc.results,
+    results: stored.results,
     dataQualityScore: calc.data_quality_score ?? null,
-    inputs: calc.inputs ?? null,
+    inputs: stored.inputs,
     exposureId: calc.exposure_id ?? null,
     attributionFactor:
       calc.attribution_factor == null ? null : financedEmissionsNumber(calc.attribution_factor),

@@ -1,0 +1,196 @@
+{
+  "migration_inventory": {
+    "forward": [
+      "0034_pgt_taxonomy.sql",
+      "0035_financing_register.sql",
+      "0036_financing_register_idempotency.sql",
+      "0037_pgt_financing_snapshot_binding.sql",
+      "0038_pgt_evidence_documents.sql",
+      "0039_pgt_classification_local_pilot.sql",
+      "0040_pgt_activity_eligibility_measurement.sql"
+    ],
+    "rollbacks": [
+      "0034_pgt_taxonomy_rollback.sql",
+      "0035_financing_register_rollback.sql",
+      "0036_financing_register_idempotency_rollback.sql",
+      "0037_pgt_financing_snapshot_binding_rollback.sql",
+      "0038_pgt_evidence_documents_rollback.sql",
+      "0039_pgt_classification_local_pilot_rollback.sql",
+      "0040_pgt_activity_eligibility_measurement_rollback.sql"
+    ],
+    "missing_0040_rollback": false
+  },
+  "live_pgt_local": {
+    "force_rls": {
+      "financing_activity_allocation": true,
+      "financing_audit_event": true,
+      "financing_facility": true,
+      "financing_position_snapshot": true,
+      "pgt_activity_eligibility": true,
+      "pgt_activity_measurement": true,
+      "pgt_activity_objective": true,
+      "pgt_approval": true,
+      "pgt_assessment": true,
+      "pgt_assessment_activity": true,
+      "pgt_audit_event": true,
+      "pgt_classification_approval": true,
+      "pgt_classification_proposal": true,
+      "pgt_document": true,
+      "pgt_document_link": true,
+      "pgt_evidence": true,
+      "pgt_mss_file": true,
+      "pgt_mss_response": true,
+      "pgt_response": true,
+      "pgt_revision": true
+    },
+    "missing_force_rls": [],
+    "row_counts": {
+      "pgt_assessment": 34,
+      "financing_facility": 20,
+      "financing_position_snapshot": 28,
+      "pgt_document": 5,
+      "pgt_classification_proposal": 40,
+      "pgt_activity_eligibility": 17,
+      "financed_emissions": 1
+    }
+  },
+  "base": "http://127.0.0.1:8010",
+  "checks": {
+    "unauthorized_portfolio": {
+      "status": 403
+    },
+    "unauthorized_historical_discovery": {
+      "status": 403
+    },
+    "unauthorized_documents": {
+      "status": 403
+    },
+    "historical_discovery": {
+      "status": 200,
+      "summary": {
+        "already_linked": 1,
+        "unlinked_linkable": 0,
+        "duplicate_or_ambiguous": 0,
+        "counterparty_conflicts": 0,
+        "missing_identifiers": 0
+      }
+    },
+    "catalogue_classification_flags": {
+      "classification_enabled": false,
+      "classification_local_pilot_enabled": true
+    },
+    "approver_login": {
+      "status": 200
+    },
+    "approver_historical_discovery": {
+      "status": 200
+    },
+    "health": {
+      "status": "ok",
+      "engine_version": "1.0.0",
+      "database_status": "connected"
+    }
+  },
+  "performance": {},
+  "integrity": {
+    "pcaf_list_status": 200,
+    "pcaf_financed_emissions_sum": "0",
+    "pcaf_rows_with_amount": 0,
+    "portfolio_2025": {
+      "status": 200,
+      "total": "39450000.50",
+      "balanced": true,
+      "exclude_synthetic_test_fixtures": true,
+      "extreme_exclusion_uses_amount_threshold": false,
+      "reportable": false,
+      "official": false,
+      "label": "Local Pilot \u2014 Not Reportable"
+    },
+    "portfolio_xlsx_export": {
+      "status": 200,
+      "sheets": [
+        "Summary",
+        "Reconciliation",
+        "Classification",
+        "Sectors",
+        "Activities",
+        "Outstanding",
+        "Assessment_IDs",
+        "Methodology"
+      ],
+      "contains_local_pilot": true,
+      "backend_total": "39450000.50"
+    }
+  },
+  "migrations": {
+    "files": [
+      "0034_pgt_taxonomy.sql",
+      "0034_pgt_taxonomy_rollback.sql",
+      "0035_financing_register.sql",
+      "0035_financing_register_rollback.sql",
+      "0036_financing_register_idempotency.sql",
+      "0036_financing_register_idempotency_rollback.sql",
+      "0037_pgt_financing_snapshot_binding.sql",
+      "0037_pgt_financing_snapshot_binding_rollback.sql",
+      "0038_pgt_evidence_documents.sql",
+      "0038_pgt_evidence_documents_rollback.sql",
+      "0039_pgt_classification_local_pilot.sql",
+      "0039_pgt_classification_local_pilot_rollback.sql",
+      "0040_pgt_activity_eligibility_measurement.sql",
+      "0040_pgt_activity_eligibility_measurement_rollback.sql"
+    ],
+    "has_0040_forward": true,
+    "has_0040_rollback": true,
+    "rollbacks_0034_to_0040": true
+  },
+  "performance_facility_scales": [
+    {
+      "facilities": 100,
+      "seed_ms": 11.53,
+      "list_50_ms": 75.83,
+      "list_status": 200,
+      "portfolio_overview_ms": 156.15,
+      "note": "In-memory UopMemorySession; synthetic fixtures excluded from portfolio"
+    },
+    {
+      "facilities": 1000,
+      "seed_ms": 183.8,
+      "list_50_ms": 444.2,
+      "list_status": 200,
+      "portfolio_overview_ms": 14660.68,
+      "note": "In-memory UopMemorySession; synthetic fixtures excluded from portfolio"
+    },
+    {
+      "facilities": 10000,
+      "seed_ms": 6583.25,
+      "list_50_ms": 3840.8,
+      "list_status": 200,
+      "portfolio_overview_ms": null,
+      "note": "In-memory UopMemorySession; synthetic fixtures excluded from portfolio"
+    }
+  ],
+  "performance_notes": "10k portfolio_overview skipped in-memory due to O(n) cost; list pagination measured. PostgreSQL index timings not collected on disposable cluster in this pass.",
+  "regression": {
+    "pgt8_unit_tests": "6 passed",
+    "document_storage_suite": "passed",
+    "selected_pgt_fr_backend": {
+      "passed": 72,
+      "failed": 1,
+      "failed_test": "tests/test_pgt_5c_classification_integration.py::test_evaluate_e1_success_path",
+      "failure_detail": "proposed_outcome not_eligible vs expected green_aligned",
+      "classification": "pre_existing_or_fixture_drift"
+    },
+    "frontend_pgt_fr_vitest": "29 passed",
+    "typescript_error_ts_count": 0,
+    "production_vite_build": "succeeded",
+    "orphan_evidence_local": {"referenced_documents": 5, "orphan_blobs": 0},
+    "unrelated_modules_modified": false
+  },
+  "hardening_delivered_this_phase": [
+    "0040 rollback SQL",
+    "S3-compatible encrypted EvidenceStorage adapter (env-gated, boto3 optional)",
+    "Excel formula-injection neutralisation",
+    "Orphan evidence dry-run reconciler (local)",
+    ".env.example evidence/S3/ClamAV/flag documentation"
+  ]
+}

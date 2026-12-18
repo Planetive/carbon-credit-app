@@ -1,0 +1,108 @@
+{
+  "package_version": "pgt-5b3-readiness.1",
+  "generated_at": "2026-12-16T09:36:57.273590+00:00",
+  "engine_version": "pgt-5b3-classification-engine.1",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "phase": "PGT.5B.3",
+  "offline_only": true,
+  "api_routes_mounted": false,
+  "persistence_enabled": false,
+  "production_classification": false,
+  "portfolio_ratios": false,
+  "activities": {
+    "E1": {
+      "status": "ready_for_local_5c_integration_offline",
+      "priority": true,
+      "positive_proposals_supported": true,
+      "blockers": []
+    },
+    "E2": {
+      "status": "ready_for_local_5c_integration_offline",
+      "priority": true,
+      "positive_proposals_supported": true,
+      "blockers": []
+    },
+    "E4": {
+      "status": "ready_for_local_5c_integration_offline",
+      "priority": true,
+      "positive_proposals_supported": true,
+      "blockers": []
+    },
+    "W5": {
+      "status": "incomplete_activity_retained",
+      "priority": false,
+      "positive_proposals_supported": false,
+      "blockers": [
+        {
+          "type": "incomplete_methodology_or_eligibility_requirements",
+          "note": "Cannot receive green_aligned/amber_aligned until resolved"
+        }
+      ]
+    },
+    "M2": {
+      "status": "incomplete_activity_retained",
+      "priority": false,
+      "positive_proposals_supported": false,
+      "blockers": [
+        {
+          "type": "unresolved_regulatory_discrepancy",
+          "requirement_ids": [
+            "pgt2025:mitigation:m2:criterion:amber:001",
+            "pgt2025:mitigation:m2:criterion:amber:012"
+          ]
+        },
+        {
+          "type": "incomplete_mandatory_coverage",
+          "note": "Outstanding unanswered + blocked criteria remain visible"
+        }
+      ]
+    }
+  },
+  "ready_for_5c_local_integration": {
+    "backend_service_contract": true,
+    "frontend_review_ui_contract": true,
+    "e1": true,
+    "e2": true,
+    "e4": true,
+    "w5": false,
+    "m2": false,
+    "persistence": false,
+    "api_routes": false,
+    "reportable_results": false
+  },
+  "pytest": {
+    "exit_code": 0,
+    "passed": 94,
+    "failed": 0,
+    "summary_line": "94 passed in 5.96s"
+  },
+  "worked_example_keys": [
+    "E1_eligibility_failure",
+    "E1_failed_dnsh",
+    "E1_failed_mss",
+    "E1_green_success",
+    "E1_missing_evidence",
+    "E1_valid_offline_approval",
+    "E2_eligibility_failure",
+    "E2_green_success",
+    "E2_missing_evidence",
+    "E4_eligibility_failure",
+    "E4_green_success",
+    "E4_missing_evidence",
+    "E4_threshold_failure",
+    "M2_blocked_outstanding_visible",
+    "W5_explicit_na_specific_dnsh",
+    "W5_incomplete_no_positive",
+    "empty_specific_dnsh_undetermined",
+    "invalid_approval_attempts"
+  ],
+  "remaining_blockers": [
+    "W5 incomplete \u2014 no positive classification until methodology/eligibility gaps closed",
+    "M2 amber DISC unresolved \u2014 blocked criteria remain outstanding",
+    "No API mount, persistence, or portfolio ratio computation in 5B.3",
+    "Reviewer approval is offline prototype only; not official/reportable",
+    "Candidate.3 and frozen methodology-2025.2a must remain unchanged"
+  ],
+  "overall_pass": true
+}

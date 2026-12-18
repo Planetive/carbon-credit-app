@@ -1,0 +1,116 @@
+{
+  "generated_at": "2026-12-16T09:25:21.185786+00:00",
+  "phase": "PGT.5B.2",
+  "executable": false,
+  "classification_enabled": false,
+  "pytest": {
+    "passed": 72,
+    "failed": 0
+  },
+  "legacy_vector_replay": {
+    "pilot_vectors": 49,
+    "passed": 49
+  },
+  "measurement_integrity_checks": {
+    "m2_clinker_context_confirmed_without_reporting_period": {
+      "predicate": "insufficient_information",
+      "details": {
+        "reason": "reporting_period_matched_required",
+        "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+        "note": "context_confirmed_does_not_imply_reporting_period_match"
+      },
+      "pass": true
+    }
+  },
+  "worked_assessment_outcomes": {
+    "E1": {
+      "alignment": "not_determined",
+      "eligibility": "eligibility_met",
+      "green": "contribution_demonstrated",
+      "amber": "branch_not_applicable",
+      "exclusion": "exclusion_clear",
+      "generic_dnsh": "safeguards_satisfied",
+      "specific_dnsh": "safeguards_satisfied",
+      "mss": "mss_satisfied",
+      "blocked_criteria": [],
+      "readiness_for_5b3": "conditionally_ready_for_5b3_alignment_design_offline"
+    },
+    "E2": {
+      "alignment": "not_determined",
+      "eligibility": "eligibility_met",
+      "green": "contribution_demonstrated",
+      "amber": "branch_not_applicable",
+      "exclusion": "exclusion_clear",
+      "generic_dnsh": "safeguards_satisfied",
+      "specific_dnsh": "safeguards_satisfied",
+      "mss": "mss_satisfied",
+      "blocked_criteria": [],
+      "readiness_for_5b3": "conditionally_ready_for_5b3_alignment_design_offline"
+    },
+    "E4": {
+      "alignment": "not_determined",
+      "eligibility": "eligibility_met",
+      "green": "contribution_demonstrated",
+      "amber": "branch_not_applicable",
+      "exclusion": "exclusion_clear",
+      "generic_dnsh": "safeguards_satisfied",
+      "specific_dnsh": "safeguards_satisfied",
+      "mss": "mss_satisfied",
+      "blocked_criteria": [],
+      "readiness_for_5b3": "conditionally_ready_for_5b3_alignment_design_offline_with_numeric_pilots"
+    },
+    "W5": {
+      "alignment": "not_determined",
+      "eligibility": "eligibility_undetermined",
+      "green": "contribution_demonstrated",
+      "amber": "contribution_undetermined",
+      "exclusion": "exclusion_undetermined",
+      "generic_dnsh": "safeguards_satisfied",
+      "specific_dnsh": "safeguards_satisfied",
+      "mss": "mss_satisfied",
+      "blocked_criteria": [],
+      "readiness_for_5b3": "conditionally_ready_for_5b3_alignment_design_offline_with_numeric_pilots"
+    },
+    "M2": {
+      "alignment": "not_determined",
+      "eligibility": "eligibility_undetermined",
+      "green": "contribution_demonstrated",
+      "amber": "contribution_undetermined",
+      "exclusion": "exclusion_clear",
+      "generic_dnsh": "safeguards_satisfied",
+      "specific_dnsh": "safeguards_satisfied",
+      "mss": "mss_satisfied",
+      "blocked_criteria": [
+        "pgt2025:mitigation:m2:criterion:amber:001",
+        "pgt2025:mitigation:m2:criterion:amber:012"
+      ],
+      "readiness_for_5b3": "not_ready_for_5b3_alignment_amber_blocked"
+    }
+  },
+  "ready_for_5b3": {
+    "E1": true,
+    "E2": true,
+    "E4": true,
+    "W5": true,
+    "M2": false
+  },
+  "methodology_blockers": {
+    "M2": [
+      {
+        "type": "unresolved_regulatory_discrepancy",
+        "requirement_ids": [
+          "pgt2025:mitigation:m2:criterion:amber:001",
+          "pgt2025:mitigation:m2:criterion:amber:012"
+        ]
+      },
+      {
+        "type": "amber_branch_blocked_or_incomplete"
+      }
+    ],
+    "global": [
+      "Alignment persistence and production classification remain out of scope until PGT.5B.3 design gate.",
+      "Candidate.3 and frozen methodology-2025.2a must remain unchanged."
+    ]
+  },
+  "overall_pass": true
+}

@@ -1,0 +1,72 @@
+{
+  "package_version": "pgt-5b1-worked-examples.1",
+  "executable": false,
+  "classification_enabled": false,
+  "alignment_note": "Numeric predicates never determine compliance, contribution class, or alignment.",
+  "examples": [
+    {
+      "id": "m2-clinker-below-threshold",
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:003",
+      "inputs": {
+        "measured_value": "0.79",
+        "unit": "tCO2e/t grey clinker",
+        "measurement_boundary": "net_scope_1_and_2",
+        "context_confirmed": true,
+        "reporting_period_matched": true,
+        "clinker_production": true,
+        "uses_pcaf_attributed_emissions": false
+      },
+      "expected_numeric_predicate": "threshold_met",
+      "expected_alignment": "not_determined"
+    },
+    {
+      "id": "m2-cement-equal-threshold",
+      "pilot_id": "numeric:pgt2025:mitigation:m2:criterion:green:005",
+      "inputs": {
+        "measured_value": "0.6",
+        "unit": "tCO2e/t grey cement",
+        "measurement_boundary": "net_scope_1_and_2",
+        "context_confirmed": true,
+        "cement_production": true,
+        "uses_pcaf_attributed_emissions": false
+      },
+      "expected_numeric_predicate": "threshold_not_met",
+      "expected_alignment": "not_determined"
+    },
+    {
+      "id": "e4-lifecycle-reject-pcaf",
+      "pilot_id": "numeric:pgt2025:mitigation:e4:criterion:green:001",
+      "inputs": {
+        "measured_value": "80",
+        "unit": "gCO2e/kWh",
+        "measurement_boundary": "verified_lifecycle",
+        "context_confirmed": true,
+        "uses_pcaf_attributed_emissions": true
+      },
+      "expected_numeric_predicate": "invalid_measurement_context",
+      "expected_alignment": "not_determined"
+    },
+    {
+      "id": "w5-recovery-above-threshold",
+      "pilot_id": "numeric:pgt2025:mitigation:w5:criterion:green:003",
+      "inputs": {
+        "measured_value": "55",
+        "unit": "percent by weight",
+        "measurement_boundary": "collected_materials_by_weight",
+        "context_confirmed": true,
+        "material_recovery_green_process": true
+      },
+      "expected_numeric_predicate": "threshold_met",
+      "expected_alignment": "not_determined"
+    },
+    {
+      "id": "m2-amber-blocked-bypass",
+      "requirement_id": "pgt2025:mitigation:m2:criterion:amber:001",
+      "inputs": {
+        "user_assertion": "compliant"
+      },
+      "expected_outcome": "methodology_blocked",
+      "expected_alignment": "not_determined"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "generated_at": "2026-12-16T10:20:00+00:00",
+  "phase": "PGT.5C",
+  "offline_local_pilot": true,
+  "api_routes_mounted": true,
+  "persistence_enabled_local_pilot": true,
+  "production_classification": false,
+  "reportable": false,
+  "official": false,
+  "pytest": {
+    "passed": 108,
+    "failed": 0,
+    "suites": [
+      "test_pgt_5b1_requirement_evaluation.py",
+      "test_pgt_5b2_contribution_safeguards.py",
+      "test_pgt_5b3_classification_engine.py",
+      "test_pgt_5c_evaluation_fixes.py",
+      "test_pgt_5c_classification_integration.py"
+    ]
+  },
+  "frontend": {
+    "vitest_pgt": {
+      "passed": 25,
+      "failed": 0
+    },
+    "production_build": "passed"
+  },
+  "migration_0039": {
+    "database": "pgt_local",
+    "host": "127.0.0.1",
+    "port": 55434,
+    "tables": [
+      "pgt_classification_proposal",
+      "pgt_classification_approval"
+    ],
+    "force_rls": true,
+    "applied_to_shared_or_production": false
+  },
+  "integrity_checks": {
+    "outstanding_includes_generic_dnsh_and_mss": true,
+    "evidence_limitations_populated_for_missing_evidence": true,
+    "failed_safeguard_explanations_present": true,
+    "runtime_packages_not_docs": true,
+    "feature_flags_default_off": true,
+    "client_reviewed_flag_not_authorization": true,
+    "w5_m2_no_positive_alignment": true,
+    "proposal_commit_persists_snapshots": true
+  },
+  "browser_walkthrough": {
+    "assessment_id": "19908238-1088-4db6-b0d5-77ec9a7cb07a",
+    "activity": "E1",
+    "proposed_outcome": "undetermined",
+    "label": "Local Pilot — Not Reportable",
+    "dimensions_visible": true,
+    "outstanding_dnsh_mss_visible": true,
+    "evidence_limitations_visible": true,
+    "submit_for_review_visible": true,
+    "history_visible": true,
+    "screenshots": [
+      "docs/pgt/screenshots/5c/pgt5c-01-evidence-review-local-classification.png",
+      "docs/pgt/screenshots/5c/pgt5c-02-undetermined-dimensions-outstanding.png",
+      "docs/pgt/screenshots/5c/pgt5c-03-history-submit-source-refs.png"
+    ]
+  },
+  "m2_api_check": {
+    "assessment_id": "30bdfb1e-6e9b-4f29-9687-7dc364f1470b",
+    "proposed_outcome": "undetermined",
+    "positive_alignment_blocked": true
+  },
+  "overall_pass": true
+}

@@ -54,6 +54,7 @@ import {
   readSelectedReportingYear,
   writeSelectedReportingYear,
 } from "@/features/emission-calculator/results/reportingYear";
+import { useReportingYearSync } from "@/components/enterprise/ReportingPeriodControl";
 import {
   dashboardStationaryContext,
   failedDashboardSummary,
@@ -65,8 +66,20 @@ import { motion, AnimatePresence } from "framer-motion";
 import { PortfolioClient, Counterparty, Exposure } from "@/integrations/supabase/portfolioClient";
 import DashboardSidebar from "@/components/DashboardSidebar";
 import { exportPortfolioPdfReport, formatDataQualityScoresFromStoredResults } from "@/utils/portfolioPdfExport";
-import { summarizeFinancedPortfolio } from "@/utils/financedEmissionsReporting";
+import {
+  officialReportedTotal,
+  summarizeFinancedPortfolio,
+} from "@/utils/financedEmissionsReporting";
 import CompanyOverviewScreen from "@/features/dashboard/CompanyOverviewScreen";
+import BankingDashboard from "@/features/dashboard/banking/BankingDashboard";
+
+function readinessPillarPercent(results: unknown, pillarId: string): number | null {
+  const summary = (results as { pillarSummary?: Array<{ pillarId?: string; pillarPercent?: unknown }> } | null)?.pillarSummary;
+  const found = summary?.find((pillar) => pillar.pillarId === pillarId);
+  if (!found || found.pillarPercent == null || found.pillarPercent === "") return null;
+  const value = Number(found.pillarPercent);
+  return Number.isFinite(value) ? value : null;
+}
 // Onboarding wizard gate removed; users go straight to dashboard
 
 const Dashboard2 = () => {
@@ -90,6 +103,7 @@ const Dashboard2 = () => {
   const [emissionsLoading, setEmissionsLoading] = useState<boolean>(true);
   const [emissionsRetry, setEmissionsRetry] = useState(0);
   const [reportingYear, setReportingYear] = useState(readSelectedReportingYear);
+  useReportingYearSync(setReportingYear);
   const [facilities, setFacilities] = useState<FacilityRow[]>([]);
   const [facilityId, setFacilityId] = useState<string | null>(readSelectedFacilityId());
 
@@ -424,22 +438,24 @@ const Dashboard2 = () => {
       if (userType === 'financial_institution') {
         try {
           const reportingRows = await PortfolioClient.listFinancedReportingRows();
-          const summary = summarizeFinancedPortfolio(reportingRows);
+          const summary = summarizeFinancedPortfolio(reportingRows, { reportingYear: String(reportingYear) });
+          const financeTotal = officialReportedTotal(summary, "finance");
+          const facilitatedTotal = officialReportedTotal(summary, "facilitated");
           setFinanceEmissionData(
-            summary.financeTotal > 0
-              ? {
-                  financed_emissions: summary.financeTotal,
+            financeTotal == null
+              ? null
+              : {
+                  financed_emissions: financeTotal,
                   total_companies: summary.financeCounterparties,
                 }
-              : null
           );
           setFacilitatedEmissionData(
-            summary.facilitatedTotal > 0
-              ? {
-                  financed_emissions: summary.facilitatedTotal,
+            facilitatedTotal == null
+              ? null
+              : {
+                  financed_emissions: facilitatedTotal,
                   total_companies: summary.facilitatedCounterparties,
                 }
-              : null
           );
         } catch (error) {
           console.error('Error fetching financed emissions totals:', error);
@@ -459,7 +475,7 @@ const Dashboard2 = () => {
       setLoading(false);
     };
     fetchData();
-    }, [user, profileMissing, userType]);
+    }, [user, profileMissing, userType, reportingYear]);
 
   useEffect(() => {
     if (!user || profileMissing || organizationLoading) return;
@@ -635,9 +651,13 @@ const Dashboard2 = () => {
       setIsGeneratingPortfolioPdf(true);
 
       const dataQualityScoresByCounterparty = new Map<string, { finance: string; facilitated: string }>();
-      if (user?.id && portfolioCompanies.length > 0) {
+      let financeEmissions: number | null = null;
+      let facilitatedEmissions: number | null = null;
+      if (user?.id) {
         const reportingRows = await PortfolioClient.listFinancedReportingRows();
-        const summary = summarizeFinancedPortfolio(reportingRows);
+        const summary = summarizeFinancedPortfolio(reportingRows, { reportingYear: String(reportingYear) });
+        financeEmissions = officialReportedTotal(summary, "finance");
+        facilitatedEmissions = officialReportedTotal(summary, "facilitated");
         for (const group of summary.groups) {
           const cid = group.counterpartyId;
           if (!cid || group.reason === "empty") continue;
@@ -665,8 +685,9 @@ const Dashboard2 = () => {
         organizationName: organizationName || "Organization",
         displayName: displayName || user?.email?.split("@")[0] || "User",
         generatedAt: new Date().toISOString(),
-        financeEmissions: Number(financeEmissionData?.financed_emissions || 0),
-        facilitatedEmissions: Number(facilitatedEmissionData?.financed_emissions || 0),
+        financeEmissions,
+        facilitatedEmissions,
+        reportingYear,
         companies: portfolioCompanies.map((company) => {
           const dqs = dataQualityScoresByCounterparty.get(company.id);
           return {
@@ -825,10 +846,10 @@ const Dashboard2 = () => {
 
   // Section title mapping
   const sectionTitles: Record<string, string> = {
-    'overview': 'Impact Overview',
-    'portfolio': 'My Portfolio',
-    'projects': 'My Projects',
-    'reports': 'Reports & Analytics',
+    'overview': 'Executive Dashboard',
+    'portfolio': 'PCAF Accounting',
+    'projects': 'Project & Asset Register',
+    'reports': 'Reporting & Disclosures',
     'esg': 'ESG Assessment',
     'emissions': 'Emission Calculator',
     'supply-chain-intel': 'Supply Chain intelligence',
@@ -845,6 +866,36 @@ const Dashboard2 = () => {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.35 }}
               >
+                {userTypeResolved && userType === "financial_institution" ? (
+                  <BankingDashboard
+                    reportingYear={reportingYear}
+                    emissionsSummary={emissionsSummary}
+                    emissionsLoading={emissionsLoading}
+                    onRetryEmissions={() => setEmissionsRetry((count) => count + 1)}
+                    reportingSite={
+                      <ReportingFacilityControl
+                        facilities={facilities}
+                        facilityId={facilityId}
+                        onChange={setFacilityId}
+                      />
+                    }
+                    esgScorePercent={
+                      esgScores?.readiness_overall_score != null
+                        ? Math.round(Number(esgScores.readiness_overall_score))
+                        : null
+                    }
+                    esgMaturityLabel={esgScores?.readiness_maturity_band || (esgAssessment ? "In progress" : "Not scored")}
+                    assessmentProgressPercent={
+                      esgAssessment && typeof esgAssessment.total_completion === "number"
+                        ? Math.round(esgAssessment.total_completion)
+                        : null
+                    }
+                    environmentPercent={readinessPillarPercent(esgScores?.readiness_results, "climate_metrics")}
+                    governancePercent={readinessPillarPercent(esgScores?.readiness_results, "governance")}
+                  />
+                ) : !userTypeResolved ? (
+                  <p className="text-sm text-rc-muted">Loading the organisation view…</p>
+                ) : (
                 <CompanyOverviewScreen
                   displayName={displayName || profileForm.displayName || undefined}
                   organizationName={organizationName || profileForm.organizationName || undefined}
@@ -905,6 +956,7 @@ const Dashboard2 = () => {
                   }}
                   onRetryEmissions={() => setEmissionsRetry((count) => count + 1)}
                 />
+                )}
               </motion.div>
           ) : activeSection === 'portfolio' ? (
             <motion.div
@@ -924,7 +976,7 @@ const Dashboard2 = () => {
               >
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="text-3xl font-bold text-gray-900 mb-2">My Portfolio</h2>
+                    <h2 className="text-3xl font-bold text-gray-900 mb-2">PCAF Accounting</h2>
                     <p className="text-gray-600">View and manage your portfolio companies</p>
                   </div>
                   <div className="flex items-center gap-3">
@@ -1149,7 +1201,7 @@ const Dashboard2 = () => {
               >
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6">
                   <div>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">My Projects</h2>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Project & Asset Register</h2>
                     <p className="text-sm sm:text-base text-gray-600">
                       View and manage all your carbon credit projects
                     </p>

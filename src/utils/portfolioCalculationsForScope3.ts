@@ -5,7 +5,9 @@ import {
   type FinancedCalcKind,
   type FinancedCalculationRow,
   type FinancedRowSource,
+  type FinancedSelectionOptions,
 } from "@/utils/financedEmissionsReporting";
+import { readSelectedReportingYear } from "@/features/emission-calculator/results/reportingYear";
 
 /** Row shape expected by Investments / Facilitated import dialogs */
 export type PortfolioCalculationForScope3 = {
@@ -54,8 +56,9 @@ export function mapPortfolioCalculationsForScope3(
   rows: FinancedCalculationRow[],
   mode: FinancedCalcKind,
   nameById: Map<string, string>,
+  options?: FinancedSelectionOptions,
 ): PortfolioCalculationForScope3[] {
-  const importable = selectImportableFinancedRows(rows, mode);
+  const importable = selectImportableFinancedRows(rows, mode, options);
   const out = importable.map((row) => {
     const aggregate = isAggregateFormulaId(row.formulaId);
     return {
@@ -102,6 +105,7 @@ export async function loadScope3FinancedImportContext(
   _userId: string,
   mode: "finance" | "facilitated",
   counterpartyId: string | null,
+  reportingYear?: number,
 ): Promise<{
   candidates: PortfolioCalculationForScope3[];
   reportingRows: FinancedCalculationRow[];
@@ -117,7 +121,9 @@ export async function loadScope3FinancedImportContext(
     nameById.set(cp.id, (cp.name && String(cp.name).trim()) || "Counterparty");
   }
   return {
-    candidates: mapPortfolioCalculationsForScope3(scoped, mode, nameById),
+    candidates: mapPortfolioCalculationsForScope3(scoped, mode, nameById, {
+      reportingYear: String(reportingYear ?? readSelectedReportingYear()),
+    }),
     reportingRows,
   };
 }

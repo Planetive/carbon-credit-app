@@ -1,0 +1,30 @@
+{
+  "label": "Local Pilot — Not Reportable",
+  "reportable": false,
+  "official": false,
+  "unit_tests": {
+    "test_pgt_6_portfolio_analytics.py": "5 passed",
+    "test_pgt_61_portfolio_integrity.py": "7 passed",
+    "combined": "12 passed"
+  },
+  "integrity_checks": {
+    "reconciliation_exclusive_roles_balance": true,
+    "allocation_conflict_not_silently_capped": true,
+    "stale_latest_does_not_resurrect_older_approval": true,
+    "exclude_synthetic_and_extreme_fixtures": true,
+    "evidence_expiry_blocks_positive_without_assessment_edit": true,
+    "material_eligibility_change_clears_reviewer_confirmation": true,
+    "decimal_strings_survive_extreme_precision": true
+  },
+  "demo_financing": {
+    "script": "scripts/pgt_61_demo_financing.py",
+    "results_file": "docs/pgt/PGT_6_1_DEMO_FINANCING.json",
+    "total_pkr": "39450000.50",
+    "assessed_pkr": "36250000.50",
+    "unassessed_pkr": "3200000.00",
+    "approved_green_pkr": "36250000.50",
+    "reconciliation_balanced": true
+  },
+  "root_cause_zero_buckets": "Extreme fixtures and unbound/stale attributions; unclassified path not previously exposed",
+  "ok": true
+}

@@ -1,0 +1,262 @@
+{
+  "package_version": "pgt-5b3-decision-matrix.1",
+  "generated_at": "2026-12-16T09:36:48.776308+00:00",
+  "engine_version": "pgt-5b3-classification-engine.1",
+  "methodology_version": "pgt-methodology-2025.2a",
+  "candidate_version": "pgt-decision-rules-2025.2a-candidate.3",
+  "dimensions": [
+    "activity_eligibility",
+    "green_substantial_contribution",
+    "amber_substantial_contribution",
+    "exclusion_findings",
+    "environmental_safeguards",
+    "social_safeguards",
+    "final_taxonomy_alignment_proposed",
+    "review_and_approval_status"
+  ],
+  "proposed_outcomes": [
+    "amber_aligned",
+    "green_aligned",
+    "methodology_blocked",
+    "not_aligned",
+    "not_eligible",
+    "undetermined",
+    "unsupported_activity"
+  ],
+  "official_terminology_map": {
+    "green_aligned": {
+      "pgt_category": "Green",
+      "description": "Proposed substantial contribution under Green criteria with safeguards satisfied",
+      "official_status": "proposed_internal_only"
+    },
+    "amber_aligned": {
+      "pgt_category": "Amber",
+      "description": "Proposed substantial contribution under Amber/transition criteria with safeguards satisfied",
+      "official_status": "proposed_internal_only"
+    },
+    "not_aligned": {
+      "pgt_category": "Not aligned / does not meet Green or Amber contribution",
+      "description": "Contribution not demonstrated or exclusion triggered; not a Red inference from missing Green alone",
+      "official_status": "proposed_internal_only"
+    },
+    "not_eligible": {
+      "pgt_category": "Not eligible",
+      "description": "Activity card / technology / financed purpose / scope eligibility failed",
+      "official_status": "proposed_internal_only"
+    },
+    "undetermined": {
+      "pgt_category": "Undetermined",
+      "description": "Mandatory information, applicability or safeguards incomplete",
+      "official_status": "proposed_internal_only"
+    },
+    "methodology_blocked": {
+      "pgt_category": "Methodology blocked",
+      "description": "Unresolved regulatory discrepancy blocks determination on the relevant pathway",
+      "official_status": "proposed_internal_only"
+    },
+    "unsupported_activity": {
+      "pgt_category": "Unsupported activity",
+      "description": "Activity outside the offline validated package set for this prototype",
+      "official_status": "proposed_internal_only"
+    }
+  },
+  "priority_classifiable": [
+    "E1",
+    "E2",
+    "E4"
+  ],
+  "incomplete_activities": [
+    "M2",
+    "W5"
+  ],
+  "decision_precedence": [
+    {
+      "trigger_reason": "unsupported_activity",
+      "meaning": "Activity not in offline package set",
+      "proposed_outcome": "unsupported_activity",
+      "official_terminology": {
+        "pgt_category": "Unsupported activity",
+        "description": "Activity outside the offline validated package set for this prototype",
+        "official_status": "proposed_internal_only"
+      },
+      "red_inferred_from_green_failure": false,
+      "requires_safeguards": false,
+      "requires_eligibility": false
+    },
+    {
+      "trigger_reason": "eligibility_not_met",
+      "meaning": "Description / technology / purpose / scope failed",
+      "proposed_outcome": "not_eligible",
+      "official_terminology": {
+        "pgt_category": "Not eligible",
+        "description": "Activity card / technology / financed purpose / scope eligibility failed",
+        "official_status": "proposed_internal_only"
+      },
+      "red_inferred_from_green_failure": false,
+      "requires_safeguards": false,
+      "requires_eligibility": false
+    },
+    {
+      "trigger_reason": "eligibility_undetermined",
+      "meaning": "Eligibility fields incomplete or reviewed-flag alone",
+      "proposed_outcome": "undetermined",
+      "official_terminology": {
+        "pgt_category": "Undetermined",
+        "description": "Mandatory information, applicability or safeguards incomplete",
+        "official_status": "proposed_internal_only"
+      },
+      "red_inferred_from_green_failure": false,
+      "requires_safeguards": false,
+      "requires_eligibility": true
+    },
+    {
+      "trigger_reason": "exclusion_triggered",
+      "meaning": "Red exclusion criterion triggered",
+      "proposed_outcome": "not_aligned",
+      "official_terminology": {
+        "pgt_category": "Not aligned / does not meet Green or Amber contribution",
+        "description": "Contribution not demonstrated or exclusion triggered; not a Red inference from missing Green alone",
+        "official_status": "proposed_internal_only"
+      },
+      "red_inferred_from_green_failure": false,
+      "requires_safeguards": false,
+      "requires_eligibility": true
+    },
+    {
+      "trigger_reason": "exclusion_undetermined",
+      "meaning": "Exclusion applicability incomplete",
+      "proposed_outcome": "undetermined",
+      "official_terminology": {
+        "pgt_category": "Undetermined",
+        "description": "Mandatory information, applicability or safeguards incomplete",
+        "official_status": "proposed_internal_only"
+      },
+      "red_inferred_from_green_failure": false,
+      "requires_safeguards": false,
+      "requires_eligibility": true
+    },
+    {
+      "trigger_reason": "safeguard_failed",
+      "meaning": "Mandatory DNSH or MSS failed",
+      "proposed_outcome": "not_aligned",
+      "official_terminology": {
+        "pgt_category": "Not aligned / does not meet Green or Amber contribution",
+        "description": "Contribution not demonstrated or exclusion triggered; not a Red inference from missing Green alone",
+        "official_status": "proposed_internal_only"
+      },
+      "red_inferred_from_green_failure": false,
+      "requires_safeguards": false,
+      "requires_eligibility": true
+    },
+    {
+      "trigger_reason": "safeguards_undetermined",
+      "meaning": "DNSH/MSS incomplete (incl. empty set without N.A.)",
+      "proposed_outcome": "undetermined",
+      "official_terminology": {
+        "pgt_category": "Undetermined",
+        "description": "Mandatory information, applicability or safeguards incomplete",
+        "official_status": "proposed_internal_only"
+      },
+      "red_inferred_from_green_failure": false,
+      "requires_safeguards": false,
+      "requires_eligibility": true
+    },
+    {
+      "trigger_reason": "green_contribution_and_safeguards",
+      "meaning": "Green demonstrated; branch unblocked; safeguards OK",
+      "proposed_outcome": "green_aligned",
+      "official_terminology": {
+        "pgt_category": "Green",
+        "description": "Proposed substantial contribution under Green criteria with safeguards satisfied",
+        "official_status": "proposed_internal_only"
+      },
+      "red_inferred_from_green_failure": false,
+      "requires_safeguards": true,
+      "requires_eligibility": true
+    },
+    {
+      "trigger_reason": "amber_contribution_and_safeguards",
+      "meaning": "Amber demonstrated independently; safeguards OK",
+      "proposed_outcome": "amber_aligned",
+      "official_terminology": {
+        "pgt_category": "Amber",
+        "description": "Proposed substantial contribution under Amber/transition criteria with safeguards satisfied",
+        "official_status": "proposed_internal_only"
+      },
+      "red_inferred_from_green_failure": false,
+      "requires_safeguards": true,
+      "requires_eligibility": true
+    },
+    {
+      "trigger_reason": "green_branch_methodology_blocked",
+      "meaning": "Green pathway blocked by unresolved discrepancy",
+      "proposed_outcome": "methodology_blocked",
+      "official_terminology": {
+        "pgt_category": "Methodology blocked",
+        "description": "Unresolved regulatory discrepancy blocks determination on the relevant pathway",
+        "official_status": "proposed_internal_only"
+      },
+      "red_inferred_from_green_failure": false,
+      "requires_safeguards": false,
+      "requires_eligibility": true
+    },
+    {
+      "trigger_reason": "amber_branch_methodology_blocked",
+      "meaning": "Amber pathway blocked; no independent green alignment",
+      "proposed_outcome": "methodology_blocked",
+      "official_terminology": {
+        "pgt_category": "Methodology blocked",
+        "description": "Unresolved regulatory discrepancy blocks determination on the relevant pathway",
+        "official_status": "proposed_internal_only"
+      },
+      "red_inferred_from_green_failure": false,
+      "requires_safeguards": false,
+      "requires_eligibility": true
+    },
+    {
+      "trigger_reason": "contribution_not_demonstrated",
+      "meaning": "Applicable contribution pathways not met",
+      "proposed_outcome": "not_aligned",
+      "official_terminology": {
+        "pgt_category": "Not aligned / does not meet Green or Amber contribution",
+        "description": "Contribution not demonstrated or exclusion triggered; not a Red inference from missing Green alone",
+        "official_status": "proposed_internal_only"
+      },
+      "red_inferred_from_green_failure": false,
+      "requires_safeguards": false,
+      "requires_eligibility": true
+    },
+    {
+      "trigger_reason": "activity_retained_incomplete_for_5b3",
+      "meaning": "W5/M2 suppress positive alignment",
+      "proposed_outcome": "undetermined",
+      "official_terminology": {
+        "pgt_category": "Undetermined",
+        "description": "Mandatory information, applicability or safeguards incomplete",
+        "official_status": "proposed_internal_only"
+      },
+      "red_inferred_from_green_failure": false,
+      "requires_safeguards": false,
+      "requires_eligibility": true
+    },
+    {
+      "trigger_reason": "contribution_or_applicability_incomplete",
+      "meaning": "Catch-all incomplete mandatory coverage",
+      "proposed_outcome": "undetermined",
+      "official_terminology": {
+        "pgt_category": "Undetermined",
+        "description": "Mandatory information, applicability or safeguards incomplete",
+        "official_status": "proposed_internal_only"
+      },
+      "red_inferred_from_green_failure": false,
+      "requires_safeguards": false,
+      "requires_eligibility": true
+    }
+  ],
+  "branch_isolation_rule": "Blockers are evaluated within their relevant branch. An unrelated blocked alternative does not invalidate an independently demonstrated pathway.",
+  "notes": [
+    "Proposed labels are internal research outcomes only.",
+    "Do not infer Red solely from failed Green, failed safeguards, or missing information.",
+    "Positive alignment requires eligibility, clear exclusions, contribution, and satisfied safeguards."
+  ]
+}
