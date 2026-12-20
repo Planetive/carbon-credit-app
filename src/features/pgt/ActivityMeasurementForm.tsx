@@ -31,7 +31,7 @@ const MEASUREMENT_PROFILES: Record<string, MeasurementProfile> = {
     metric: "Renovation final energy demand savings versus baseline",
     unit: "percent",
     boundary: "building_final_energy_demand",
-    label: "Optional renovation savings % (reviewed; not an allowlisted auto-pilot)",
+    label: "Optional renovation savings % (reviewed; not an automatic classification)",
   },
   E5: {
     requirementId: "pgt2025:mitigation:e5:criterion:green:002",

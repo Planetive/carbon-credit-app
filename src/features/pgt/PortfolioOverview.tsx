@@ -53,8 +53,8 @@ function chartMagnitude(value: string | null | undefined): number {
 }
 
 const BUCKET_COLORS: Record<string, string> = {
-  "Green-Aligned Financing (Pilot)": "#1D9E75",
-  "Amber-Aligned Financing (Pilot)": "#C9852A",
+  "Green-Aligned Financing": "#1D9E75",
+  "Amber-Aligned Financing": "#C9852A",
   "Not aligned": "#B42318",
   Undetermined: "#64748B",
   Unsupported: "#64748B",
@@ -98,14 +98,14 @@ const STATUS_LABELS: Record<string, string> = {
   draft: "Draft",
   draft_proposal: "Draft proposal",
   submitted_for_review: "Submitted for review",
-  approved_local_pilot: "Approved, local pilot",
+  approved_local_pilot: "Approved",
   returned_for_revision: "Returned for revision",
   superseded_stale: "Superseded",
 };
 
 const BUCKET_LABELS: Record<string, string> = {
-  approved_green: "Green-Aligned Financing (Pilot)",
-  approved_amber: "Amber-Aligned Financing (Pilot)",
+  approved_green: "Green-Aligned Financing",
+  approved_amber: "Amber-Aligned Financing",
   not_aligned: "Not aligned",
   undetermined: "Undetermined",
   unsupported: "Unsupported",
@@ -223,8 +223,8 @@ export default function PortfolioOverview() {
     const pilot = data?.classification_local_pilot;
     if (!pilot || !data?.classification_buckets_available) return [];
     return [
-      { name: "Green-Aligned Financing (Pilot)", value: chartMagnitude(pilot.approved_green), color: BUCKET_COLORS["Green-Aligned Financing (Pilot)"] },
-      { name: "Amber-Aligned Financing (Pilot)", value: chartMagnitude(pilot.approved_amber), color: BUCKET_COLORS["Amber-Aligned Financing (Pilot)"] },
+      { name: "Green-Aligned Financing", value: chartMagnitude(pilot.approved_green), color: BUCKET_COLORS["Green-Aligned Financing"] },
+      { name: "Amber-Aligned Financing", value: chartMagnitude(pilot.approved_amber), color: BUCKET_COLORS["Amber-Aligned Financing"] },
       {
         name: "Reassessment Required",
         value: chartMagnitude(pilot.package_reassessment_required),
@@ -253,13 +253,6 @@ export default function PortfolioOverview() {
 
   return (
     <PgtLayout portfolio>
-      <div className="mb-4 rounded-lg border border-[#D8E8E1] bg-[#F7FCFA] px-4 py-3">
-        <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#1D9E75]">Local Pilot — Not Reportable</p>
-        <p className="mt-1 text-[13px] leading-5 text-[#334155]">
-          Classification-derived portfolio totals are internal analytics. They are not official alignment ratios and are not reportable taxonomy results.
-        </p>
-      </div>
-
       <form className={`${cardClass} grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-3`} onSubmit={onFilter}>
         <label>
           <span className={labelClass}>Reporting year</span>
@@ -355,14 +348,13 @@ export default function PortfolioOverview() {
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {[
               { label: "Taxonomy-Eligible Financing", value: alignmentValue(data, data.classification_local_pilot.eligible) },
-              { label: "Green-Aligned Financing (Pilot)", value: alignmentValue(data, data.classification_local_pilot.approved_green) },
-              { label: "Amber-Aligned Financing (Pilot)", value: alignmentValue(data, data.classification_local_pilot.approved_amber) },
+              { label: "Green-Aligned Financing", value: alignmentValue(data, data.classification_local_pilot.approved_green) },
+              { label: "Amber-Aligned Financing", value: alignmentValue(data, data.classification_local_pilot.approved_amber) },
               { label: "Assessments", value: String(data.assessments.count) },
             ].map((kpi) => (
               <div key={kpi.label} className={`${cardClass} px-4 py-3`}>
                 <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#64748B]">{kpi.label}</p>
                 <p className="mt-1 text-[18px] font-bold tabular-nums tracking-[-0.03em] text-[#10221C]">{kpi.value}</p>
-                <p className="mt-0.5 text-[11px] font-medium text-[#1D9E75]">Local Pilot — Not Reportable</p>
               </div>
             ))}
           </div>
@@ -394,21 +386,21 @@ export default function PortfolioOverview() {
           {!data.classification_buckets_available ? (
             <p className="rounded-lg border border-[#F0E6D8] bg-[#FFFBF5] px-4 py-3 text-[13px] text-[#7A5B2E]">
               {data.classification_local_pilot.note ||
-                "Classification-derived pilot totals require amount basis outstanding financing."}
+                "Classification totals require amount basis outstanding financing."}
             </p>
           ) : null}
 
           <div className="grid gap-4 lg:grid-cols-2">
             <section className={`${cardClass} p-4`}>
               <h2 className="text-[15px] font-bold text-[#10221C]">Financing classification</h2>
-              <p className="mt-1 text-[12px] text-[#64748B]">Local-pilot classification buckets. Stale approvals are excluded.</p>
+              <p className="mt-1 text-[12px] text-[#64748B]">Classification buckets. Stale approvals are excluded.</p>
               <div className="mt-4">
-                <ClassificationDonut slices={classificationSlices} caption="Pilot" />
+                <ClassificationDonut slices={classificationSlices} caption="Classification" />
               </div>
             </section>
             <section className={`${cardClass} p-4`}>
               <h2 className="text-[15px] font-bold text-[#10221C]">Assessment coverage</h2>
-              <p className="mt-1 text-[12px] text-[#64748B]">Internal assessment coverage. This is not a regulatory alignment ratio.</p>
+              <p className="mt-1 text-[12px] text-[#64748B]">Assessment coverage for the selected financing.</p>
               <div className="mt-2">
                 <CoverageBars
                   assessed={chartMagnitude(data.financing.assessed)}
@@ -497,7 +489,7 @@ export default function PortfolioOverview() {
                           ) : null}
                           {row.demo_pilot_fixture ? (
                             <span className="ml-2 text-[11px] font-bold uppercase tracking-[0.08em] text-[#1D9E75]">
-                              Demo pilot
+                              Demo
                             </span>
                           ) : null}
                           {row.allocation_conflict ? (

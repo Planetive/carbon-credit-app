@@ -239,7 +239,7 @@ export default function ActivityCatalogue() {
                 Listed count reconciliation: {overview.listed} listed activities, comprising {overview.mitigation} mitigation, {overview.adaptation} adaptation, {overview.landUse} land-use and {overview.tourism} tourism. Land-use and tourism together are {overview.landAndTourism}.
               </p>
               <p>A description or SDG mapping is shown only when the package records it. Listing an activity does not assign Green or Amber alignment.</p>
-              <p>Official classification remains disabled. Assessment coverage stays limited to the deployed evaluation package. Local-pilot classification coverage and incomplete packages are listed from that package.</p>
+              <p>Assessment coverage stays limited to the deployed evaluation package. Classification coverage and incomplete packages are listed from that package.</p>
             </div>
           </details>
           <div className="grid items-start gap-3 xl:grid-cols-[minmax(210px,0.85fr)_minmax(0,1.7fr)_minmax(280px,1.45fr)]">

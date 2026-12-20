@@ -140,14 +140,14 @@ export function exportPortfolioReport(params: {
   }
   return downloadExport(
     `/api/v1/pgt-taxonomy/portfolio/report/export?${search.toString()}`,
-    `pgt-portfolio-local-pilot.${params.format === "xlsx" ? "xlsx" : "pdf"}`,
+    `pgt-portfolio.${params.format === "xlsx" ? "xlsx" : "pdf"}`,
   );
 }
 
 export function exportAssessmentReport(assessmentId: string, format: "pdf" | "xlsx"): Promise<void> {
   return downloadExport(
     `/api/v1/pgt-taxonomy/assessments/${assessmentId}/report/export?format=${format}`,
-    `pgt-assessment-local-pilot.${format === "xlsx" ? "xlsx" : "pdf"}`,
+    `pgt-assessment.${format === "xlsx" ? "xlsx" : "pdf"}`,
   );
 }
 

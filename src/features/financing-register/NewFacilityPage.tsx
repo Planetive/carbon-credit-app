@@ -1,12 +1,14 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Info, Landmark } from "lucide-react";
+import { Landmark } from "lucide-react";
 import { listCounterparties, type CounterpartyOut } from "@/api/portfolio";
 import { AddCounterpartyForm } from "@/features/counterparties/AddCounterpartyForm";
 import { createFacility, moneyOrNull } from "./api";
 import { greaterThan } from "./decimal";
+import { FieldHint, FieldLabel } from "./FieldHint";
+import { FIELD_HELP, STATUS_HELP } from "./fieldHelp";
+import { SearchableCounterpartySelect } from "./SearchableCounterpartySelect";
 import {
-  AMOUNT_TOOLTIPS,
   FACILITY_STATUSES,
   FACILITY_STATUS_LABELS,
   FINANCING_REGISTER_PATH,
@@ -14,16 +16,17 @@ import {
   INSTRUMENT_TYPES,
   type Facility,
 } from "./types";
-import { amountInputClass, buttonClass, cardClass, controlClass, iconClass, labelClass, quietButtonClass } from "./ui";
+import { amountInputClass, buttonClass, cardClass, controlClass, quietButtonClass } from "./ui";
 
 function messageFrom(error: unknown): string {
   return error instanceof Error ? error.message : "The facility could not be created.";
 }
 
-type Step = 1 | 2 | 3;
-
 export default function NewFacilityPage({
   embedded = false,
+  hideChrome = false,
+  hideActions = false,
+  formId = "new-facility-form",
   fixedCounterpartyId,
   defaultCurrency = "PKR",
   defaultInstrumentType = "term_loan",
@@ -34,6 +37,9 @@ export default function NewFacilityPage({
   onCancel,
 }: {
   embedded?: boolean;
+  hideChrome?: boolean;
+  hideActions?: boolean;
+  formId?: string;
   fixedCounterpartyId?: string;
   defaultCurrency?: string;
   defaultInstrumentType?: string;
@@ -44,7 +50,6 @@ export default function NewFacilityPage({
   onCancel?: () => void;
 }) {
   const navigate = useNavigate();
-  const [step, setStep] = useState<Step>(1);
   const [parties, setParties] = useState<CounterpartyOut[]>([]);
   const [counterpartyId, setCounterpartyId] = useState(fixedCounterpartyId || "");
   const [reference, setReference] = useState("");
@@ -65,6 +70,7 @@ export default function NewFacilityPage({
   const [disbursed, setDisbursed] = useState("");
   const [outstanding, setOutstanding] = useState(defaultOutstanding);
   const [taxonomy, setTaxonomy] = useState("");
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   const [error, setError] = useState("");
   const [warnings, setWarnings] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
@@ -119,41 +125,34 @@ export default function NewFacilityPage({
     }
   }
 
+  function validateForm(): string | null {
+    if (!counterpartyId || !reference.trim()) return "Counterparty and facility reference are required.";
+    if (instrumentType === "other" && !otherDescription.trim()) return "Describe the instrument when Other is selected.";
+    if (!/^[A-Z]{3}$/.test(currency) || (origination && maturity && origination > maturity)) {
+      return "Enter a three-letter currency and ensure maturity is not before origination.";
+    }
+    if (includePosition || requireInitialPosition) {
+      if (!/^\d{4}$/.test(reportingYear) || Number(reportingYear) < 1990 || Number(reportingYear) > 2200 ||
+          periodStart > periodEnd || asOfDate < periodStart || asOfDate > periodEnd) {
+        return "Enter a reporting year from 1990 to 2200 and a balance-as-of date within the reporting period.";
+      }
+      const checked = validateAmounts();
+      if (checked.ok === false) return checked.message;
+      if (requireInitialPosition && !outstanding.trim()) {
+        return "Record the outstanding financing position before returning to the PCAF calculator.";
+      }
+    } else {
+      setWarnings([]);
+    }
+    return null;
+  }
+
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     if (submitting.current) return;
-    if (step < 3) {
-      if (step === 1 && (!counterpartyId || !reference.trim())) {
-        setError("Counterparty and facility reference are required.");
-        return;
-      }
-      if (step === 1 && instrumentType === "other" && !otherDescription.trim()) {
-        setError("Describe the instrument when Other is selected.");
-        return;
-      }
-      if (step === 1 && (!/^[A-Z]{3}$/.test(currency) || (origination && maturity && origination > maturity))) {
-        setError("Enter a three-letter currency and ensure maturity is not before origination.");
-        return;
-      }
-      if (step === 2 && (includePosition || requireInitialPosition)) {
-        if (!/^\d{4}$/.test(reportingYear) || Number(reportingYear) < 1990 || Number(reportingYear) > 2200 ||
-            periodStart > periodEnd || asOfDate < periodStart || asOfDate > periodEnd) {
-          setError("Enter a reporting year from 1990 to 2200 and a position date within the reporting period.");
-          return;
-        }
-        const checked = validateAmounts();
-        if (checked.ok === false) {
-          setError(checked.message);
-          return;
-        }
-      }
-      if (step === 2 && !includePosition && !requireInitialPosition) setWarnings([]);
-      if (step === 2 && requireInitialPosition && !outstanding.trim()) {
-        setError("Record the outstanding financing position before returning to the PCAF calculator.");
-        return;
-      }
-      setError("");
-      setStep((step + 1) as Step);
+    const problem = validateForm();
+    if (problem) {
+      setError(problem);
       return;
     }
     submitting.current = true;
@@ -199,201 +198,187 @@ export default function NewFacilityPage({
     }
   }
 
-  const partyName = parties.find((row) => row.id === counterpartyId)?.name || "Not selected";
+  function cancel() {
+    if (onCancel) onCancel();
+    else navigate(FINANCING_REGISTER_PATH);
+  }
 
   return (
-    <div className={embedded ? "space-y-4" : "mx-auto max-w-3xl space-y-5"}>
-      {!embedded ? (
+    <div className={embedded || hideChrome ? "space-y-4" : "mx-auto max-w-3xl space-y-5"}>
+      {!embedded && !hideChrome ? (
         <div className="flex items-start gap-3">
           <Landmark className="mt-1 h-7 w-7 shrink-0 text-[#1D9E75]" strokeWidth={1.75} aria-hidden />
           <div>
             <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#1D9E75]">Sustainable Finance & Risk</p>
             <h1 className="mt-0.5 text-[28px] font-bold tracking-[-0.03em] text-[#10221C]">New financing facility</h1>
-            <p className="mt-1 text-[14px] text-[#5C6B66]">A PCAF calculation is not required to register a facility.</p>
           </div>
         </div>
       ) : null}
 
-      <div className="flex gap-2 text-[13px] font-semibold text-[#64748B]">
-        {[1, 2, 3].map((item) => (
-          <span key={item} className={`rounded-full px-3 py-1 ${step === item ? "bg-[#E8F7F0] text-[#0F6E56]" : "bg-[#F3F5F7]"}`}>
-            {item === 1 ? "Counterparty & facility" : item === 2 ? "Initial position" : "Review and Approval"}
-          </span>
-        ))}
-      </div>
-
-      <form className={`${cardClass} space-y-5 p-6`} onSubmit={onSubmit}>
-        {step === 1 ? (
+      <form id={formId} className={`${embedded || hideChrome ? "space-y-6" : `${cardClass} space-y-6 p-6`}`} onSubmit={onSubmit}>
+        <section className="space-y-4">
+          <h2 className="text-[16px] font-bold text-[#10221C]">Facility details</h2>
+          {!fixedCounterpartyId ? (
+            <SearchableCounterpartySelect parties={parties} value={counterpartyId} onChange={setCounterpartyId} />
+          ) : (
+            <div>
+              <FieldLabel label="Counterparty" hint={FIELD_HELP.counterparty} />
+              <p className="text-[14px] text-[#31433E]">{parties.find((row) => row.id === counterpartyId)?.name || "Selected counterparty"}</p>
+            </div>
+          )}
+          {!fixedCounterpartyId ? (
+            <div>
+              <button className={quietButtonClass} type="button" onClick={() => setAddingCounterparty((value) => !value)}>
+                {addingCounterparty ? "Cancel counterparty creation" : "Add new counterparty"}
+              </button>
+              {addingCounterparty ? (
+                <div className="mt-3 rounded-lg border border-[#E6EBE8] p-4">
+                  <AddCounterpartyForm
+                    nested
+                    submitLabel="Save Counterparty"
+                    onCancel={() => setAddingCounterparty(false)}
+                    onSelectExisting={(row) => {
+                      setParties((current) => current.some((item) => item.id === row.id) ? current : [...current, row]);
+                      setCounterpartyId(row.id);
+                      setAddingCounterparty(false);
+                    }}
+                    onCreated={(row) => {
+                      setParties((current) => [...current.filter((item) => item.id !== row.id), row]);
+                      setCounterpartyId(row.id);
+                      setAddingCounterparty(false);
+                    }}
+                  />
+                </div>
+              ) : null}
+            </div>
+          ) : null}
           <div className="grid gap-4 md:grid-cols-2">
-            <label className="md:col-span-2">
-              <span className={labelClass}>Counterparty</span>
-              <select className={controlClass} value={counterpartyId} onChange={(event) => setCounterpartyId(event.target.value)} disabled={Boolean(fixedCounterpartyId)} required>
-                <option value="">Select a counterparty</option>
-                {parties.map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}
+            <div>
+              <FieldLabel label="Facility reference" hint={FIELD_HELP.facilityReference} htmlFor="facility-reference" />
+              <input id="facility-reference" className={controlClass} value={reference} onChange={(event) => setReference(event.target.value)} required maxLength={128} placeholder="Loan or investment reference" />
+            </div>
+            <div>
+              <FieldLabel label="Financing instrument" hint={FIELD_HELP.financingInstrument} htmlFor="facility-instrument" />
+              <select id="facility-instrument" className={controlClass} value={instrumentType} onChange={(event) => setInstrumentType(event.target.value)}>
+                {INSTRUMENT_TYPES.map((item) => <option key={item} value={item}>{INSTRUMENT_LABELS[item]}</option>)}
               </select>
-            </label>
-            {!fixedCounterpartyId ? (
+            </div>
+            {instrumentType === "other" ? (
               <div className="md:col-span-2">
-                <button className={quietButtonClass} type="button" onClick={() => setAddingCounterparty((value) => !value)}>
-                  {addingCounterparty ? "Cancel counterparty creation" : "Add Counterparty"}
+                <FieldLabel label="Other instrument description" htmlFor="facility-other-instrument" />
+                <input id="facility-other-instrument" className={controlClass} value={otherDescription} onChange={(event) => setOtherDescription(event.target.value)} required maxLength={500} />
+              </div>
+            ) : null}
+            <div className="md:col-span-2">
+              <FieldLabel label="Use of proceeds" hint={FIELD_HELP.useOfProceeds} htmlFor="facility-purpose" />
+              <input id="facility-purpose" className={controlClass} value={purpose} onChange={(event) => setPurpose(event.target.value)} />
+            </div>
+            <div>
+              <FieldLabel label="Currency" hint={FIELD_HELP.currency} htmlFor="facility-currency" />
+              <input id="facility-currency" className={controlClass} maxLength={3} value={currency} onChange={(event) => setCurrency(event.target.value.toUpperCase())} required />
+            </div>
+            <div>
+              <FieldLabel label="Status" hint={FIELD_HELP.status} htmlFor="facility-status" />
+              <select id="facility-status" className={controlClass} value={status} onChange={(event) => setStatus(event.target.value)}>
+                {FACILITY_STATUSES.map((item) => <option key={item} value={item}>{FACILITY_STATUS_LABELS[item]}</option>)}
+              </select>
+              {STATUS_HELP[status] ? (
+                <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-[#64748B]">
+                  <FieldHint label={FACILITY_STATUS_LABELS[status] || status} text={STATUS_HELP[status]} />
+                  {FACILITY_STATUS_LABELS[status] || status}
+                </p>
+              ) : null}
+            </div>
+            <div>
+              <FieldLabel label="Origination date" hint={FIELD_HELP.originationDate} htmlFor="facility-origination" />
+              <input id="facility-origination" className={controlClass} type="date" value={origination} onChange={(event) => setOrigination(event.target.value)} />
+            </div>
+            <div>
+              <FieldLabel label="Maturity date" hint={FIELD_HELP.maturityDate} htmlFor="facility-maturity" />
+              <input id="facility-maturity" className={controlClass} type="date" value={maturity} onChange={(event) => setMaturity(event.target.value)} />
+            </div>
+          </div>
+        </section>
+
+        <section className="space-y-4">
+          <div className="flex items-center gap-1.5">
+            <h2 className="text-[16px] font-bold text-[#10221C]">Financing balances</h2>
+            <FieldHint label="Financing balances" text={FIELD_HELP.financingBalances} />
+          </div>
+          <label className="flex items-center gap-2 text-[14px] font-medium text-[#31433E]">
+            <input
+              type="checkbox"
+              checked={includePosition || requireInitialPosition}
+              disabled={requireInitialPosition}
+              onChange={(event) => setIncludePosition(event.target.checked)}
+            />
+            Record financing balances now
+          </label>
+          {includePosition || requireInitialPosition ? (
+            <div className="grid gap-4 md:grid-cols-2">
+              <div>
+                <FieldLabel label="Reporting year" hint={FIELD_HELP.reportingYear} htmlFor="facility-year" />
+                <input id="facility-year" className={controlClass} inputMode="numeric" value={reportingYear} onChange={(event) => onYear(event.target.value)} required />
+              </div>
+              <div>
+                <FieldLabel label="Balance as of" hint={FIELD_HELP.balanceAsOf} htmlFor="facility-as-of" />
+                <input id="facility-as-of" className={controlClass} type="date" value={asOfDate} onChange={(event) => setAsOfDate(event.target.value)} required />
+              </div>
+              <div>
+                <FieldLabel label="Reporting period start" hint={FIELD_HELP.reportingPeriod} htmlFor="facility-period-start" />
+                <input id="facility-period-start" className={controlClass} type="date" value={periodStart} onChange={(event) => setPeriodStart(event.target.value)} required />
+              </div>
+              <div>
+                <FieldLabel label="Reporting period end" hint={FIELD_HELP.reportingPeriod} htmlFor="facility-period-end" />
+                <input id="facility-period-end" className={controlClass} type="date" value={periodEnd} onChange={(event) => setPeriodEnd(event.target.value)} required />
+              </div>
+              <div>
+                <FieldLabel label="Committed amount" hint={FIELD_HELP.committedAmount} htmlFor="facility-committed" />
+                <input id="facility-committed" className={amountInputClass} inputMode="decimal" value={committed} onChange={(event) => setCommitted(event.target.value)} placeholder="Leave blank if unknown" />
+              </div>
+              <div>
+                <FieldLabel label="Disbursed amount" hint={FIELD_HELP.disbursedAmount} htmlFor="facility-disbursed" />
+                <input id="facility-disbursed" className={amountInputClass} inputMode="decimal" value={disbursed} onChange={(event) => setDisbursed(event.target.value)} placeholder="Leave blank if unknown" />
+              </div>
+              <div>
+                <FieldLabel label="Outstanding amount" hint={FIELD_HELP.outstandingAmount} htmlFor="facility-outstanding" />
+                <input id="facility-outstanding" className={amountInputClass} inputMode="decimal" value={outstanding} onChange={(event) => setOutstanding(event.target.value)} placeholder="Leave blank if unknown" />
+              </div>
+              <div className="md:col-span-2">
+                <button className="text-[13px] font-semibold text-[#0F6E56] hover:underline" type="button" onClick={() => setAdvancedOpen((value) => !value)}>
+                  {advancedOpen ? "Hide advanced financing details" : "Advanced financing details"}
                 </button>
-                {addingCounterparty ? (
-                  <div className="mt-3 rounded-lg border border-[#E6EBE8] p-4">
-                    <AddCounterpartyForm
-                      onSelectExisting={(row) => {
-                        setParties((current) => current.some((item) => item.id === row.id) ? current : [...current, row]);
-                        setCounterpartyId(row.id);
-                        setAddingCounterparty(false);
-                      }}
-                      onCreated={(row) => {
-                        setParties((current) => [...current, row]);
-                        setCounterpartyId(row.id);
-                        setAddingCounterparty(false);
-                      }}
-                    />
+                {advancedOpen ? (
+                  <div className="mt-3">
+                    <FieldLabel label="Taxonomy assessment amount" hint={FIELD_HELP.taxonomyAssessmentAmount} htmlFor="facility-taxonomy" />
+                    <input id="facility-taxonomy" className={amountInputClass} inputMode="decimal" value={taxonomy} onChange={(event) => setTaxonomy(event.target.value)} placeholder="Leave blank if unknown" />
                   </div>
                 ) : null}
               </div>
-            ) : null}
-            <label>
-              <span className={labelClass}>Facility reference</span>
-              <input className={controlClass} value={reference} onChange={(event) => setReference(event.target.value)} required maxLength={128} placeholder="Loan or investment reference" />
-            </label>
-            <label>
-              <span className={labelClass}>Financing Instrument</span>
-              <select className={controlClass} value={instrumentType} onChange={(event) => setInstrumentType(event.target.value)}>
-                {INSTRUMENT_TYPES.map((item) => <option key={item} value={item}>{INSTRUMENT_LABELS[item]}</option>)}
-              </select>
-            </label>
-            {instrumentType === "other" ? (
-              <label className="md:col-span-2">
-                <span className={labelClass}>Other instrument description</span>
-                <input className={controlClass} value={otherDescription} onChange={(event) => setOtherDescription(event.target.value)} required maxLength={500} />
-              </label>
-            ) : null}
-            <label className="md:col-span-2">
-              <span className={labelClass}>Use of Proceeds</span>
-              <input className={controlClass} value={purpose} onChange={(event) => setPurpose(event.target.value)} placeholder="Optional" />
-            </label>
-            <label>
-              <span className={labelClass}>Currency</span>
-              <input className={controlClass} maxLength={3} value={currency} onChange={(event) => setCurrency(event.target.value.toUpperCase())} required />
-            </label>
-            <label>
-              <span className={labelClass}>Status</span>
-              <select className={controlClass} value={status} onChange={(event) => setStatus(event.target.value)}>
-                {FACILITY_STATUSES.map((item) => <option key={item} value={item}>{FACILITY_STATUS_LABELS[item]}</option>)}
-              </select>
-            </label>
-            <label>
-              <span className={labelClass}>Origination date</span>
-              <input className={controlClass} type="date" value={origination} onChange={(event) => setOrigination(event.target.value)} />
-            </label>
-            <label>
-              <span className={labelClass}>Maturity date</span>
-              <input className={controlClass} type="date" value={maturity} onChange={(event) => setMaturity(event.target.value)} />
-            </label>
+            </div>
+          ) : null}
+        </section>
+
+        {warnings.length ? (
+          <div className="rounded-lg border border-[#F3E6C4] bg-[#FBF8F1] px-3 py-2 text-[14px] text-[#6B5420]">
+            <p className="font-semibold">Review warnings</p>
+            <ul className="mt-1 list-disc pl-5">{warnings.map((note) => <li key={note}>{note}</li>)}</ul>
+            <p className="mt-1">These amounts will be stored as entered. Nothing is corrected automatically.</p>
           </div>
         ) : null}
-
-        {step === 2 ? (
-          <div className="space-y-4">
-            <label className="flex items-center gap-2 text-[14px] font-medium text-[#31433E]">
-              <input type="checkbox" checked={includePosition || requireInitialPosition} disabled={requireInitialPosition} onChange={(event) => setIncludePosition(event.target.checked)} />
-              Record an initial financing position now
-            </label>
-            {includePosition || requireInitialPosition ? (
-              <div className="grid gap-4 md:grid-cols-2">
-                <label>
-                  <span className={labelClass}>Reporting year</span>
-                  <input className={controlClass} inputMode="numeric" value={reportingYear} onChange={(event) => onYear(event.target.value)} required />
-                </label>
-                <label>
-                  <span className={labelClass}>As-of date</span>
-                  <input className={controlClass} type="date" value={asOfDate} onChange={(event) => setAsOfDate(event.target.value)} required />
-                </label>
-                <label>
-                  <span className={labelClass}>Period start</span>
-                  <input className={controlClass} type="date" value={periodStart} onChange={(event) => setPeriodStart(event.target.value)} required />
-                </label>
-                <label>
-                  <span className={labelClass}>Period end</span>
-                  <input className={controlClass} type="date" value={periodEnd} onChange={(event) => setPeriodEnd(event.target.value)} required />
-                </label>
-                {([
-                  ["committed", committed, setCommitted],
-                  ["disbursed", disbursed, setDisbursed],
-                  ["outstanding", outstanding, setOutstanding],
-                  ["taxonomy_assessment", taxonomy, setTaxonomy],
-                ] as const).map(([key, value, setter]) => (
-                  <label key={key}>
-                    <span className={labelClass}>{key === "taxonomy_assessment" ? "Taxonomy assessment amount" : `${key[0].toUpperCase()}${key.slice(1)} amount`}</span>
-                    <input className={amountInputClass} inputMode="decimal" value={value} onChange={(event) => setter(event.target.value)} placeholder="Leave blank if unknown" />
-                    <p className="mt-1.5 flex items-start gap-1.5 text-[12px] leading-5 text-[#64748B]">
-                      <Info className={`${iconClass} mt-0.5 h-3.5 w-3.5`} strokeWidth={1.75} aria-hidden />
-                      {AMOUNT_TOOLTIPS[key]}
-                    </p>
-                  </label>
-                ))}
-              </div>
-            ) : (
-              <p className="text-[14px] text-[#5C6B66]">You can add a position later from the facility workspace.</p>
-            )}
-          </div>
-        ) : null}
-
-        {step === 3 ? (
-          <div className="space-y-3 text-[14px] text-[#31433E]">
-            <p><span className="font-semibold text-[#10221C]">Counterparty:</span> {partyName}</p>
-            <p><span className="font-semibold text-[#10221C]">Facility reference:</span> {reference}</p>
-            <p><span className="font-semibold text-[#10221C]">Financing Instrument:</span> {INSTRUMENT_LABELS[instrumentType]}{instrumentType === "other" ? ` — ${otherDescription}` : ""}</p>
-            <p><span className="font-semibold text-[#10221C]">Currency / status:</span> {currency.toUpperCase()} · {FACILITY_STATUS_LABELS[status]}</p>
-            <p><span className="font-semibold text-[#10221C]">Use of Proceeds:</span> {purpose.trim() || "Not recorded"}</p>
-            <p><span className="font-semibold text-[#10221C]">Origination / maturity:</span> {origination || "Not recorded"} · {maturity || "Not recorded"}</p>
-            <p><span className="font-semibold text-[#10221C]">Initial position:</span> {includePosition || requireInitialPosition ? `${reportingYear} as of ${asOfDate}` : "Not recorded yet"}</p>
-            {(includePosition || requireInitialPosition) && <>
-              <p><span className="font-semibold text-[#10221C]">Reporting period:</span> {periodStart} to {periodEnd}</p>
-              <dl className="grid gap-2 sm:grid-cols-2">
-                {([["Committed", committed], ["Disbursed", disbursed], ["Outstanding", outstanding], ["Taxonomy assessment", taxonomy]]).map(([label, amount]) => (
-                  <div key={label}><dt className="font-semibold">{label}</dt><dd>{amount.trim() || "Unknown"}</dd></div>
-                ))}
-              </dl>
-            </>}
-            {warnings.length ? (
-              <div className="rounded-lg border border-[#F3E6C4] bg-[#FBF8F1] px-3 py-2 text-[#6B5420]">
-                <p className="font-semibold">Review warnings</p>
-                <ul className="mt-1 list-disc pl-5">{warnings.map((note) => <li key={note}>{note}</li>)}</ul>
-                <p className="mt-1">These amounts will be stored as entered. Nothing is corrected automatically.</p>
-              </div>
-            ) : null}
-          </div>
-        ) : null}
-
         {error ? <p className="text-[14px] text-[#7A3030]" role="alert">{error}</p> : null}
 
-        <div className="flex flex-wrap justify-between gap-2">
-          <button
-            className={quietButtonClass}
-            type="button"
-            disabled={saving}
-            onClick={() => {
-              if (step > 1) {
-                setStep((step - 1) as Step);
-                return;
-              }
-              if (onCancel) onCancel();
-              else navigate(FINANCING_REGISTER_PATH);
-            }}
-          >
-            {step > 1 ? "Back" : "Cancel"}
-          </button>
-          <button className={buttonClass} type="submit" disabled={saving}>
-            {step < 3 ? "Continue" : saving ? "Creating…" : "Create facility"}
-          </button>
-        </div>
+        {hideActions ? (
+          <button className="sr-only" type="submit" disabled={saving}>{saving ? "Saving…" : "Save Facility"}</button>
+        ) : (
+          <div className="flex flex-wrap justify-end gap-2">
+            <button className={quietButtonClass} type="button" disabled={saving} onClick={cancel}>Cancel</button>
+            <button className={buttonClass} type="submit" disabled={saving}>{saving ? "Saving…" : "Save Facility"}</button>
+          </div>
+        )}
       </form>
 
-      {!embedded ? (
+      {!embedded && !hideChrome ? (
         <p className="text-[13px] text-[#64748B]">
           <Link className="font-semibold text-[#0F6E56] hover:underline" to={FINANCING_REGISTER_PATH}>Back to register</Link>
         </p>

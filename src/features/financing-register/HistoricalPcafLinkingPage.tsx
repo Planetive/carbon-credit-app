@@ -1,6 +1,8 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Info, Link2 } from "lucide-react";
+import { FieldHint } from "./FieldHint";
+import { FIELD_HELP } from "./fieldHelp";
 import { listCounterparties, type CounterpartyOut } from "@/api/portfolio";
 import { confirmHistoricalPcafLink, discoverHistoricalPcaf } from "./api";
 import {
@@ -114,7 +116,10 @@ export default function HistoricalPcafLinkingPage() {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#1D9E75]">Financing Facility Register</p>
-          <h1 className="mt-1 text-[24px] font-bold tracking-[-0.03em] text-[#10221C]">Historical PCAF linking</h1>
+          <h1 className="mt-1 flex items-center gap-1.5 text-[24px] font-bold tracking-[-0.03em] text-[#10221C]">
+            Historical PCAF Linking
+            <FieldHint label="Historical PCAF Linking" text={FIELD_HELP.historicalPcafLinking} />
+          </h1>
           <p className="mt-1 max-w-3xl text-[13px] leading-5 text-[#475569]">
             Review existing PCAF financing identities and explicitly link them to the Financing Facility Register. PCAF
             calculations stay unchanged. Outstanding amounts are never inferred from attribution, exposure, or borrower

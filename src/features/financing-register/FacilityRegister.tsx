@@ -5,8 +5,13 @@ import { listCounterparties, type CounterpartyOut } from "@/api/portfolio";
 import { AddCounterpartyForm } from "@/features/counterparties/AddCounterpartyForm";
 import { getCapabilities } from "@/features/workspace/api";
 import { useOrganization } from "@/contexts/OrganizationContext";
-import { formatMoney, listFacilities } from "./api";
+import { formatMoney, listAllFacilities, listFacilities } from "./api";
 import { canEditFinancing, canWriteFinancingRegister } from "./access";
+import { FieldHint, FieldLabel } from "./FieldHint";
+import { FIELD_HELP, STATUS_HELP } from "./fieldHelp";
+import NewFacilityPage from "./NewFacilityPage";
+import { RegisterDrawer } from "./RegisterDrawer";
+import { summarizeFacilities } from "./registerSummary";
 import {
   FACILITY_STATUSES,
   FACILITY_STATUS_LABELS,
@@ -30,16 +35,16 @@ function formatDay(value: string): string {
 
 function displayPosition(facility: Facility, filterYear: string) {
   const snap = facility.latest_effective_snapshot;
-  if (!snap) return { outstanding: "—", asOf: "No position", yearNote: "" };
+  if (!snap) return { outstanding: "Not recorded", asOf: "Not recorded", yearNote: "" };
   if (filterYear && String(snap.reporting_year) !== filterYear) {
     return {
-      outstanding: "—",
-      asOf: "—",
+      outstanding: "Not recorded",
+      asOf: "Not recorded",
       yearNote: `Latest position is ${snap.reporting_year}, not ${filterYear}`,
     };
   }
   return {
-    outstanding: formatMoney(snap.outstanding_amount, facility.currency),
+    outstanding: snap.outstanding_amount == null ? "Not recorded" : formatMoney(snap.outstanding_amount, facility.currency),
     asOf: formatDay(snap.as_of_date),
     yearNote: `Reporting year ${snap.reporting_year}`,
   };
@@ -49,6 +54,7 @@ export default function FacilityRegister() {
   const { currentOrganization } = useOrganization();
   const [parties, setParties] = useState<CounterpartyOut[]>([]);
   const [items, setItems] = useState<Facility[]>([]);
+  const [summaryItems, setSummaryItems] = useState<Facility[]>([]);
   const [total, setTotal] = useState(0);
   const [q, setQ] = useState("");
   const [appliedQ, setAppliedQ] = useState("");
@@ -60,8 +66,11 @@ export default function FacilityRegister() {
   const [offset, setOffset] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [canWrite, setCanWrite] = useState(false);
-  const [addingCounterparty, setAddingCounterparty] = useState(false);
+  const [counterpartyOpen, setCounterpartyOpen] = useState(false);
+  const [facilityOpen, setFacilityOpen] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
   const partyName = useMemo(() => {
     const map = new Map(parties.map((row) => [row.id, row.name]));
@@ -73,6 +82,11 @@ export default function FacilityRegister() {
     permissions: currentOrganization?.permissions || {},
   });
   const validYear = !reportingYear || (/^\d{4}$/.test(reportingYear) && Number(reportingYear) >= 1990 && Number(reportingYear) <= 2200);
+  const summary = useMemo(() => summarizeFacilities(summaryItems, reportingYear), [summaryItems, reportingYear]);
+
+  function refreshParties() {
+    return listCounterparties().then(setParties);
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -94,6 +108,7 @@ export default function FacilityRegister() {
     let cancelled = false;
     if (!validYear) {
       setItems([]);
+      setSummaryItems([]);
       setTotal(0);
       setLoading(false);
       setError("Enter a reporting year between 1990 and 2200.");
@@ -101,19 +116,22 @@ export default function FacilityRegister() {
     }
     setLoading(true);
     setError("");
-    listFacilities({
+    const filters = {
       counterparty_id: counterpartyId || undefined,
       instrument_type: instrument || undefined,
       status: status || undefined,
       reporting_year: reportingYear ? Number(reportingYear) : undefined,
       q: appliedQ || undefined,
-      limit: pageSize,
-      offset,
-    })
-      .then((page) => {
+    };
+    Promise.all([
+      listFacilities({ ...filters, limit: pageSize, offset }),
+      listAllFacilities(filters),
+    ])
+      .then(([page, allItems]) => {
         if (cancelled) return;
         setItems(page.items);
         setTotal(page.total);
+        setSummaryItems(allItems);
       })
       .catch((exc: unknown) => {
         if (!cancelled) setError(messageFrom(exc));
@@ -124,7 +142,7 @@ export default function FacilityRegister() {
     return () => {
       cancelled = true;
     };
-  }, [appliedQ, counterpartyId, status, reportingYear, pageSize, offset, instrument, validYear]);
+  }, [appliedQ, counterpartyId, status, reportingYear, pageSize, offset, instrument, validYear, reloadKey]);
 
   function onSearch(event: FormEvent) {
     event.preventDefault();
@@ -132,111 +150,131 @@ export default function FacilityRegister() {
     setAppliedQ(q.trim());
   }
 
+  function outstandingSummaryLabel(): string {
+    if (summary.totalFacilities === 0) return "Not recorded";
+    if (summary.outstanding.length === 0) return "Not recorded";
+    return summary.outstanding.map((row) => {
+      if (row.recordedCount === 0) return `Not recorded · ${row.currency}`;
+      const amount = formatMoney(row.amount, row.currency);
+      return row.missingCount > 0 ? `${amount} · ${row.missingCount} not recorded` : amount;
+    }).join(" · ");
+  }
+
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex min-w-0 items-start gap-3">
           <Landmark className="mt-1 h-7 w-7 shrink-0 text-[#1D9E75]" strokeWidth={1.75} aria-hidden />
           <div className="min-w-0">
             <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#1D9E75]">Sustainable Finance & Risk</p>
             <h1 className="mt-0.5 text-[28px] font-bold leading-tight tracking-[-0.03em] text-[#10221C]">Financing Facility Register</h1>
-            <p className="mt-1 text-[14px] leading-6 text-[#5C6B66]">
-              Manage financing facilities, record positions, and review linked taxonomy assessments.
-            </p>
           </div>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {canWrite ? (
-            <Link className={quietButtonClass} to={`${FINANCING_REGISTER_PATH}/historical-pcaf`}>
-              Historical PCAF link
-            </Link>
+            <span className="inline-flex items-center gap-1">
+              <Link className={quietButtonClass} to={`${FINANCING_REGISTER_PATH}/historical-pcaf`}>
+                Historical PCAF Linking
+              </Link>
+              <FieldHint label="Historical PCAF Linking" text={FIELD_HELP.historicalPcafLinking} />
+            </span>
           ) : null}
           {membershipEdit ? (
-            <button className={quietButtonClass} type="button" onClick={() => setAddingCounterparty((value) => !value)}>
+            <button className={quietButtonClass} type="button" onClick={() => setCounterpartyOpen(true)}>
               Add Counterparty
             </button>
           ) : null}
           {canWrite ? (
-            <Link className={buttonClass} to={`${FINANCING_REGISTER_PATH}/new`}>
+            <button className={buttonClass} type="button" onClick={() => setFacilityOpen(true)}>
               <Plus className={iconClass} strokeWidth={1.75} aria-hidden />
-              New facility
-            </Link>
+              New Facility
+            </button>
           ) : null}
         </div>
       </div>
 
-      <form className={`${cardClass} grid gap-3 p-4 md:grid-cols-[1.4fr_repeat(4,minmax(0,1fr))_auto]`} onSubmit={onSearch}>
-        <label className="min-w-0">
-          <span className={labelClass}>Search</span>
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {[
+          { label: "Total facilities", value: loading ? "…" : String(summary.totalFacilities) },
+          { label: "Active facilities", value: loading ? "…" : String(summary.activeFacilities) },
+          { label: "Outstanding financing", value: loading ? "…" : outstandingSummaryLabel() },
+          { label: "Missing financing positions", value: loading ? "…" : String(summary.missingPositions) },
+        ].map((card) => (
+          <div key={card.label} className={`${cardClass} px-4 py-4`}>
+            <p className={labelClass}>{card.label}</p>
+            <p className="mt-2 text-[22px] font-bold tracking-[-0.03em] text-[#10221C]">{card.value}</p>
+          </div>
+        ))}
+      </div>
+
+      <form className={`${cardClass} grid gap-3 p-4 md:grid-cols-[1.5fr_repeat(4,minmax(0,1fr))_auto]`} onSubmit={onSearch}>
+        <div className="min-w-0">
+          <FieldLabel label="Search" htmlFor="register-search" />
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" strokeWidth={1.75} aria-hidden />
-            <input className={`${controlClass} pl-9`} value={q} onChange={(event) => setQ(event.target.value)} placeholder="Counterparty or facility reference" />
+            <input id="register-search" className={`${controlClass} pl-9`} value={q} onChange={(event) => setQ(event.target.value)} placeholder="Counterparty or facility reference" />
           </div>
-        </label>
-        <label>
-          <span className={labelClass}>Counterparty</span>
-          <select className={controlClass} value={counterpartyId} onChange={(event) => { setCounterpartyId(event.target.value); setOffset(0); }}>
+        </div>
+        <div>
+          <FieldLabel label="Counterparty" hint={FIELD_HELP.counterparty} htmlFor="register-counterparty" />
+          <select id="register-counterparty" className={controlClass} value={counterpartyId} onChange={(event) => { setCounterpartyId(event.target.value); setOffset(0); }}>
             <option value="">All</option>
             {parties.map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}
           </select>
-        </label>
-        <label>
-          <span className={labelClass}>Financing Instrument</span>
-          <select className={controlClass} value={instrument} onChange={(event) => { setInstrument(event.target.value); setOffset(0); }}>
+        </div>
+        <div>
+          <FieldLabel label="Financing instrument" hint={FIELD_HELP.financingInstrument} htmlFor="register-instrument" />
+          <select id="register-instrument" className={controlClass} value={instrument} onChange={(event) => { setInstrument(event.target.value); setOffset(0); }}>
             <option value="">All</option>
             {INSTRUMENT_TYPES.map((item) => <option key={item} value={item}>{INSTRUMENT_LABELS[item]}</option>)}
           </select>
-        </label>
-        <label>
-          <span className={labelClass}>Status</span>
-          <select className={controlClass} value={status} onChange={(event) => { setStatus(event.target.value); setOffset(0); }}>
+        </div>
+        <div>
+          <FieldLabel label="Status" hint={FIELD_HELP.status} htmlFor="register-status" />
+          <select id="register-status" className={controlClass} value={status} onChange={(event) => { setStatus(event.target.value); setOffset(0); }}>
             <option value="">All</option>
             {FACILITY_STATUSES.map((item) => <option key={item} value={item}>{FACILITY_STATUS_LABELS[item]}</option>)}
           </select>
-        </label>
-        <label>
-          <span className={labelClass}>Reporting year</span>
-          <input className={controlClass} inputMode="numeric" value={reportingYear} onChange={(event) => { setReportingYear(event.target.value); setOffset(0); }} placeholder="e.g. 2026" />
-        </label>
+        </div>
+        <div>
+          <FieldLabel label="Reporting year" hint={FIELD_HELP.reportingYear} htmlFor="register-year" />
+          <input id="register-year" className={controlClass} inputMode="numeric" value={reportingYear} onChange={(event) => { setReportingYear(event.target.value); setOffset(0); }} placeholder="e.g. 2026" />
+        </div>
         <div className="flex items-end">
           <button className={quietButtonClass} type="submit">Apply</button>
         </div>
       </form>
 
-      {addingCounterparty ? (
-        <div className={`${cardClass} p-5`}>
-          <h2 className="mb-3 text-[18px] font-bold text-[#10221C]">Add Counterparty</h2>
-          <AddCounterpartyForm
-            onCreated={(row) => {
-              setParties((current) => [...current.filter((item) => item.id !== row.id), row].sort((a, b) => a.name.localeCompare(b.name)));
-              setCounterpartyId(row.id);
-              setAddingCounterparty(false);
-            }}
-            onSelectExisting={(row) => {
-              setCounterpartyId(row.id);
-              setAddingCounterparty(false);
-            }}
-          />
-        </div>
-      ) : null}
-
       {error ? <p className="text-[14px] text-[#7A3030]" role="alert">{error}</p> : null}
+      {notice ? <p className="text-[14px] text-[#0F6E56]" role="status">{notice}</p> : null}
 
       <div className={`${cardClass} overflow-hidden`}>
         <p className="px-4 py-3 text-[13px] text-[#5C6B66]">
-          {validYear && reportingYear ? `Latest effective position for reporting year ${reportingYear}` : "Latest effective position by position date"}
+          {validYear && reportingYear ? `Latest effective balances for reporting year ${reportingYear}` : "Latest effective balances"}
         </p>
         <div className="overflow-x-auto">
           <table className="min-w-full text-left text-[14px]">
             <thead className="border-b border-[#E6EBE8] bg-[#F7FCFA] text-[12px] font-bold uppercase tracking-[0.08em] text-[#64748B]">
               <tr>
                 <th className="px-4 py-3">Facility</th>
-                <th className="px-4 py-3">Counterparty</th>
-                <th className="px-4 py-3">Financing Instrument</th>
-                <th className="px-4 py-3">Currency</th>
-                <th className="px-4 py-3">Outstanding</th>
-                <th className="px-4 py-3">Position date</th>
-                <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3">
+                  <span className="inline-flex items-center gap-1">Counterparty <FieldHint label="Counterparty" text={FIELD_HELP.counterparty} /></span>
+                </th>
+                <th className="px-4 py-3">
+                  <span className="inline-flex items-center gap-1">Financing instrument <FieldHint label="Financing instrument" text={FIELD_HELP.financingInstrument} /></span>
+                </th>
+                <th className="px-4 py-3">
+                  <span className="inline-flex items-center gap-1">Currency <FieldHint label="Currency" text={FIELD_HELP.currency} /></span>
+                </th>
+                <th className="px-4 py-3">
+                  <span className="inline-flex items-center gap-1">Outstanding <FieldHint label="Outstanding amount" text={FIELD_HELP.outstandingAmount} /></span>
+                </th>
+                <th className="px-4 py-3">
+                  <span className="inline-flex items-center gap-1">Balance as of <FieldHint label="Balance as of" text={FIELD_HELP.balanceAsOf} /></span>
+                </th>
+                <th className="px-4 py-3">
+                  <span className="inline-flex items-center gap-1">Status <FieldHint label="Status" text={FIELD_HELP.status} /></span>
+                </th>
                 <th className="px-4 py-3" />
               </tr>
             </thead>
@@ -248,15 +286,20 @@ export default function FacilityRegister() {
               ) : items.map((facility) => {
                 const position = displayPosition(facility, reportingYear);
                 return (
-                  <tr key={facility.id} className="border-b border-[#EEF2F0] last:border-0">
-                    <td className="px-4 py-3 font-semibold text-[#10221C]">{facility.facility_reference}</td>
-                    <td className="px-4 py-3 text-[#31433E]">{partyName(facility.counterparty_id)}</td>
-                    <td className="px-4 py-3 text-[#31433E]">{facility.instrument_label || INSTRUMENT_LABELS[facility.instrument_type] || facility.instrument_type}</td>
-                    <td className="px-4 py-3 text-[#31433E]">{facility.currency}</td>
-                    <td className="px-4 py-3 font-mono tabular-nums text-[#10221C]" title={position.yearNote}>{position.outstanding}</td>
-                    <td className="px-4 py-3 text-[#31433E]">{position.asOf}{position.yearNote && <span className="block text-xs text-[#64748B]">{position.yearNote}</span>}</td>
-                    <td className="px-4 py-3 text-[#31433E]">{FACILITY_STATUS_LABELS[facility.status] || facility.status}</td>
-                    <td className="px-4 py-3 text-right">
+                  <tr key={facility.id} className="border-b border-[#EEF2F0] last:border-0 hover:bg-[#F7FCFA]">
+                    <td className="px-4 py-3.5 font-semibold text-[#10221C]">{facility.facility_reference}</td>
+                    <td className="px-4 py-3.5 text-[#31433E]">{partyName(facility.counterparty_id)}</td>
+                    <td className="px-4 py-3.5 text-[#31433E]">{facility.instrument_label || INSTRUMENT_LABELS[facility.instrument_type] || facility.instrument_type}</td>
+                    <td className="px-4 py-3.5 text-[#31433E]">{facility.currency}</td>
+                    <td className="px-4 py-3.5 font-mono tabular-nums text-[#10221C]" title={position.yearNote}>{position.outstanding}</td>
+                    <td className="px-4 py-3.5 text-[#31433E]">{position.asOf}{position.yearNote && <span className="block text-xs text-[#64748B]">{position.yearNote}</span>}</td>
+                    <td className="px-4 py-3.5 text-[#31433E]">
+                      <span className="inline-flex items-center gap-1">
+                        {FACILITY_STATUS_LABELS[facility.status] || facility.status}
+                        {STATUS_HELP[facility.status] ? <FieldHint label={FACILITY_STATUS_LABELS[facility.status] || facility.status} text={STATUS_HELP[facility.status]} /> : null}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3.5 text-right">
                       <Link className="font-semibold text-[#0F6E56] hover:underline" to={`${FINANCING_REGISTER_PATH}/${facility.id}`}>Open</Link>
                     </td>
                   </tr>
@@ -279,6 +322,59 @@ export default function FacilityRegister() {
           </div>
         </div>
       </div>
+
+      <RegisterDrawer
+        open={counterpartyOpen}
+        title="Add Counterparty"
+        onOpenChange={setCounterpartyOpen}
+        footer={
+          <div className="flex flex-wrap justify-end gap-2">
+            <button className={quietButtonClass} type="button" onClick={() => setCounterpartyOpen(false)}>Cancel</button>
+            <button className={buttonClass} type="submit" form="add-counterparty-form">Save Counterparty</button>
+          </div>
+        }
+      >
+        <AddCounterpartyForm
+          formId="add-counterparty-form"
+          hideActions
+          submitLabel="Save Counterparty"
+          onCancel={() => setCounterpartyOpen(false)}
+          onSelectExisting={(row) => {
+            setCounterpartyId(row.id);
+            setCounterpartyOpen(false);
+          }}
+          onCreated={(row) => {
+            setParties((current) => [...current.filter((item) => item.id !== row.id), row].sort((a, b) => a.name.localeCompare(b.name)));
+            setNotice("Counterparty saved.");
+            setCounterpartyOpen(false);
+            void refreshParties();
+          }}
+        />
+      </RegisterDrawer>
+
+      <RegisterDrawer
+        open={facilityOpen}
+        title="New Financing Facility"
+        onOpenChange={setFacilityOpen}
+        footer={
+          <div className="flex flex-wrap justify-end gap-2">
+            <button className={quietButtonClass} type="button" onClick={() => setFacilityOpen(false)}>Cancel</button>
+            <button className={buttonClass} type="submit" form="new-facility-form">Save Facility</button>
+          </div>
+        }
+      >
+        <NewFacilityPage
+          hideChrome
+          hideActions
+          formId="new-facility-form"
+          onCancel={() => setFacilityOpen(false)}
+          onCreated={(facility) => {
+            setFacilityOpen(false);
+            setNotice(`Facility ${facility.facility_reference} saved.`);
+            setReloadKey((value) => value + 1);
+          }}
+        />
+      </RegisterDrawer>
     </div>
   );
 }

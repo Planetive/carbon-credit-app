@@ -16,5 +16,4 @@ export const PGT_FIELD_HELP = {
   mss: "Minimum Social Safeguards. Requirements relating to applicable social and human rights safeguards.",
   supportingEvidence: "Documentation used to substantiate an assessment response.",
   undetermined: "A classification outcome where the applicable requirements cannot yet be conclusively evaluated.",
-  localPilot: "An internal assessment result that must not be presented as an official regulatory taxonomy classification.",
 } as const;

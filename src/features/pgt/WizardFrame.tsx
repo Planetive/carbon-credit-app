@@ -75,10 +75,6 @@ export function WizardFrame({
                 <dd className="rounded-full bg-[#FBF6EA] px-2.5 py-0.5 text-[13px] font-semibold text-[#8A6A2F]">{summary.workflow}</dd>
               </div>
             </dl>
-            <p className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#8A6A2F]">
-              Local Pilot — Not Reportable
-              <FieldHint label="Local Pilot — Not Reportable" text={PGT_FIELD_HELP.localPilot} />
-            </p>
           </section>
         </aside>
       </div>

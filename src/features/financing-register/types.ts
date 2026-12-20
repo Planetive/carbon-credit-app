@@ -47,10 +47,10 @@ export const AMOUNT_KIND_LABELS: Record<string, string> = {
 };
 
 export const AMOUNT_TOOLTIPS: Record<string, string> = {
-  committed: "The amount the institution agreed to provide under the facility.",
-  disbursed: "The amount actually drawn or disbursed to date.",
-  outstanding: "The amount still outstanding at the position date.",
-  taxonomy_assessment: "The amount a Pakistan Green Taxonomy assessment will use. It is not implied by the other three amounts.",
+  committed: "The total amount your financial institution agreed to provide under this financing facility.",
+  disbursed: "The amount your financial institution has actually released to the borrower as of the selected date.",
+  outstanding: "The amount of financing that remains unpaid as of the selected date.",
+  taxonomy_assessment: "A separately recorded financing amount intended for taxonomy assessment where applicable. This is not automatically inferred from other financing balances.",
 };
 
 export type Money = string | null;

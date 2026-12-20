@@ -17,8 +17,6 @@ import type {
 } from "./types";
 import { buttonClass, cardClass, quietButtonClass } from "./ui";
 
-const LOCAL_PILOT_LABEL = "Local Pilot — Not Reportable";
-
 const OUTCOME_LABELS: Record<string, string> = {
   green_aligned: "Green (proposed)",
   amber_aligned: "Amber (proposed)",
@@ -28,6 +26,18 @@ const OUTCOME_LABELS: Record<string, string> = {
   methodology_blocked: "Methodology blocked",
   unsupported_activity: "Unsupported activity",
 };
+
+const STATUS_LABELS: Record<string, string> = {
+  draft_proposal: "Draft proposal",
+  submitted_for_review: "Submitted for review",
+  approved_local_pilot: "Approved",
+  returned_for_revision: "Returned for revision",
+  superseded_stale: "Superseded",
+};
+
+function statusLabel(status: string): string {
+  return STATUS_LABELS[status] || status.replace(/_/g, " ");
+}
 
 const PRIORITY_CODES = new Set([
   "E1",
@@ -188,9 +198,9 @@ export function ClassificationPanel({
   if (!localPilotEnabled) {
     return (
       <section className={`${cardClass} p-5`}>
-        <h2 className="text-[16px] font-bold text-[#10221C]">Local classification</h2>
+        <h2 className="text-[16px] font-bold text-[#10221C]">Classification</h2>
         <p className="mt-2 text-[13px] leading-5 text-[#64748B]">
-          Local-pilot classification is disabled. Evidence collection continues without proposed alignment.
+          Classification is disabled. Evidence collection continues without proposed alignment.
         </p>
       </section>
     );
@@ -227,7 +237,7 @@ export function ClassificationPanel({
         { expected_lock_version: assessment.lock_version },
       );
       setCurrent(proposal);
-      setNotice(`Proposed ${OUTCOME_LABELS[proposal.proposed_outcome] || proposal.proposed_outcome}. ${LOCAL_PILOT_LABEL}.`);
+      setNotice(`Proposed ${OUTCOME_LABELS[proposal.proposed_outcome] || proposal.proposed_outcome}.`);
       try {
         const payload = await getClassificationHistory(assessment.id, selectedActivity.id);
         setHistory(payload);
@@ -258,7 +268,7 @@ export function ClassificationPanel({
         expected_lock_version: assessment.lock_version,
       });
       setCurrent(proposal);
-      setNotice("Proposal submitted for review. Still a local pilot — not reportable.");
+      setNotice("Proposal submitted for review.");
       await loadHistory();
       await onAssessmentRefresh();
     } catch (exc) {
@@ -288,7 +298,7 @@ export function ClassificationPanel({
       setCurrent(proposal);
       setNotice(
         decision === "approved_local_pilot"
-          ? "Local-pilot approval recorded. Not official. Not reportable."
+          ? "Approval recorded."
           : "Proposal returned for revision.",
       );
       setRationale("");
@@ -305,13 +315,9 @@ export function ClassificationPanel({
     <section className={`${cardClass} space-y-4 p-5`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-[16px] font-bold text-[#10221C]">Local classification</h2>
-          <p className="mt-1 inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#8A6A2F]">
-            {LOCAL_PILOT_LABEL}
-            <FieldHint label="Local Pilot — Not Reportable" text={PGT_FIELD_HELP.localPilot} />
-          </p>
+          <h2 className="text-[16px] font-bold text-[#10221C]">Classification</h2>
           <p className="mt-2 max-w-2xl text-[13px] leading-5 text-[#64748B]">
-            Evaluate a saved revision server-side. Proposed outcomes are internal pilot results only.
+            Evaluate a saved revision server-side.
             E1, E2 and E4 support positive proposals; other activities remain available for data collection without unsupported positive classification.
           </p>
         </div>
@@ -340,8 +346,8 @@ export function ClassificationPanel({
         </label>
         <div className="rounded-lg bg-[#FBF6EA] px-3 py-2 text-[12px] leading-5 text-[#8A6A2F]">
           {priority
-            ? "This activity can receive a local-pilot Green/Amber proposal when criteria and safeguards are satisfied."
-            : "This activity cannot receive a positive local-pilot classification in this release. You can still collect answers and evidence."}
+            ? "This activity can receive a Green/Amber proposal when criteria and safeguards are satisfied."
+            : "This activity cannot receive a positive classification in this release. You can still collect answers and evidence."}
           {latestRevision ? ` Latest revision: ${latestRevision.revision_no}.` : " No revision available yet."}
         </div>
       </div>
@@ -361,8 +367,7 @@ export function ClassificationPanel({
               {OUTCOME_LABELS[current.proposed_outcome] || current.proposed_outcome}
               {current.proposed_outcome === "undetermined" ? <FieldHint label="Undetermined" text={PGT_FIELD_HELP.undetermined} /> : null}
             </span>
-            <span className="rounded-md bg-[#F4F7F6] px-2.5 py-1 text-[12px] font-medium text-[#64748B]">{current.status.replaceAll("_", " ")}</span>
-            <span className="rounded-md bg-[#FBF6EA] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8A6A2F]">{LOCAL_PILOT_LABEL}</span>
+            <span className="rounded-md bg-[#F4F7F6] px-2.5 py-1 text-[12px] font-medium text-[#64748B]">{statusLabel(current.status)}</span>
           </div>
 
           {dims ? (
@@ -416,7 +421,6 @@ export function ClassificationPanel({
           {canDecide ? (
             <div className="space-y-2 rounded-lg border border-[#E3EFE8] bg-[#F7FCFA] p-3">
               <p className="text-[13px] font-semibold text-[#10221C]">Reviewer decision</p>
-              <p className="text-[12px] text-[#64748B]">Approval never converts a local pilot into a reportable classification.</p>
               <textarea
                 className="mt-1 w-full rounded-lg border border-[#D7E3DE] bg-white px-3 py-2 text-[13px] text-[#10221C]"
                 rows={3}
@@ -426,7 +430,7 @@ export function ClassificationPanel({
               />
               <div className="flex flex-wrap gap-2">
                 <button className={buttonClass} type="button" disabled={busy} onClick={() => { runDecide("approved_local_pilot").catch(() => undefined); }}>
-                  Approve local pilot
+                  Approve
                 </button>
                 <button className={quietButtonClass} type="button" disabled={busy} onClick={() => { runDecide("returned_for_revision").catch(() => undefined); }}>
                   Return for revision
@@ -437,8 +441,7 @@ export function ClassificationPanel({
 
           {current.approval ? (
             <p className="text-[12px] text-[#334155]">
-              Decision {current.approval.decision.replaceAll("_", " ")} by {current.approval.approved_by}.
-              Still not reportable.
+              Decision {statusLabel(current.approval.decision)} by {current.approval.approved_by}.
             </p>
           ) : null}
         </div>
@@ -449,7 +452,7 @@ export function ClassificationPanel({
       <div className="border-t border-[#EEF2F1] pt-4">
         <h3 className="text-[14px] font-bold text-[#10221C]">Classification history</h3>
         {!history?.items?.length ? (
-          <p className="mt-2 text-[12px] text-[#64748B]">No historical local-pilot results.</p>
+          <p className="mt-2 text-[12px] text-[#64748B]">No historical classification results.</p>
         ) : (
           <ul className="mt-2 space-y-2">
             {history.items.map((item) => (
@@ -458,7 +461,7 @@ export function ClassificationPanel({
                   <p className="font-medium text-[#0F172A]">
                     {item.activity_code} · {OUTCOME_LABELS[item.proposed_outcome] || item.proposed_outcome}
                   </p>
-                  <p className="text-[#64748B]">{item.status.replaceAll("_", " ")} · {item.created_at || "no timestamp"}</p>
+                  <p className="text-[#64748B]">{statusLabel(item.status)} · {item.created_at || "no timestamp"}</p>
                 </div>
                 <button className={quietButtonClass} type="button" onClick={() => setCurrent(item)}>View</button>
               </li>

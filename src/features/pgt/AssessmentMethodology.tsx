@@ -31,17 +31,17 @@ const STEPS = [
   },
   {
     title: "Assessment Outcome",
-    body: "When local-pilot classification is available, a proposal may be Green, Amber, not aligned, not eligible, undetermined, methodology blocked, or unsupported. Official and reportable classification remain disabled.",
+    body: "When classification is available, a proposal may be Green, Amber, not aligned, not eligible, undetermined, methodology blocked, or unsupported.",
   },
   {
     title: "Review and Approval",
-    body: "A reviewer who did not prepare the revision may approve or return a local-pilot proposal. Approval remains internal and not reportable.",
+    body: "A reviewer who did not prepare the revision may approve or return a proposal.",
   },
 ];
 
 const OUTCOMES = [
-  { name: "Green", body: "A proposed Green outcome requires demonstrated substantial contribution under the printed Green criteria, with DNSH and MSS satisfied. It is local-pilot only." },
-  { name: "Amber", body: "A proposed Amber outcome requires demonstrated substantial contribution under the printed Amber or transition criteria, with safeguards satisfied. It is local-pilot only." },
+  { name: "Green", body: "A proposed Green outcome requires demonstrated substantial contribution under the printed Green criteria, with DNSH and MSS satisfied." },
+  { name: "Amber", body: "A proposed Amber outcome requires demonstrated substantial contribution under the printed Amber or transition criteria, with safeguards satisfied." },
   { name: "Red / exclusion", body: "An exclusion or Red criterion means the activity does not meet the contribution test. Missing Green criteria alone is not treated as a Red result." },
   { name: "Incomplete or unresolved", body: "Missing information, pending evidence, expert review, a restricted pathway, or an open methodology discrepancy leaves the assessment undetermined or methodology blocked." },
 ];
@@ -112,7 +112,7 @@ export default function AssessmentMethodology() {
           <section className={`${cardClass} p-4`}>
             <h2 className="text-[15px] font-bold text-[#10221C]">Assessment outcomes</h2>
             <p className="mt-1 text-[13px] leading-5 text-[#64748B]">
-              These outcomes follow the implemented local-pilot methodology. A listed catalogue activity is never automatically Green or Amber.
+              These outcomes follow the implemented methodology. A listed catalogue activity is never automatically Green or Amber.
             </p>
             <div className="mt-3 grid gap-3 md:grid-cols-2">
               {OUTCOMES.map((item) => (
@@ -151,7 +151,7 @@ function ReferencePanel({ reference, localPilot }: { reference: CatalogueReferen
         value={`${reference.assessment_coverage_count} activity packages: ${reference.assessment_coverage_codes.join(", ")}`}
       />
       <Item
-        label="Local-pilot classification coverage"
+        label="Classification coverage"
         value={`${reference.classifiable_local_pilot.length} activities: ${reference.classifiable_local_pilot.join(", ")}`}
       />
       <Item label="Incomplete methodology" value={reference.retained_incomplete.join(", ") || "None recorded"} />
@@ -165,18 +165,14 @@ function ReferencePanel({ reference, localPilot }: { reference: CatalogueReferen
       />
       <Item
         label="Classification availability"
-        value={`Official classification is disabled. Local-pilot classification is ${localPilot || reference.classification_local_pilot_enabled ? "enabled for this environment" : "disabled"}.`}
-      />
-      <Item
-        label="Reporting limitations"
-        value="Results are not official and not reportable. Portfolio analytics are internal and must not be disclosed as regulatory alignment ratios."
+        value={`Classification is ${localPilot || reference.classification_local_pilot_enabled ? "enabled for this environment" : "disabled"}.`}
       />
       <Item
         label="Listed catalogue"
         value={`${reference.pathway_counts.listed} activities: ${reference.pathway_counts.climate_change_mitigation} mitigation, ${reference.pathway_counts.climate_change_adaptation} adaptation, ${reference.pathway_counts.land_use_multiple_objectives} land-use and ${reference.pathway_counts.tourism} tourism.`}
       />
       <p className="md:col-span-2 text-[12px] leading-5 text-[#64748B]">
-        M8 is within the current local-pilot classification set. M9 is listed in the official catalogue and is outside the deployed assessment coverage. The M7 restriction applies to the heat-pump and modular air-conditioning pathway recorded in the evaluation package. Incomplete packages M2 and W5 remain in assessment coverage and are not classifiable.
+        M8 is within the current classification set. M9 is listed in the official catalogue and is outside the deployed assessment coverage. The M7 restriction applies to the heat-pump and modular air-conditioning pathway recorded in the evaluation package. Incomplete packages M2 and W5 remain in assessment coverage and are not classifiable.
       </p>
     </dl>
   );

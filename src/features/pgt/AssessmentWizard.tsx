@@ -498,7 +498,7 @@ export default function AssessmentWizard() {
             </form>
             {localPilotEnabled && assessment.activities.length > 0 ? (
               <div className="space-y-4">
-                <p className="text-[13px] leading-5 text-[#64748B]">Eligibility for local-pilot classification is recorded separately from activity selection.</p>
+                <p className="text-[13px] leading-5 text-[#64748B]">Eligibility for classification is recorded separately from activity selection.</p>
                 {assessment.activities.map((activity) => (
                   <ActivityEligibilityForm
                     key={`elig-${activity.id}`}
@@ -629,10 +629,6 @@ export default function AssessmentWizard() {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#10221C]">Review & Approval</h2>
-                <p className="mt-1 inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#1D9E75]">
-                  Local Pilot — Not Reportable
-                  <FieldHint label="Local Pilot — Not Reportable" text={PGT_FIELD_HELP.localPilot} />
-                </p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <button type="button" className={quietButtonClass} onClick={() => { exportAssessmentReport(assessmentId, "pdf").catch((exc: unknown) => setError(messageFrom(exc))); }}>Export PDF</button>

@@ -129,7 +129,7 @@ export function ActivitySourceHint({ activityCode }: { activityCode: string | nu
         {hint.evidence}
       </p>
       {hint.note ? <p className="mt-1 text-[#64748B]">{hint.note}</p> : null}
-      <p className="mt-2 text-[11px] text-[#64748B]">Local Pilot — Not Reportable. Answers are not automatic taxonomy alignment.</p>
+      <p className="mt-2 text-[11px] text-[#64748B]">Answers are not automatic taxonomy alignment.</p>
     </aside>
   );
 }

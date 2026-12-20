@@ -300,7 +300,7 @@ export function PcafFinancingPositionPanel({
                 }}
               />
               <span>
-                <span className="block font-semibold">Financing position as of {position.as_of_date} · {position.currency}</span>
+                <span className="block font-semibold">Balance as of {position.as_of_date} · {position.currency}</span>
                 <span className="block">Outstanding exposure: {position.outstanding_amount ?? "Not recorded"}</span>
                 <span className="block text-[12px] text-[#64748B]">Source: Financing Register position {position.id}</span>
               </span>
@@ -308,7 +308,7 @@ export function PcafFinancingPositionPanel({
           ))}
           {selection ? (
             <p className="text-[13px] text-[#0F6E56]">
-              Outstanding financing is prefilled from financing facility {facility?.facility_reference || selection.instanceKey}, position as of {selection.asOfDate}.
+              Outstanding financing is prefilled from financing facility {facility?.facility_reference || selection.instanceKey}, balance as of {selection.asOfDate}.
             </p>
           ) : null}
         </div>

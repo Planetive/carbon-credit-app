@@ -1,8 +1,6 @@
 import { ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowLeft, Leaf, Plus } from "lucide-react";
-import { FieldHint } from "@/features/financing-register/FieldHint";
-import { PGT_FIELD_HELP } from "./fieldHelp";
 import { PGT_PATH } from "./types";
 import { buttonClass, iconClass, quietButtonClass } from "./ui";
 
@@ -23,13 +21,13 @@ function sectionCopy(path: string): { title: string; subtitle: string } {
   if (path.startsWith(`${PGT_PATH}/methodology`)) {
     return {
       title: "Assessment Methodology",
-      subtitle: "How an assessment proceeds from activity identification through review. Classification remains local-pilot and not reportable.",
+      subtitle: "How an assessment proceeds from activity identification through review.",
     };
   }
   if (path.startsWith(`${PGT_PATH}/portfolio`)) {
     return {
       title: "Portfolio Analytics",
-      subtitle: "Internal financing coverage and local-pilot classification analytics. Not reportable.",
+      subtitle: "Financing coverage and classification analytics for this organisation.",
     };
   }
   if (path.startsWith(`${PGT_PATH}/new`)) {
@@ -65,10 +63,6 @@ export function PgtLayout({ children }: { children: ReactNode; catalogue?: boole
                 <ArrowLeft className="h-4 w-4" strokeWidth={1.75} aria-hidden />
                 Back to Assessments
               </Link>
-              <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#8A6A2F]">
-                Local Pilot — Not Reportable
-                <FieldHint label="Local Pilot — Not Reportable" text={PGT_FIELD_HELP.localPilot} />
-              </span>
             </div>
           </div>
         </div>

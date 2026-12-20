@@ -32,6 +32,25 @@ export function listFacilities(query: {
   return request(`/api/v1/financing-facilities?${search.toString()}`);
 }
 
+export async function listAllFacilities(query: {
+  counterparty_id?: string;
+  instrument_type?: string;
+  status?: string;
+  reporting_year?: number;
+  q?: string;
+}): Promise<Facility[]> {
+  const limit = 100;
+  let offset = 0;
+  const items: Facility[] = [];
+  while (true) {
+    const page = await listFacilities({ ...query, limit, offset });
+    items.push(...page.items);
+    offset += page.items.length;
+    if (page.items.length === 0 || offset >= page.total) break;
+  }
+  return items;
+}
+
 export function getFacility(id: string): Promise<Facility> {
   return request(`/api/v1/financing-facilities/${id}`);
 }
