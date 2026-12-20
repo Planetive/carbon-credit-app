@@ -1,8 +1,10 @@
 import { ReactNode } from "react";
-import { NavLink, useLocation } from "react-router-dom";
-import { Leaf, Plus } from "lucide-react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { ArrowLeft, Leaf, Plus } from "lucide-react";
+import { FieldHint } from "@/features/financing-register/FieldHint";
+import { PGT_FIELD_HELP } from "./fieldHelp";
 import { PGT_PATH } from "./types";
-import { buttonClass, iconClass } from "./ui";
+import { buttonClass, iconClass, quietButtonClass } from "./ui";
 
 const SECTIONS = [
   { to: PGT_PATH, label: "Assessment Register", end: true },
@@ -30,11 +32,11 @@ function sectionCopy(path: string): { title: string; subtitle: string } {
       subtitle: "Internal financing coverage and local-pilot classification analytics. Not reportable.",
     };
   }
-  if (path.startsWith(`${PGT_PATH}/new`) || path.includes("/assessments/")) {
-    return {
-      title: "Pakistan Green Taxonomy",
-      subtitle: "Evidence collection and review for a financing facility. Local-pilot proposals, when enabled, are not official and not reportable.",
-    };
+  if (path.startsWith(`${PGT_PATH}/new`)) {
+    return { title: "New assessment", subtitle: "" };
+  }
+  if (path.includes("/assessments/")) {
+    return { title: "Assessment", subtitle: "" };
   }
   return {
     title: "Assessment Register",
@@ -42,9 +44,38 @@ function sectionCopy(path: string): { title: string; subtitle: string } {
   };
 }
 
+export function isAssessmentWorkspace(path: string): boolean {
+  return path.startsWith(`${PGT_PATH}/new`) || path.includes(`${PGT_PATH}/assessments/`);
+}
+
 export function PgtLayout({ children }: { children: ReactNode; catalogue?: boolean; portfolio?: boolean }) {
   const path = useLocation().pathname;
   const copy = sectionCopy(path);
+  const focused = isAssessmentWorkspace(path);
+
+  if (focused) {
+    return (
+      <div className="space-y-4 pb-40">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+          <div className="min-w-0">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#1D9E75]">Pakistan Green Taxonomy</p>
+            <h1 className="mt-0.5 text-[24px] font-bold leading-tight tracking-[-0.03em] text-[#10221C]">{copy.title}</h1>
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              <Link className={`${quietButtonClass} h-9`} to={PGT_PATH}>
+                <ArrowLeft className="h-4 w-4" strokeWidth={1.75} aria-hidden />
+                Back to Assessments
+              </Link>
+              <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#8A6A2F]">
+                Local Pilot — Not Reportable
+                <FieldHint label="Local Pilot — Not Reportable" text={PGT_FIELD_HELP.localPilot} />
+              </span>
+            </div>
+          </div>
+        </div>
+        {children}
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4">
@@ -57,10 +88,12 @@ export function PgtLayout({ children }: { children: ReactNode; catalogue?: boole
             <p className="mt-1 max-w-3xl text-[13px] leading-5 text-[#5C6B66]">{copy.subtitle}</p>
           </div>
         </div>
-        <NavLink className={`${buttonClass} shrink-0 self-start`} to={`${PGT_PATH}/new`}>
-          <Plus className={iconClass} strokeWidth={1.75} aria-hidden />
-          New Assessment
-        </NavLink>
+        {path === PGT_PATH ? (
+          <NavLink className={`${buttonClass} shrink-0 self-start`} to={`${PGT_PATH}/new`}>
+            <Plus className={iconClass} strokeWidth={1.75} aria-hidden />
+            New Assessment
+          </NavLink>
+        ) : null}
       </div>
       <nav aria-label="Pakistan Green Taxonomy sections" className="flex flex-wrap gap-1 border-b border-[#E6EBE8]">
         {SECTIONS.map((section) => (

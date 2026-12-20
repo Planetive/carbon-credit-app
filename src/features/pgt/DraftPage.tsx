@@ -1,33 +1,28 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { Info, Layers, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { listCounterparties, type CounterpartyOut } from "@/api/portfolio";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useOrganization } from "@/contexts/OrganizationContext";
+import { FieldHint, FieldLabel } from "@/features/financing-register/FieldHint";
 import NewFacilityPage from "@/features/financing-register/NewFacilityPage";
-import { listFinancingOptions } from "@/features/financing-register/api";
+import { formatMoney, listFinancingOptions } from "@/features/financing-register/api";
 import { financingOptionLabel } from "@/features/financing-register/labels";
 import { financingRegisterFeatureEnabled } from "@/features/financing-register/access";
 import type { FinancingOption } from "@/features/financing-register/types";
 import { createAssessment, getCatalogue } from "./api";
 import { FinancingPositionPicker } from "./FinancingPositionPicker";
-import { explicitlySelectedPosition, financingPositionQuery, isPositionAmountBasis } from "./financingPositions";
+import { PGT_FIELD_HELP } from "./fieldHelp";
+import { explicitlySelectedPosition, financingPositionQuery, isPositionAmountBasis, positionAmount, positionAmountLabel } from "./financingPositions";
 import { useCanWriteRegister, useFinancingPositions, useWorkspaceReportingYear } from "./useFinancingPositions";
 import { AMOUNT_BASIS_LABELS } from "./rules";
 import { canEditPgt } from "./access";
 import { AMOUNT_BASES, PGT_PATH } from "./types";
-import { cardClass, controlClass, iconClass, labelClass, quietButtonClass } from "./ui";
+import { cardClass, controlClass, iconClass, quietButtonClass } from "./ui";
 import { WizardActions, WizardFrame, type WizardSummary } from "./WizardFrame";
 
 function messageFrom(error: unknown): string {
   return error instanceof Error ? error.message : "The draft could not be created.";
-}
-
-function formatDay(value: string): string {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-  if (!match) return value;
-  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
-  return new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }).format(date);
 }
 
 export default function DraftPage() {
@@ -44,6 +39,7 @@ function DraftForm() {
   const [version, setVersion] = useState("");
   const [counterpartyId, setCounterpartyId] = useState(params.get("counterparty_id") || "");
   const [options, setOptions] = useState<FinancingOption[]>([]);
+  const [facilityQuery, setFacilityQuery] = useState("");
   const [instanceId, setInstanceId] = useState(params.get("financing_instance_id") || "");
   const [instanceNote, setInstanceNote] = useState("");
   const launchedYear = params.get("reporting_year");
@@ -51,9 +47,11 @@ function DraftForm() {
   const [reportingYear, setReportingYear] = useState(initialYear);
   const [periodStart, setPeriodStart] = useState(`${initialYear}-01-01`);
   const [periodEnd, setPeriodEnd] = useState(`${initialYear}-12-31`);
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   const [currency, setCurrency] = useState((params.get("currency") || "PKR").toUpperCase());
   const [basis, setBasis] = useState("outstanding_financing");
   const [positionId, setPositionId] = useState(params.get("financing_snapshot_id") || "");
+  const [confirmedPosition, setConfirmedPosition] = useState(false);
   const [loadingParties, setLoadingParties] = useState(true);
   const [loadingInstances, setLoadingInstances] = useState(false);
   const [error, setError] = useState("");
@@ -88,6 +86,17 @@ function DraftForm() {
   const positions = useFinancingPositions(query);
   const selectedPosition = explicitlySelectedPosition(positions.items, positionId);
   const launchedSnapshot = useRef(params.get("financing_snapshot_id"));
+  const partyName = parties.find((row) => row.id === counterpartyId)?.name || "Not selected";
+  const filteredOptions = useMemo(() => {
+    const needle = facilityQuery.trim().toLowerCase();
+    if (!needle) return options;
+    return options.filter((row) => {
+      if (row.financing_instance_id === instanceId) return true;
+      const label = financingOptionLabel(row).toLowerCase();
+      const borrower = (parties.find((party) => party.id === row.counterparty_id)?.name || "").toLowerCase();
+      return label.includes(needle) || borrower.includes(needle) || (row.instrument_label || "").toLowerCase().includes(needle);
+    });
+  }, [facilityQuery, instanceId, options, parties]);
 
   useEffect(() => {
     const snapshotId = launchedSnapshot.current;
@@ -97,62 +106,42 @@ function DraftForm() {
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([listCounterparties(), getCatalogue()])
-      .then(([rows, catalogue]) => {
+    Promise.all([listCounterparties(), getCatalogue(), listFinancingOptions()])
+      .then(([rows, catalogue, financing]) => {
         if (cancelled) return;
         setParties(rows);
         setVersion(catalogue.methodology_version);
+        setOptions(financing.items);
+        const preset = presetInstance.current;
+        if (preset && financing.items.some((row) => row.financing_instance_id === preset)) {
+          const option = financing.items.find((row) => row.financing_instance_id === preset);
+          setInstanceId(preset);
+          if (option) {
+            setCounterpartyId(option.counterparty_id);
+            if (option.currency) setCurrency(option.currency);
+          }
+        }
+        if (financing.items.length === 0) {
+          setInstanceNote("No registered facility or supported historical PCAF financing is available.");
+        }
       })
       .catch((exc: unknown) => {
         if (!cancelled) setError(messageFrom(exc));
       })
       .finally(() => {
-        if (!cancelled) setLoadingParties(false);
+        if (!cancelled) {
+          setLoadingParties(false);
+          setLoadingInstances(false);
+        }
       });
     return () => {
       cancelled = true;
     };
   }, []);
 
-  useEffect(() => {
-    if (!counterpartyId) {
-      setOptions([]);
-      setInstanceId("");
-      setInstanceNote("");
-      return;
-    }
-    let cancelled = false;
-    setLoadingInstances(true);
-    setInstanceNote("");
-    listFinancingOptions(counterpartyId)
-      .then((page) => {
-        if (cancelled) return;
-        setOptions(page.items);
-        const preset = presetInstance.current;
-        const available = (id: string) => page.items.some((row) => row.financing_instance_id === id);
-        setInstanceId((previous) => available(previous) ? previous : preset && available(preset) ? preset : "");
-        if (page.items.length === 0) {
-          setInstanceNote(
-            "No registered facility or trusted PCAF financing is available for this borrower.",
-          );
-        }
-      })
-      .catch((exc: unknown) => {
-        if (cancelled) return;
-        setOptions([]);
-        setInstanceId("");
-        setInstanceNote(messageFrom(exc));
-      })
-      .finally(() => {
-        if (!cancelled) setLoadingInstances(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [counterpartyId]);
-
   function onYear(value: string) {
     setPositionId("");
+    setConfirmedPosition(false);
     setReportingYear(value);
     if (/^\d{4}$/.test(value)) {
       setPeriodStart(`${value}-01-01`);
@@ -160,9 +149,23 @@ function DraftForm() {
     }
   }
 
+  function selectFacility(id: string) {
+    setInstanceId(id);
+    setPositionId("");
+    setConfirmedPosition(false);
+    const option = options.find((row) => row.financing_instance_id === id);
+    if (!option) return;
+    setCounterpartyId(option.counterparty_id);
+    if (option.currency) setCurrency(option.currency);
+  }
+
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitting.current || !canEditAssessment || loadingInstances || !selected || !version) return;
+    if (selectedPosition && !confirmedPosition) {
+      setError("Confirm the financing balance before binding it to this assessment.");
+      return;
+    }
     submitting.current = true;
     setSaving(true);
     setError("");
@@ -177,11 +180,11 @@ function DraftForm() {
           methodology_version: version,
           currency: assessmentCurrency,
           amount_basis: basis,
-          ...(selectedPosition ? { financing_snapshot_id: selectedPosition.id } : {}),
+          ...(selectedPosition && confirmedPosition ? { financing_snapshot_id: selectedPosition.id } : {}),
         },
         idempotencyKey,
       );
-      navigate(`${PGT_PATH}/assessments/${created.id}${continueAfter.current ? "?step=2" : ""}`);
+      navigate(`${PGT_PATH}/assessments/${created.id}${continueAfter.current ? "?stage=2" : ""}`);
     } catch (exc) {
       setError(messageFrom(exc));
     } finally {
@@ -190,116 +193,157 @@ function DraftForm() {
     }
   }
 
-  const partyName = parties.find((row) => row.id === counterpartyId)?.name || "Not selected";
+  const selectedAmount = selectedPosition ? positionAmount(selectedPosition, isPositionAmountBasis(basis) ? basis : "outstanding_financing") : null;
   const summary: WizardSummary = {
     counterparty: partyName,
     financing: selected ? financingOptionLabel(selected, options.indexOf(selected)) : "Not selected",
     activities: 0,
-    period: periodStart && periodEnd ? `${formatDay(periodStart)} – ${formatDay(periodEnd)}` : reportingYear || "Not selected",
+    period: `${periodStart} – ${periodEnd}`,
     methodology: version || "Loading",
     workflow: "Draft",
+    amount: selectedAmount == null ? "Not recorded" : formatMoney(selectedAmount, assessmentCurrency),
+    reportingYear,
   };
 
   return (
     <WizardFrame step={1} maxStep={1} onStep={() => undefined} summary={summary}>
-      <form className={`${cardClass} p-6`} onSubmit={onSubmit}>
-        <h2 className="flex items-center gap-2 text-[20px] font-bold tracking-[-0.02em] text-[#10221C]">
-          <Layers className="h-5 w-5 text-[#1D9E75]" strokeWidth={1.75} aria-hidden />
-          Borrower & financing
-        </h2>
-        <p className="mt-2 text-[14px] leading-6 text-[#5C6B66]">
-          Select a registered financing facility or a trusted PCAF financing identity for this borrower. A financing position is not bound automatically. Methodology version: {version || "loading"}.
-        </p>
-        {loadingParties ? <p className="mt-5 text-[14px] text-[#64748B]">Loading counterparties…</p> : null}
-        {!loadingParties && parties.length === 0 ? <p className="mt-5 text-[14px] text-[#64748B]">No counterparties are available for this organisation.</p> : null}
-        <div className="mt-5 grid gap-5 md:grid-cols-2">
-          <label>
-            <span className={labelClass}>Counterparty</span>
-            <select className={controlClass} value={counterpartyId} onChange={(event) => {
-              presetInstance.current = null;
-              setPositionId("");
-              setOptions([]);
-              setInstanceId("");
+      <form className={`${cardClass} space-y-5 p-6`} onSubmit={onSubmit}>
+        <div>
+          <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#10221C]">Which financing are you assessing?</h2>
+        </div>
+        {loadingParties ? <p className="text-[14px] text-[#64748B]">Loading financing…</p> : null}
+        <div>
+          <FieldLabel label="Borrower" htmlFor="pgt-borrower" />
+          <select
+            id="pgt-borrower"
+            className={controlClass}
+            value={counterpartyId}
+            onChange={(event) => {
               setCounterpartyId(event.target.value);
-            }} required>
-              <option value="">Select a counterparty</option>
-              {parties.map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}
-            </select>
-          </label>
-          <label>
-            <span className={labelClass}>Financing</span>
-            <select className={controlClass} value={instanceId} onChange={(event) => { setPositionId(""); setInstanceId(event.target.value); }} disabled={loadingInstances || !options.length} required>
-              <option value="">{loadingInstances ? "Loading trusted financing…" : "Select financing"}</option>
-              {options.map((row, index) => (
-                <option key={row.financing_instance_id} value={row.financing_instance_id}>
-                  {financingOptionLabel(row, index)}
-                </option>
-              ))}
-            </select>
-            <p className="mt-2 flex items-start gap-1.5 text-[13px] leading-5 text-[#64748B]">
-              <Info className={`${iconClass} mt-0.5`} strokeWidth={1.75} aria-hidden />
-              Facilities and trusted PCAF identities are listed together. Duplicate matches appear once.
-            </p>
-          </label>
-          {instanceNote ? <p className="rounded-lg border border-[#F3E6C4] bg-[#FBF8F1] px-3 py-2 text-[14px] leading-6 text-[#6B5420] md:col-span-2">{instanceNote}</p> : null}
-          {canEditAssessment && canWriteRegister && counterpartyId && !loadingInstances ? (
-            <div className="md:col-span-2">
-              <button className={quietButtonClass} type="button" onClick={() => setShowCreateFacility(true)}>
-                <Plus className={iconClass} strokeWidth={1.75} aria-hidden />
-                Create facility
-              </button>
-            </div>
-          ) : null}
-          <label>
-            <span className={labelClass}>Assessment reporting year</span>
-            <input className={controlClass} inputMode="numeric" value={reportingYear} onChange={(event) => onYear(event.target.value)} required />
-            <span className="mt-1 block text-[13px] text-[#64748B]">Workspace reporting year: {workspaceYear}. Changing the assessment year does not change the workspace.</span>
-          </label>
-          <label>
-            <span className={labelClass}>Currency</span>
-            <input className={controlClass} maxLength={3} value={currency} onChange={(event) => { setPositionId(""); setCurrency(event.target.value); }} required />
-          </label>
-          <label>
-            <span className={labelClass}>Period start</span>
-            <input className={controlClass} type="date" value={periodStart} onChange={(event) => { setPositionId(""); setPeriodStart(event.target.value); }} required />
-          </label>
-          <label>
-            <span className={labelClass}>Period end</span>
-            <input className={controlClass} type="date" value={periodEnd} onChange={(event) => { setPositionId(""); setPeriodEnd(event.target.value); }} required />
-          </label>
-          <label className="md:col-span-2">
-            <span className={labelClass}>Amount basis</span>
-            <select className={controlClass} value={basis} onChange={(event) => { setPositionId(""); setBasis(event.target.value); }}>
-              {AMOUNT_BASES.map((item) => <option key={item} value={item}>{AMOUNT_BASIS_LABELS[item]}</option>)}
-            </select>
-          </label>
+              setInstanceId("");
+              setPositionId("");
+              setConfirmedPosition(false);
+            }}
+          >
+            <option value="">Select a borrower</option>
+            {parties.map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}
+          </select>
+        </div>
+        <div>
+          <FieldLabel label="Financing facility" hint={PGT_FIELD_HELP.financingFacility} htmlFor="pgt-facility-search" />
+          <input
+            id="pgt-facility-search"
+            className={`${controlClass} mb-2`}
+            value={facilityQuery}
+            onChange={(event) => setFacilityQuery(event.target.value)}
+            placeholder="Search by facility, borrower or instrument"
+          />
+          <select
+            className={controlClass}
+            value={instanceId}
+            onChange={(event) => selectFacility(event.target.value)}
+            disabled={loadingInstances || !filteredOptions.length}
+            required
+          >
+            <option value="">{loadingInstances ? "Loading financing…" : "Select a financing facility"}</option>
+            {filteredOptions.filter((row) => !counterpartyId || row.counterparty_id === counterpartyId).map((row, index) => (
+              <option key={row.financing_instance_id} value={row.financing_instance_id}>
+                {financingOptionLabel(row, index)} · {parties.find((party) => party.id === row.counterparty_id)?.name || "Borrower"}
+              </option>
+            ))}
+          </select>
         </div>
         {selected ? (
-          <section className="mt-5 space-y-3 border-t border-[#EEF2F1] pt-4">
-            <h3 className="text-[16px] font-bold text-[#10221C]">Financing position</h3>
+          <dl className="grid gap-3 rounded-lg bg-[#F7FCFA] p-4 text-[14px] md:grid-cols-2">
+            <div><dt className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#64748B]">Borrower</dt><dd className="mt-1 font-semibold text-[#10221C]">{partyName}</dd></div>
+            <div><dt className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#64748B]">Facility reference</dt><dd className="mt-1 font-semibold text-[#10221C]">{selected.facility_reference || financingOptionLabel(selected)}</dd></div>
+            <div><dt className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#64748B]">Instrument</dt><dd className="mt-1 font-semibold text-[#10221C]">{selected.instrument_other_description || selected.instrument_label || selected.instrument_type || "PCAF financing"}</dd></div>
+            <div><dt className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#64748B]">Currency</dt><dd className="mt-1 font-semibold text-[#10221C]">{assessmentCurrency}</dd></div>
+          </dl>
+        ) : null}
+        {instanceNote ? <p className="rounded-lg border border-[#F3E6C4] bg-[#FBF8F1] px-3 py-2 text-[14px] leading-6 text-[#6B5420]">{instanceNote}</p> : null}
+        {canEditAssessment && canWriteRegister && counterpartyId ? (
+          <button className={quietButtonClass} type="button" onClick={() => setShowCreateFacility(true)}>
+            <Plus className={iconClass} strokeWidth={1.75} aria-hidden />
+            Create facility
+          </button>
+        ) : null}
+        <div className="grid gap-4 md:grid-cols-2">
+          <div>
+            <FieldLabel label="Reporting year" htmlFor="pgt-year" />
+            <input id="pgt-year" className={controlClass} inputMode="numeric" value={reportingYear} onChange={(event) => onYear(event.target.value)} required />
+          </div>
+          <div>
+            <FieldLabel label="Amount basis" hint={PGT_FIELD_HELP.amountBasis} htmlFor="pgt-basis" />
+            <select id="pgt-basis" className={controlClass} value={basis} onChange={(event) => { setPositionId(""); setConfirmedPosition(false); setBasis(event.target.value); }}>
+              {AMOUNT_BASES.map((item) => <option key={item} value={item}>{AMOUNT_BASIS_LABELS[item]}</option>)}
+            </select>
+          </div>
+        </div>
+        {selected ? (
+          <section className="space-y-3">
+            <div className="flex items-center gap-1.5">
+              <h3 className="text-[16px] font-bold text-[#10221C]">Available balance</h3>
+              <FieldHint label="Financing balance" text={PGT_FIELD_HELP.financingBalance} />
+            </div>
             {query ? (
               <FinancingPositionPicker
                 query={query}
                 lookup={positions}
                 selectedId={selectedPosition?.id || ""}
-                onSelect={setPositionId}
-                onRefresh={() => { setPositionId(""); positions.refresh(); }}
+                onSelect={(id) => { setPositionId(id); setConfirmedPosition(false); }}
+                onRefresh={() => { setPositionId(""); setConfirmedPosition(false); positions.refresh(); }}
                 addFacilityId={canWriteRegister ? facilityId || undefined : undefined}
                 busy={saving}
               />
             ) : (
-              <p className="text-sm text-slate-600">
-                {!isPositionAmountBasis(basis) ? "This amount basis is not supported by register positions."
-                  : !facilityId && selected.source === "pcaf" ? "This trusted legacy PCAF financing has no registered position to link."
+              <p className="text-sm text-[#5C6B66]">
+                {!isPositionAmountBasis(basis) ? "This amount basis is not supported by register positions. You can still save an unbound draft."
+                  : !facilityId && selected.source === "pcaf" ? "This historical PCAF financing has no registered balance. Record a financing balance in the Facility Register, or save an unbound draft."
                   : !canEditAssessment || !registerEnabled ? "Position selection is unavailable."
                   : currencyMismatch ? `The facility currency is ${facilityCurrency}; a position cannot be linked in ${assessmentCurrency}.`
-                  : "Enter a valid assessment reporting year, period and currency to find matching positions."}
+                  : "Enter a valid reporting year, period and currency to find matching balances."}
               </p>
             )}
-            {!selectedPosition ? <p className="text-sm text-[#64748B]">This draft can be saved without a linked position.</p> : null}
+            {query && positions.status === "ready" && positions.items.length === 0 ? (
+              <p className="rounded-lg border border-[#F3E6C4] bg-[#FBF8F1] px-3 py-2 text-[14px] text-[#6B5420]">
+                No compatible financing balance matches this year, period and currency. Record a balance in the Facility Register, then refresh this list. You can still save an unbound draft.
+              </p>
+            ) : null}
+            {selectedPosition ? (
+              <label className="flex items-start gap-2 text-[14px] text-[#31433E]">
+                <input className="mt-1" type="checkbox" checked={confirmedPosition} onChange={(event) => setConfirmedPosition(event.target.checked)} />
+                <span>
+                  Confirm this financing balance. Assessment amount: {positionAmountLabel(selectedAmount) === "Not recorded" ? "Not recorded" : formatMoney(selectedAmount, assessmentCurrency)}.
+                </span>
+              </label>
+            ) : (
+              <p className="text-sm text-[#64748B]">This draft can be saved without a linked financing balance.</p>
+            )}
           </section>
         ) : null}
-        {error ? <p className="mt-3 text-[14px] text-[#7A3030]" role="alert">{error}</p> : null}
+        <div>
+          <button className="text-[13px] font-semibold text-[#0F6E56] hover:underline" type="button" onClick={() => setAdvancedOpen((value) => !value)}>
+            {advancedOpen ? "Hide reporting period and advanced settings" : "Reporting period and advanced settings"}
+          </button>
+          {advancedOpen ? (
+            <div className="mt-3 grid gap-4 md:grid-cols-2">
+              <div>
+                <FieldLabel label="Period start" htmlFor="pgt-period-start" />
+                <input id="pgt-period-start" className={controlClass} type="date" value={periodStart} onChange={(event) => { setPositionId(""); setConfirmedPosition(false); setPeriodStart(event.target.value); }} required />
+              </div>
+              <div>
+                <FieldLabel label="Period end" htmlFor="pgt-period-end" />
+                <input id="pgt-period-end" className={controlClass} type="date" value={periodEnd} onChange={(event) => { setPositionId(""); setConfirmedPosition(false); setPeriodEnd(event.target.value); }} required />
+              </div>
+              <div>
+                <FieldLabel label="Currency" htmlFor="pgt-currency" />
+                <input id="pgt-currency" className={controlClass} maxLength={3} value={currency} onChange={(event) => { setPositionId(""); setConfirmedPosition(false); setCurrency(event.target.value); }} required />
+              </div>
+            </div>
+          ) : null}
+        </div>
+        {error ? <p className="text-[14px] text-[#7A3030]" role="alert">{error}</p> : null}
         <WizardActions
           backLabel="Cancel"
           onBack={() => navigate(PGT_PATH)}
@@ -308,6 +352,7 @@ function DraftForm() {
           onSave={() => { continueAfter.current = false; }}
           saveLabel={saving ? "Creating…" : "Save draft"}
           continueType="submit"
+          continueLabel="Continue to activities"
           continueDisabled={saving || !canEditAssessment || loadingInstances || !selected || !version}
           onContinue={() => {
             continueAfter.current = true;
@@ -316,39 +361,39 @@ function DraftForm() {
       </form>
 
       <Dialog open={showCreateFacility} onOpenChange={setShowCreateFacility}>
-          <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto" aria-describedby={undefined}>
-            <DialogTitle>Create financing facility</DialogTitle>
-            <NewFacilityPage
-              embedded
-              fixedCounterpartyId={counterpartyId}
-              defaultCurrency={currency.toUpperCase()}
-              onCancel={() => setShowCreateFacility(false)}
-              onCreated={(facility) => {
-                setShowCreateFacility(false);
-                setPositionId("");
-                setInstanceId(facility.instance_key);
-                setOptions((rows) => {
-                  if (rows.some((row) => row.financing_instance_id === facility.instance_key)) return rows;
-                  return [
-                    {
-                      financing_instance_id: facility.instance_key,
-                      source: "facility",
-                      facility_id: facility.id,
-                      facility_reference: facility.facility_reference,
-                      counterparty_id: counterpartyId,
-                      instrument_type: facility.instrument_type,
-                      instrument_label: facility.instrument_label,
-                      instrument_other_description: facility.instrument_other_description,
-                      currency: facility.currency,
-                    },
-                    ...rows,
-                  ];
-                });
-                setInstanceNote("");
-              }}
-            />
-            <p className="mt-3 text-[12px] text-[#64748B]">After creation you return here with the new facility selected. Assessment fields you already entered are kept.</p>
-          </DialogContent>
+        <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto" aria-describedby={undefined}>
+          <DialogTitle>Create financing facility</DialogTitle>
+          <NewFacilityPage
+            embedded
+            fixedCounterpartyId={counterpartyId}
+            defaultCurrency={currency.toUpperCase()}
+            onCancel={() => setShowCreateFacility(false)}
+            onCreated={(facility) => {
+              setShowCreateFacility(false);
+              setPositionId("");
+              setConfirmedPosition(false);
+              setInstanceId(facility.instance_key);
+              setOptions((rows) => {
+                if (rows.some((row) => row.financing_instance_id === facility.instance_key)) return rows;
+                return [
+                  {
+                    financing_instance_id: facility.instance_key,
+                    source: "facility",
+                    facility_id: facility.id,
+                    facility_reference: facility.facility_reference,
+                    counterparty_id: counterpartyId,
+                    instrument_type: facility.instrument_type,
+                    instrument_label: facility.instrument_label,
+                    instrument_other_description: facility.instrument_other_description,
+                    currency: facility.currency,
+                  },
+                  ...rows,
+                ];
+              });
+              setInstanceNote("");
+            }}
+          />
+        </DialogContent>
       </Dialog>
     </WizardFrame>
   );

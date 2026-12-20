@@ -27,12 +27,12 @@ export function FinancingPositionPicker({
       {lookup.status === "loading" ? <p className="text-sm text-slate-600" role="status">Loading matching financing positions…</p> : null}
       {lookup.status === "error" ? <p className="text-sm text-[#7A3030]" role="alert">Matching financing positions could not be loaded. Try refreshing the list.</p> : null}
       {lookup.status === "ready" && !lookup.items.length ? (
-        <p className="text-sm text-slate-600">{hasLinkedPosition ? "No other matching effective positions." : "No matching effective positions."}</p>
+        <p className="text-sm text-slate-600">{hasLinkedPosition ? "No other matching effective positions." : "No matching effective positions. Record a compatible financing balance in the Facility Register, then refresh this list."}</p>
       ) : null}
       {lookup.items.length > 0 ? (
         <fieldset className="space-y-2" disabled={busy}>
           <legend className="mb-1 text-[13px] font-semibold text-[#334155]">
-            {hasLinkedPosition ? "Select a replacement position" : "Select a financing position (optional)"}
+            {hasLinkedPosition ? "Select a replacement position" : "Select a financing balance (optional)"}
           </legend>
           {lookup.items.map((row) => {
             const amount = positionAmount(row, query.amount_basis);
@@ -40,7 +40,7 @@ export function FinancingPositionPicker({
               <label key={row.id} className="flex items-start gap-2 rounded-lg border border-[#E6EBE8] p-3 text-sm text-[#31433E]">
                 <input className="mt-1" type="radio" name={radioName} checked={selectedId === row.id} onChange={() => onSelect(row.id)} />
                 <span className="min-w-0 space-y-0.5">
-                  <span className="block font-semibold">As of {row.as_of_date} · {row.currency}</span>
+                  <span className="block font-semibold">Balance as of {row.as_of_date} · {row.currency}</span>
                   <span className="block break-words">Outstanding: <span className="font-mono">{positionAmountLabel(row.outstanding_amount)}</span></span>
                   <span className="block break-words">Committed: <span className="font-mono">{positionAmountLabel(row.committed_amount)}</span></span>
                   <span className="block break-words font-medium">

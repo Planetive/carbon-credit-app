@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Paperclip } from "lucide-react";
+import { FieldHint } from "@/features/financing-register/FieldHint";
+import { PGT_FIELD_HELP } from "./fieldHelp";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { DocumentStatus, DownloadDocumentButton, smallButton } from "./DocumentControls";
 import { DocumentError, DocumentUploadForm, documentError } from "./DocumentUploadForm";
@@ -21,7 +23,10 @@ export function RequirementEvidence({
   return (
     <section className="mt-3 space-y-2 border-t border-[#E7F0EC] pt-3" aria-label="Requirement evidence">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h5 className="text-[13px] font-semibold text-[#334155]">Linked evidence</h5>
+        <h5 className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#334155]">
+          Supporting evidence
+          <FieldHint label="Supporting evidence" text={PGT_FIELD_HELP.supportingEvidence} />
+        </h5>
         {canEdit && evidence.links.data ? (
           <AttachEvidenceDialog evidence={evidence} target={target} counterpartyId={counterpartyId} linked={linked} onDone={setNotice} />
         ) : null}

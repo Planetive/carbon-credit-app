@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
 import { ensureMssFile, getMssRequirements, isStaleDraft, listMssResponses, saveMssResponse } from "./api";
+import { flattenQuestions } from "./answerControls";
 import { RequirementCard } from "./Questionnaire";
 import type { RequirementNode, SavedResponse } from "./types";
 import type { EvidenceDocuments } from "./useEvidenceDocuments";
@@ -22,6 +23,11 @@ export function MssQuestions({
   onFile,
   onSaved,
   onConflict,
+  onSaveFailed,
+  focused = false,
+  questionIndex = 0,
+  onQuestionCount,
+  onQuestionProgress,
 }: {
   counterpartyId: string;
   methodologyVersion: string;
@@ -30,6 +36,11 @@ export function MssQuestions({
   onFile: (fileId: string) => void;
   onSaved: () => void;
   onConflict: () => void;
+  onSaveFailed?: () => void;
+  focused?: boolean;
+  questionIndex?: number;
+  onQuestionCount?: (count: number) => void;
+  onQuestionProgress?: (progress: { answered: number; total: number }) => void;
 }) {
   const [nodes, setNodes] = useState<RequirementNode[]>([]);
   const [saved, setSaved] = useState<Record<string, SavedResponse>>({});
@@ -89,10 +100,10 @@ export function MssQuestions({
     } catch (exc) {
       if (isStaleDraft(exc)) onConflict();
       else setError(messageFrom(exc));
+      onSaveFailed?.();
+      throw exc;
     }
   }
-
-  if (loading) return <p className="text-[13px] text-[#64748B]">Loading the 20 safeguard questions…</p>;
 
   const groups: { pillar: string; nodes: RequirementNode[] }[] = [];
   for (const node of nodes) {
@@ -102,6 +113,41 @@ export function MssQuestions({
     else groups.push({ pillar, nodes: [node] });
   }
   const answered = Object.keys(saved).length;
+  const questions = flattenQuestions(nodes);
+
+  const progressKey = questions.map((question) => `${question.id}:${saved[question.id] ? "1" : "0"}`).join("|");
+
+  useEffect(() => {
+    onQuestionCount?.(questions.length);
+    onQuestionProgress?.({
+      answered: questions.filter((question) => saved[question.id]).length,
+      total: questions.length,
+    });
+  }, [progressKey, questions.length, onQuestionCount, onQuestionProgress]);
+
+  if (loading) return <p className="text-[13px] text-[#64748B]">Loading the 20 safeguard questions…</p>;
+
+  if (focused) {
+    const node = questions[Math.min(questionIndex, Math.max(questions.length - 1, 0))];
+    return (
+      <section className="space-y-4">
+        {error ? <p className="rounded-lg border border-[#F0D2D2] bg-[#FDF7F7] px-3 py-2 text-[13px] text-[#7A3030]" role="alert">{error}</p> : null}
+        <p className="text-[13px] text-[#64748B]">Question {questions.length ? Math.min(questionIndex, questions.length - 1) + 1 : 0} of {questions.length}</p>
+        {node ? (
+          <RequirementCard
+            node={node}
+            saved={saved}
+            canEdit={canEdit}
+            onAnswer={onAnswer}
+            evidence={evidence}
+            counterpartyId={counterpartyId}
+            mssFileId={fileId || undefined}
+            hideChildren
+          />
+        ) : <p className="text-[13px] text-[#64748B]">No safeguard questions were returned.</p>}
+      </section>
+    );
+  }
 
   return (
     <section className="space-y-4">

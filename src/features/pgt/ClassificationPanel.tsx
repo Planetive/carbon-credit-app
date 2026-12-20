@@ -6,7 +6,9 @@ import {
   decideClassificationProposal,
   isStaleDraft,
 } from "./api";
+import { FieldHint } from "@/features/financing-register/FieldHint";
 import { canApprovePgt, canEditPgt, type PgtMembership } from "./access";
+import { PGT_FIELD_HELP } from "./fieldHelp";
 import type {
   AssessmentDetail,
   ClassificationHistory,
@@ -304,7 +306,10 @@ export function ClassificationPanel({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-[16px] font-bold text-[#10221C]">Local classification</h2>
-          <p className="mt-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#8A6A2F]">{LOCAL_PILOT_LABEL}</p>
+          <p className="mt-1 inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#8A6A2F]">
+            {LOCAL_PILOT_LABEL}
+            <FieldHint label="Local Pilot — Not Reportable" text={PGT_FIELD_HELP.localPilot} />
+          </p>
           <p className="mt-2 max-w-2xl text-[13px] leading-5 text-[#64748B]">
             Evaluate a saved revision server-side. Proposed outcomes are internal pilot results only.
             E1, E2 and E4 support positive proposals; other activities remain available for data collection without unsupported positive classification.
@@ -352,8 +357,9 @@ export function ClassificationPanel({
       {current ? (
         <div className="space-y-4 border-t border-[#EEF2F1] pt-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className={`rounded-md px-2.5 py-1 text-[12px] font-semibold ${outcomeTone(current.proposed_outcome)}`}>
+            <span className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[12px] font-semibold ${outcomeTone(current.proposed_outcome)}`}>
               {OUTCOME_LABELS[current.proposed_outcome] || current.proposed_outcome}
+              {current.proposed_outcome === "undetermined" ? <FieldHint label="Undetermined" text={PGT_FIELD_HELP.undetermined} /> : null}
             </span>
             <span className="rounded-md bg-[#F4F7F6] px-2.5 py-1 text-[12px] font-medium text-[#64748B]">{current.status.replaceAll("_", " ")}</span>
             <span className="rounded-md bg-[#FBF6EA] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8A6A2F]">{LOCAL_PILOT_LABEL}</span>
