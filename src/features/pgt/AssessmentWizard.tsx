@@ -132,6 +132,7 @@ export default function AssessmentWizard() {
   const [questionCount, setQuestionCount] = useState(0);
   const [sectionProgress, setSectionProgress] = useState({ answered: 0, total: 0 });
   const advanceAfterSave = useRef(false);
+  const presetActivityApplied = useRef(false);
   const reportQuestionCount = useCallback((count: number) => setQuestionCount(count), []);
   const reportQuestionProgress = useCallback((progress: { answered: number; total: number }) => setSectionProgress(progress), []);
   const localPilotEnabled = pgtClassificationLocalPilotEnabled(catalogueMeta?.classification_local_pilot_enabled);
@@ -155,7 +156,10 @@ export default function AssessmentWizard() {
   }, [financingKey, financingBorrower, orgId]);
 
   function go(next: number, nextSection: AssessmentSection = section) {
-    setParams({ stage: String(next), section: nextSection });
+    const nextParams = new URLSearchParams(params);
+    nextParams.set("stage", String(next));
+    nextParams.set("section", nextSection);
+    setParams(nextParams);
     setQuestionIndex(0);
   }
 
@@ -193,6 +197,17 @@ export default function AssessmentWizard() {
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
   }, [assessmentId]);
+
+  useEffect(() => {
+    const preset = (params.get("activity_code") || "").trim();
+    if (!preset || !assessment || catalogue.length === 0) return;
+    if (assessment.activities.some((row) => row.activity_code === preset)) return;
+    if (lines.some((line) => line.activity_code === preset)) return;
+    if (!catalogue.some((item) => item.code === preset)) return;
+    if (lines.length > 0 || presetActivityApplied.current) return;
+    presetActivityApplied.current = true;
+    setLines([{ ...blankLine(), activity_code: preset }]);
+  }, [assessment, catalogue, lines, params]);
 
   async function onConflict() {
     setNotice("This draft was saved elsewhere. The page is showing the current version.");

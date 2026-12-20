@@ -20,7 +20,8 @@ import {
 import { type ScenarioResult } from '../core/types';
 import { exportClimateRiskReport, exportTCFDReport } from '@/utils/climateRiskPDFExport';
 import { useAuth } from '@/contexts/AuthContext';
-import { CLIMATE_RISK_LEGACY_EXPOSURE_NOTE } from '../legacyExposureSource';
+import { CLIMATE_RISK_FIELD_HELP, CLIMATE_RISK_PORTFOLIO_EXPOSURE_NOTE } from '../legacyExposureSource';
+import { FieldHint } from '@/features/financing-register/FieldHint';
 
 const ClimateRiskResultsScreen: React.FC = () => {
   const navigate = useNavigate();
@@ -125,7 +126,7 @@ const ClimateRiskResultsScreen: React.FC = () => {
                 <p className="text-lg text-gray-600 mt-1">
                   {results.scenarioType} Scenario Analysis
                 </p>
-                <p className="text-sm text-gray-600 mt-2 max-w-3xl">{CLIMATE_RISK_LEGACY_EXPOSURE_NOTE}</p>
+                <p className="text-sm text-gray-600 mt-2 max-w-3xl">{CLIMATE_RISK_PORTFOLIO_EXPOSURE_NOTE}</p>
               </div>
             </div>
 
@@ -156,7 +157,10 @@ const ClimateRiskResultsScreen: React.FC = () => {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600 mb-1">Legacy Exposure Amount</p>
+                  <p className="text-sm font-medium text-gray-600 mb-1 flex items-center gap-1">
+                    Portfolio Exposure
+                    <FieldHint label="Portfolio exposure" text={CLIMATE_RISK_FIELD_HELP.portfolioExposure} />
+                  </p>
                   <p className="text-2xl font-bold text-gray-900">
                     {formatCurrency(results.totalPortfolioValue)}
                   </p>
@@ -234,7 +238,10 @@ const ClimateRiskResultsScreen: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                   <div className="p-4 bg-blue-50 rounded-xl border border-blue-100">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-medium text-blue-600">Baseline Risk</span>
+                      <span className="text-sm font-medium text-blue-600 inline-flex items-center gap-1">
+                        Baseline Risk
+                        <FieldHint label="Baseline scenario" text={CLIMATE_RISK_FIELD_HELP.baselineScenario} />
+                      </span>
                       <span className="text-lg font-bold text-blue-900">{results.baselineRisk.toFixed(2)}%</span>
                     </div>
                     <div className="w-full bg-blue-200 rounded-full h-2">

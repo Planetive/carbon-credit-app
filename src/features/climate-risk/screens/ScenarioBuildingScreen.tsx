@@ -26,8 +26,18 @@ import {
   type ScenarioPortfolioEntry
 } from '../core';
 import { PortfolioClient } from '@/integrations/supabase/portfolioClient';
-import { CLIMATE_RISK_LEGACY_EXPOSURE_NOTE } from '../legacyExposureSource';
+import { CLIMATE_RISK_FIELD_HELP, CLIMATE_RISK_PORTFOLIO_EXPOSURE_NOTE } from '../legacyExposureSource';
+import {
+  exposureSourceIndicator,
+  formatRecordedAmount,
+  formatRecordedParameter,
+  portfolioExposureTotal,
+  toClimateRiskEntry,
+} from '../portfolioExposure';
 import { USE_JWT_AUTH } from '@/api/config';
+import { getExposureReconciliation, type ExposureReconciliation } from '@/api/exposureReconciliation';
+import { readSelectedReportingYear } from '@/features/emission-calculator/results/reportingYear';
+import { FieldHint } from '@/features/financing-register/FieldHint';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 
@@ -43,6 +53,8 @@ const ScenarioBuildingScreen: React.FC = () => {
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [reconciliation, setReconciliation] = useState<ExposureReconciliation | null>(null);
+  const reportingYear = readSelectedReportingYear();
 
   // Get navigation state - can be either direct data or wrapped in an object
   const navState = location.state as any;
@@ -61,6 +73,21 @@ const ScenarioBuildingScreen: React.FC = () => {
   
   // Get referrer/source page to navigate back to
   const referrer = navState?.referrer || '/dashboard';
+
+  useEffect(() => {
+    if (!USE_JWT_AUTH) return;
+    let cancelled = false;
+    getExposureReconciliation(reportingYear, "PKR")
+      .then((payload) => {
+        if (!cancelled) setReconciliation(payload);
+      })
+      .catch(() => {
+        if (!cancelled) setReconciliation(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [reportingYear]);
 
   useEffect(() => {
     console.log('SimpleScenarioBuilding - Received data:', { bankPortfolioData, resultsPageData });
@@ -84,8 +111,21 @@ const ScenarioBuildingScreen: React.FC = () => {
       console.log('SimpleScenarioBuilding - Portfolio array:', portfolioArray);
       console.log('SimpleScenarioBuilding - Total portfolio entries:', portfolioArray.length);
 
-      // Only include entries with a positive loan amount (finance/facilitated emissions done)
-      const filteredPortfolio = portfolioArray.filter((entry: any) => Number(entry.amount) > 0);
+      const filteredPortfolio = portfolioArray
+        .map((entry: any) => toClimateRiskEntry({
+          id: entry.id,
+          company: entry.company,
+          amount: entry.amount,
+          counterparty: entry.counterparty,
+          counterpartyType: entry.counterpartyType,
+          counterpartyId: entry.counterpartyId,
+          sector: entry.sector,
+          geography: entry.geography,
+          probabilityOfDefault: entry.probabilityOfDefault,
+          lossGivenDefault: entry.lossGivenDefault,
+          tenor: entry.tenor,
+        }))
+        .filter(Boolean);
       console.log('SimpleScenarioBuilding - Filtered portfolio entries with amount > 0:', filteredPortfolio.length);
 
       if (filteredPortfolio.length === 0) {
@@ -161,7 +201,7 @@ const ScenarioBuildingScreen: React.FC = () => {
         setPortfolioEntries([]);
         toast({
           title: "No Exposure Data",
-          description: "No stored legacy exposure amounts were found for the counterparties.",
+          description: "No recorded portfolio exposures were found for the counterparties.",
           variant: "default"
         });
         return;
@@ -174,30 +214,23 @@ const ScenarioBuildingScreen: React.FC = () => {
       const outstandingAmounts = await PortfolioClient.getOutstandingAmountsForCounterparties(counterpartyIds);
       console.log('SimpleScenarioBuilding - Fetched outstanding amounts for', outstandingAmounts.size, 'counterparties');
       
-      // Combine counterparty and exposure data into PortfolioEntry format
       const portfolioEntries: PortfolioEntry[] = counterparties
         .map(counterparty => {
           const exposure = exposures.find(e => e.counterparty_id === counterparty.id);
           if (!exposure) return null;
-          
-          // Get outstanding amount from exposures table
-          const outstandingAmount = outstandingAmounts.get(counterparty.id) || exposure.amount_pkr || 0;
-
-          // Only include entries with a positive loan amount
-          if (!outstandingAmount || outstandingAmount <= 0) return null;
-          
-          return {
+          const recordedAmount = outstandingAmounts.get(counterparty.id);
+          return toClimateRiskEntry({
             id: exposure.exposure_id,
             company: counterparty.name,
-            amount: outstandingAmount,
+            amount: recordedAmount ?? exposure.amount_pkr,
             counterpartyType: counterparty.counterparty_type || 'SME',
             counterpartyId: counterparty.id,
             sector: counterparty.sector || 'N/A',
             geography: counterparty.geography || 'N/A',
-            probabilityOfDefault: exposure.probability_of_default || 0,
-            lossGivenDefault: exposure.loss_given_default || 0,
-            tenor: exposure.tenor_months || 0
-          };
+            probabilityOfDefault: exposure.probability_of_default,
+            lossGivenDefault: exposure.loss_given_default,
+            tenor: exposure.tenor_months,
+          });
         })
         .filter(Boolean) as PortfolioEntry[];
       
@@ -227,7 +260,7 @@ const ScenarioBuildingScreen: React.FC = () => {
         // The entries won't have assetClass/financedEmissions but will display
         const basicEntries = portfolioEntries.map(entry => ({
           ...entry,
-          counterparty: entry.counterpartyType || 'N/A',
+          counterparty: entry.counterpartyType || entry.counterparty || 'N/A',
           assetClass: 'Business Loans', // Default fallback
           financedEmissions: 0 // Default fallback
         }));
@@ -244,7 +277,7 @@ const ScenarioBuildingScreen: React.FC = () => {
       setPortfolioEntries([]);
       toast({
         title: "Error",
-        description: error instanceof Error ? error.message : "Failed to load portfolio data from database. Please try again.",
+        description: error instanceof Error ? error.message : "Failed to load portfolio data. Please try again.",
         variant: "destructive"
       });
     } finally {
@@ -258,12 +291,20 @@ const ScenarioBuildingScreen: React.FC = () => {
       return;
     }
     if (!portfolioEntries || portfolioEntries.length === 0) {
-      setError('No portfolio entries loaded. Open Climate Risk Analysis from a portfolio with stored legacy exposure amounts.');
+      setError('No portfolio entries loaded. Open Climate Risk Analysis from a portfolio with recorded exposures, probability of default, loss given default and tenor.');
       toast({
         title: 'Nothing to analyse',
         description: 'Load bank portfolio data before running climate risk scenarios.',
         variant: 'destructive',
       });
+      return;
+    }
+
+    const incomplete = portfolioEntries.filter(
+      (e) => e.amount == null || e.probabilityOfDefault == null || e.lossGivenDefault == null || e.tenor == null
+    );
+    if (incomplete.length > 0) {
+      setError('Some portfolio rows are missing a recorded exposure, probability of default, loss given default or tenor. Missing values are not treated as zero.');
       return;
     }
 
@@ -315,13 +356,13 @@ const ScenarioBuildingScreen: React.FC = () => {
         const portfolioEntry = {
           id: entry.id || 'unknown',
           company: entry.company || 'Unknown Company',
-          amount: entry.amount || 0,
+          amount: entry.amount,
           counterparty: counterparty,
           sector: entry.sector || 'Other',
           geography: entry.geography || 'N/A',
-          probability_of_default: entry.probabilityOfDefault || 0,
-          loss_given_default: entry.lossGivenDefault || 0,
-          tenor: entry.tenor || 0
+          probability_of_default: entry.probabilityOfDefault,
+          loss_given_default: entry.lossGivenDefault,
+          tenor: entry.tenor
         };
         
         // Validate required fields before sending
@@ -658,6 +699,9 @@ const ScenarioBuildingScreen: React.FC = () => {
     return new Intl.NumberFormat('en-US').format(num);
   };
 
+  const sourceIndicator = exposureSourceIndicator(reconciliation, reportingYear, (amount) => formatCurrency(Number(amount)));
+  const exposureTotal = portfolioExposureTotal(portfolioEntries);
+
 
   return (
     <>
@@ -670,7 +714,7 @@ const ScenarioBuildingScreen: React.FC = () => {
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
                 <div>
                   <h3 className="text-lg font-semibold text-gray-900">Loading Portfolio Data</h3>
-                  <p className="text-sm text-gray-600">Fetching your portfolio data from the database...</p>
+                  <p className="text-sm text-gray-600">Loading recorded portfolio exposures...</p>
                 </div>
               </div>
             </CardContent>
@@ -691,7 +735,7 @@ const ScenarioBuildingScreen: React.FC = () => {
                   <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
                     Climate Risk Analysis
                   </h1>
-                  <p className="text-sm text-gray-600 mt-2 max-w-3xl">{CLIMATE_RISK_LEGACY_EXPOSURE_NOTE}</p>
+                  <p className="text-sm text-gray-600 mt-2 max-w-3xl">{CLIMATE_RISK_PORTFOLIO_EXPOSURE_NOTE}</p>
                 </div>
               </div>
             </div>
@@ -706,7 +750,7 @@ const ScenarioBuildingScreen: React.FC = () => {
               <div className="p-2 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-xl">
                 <Building className="h-6 w-6 text-white" />
               </div>
-                  <h2 className="text-2xl font-bold text-gray-900">Counterparty Portfolio</h2>
+                  <h2 className="text-2xl font-bold text-gray-900">Portfolio Overview</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-6 border border-blue-100">
@@ -723,14 +767,12 @@ const ScenarioBuildingScreen: React.FC = () => {
               <div className="bg-gradient-to-r from-emerald-50 to-green-50 rounded-2xl p-6 border border-emerald-100">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-emerald-600 mb-1">Legacy Exposure Amount</p>
+                    <p className="text-sm font-medium text-emerald-600 mb-1 flex items-center gap-1">
+                      Portfolio Exposure
+                      <FieldHint label="Portfolio exposure" text={CLIMATE_RISK_FIELD_HELP.portfolioExposure} />
+                    </p>
                     <p className="text-3xl font-bold text-emerald-900">
-                      {formatCurrency(
-                        portfolioEntries.reduce((sum, entry) => {
-                          const amount = Number((entry as any)?.amount ?? 0);
-                          return sum + (isNaN(amount) ? 0 : amount);
-                        }, 0)
-                      )}
+                      {formatRecordedAmount(portfolioExposureTotal(portfolioEntries), formatCurrency)}
                     </p>
                   </div>
                   <div className="p-3 bg-emerald-500 rounded-xl">
@@ -739,6 +781,62 @@ const ScenarioBuildingScreen: React.FC = () => {
                 </div>
               </div>
             </div>
+            <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div className="flex flex-wrap items-center gap-2 text-sm text-slate-700">
+                <span className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 border border-slate-200">{sourceIndicator.statusLabel}</span>
+                <span>Analysis source: {sourceIndicator.analysisSource}</span>
+                <span className="text-slate-400">·</span>
+                <span>
+                  {sourceIndicator.financingLabel}
+                  {sourceIndicator.financingAmount ? `: ${sourceIndicator.financingAmount}` : ": Not recorded"}
+                </span>
+                {sourceIndicator.pendingAmount ? (
+                  <span>Pending reconciliation: {sourceIndicator.pendingAmount}</span>
+                ) : null}
+                <span className="text-slate-500">Reporting year {reportingYear} · PKR</span>
+              </div>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{sourceIndicator.detail}</p>
+              <div className="mt-3 flex flex-wrap gap-4 text-xs text-slate-600">
+                <span className="inline-flex items-center gap-1">PD <FieldHint label="Probability of default (PD)" text={CLIMATE_RISK_FIELD_HELP.probabilityOfDefault} /></span>
+                <span className="inline-flex items-center gap-1">LGD <FieldHint label="Loss given default (LGD)" text={CLIMATE_RISK_FIELD_HELP.lossGivenDefault} /></span>
+                <span className="inline-flex items-center gap-1">EAD <FieldHint label="Exposure at default (EAD)" text={CLIMATE_RISK_FIELD_HELP.exposureAtDefault} /></span>
+                <span className="inline-flex items-center gap-1">Tenor <FieldHint label="Tenor" text={CLIMATE_RISK_FIELD_HELP.tenor} /></span>
+              </div>
+            </div>
+            {portfolioEntries.length > 0 ? (
+              <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+                <table className="min-w-full text-left text-sm">
+                  <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                    <tr>
+                      <th className="px-4 py-2 font-semibold">Counterparty</th>
+                      <th className="px-4 py-2 font-semibold">
+                        <span className="inline-flex items-center gap-1">Portfolio exposure <FieldHint label="Portfolio exposure" text={CLIMATE_RISK_FIELD_HELP.portfolioExposure} /></span>
+                      </th>
+                      <th className="px-4 py-2 font-semibold">
+                        <span className="inline-flex items-center gap-1">PD <FieldHint label="Probability of default (PD)" text={CLIMATE_RISK_FIELD_HELP.probabilityOfDefault} /></span>
+                      </th>
+                      <th className="px-4 py-2 font-semibold">
+                        <span className="inline-flex items-center gap-1">LGD <FieldHint label="Loss given default (LGD)" text={CLIMATE_RISK_FIELD_HELP.lossGivenDefault} /></span>
+                      </th>
+                      <th className="px-4 py-2 font-semibold">
+                        <span className="inline-flex items-center gap-1">Tenor <FieldHint label="Tenor" text={CLIMATE_RISK_FIELD_HELP.tenor} /></span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {portfolioEntries.map((entry) => (
+                      <tr key={entry.id} className="border-t border-slate-100">
+                        <td className="px-4 py-2 font-medium text-slate-900">{entry.company}</td>
+                        <td className="px-4 py-2">{formatRecordedAmount(entry.amount, formatCurrency)}</td>
+                        <td className="px-4 py-2">{formatRecordedParameter(entry.probabilityOfDefault, "%")}</td>
+                        <td className="px-4 py-2">{formatRecordedParameter(entry.lossGivenDefault, "%")}</td>
+                        <td className="px-4 py-2">{formatRecordedParameter(entry.tenor, " months")}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
           </div>
         </div>
 
@@ -781,7 +879,11 @@ const ScenarioBuildingScreen: React.FC = () => {
                         <h3 className={`font-bold text-lg ${
                           selectedScenario === scenario.id ? 'text-white' : 'text-gray-900'
                         }`}>
-                          {scenario.name}
+                          <span className="inline-flex items-center gap-1">
+                            {scenario.name}
+                            {scenario.id === 'baseline' ? <FieldHint label="Baseline scenario" text={CLIMATE_RISK_FIELD_HELP.baselineScenario} /> : null}
+                            {scenario.id === 'transition_shock' ? <FieldHint label="Transition risk" text={CLIMATE_RISK_FIELD_HELP.transitionRisk} /> : null}
+                          </span>
                         </h3>
                       </div>
                       <div className={`px-3 py-1 rounded-full text-xs font-semibold ${
@@ -905,9 +1007,9 @@ const ScenarioBuildingScreen: React.FC = () => {
                   </div>
                   <div className="text-center p-4 bg-green-50 rounded-lg">
                     <div className="text-2xl font-bold text-green-600">
-                      {formatCurrency(portfolioEntries.reduce((sum, entry) => sum + entry.amount, 0))}
+                      {formatRecordedAmount(exposureTotal, formatCurrency)}
                     </div>
-                    <div className="text-sm text-gray-600">Legacy Exposure Amount</div>
+                    <div className="text-sm text-gray-600">Portfolio Exposure</div>
                   </div>
                   <div className="text-center p-4 bg-purple-50 rounded-lg">
                     <div className="text-2xl font-bold text-purple-600">

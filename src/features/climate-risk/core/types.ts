@@ -34,6 +34,8 @@ export interface PortfolioEntry {
   probabilityOfDefault: number;
   lossGivenDefault: number;
   tenor: number;
+  counterpartyId?: string;
+  counterpartyType?: string;
 }
 
 // Scenario Portfolio Entry (converted for scenario building)

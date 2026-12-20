@@ -15,7 +15,7 @@ function sectionCopy(path: string): { title: string; subtitle: string } {
   if (path.startsWith(`${PGT_PATH}/catalogue`)) {
     return {
       title: "Activity Catalogue",
-      subtitle: "Browse economic activities, technical screening criteria and environmental safeguards under the Pakistan Green Taxonomy.",
+      subtitle: "Search the Pakistan Green Taxonomy methodology library by activity, code, sector and environmental objective.",
     };
   }
   if (path.startsWith(`${PGT_PATH}/methodology`)) {

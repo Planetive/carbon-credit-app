@@ -11,6 +11,7 @@ import { financingOptionLabel } from "@/features/financing-register/labels";
 import { financingRegisterFeatureEnabled } from "@/features/financing-register/access";
 import type { FinancingOption } from "@/features/financing-register/types";
 import { createAssessment, getCatalogue } from "./api";
+import { assessmentWorkspacePath } from "./catalogueLibrary";
 import { FinancingPositionPicker } from "./FinancingPositionPicker";
 import { PGT_FIELD_HELP } from "./fieldHelp";
 import { explicitlySelectedPosition, financingPositionQuery, isPositionAmountBasis, positionAmount, positionAmountLabel } from "./financingPositions";
@@ -42,6 +43,7 @@ function DraftForm() {
   const [facilityQuery, setFacilityQuery] = useState("");
   const [instanceId, setInstanceId] = useState(params.get("financing_instance_id") || "");
   const [instanceNote, setInstanceNote] = useState("");
+  const launchedActivity = (params.get("activity_code") || "").trim();
   const launchedYear = params.get("reporting_year");
   const initialYear = launchedYear && /^\d{4}$/.test(launchedYear) ? launchedYear : String(workspaceYear);
   const [reportingYear, setReportingYear] = useState(initialYear);
@@ -184,7 +186,10 @@ function DraftForm() {
         },
         idempotencyKey,
       );
-      navigate(`${PGT_PATH}/assessments/${created.id}${continueAfter.current ? "?stage=2" : ""}`);
+      navigate(assessmentWorkspacePath(created.id, {
+        stage: continueAfter.current || launchedActivity ? (continueAfter.current ? 2 : 1) : undefined,
+        activityCode: launchedActivity || null,
+      }));
     } catch (exc) {
       setError(messageFrom(exc));
     } finally {
@@ -210,6 +215,11 @@ function DraftForm() {
       <form className={`${cardClass} space-y-5 p-6`} onSubmit={onSubmit}>
         <div>
           <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#10221C]">Which financing are you assessing?</h2>
+          {launchedActivity ? (
+            <p className="mt-2 text-[14px] leading-6 text-[#31433E]">
+              Activity {launchedActivity} will be preselected after this financing is selected and the draft is created. Facility selection and validation stay required.
+            </p>
+          ) : null}
         </div>
         {loadingParties ? <p className="text-[14px] text-[#64748B]">Loading financing…</p> : null}
         <div>

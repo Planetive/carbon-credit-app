@@ -36,7 +36,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { listProjectInputs } from "@/integrations/supabase/projectInputsClient";
 import { USE_JWT_AUTH } from "@/api/config";
 import { getExposureReconciliation, reconciledReportingAmount, type ExposureReconciliation } from "@/api/exposureReconciliation";
-import { CLIMATE_RISK_LEGACY_EXPOSURE_NOTE } from "@/features/climate-risk/legacyExposureSource";
+import { CLIMATE_RISK_PORTFOLIO_EXPOSURE_NOTE } from "@/features/climate-risk/legacyExposureSource";
+import { recordedNumber, toClimateRiskEntry } from "@/features/climate-risk/portfolioExposure";
 import { getMyProfile, patchMyProfile } from "@/api/profile";
 import { patchOrganization } from "@/api/organizations";
 import {
@@ -540,7 +541,7 @@ const Dashboard2 = () => {
           // Portfolio display and the PDF use the reconciled reporting amount when available.
           const companies = counterparties.map(counterparty => {
             const exposure = exposures.find(e => e.counterparty_id === counterparty.id);
-            const amount = exposure?.amount_pkr || 0;
+            const amount = recordedNumber(exposure?.amount_pkr);
             return {
               id: counterparty.id,
               name: counterparty.name,
@@ -548,11 +549,11 @@ const Dashboard2 = () => {
               geography: counterparty.geography || 'N/A',
               counterpartyType: counterparty.counterparty_type || 'SME',
               amount,
-              reportingAmount: reconciledReportingAmount(reconciliation, counterparty.id, Number(amount) || 0),
+              reportingAmount: amount == null ? null : reconciledReportingAmount(reconciliation, counterparty.id, amount),
               exposureId: exposure?.exposure_id || null,
-              probabilityOfDefault: exposure?.probability_of_default ?? 0,
-              lossGivenDefault: exposure?.loss_given_default ?? 0,
-              tenor: exposure?.tenor_months ?? 0
+              probabilityOfDefault: recordedNumber(exposure?.probability_of_default),
+              lossGivenDefault: recordedNumber(exposure?.loss_given_default),
+              tenor: recordedNumber(exposure?.tenor_months)
             };
           });
           
@@ -994,7 +995,7 @@ const Dashboard2 = () => {
                   <div>
                     <h2 className="text-3xl font-bold text-gray-900 mb-2">Portfolio Carbon Accounting</h2>
                     <p className="text-gray-600">Manage counterparty exposures and associated carbon emissions assessments.</p>
-                    <p className="text-sm text-gray-600 mt-2 max-w-3xl">{CLIMATE_RISK_LEGACY_EXPOSURE_NOTE}</p>
+                    <p className="text-sm text-gray-600 mt-2 max-w-3xl">{CLIMATE_RISK_PORTFOLIO_EXPOSURE_NOTE}</p>
                   </div>
                   <div className="flex items-center gap-3">
                     <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
@@ -1013,8 +1014,7 @@ const Dashboard2 = () => {
                           navigate('/scenario-building', {
                             state: {
                               bankPortfolioData: portfolioCompanies
-                                .filter((company) => Number(company.amount) > 0)
-                                .map((company) => ({
+                                .map((company) => toClimateRiskEntry({
                                   id: company.exposureId || company.id,
                                   company: company.name,
                                   amount: company.amount,
@@ -1022,10 +1022,11 @@ const Dashboard2 = () => {
                                   counterpartyId: company.id,
                                   sector: company.sector,
                                   geography: company.geography,
-                                  probabilityOfDefault: company.probabilityOfDefault ?? 0,
-                                  lossGivenDefault: company.lossGivenDefault ?? 0,
-                                  tenor: company.tenor ?? 0,
-                                })),
+                                  probabilityOfDefault: company.probabilityOfDefault,
+                                  lossGivenDefault: company.lossGivenDefault,
+                                  tenor: company.tenor,
+                                }))
+                                .filter(Boolean),
                               referrer: '/dashboard',
                             },
                           })
