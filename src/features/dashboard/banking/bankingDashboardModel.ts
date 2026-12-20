@@ -5,6 +5,7 @@
  * This file does not recalculate PCAF.
  */
 
+import { parseFinancedScopeBreakdown } from "@/features/finance-emissions/utils/financedScopeBreakdown";
 import { financeLoanTypeLabel } from "@/features/finance-emissions/config/loanTypeOptions";
 import {
   hasUnresolvedUopOverlap,
@@ -29,6 +30,7 @@ export type PortfolioExposure = {
 };
 
 export type EmissionFigure = {
+  scopes: Array<NamedValue & { count: number }>;
   tonnes: number | null;
   calculationCount: number;
   includesUndated: boolean;
@@ -101,6 +103,14 @@ export type BankingDashboardModel = {
   consolidatedAvailable: boolean;
 };
 
+/** Selected-year portfolio financing. Registered outstanding is used when that record is available. */
+export function dashboardPortfolioFinancing(
+  model: Pick<BankingDashboardModel, "registeredOutstanding" | "exposurePkr">,
+  registeredFinancingAvailable: boolean,
+): number | null {
+  return registeredFinancingAvailable ? model.registeredOutstanding : model.exposurePkr;
+}
+
 const UNSPECIFIED = "Unspecified";
 
 function sectorName(value: string | null | undefined): string {
@@ -113,13 +123,34 @@ function figure(groups: FinancedGroupSelection[]): EmissionFigure {
   const selected = active.flatMap((group) => group.selectedRows);
   if (active.length === 0) {
     return {
+      scopes: [],
       tonnes: null,
       calculationCount: 0,
       includesUndated: false,
       includesStructuredProducts: false,
     };
   }
+  const scopes = new Map<string, { name: string; value: number; count: number }>();
+  for (const row of selected) {
+    let breakdown;
+    try {
+      breakdown = parseFinancedScopeBreakdown(row.results as Record<string, unknown>, row.financedEmissions);
+    } catch {
+      continue; // Keep the stored total when historical scope details fail reconciliation.
+    }
+    for (const [name, value] of [
+      ["Scope 1", breakdown.financedScope1Tco2e],
+      ["Scope 2", breakdown.financedScope2Tco2e],
+      ["Scope 3", breakdown.financedScope3Tco2e],
+      ["Unallocated", breakdown.financedUnallocatedTco2e],
+    ] as const) {
+      if (value == null) continue;
+      const previous = scopes.get(name);
+      scopes.set(name, { name, value: (previous?.value ?? 0) + value, count: (previous?.count ?? 0) + 1 });
+    }
+  }
   return {
+    scopes: [...scopes.values()],
     tonnes: active.reduce((sum, group) => sum + group.total, 0),
     calculationCount: active.length,
     includesUndated: selected.some((row) => !rowReportingYear(row)),

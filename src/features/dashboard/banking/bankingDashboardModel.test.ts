@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildBankingDashboard } from "./bankingDashboardModel";
+import { buildBankingDashboard, dashboardPortfolioFinancing } from "./bankingDashboardModel";
 import type { FinancedCalculationRow } from "@/utils/financedEmissionsReporting";
 
 function row(partial: Partial<FinancedCalculationRow> & Pick<FinancedCalculationRow, "id">): FinancedCalculationRow {
@@ -57,14 +57,48 @@ describe("banking dashboard model", () => {
     });
     expect(model.exposurePkr).toBeNull();
     expect(model.registeredOutstanding).toBe(100);
+    expect(dashboardPortfolioFinancing(model, true)).toBe(100);
     expect(model.pendingReconciliation).toBe(100);
     expect(model.register.find((item) => item.counterpartyId === "cp-1")?.exposurePkr).toBe(100);
+  });
+
+  it("does not invent portfolio financing when registered outstanding is missing", () => {
+    const model = buildBankingDashboard({
+      rows: [],
+      counterparties: parties,
+      exposures: [{ counterpartyId: "cp-1", amountPkr: 250 }],
+      reportingYear: 2026,
+      reconciliation: {
+        status: "legacy_only",
+        consolidated_available: false,
+        totals: {
+          registered_outstanding_financing: null,
+          legacy_financing_exposure: "250.00",
+          reconciled_portfolio_exposure: null,
+          exposure_pending_reconciliation: null,
+        },
+        registered_facilities: [],
+        counterparty_exposure: [],
+      },
+    });
+    expect(model.registeredOutstanding).toBeNull();
+    expect(dashboardPortfolioFinancing(model, true)).toBeNull();
+  });
+
+  it("uses recorded financing only when registered outstanding is unavailable", () => {
+    const model = buildBankingDashboard({
+      rows: [],
+      counterparties: parties,
+      exposures: [{ counterpartyId: "cp-1", amountPkr: 250 }],
+      reportingYear: 2026,
+    });
+    expect(dashboardPortfolioFinancing(model, false)).toBe(250);
   });
 
   it("uses the aggregate once and keeps facilitated emissions separate", () => {
     const model = buildBankingDashboard({
       rows: [
-        row({ id: "agg", formulaId: "aggregate", financedEmissions: 30, inputs: { reporting_year: "2026" } }),
+        row({ id: "agg", formulaId: "aggregate", financedEmissions: 30, results: { financed_scope1_tco2e: 30, financed_scope2_tco2e: 0 }, inputs: { reporting_year: "2026" } }),
         row({ id: "part", formulaId: "business-loan", financedEmissions: 30, inputs: { reporting_year: "2026" } }),
         row({
           id: "fac",
@@ -79,6 +113,11 @@ describe("banking dashboard model", () => {
       reportingYear: 2026,
     });
     expect(model.financed.tonnes).toBe(30);
+    expect(model.financed.scopes).toEqual([
+      { name: "Scope 1", value: 30, count: 1 },
+      { name: "Scope 2", value: 0, count: 1 },
+    ]);
+    expect(model.facilitated.scopes).toEqual([]);
     expect(model.facilitated.tonnes).toBe(4);
     expect(model.exposurePkr).toBeNull();
     expect(model.assetClass).toEqual([]);

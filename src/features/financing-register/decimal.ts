@@ -42,6 +42,34 @@ export function formatMoney(value: Money, currency?: string): string {
   return currency ? `${text} ${currency}` : text;
 }
 
+const COMPACT_SCALES: Array<{ divisor: bigint; suffix: string }> = [
+  { divisor: 1_000_000_000_000_000_000n, suffix: "qn" },
+  { divisor: 1_000_000_000_000_000n, suffix: "qd" },
+  { divisor: 1_000_000_000_000n, suffix: "tn" },
+  { divisor: 1_000_000_000n, suffix: "bn" },
+  { divisor: 1_000_000n, suffix: "mn" },
+];
+
+/** Abbreviated display for large register totals. Stored amounts stay exact. */
+export function formatCompactMoney(value: Money, currency?: string): string {
+  if (value == null) return "—";
+  const negative = value.startsWith("-");
+  const unsigned = negative ? value.slice(1) : value;
+  const [whole, fraction = ""] = unsigned.split(".");
+  const cents = BigInt(`${whole}${fraction.padEnd(2, "0").slice(0, 2)}`);
+  if (cents < 100_000_000n) return formatMoney(value, currency);
+
+  const scale = COMPACT_SCALES.find((item) => cents >= item.divisor * 100n) || COMPACT_SCALES[COMPACT_SCALES.length - 1];
+  const hundredths = (cents + scale.divisor / 2n) / scale.divisor;
+  const major = hundredths / 100n;
+  const remainder = hundredths % 100n;
+  const digits = remainder === 0n
+    ? major.toLocaleString("en-US")
+    : `${major.toLocaleString("en-US")}.${remainder.toString().padStart(2, "0").replace(/0$/, "")}`;
+  const text = `${negative ? "-" : ""}${digits}${scale.suffix}`;
+  return currency ? `${text} ${currency}` : text;
+}
+
 /** Missing lines are not zero: the recorded subtotal is only a lower bound. */
 export function allocationTotals(values: Money[], ceiling: Money, kind: "amount" | "share") {
   const scale = kind === "amount" ? 2 : 8;

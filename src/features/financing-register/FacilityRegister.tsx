@@ -5,10 +5,12 @@ import { listCounterparties, type CounterpartyOut } from "@/api/portfolio";
 import { AddCounterpartyForm } from "@/features/counterparties/AddCounterpartyForm";
 import { getCapabilities } from "@/features/workspace/api";
 import { useOrganization } from "@/contexts/OrganizationContext";
-import { formatMoney, listAllFacilities, listFacilities } from "./api";
+import { readSelectedReportingYear } from "@/features/emission-calculator/results/reportingYear";
+import { formatCompactMoney, formatMoney, listAllFacilities, listFacilities } from "./api";
 import { canEditFinancing, canWriteFinancingRegister } from "./access";
 import { FieldHint, FieldLabel } from "./FieldHint";
 import { FIELD_HELP, STATUS_HELP } from "./fieldHelp";
+import { FinancingReconciliationPanel } from "./FinancingReconciliationPanel";
 import NewFacilityPage from "./NewFacilityPage";
 import { RegisterDrawer } from "./RegisterDrawer";
 import { summarizeFacilities } from "./registerSummary";
@@ -44,7 +46,7 @@ function displayPosition(facility: Facility, filterYear: string) {
     };
   }
   return {
-    outstanding: snap.outstanding_amount == null ? "Not recorded" : formatMoney(snap.outstanding_amount, facility.currency),
+    outstanding: snap.outstanding_amount == null ? "Not recorded" : formatCompactMoney(snap.outstanding_amount, facility.currency),
     asOf: formatDay(snap.as_of_date),
     yearNote: `Reporting year ${snap.reporting_year}`,
   };
@@ -83,6 +85,7 @@ export default function FacilityRegister() {
   });
   const validYear = !reportingYear || (/^\d{4}$/.test(reportingYear) && Number(reportingYear) >= 1990 && Number(reportingYear) <= 2200);
   const summary = useMemo(() => summarizeFacilities(summaryItems, reportingYear), [summaryItems, reportingYear]);
+  const reconciliationYear = validYear && reportingYear ? Number(reportingYear) : readSelectedReportingYear();
 
   function refreshParties() {
     return listCounterparties().then(setParties);
@@ -150,14 +153,18 @@ export default function FacilityRegister() {
     setAppliedQ(q.trim());
   }
 
-  function outstandingSummaryLabel(): string {
+  function outstandingSummaryLabel(exact = false): string {
     if (summary.totalFacilities === 0) return "Not recorded";
     if (summary.outstanding.length === 0) return "Not recorded";
     return summary.outstanding.map((row) => {
       if (row.recordedCount === 0) return `Not recorded · ${row.currency}`;
-      const amount = formatMoney(row.amount, row.currency);
+      const amount = exact ? formatMoney(row.amount, row.currency) : formatCompactMoney(row.amount, row.currency);
       return row.missingCount > 0 ? `${amount} · ${row.missingCount} not recorded` : amount;
-    }).join(" · ");
+    }).join(exact ? " · " : "\n");
+  }
+
+  function outstandingExactLabel(): string {
+    return outstandingSummaryLabel(true);
   }
 
   return (
@@ -202,7 +209,7 @@ export default function FacilityRegister() {
         ].map((card) => (
           <div key={card.label} className={`${cardClass} px-4 py-4`}>
             <p className={labelClass}>{card.label}</p>
-            <p className="mt-2 text-[22px] font-bold tracking-[-0.03em] text-[#10221C]">{card.value}</p>
+            <p className={`mt-2 font-bold tracking-[-0.03em] text-[#10221C] ${card.label === "Outstanding financing" ? "whitespace-pre-line text-[20px] leading-snug" : "text-[22px]"}`} title={card.label === "Outstanding financing" && !loading ? outstandingExactLabel() : undefined}>{card.value}</p>
           </div>
         ))}
       </div>
@@ -248,6 +255,8 @@ export default function FacilityRegister() {
       {error ? <p className="text-[14px] text-[#7A3030]" role="alert">{error}</p> : null}
       {notice ? <p className="text-[14px] text-[#0F6E56]" role="status">{notice}</p> : null}
 
+      <FinancingReconciliationPanel reportingYear={reconciliationYear} canConfirm={canWrite && membershipEdit} />
+
       <div className={`${cardClass} overflow-hidden`}>
         <p className="px-4 py-3 text-[13px] text-[#5C6B66]">
           {validYear && reportingYear ? `Latest effective balances for reporting year ${reportingYear}` : "Latest effective balances"}
@@ -291,7 +300,7 @@ export default function FacilityRegister() {
                     <td className="px-4 py-3.5 text-[#31433E]">{partyName(facility.counterparty_id)}</td>
                     <td className="px-4 py-3.5 text-[#31433E]">{facility.instrument_label || INSTRUMENT_LABELS[facility.instrument_type] || facility.instrument_type}</td>
                     <td className="px-4 py-3.5 text-[#31433E]">{facility.currency}</td>
-                    <td className="px-4 py-3.5 font-mono tabular-nums text-[#10221C]" title={position.yearNote}>{position.outstanding}</td>
+                    <td className="px-4 py-3.5 font-mono tabular-nums text-[#10221C]" title={facility.latest_effective_snapshot?.outstanding_amount ? `${formatMoney(facility.latest_effective_snapshot.outstanding_amount, facility.currency)}${position.yearNote ? ` · ${position.yearNote}` : ""}` : position.yearNote}>{position.outstanding}</td>
                     <td className="px-4 py-3.5 text-[#31433E]">{position.asOf}{position.yearNote && <span className="block text-xs text-[#64748B]">{position.yearNote}</span>}</td>
                     <td className="px-4 py-3.5 text-[#31433E]">
                       <span className="inline-flex items-center gap-1">

@@ -2,10 +2,17 @@ import { describe, expect, it } from "vitest";
 import {
   CLIMATE_RISK_FIELD_HELP,
   CLIMATE_RISK_INTEGRATION_REQUIREMENTS,
+  CLIMATE_RISK_PAGE_DESCRIPTION,
   CLIMATE_RISK_PORTFOLIO_EXPOSURE_NOTE,
 } from "./legacyExposureSource";
 
 describe("Climate Risk Analysis exposure source", () => {
+  it("uses the concise analysis description on the main interface", () => {
+    expect(CLIMATE_RISK_PAGE_DESCRIPTION).toBe(
+      "Assess the financial impact of climate-related risks across your portfolio.",
+    );
+  });
+
   it("defines portfolio exposure without treating outstanding financing as exposure at default", () => {
     expect(CLIMATE_RISK_PORTFOLIO_EXPOSURE_NOTE).toContain("portfolio exposure");
     expect(CLIMATE_RISK_PORTFOLIO_EXPOSURE_NOTE).toContain("probability of default");

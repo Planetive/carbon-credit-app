@@ -26,17 +26,14 @@ import {
   type ScenarioPortfolioEntry
 } from '../core';
 import { PortfolioClient } from '@/integrations/supabase/portfolioClient';
-import { CLIMATE_RISK_FIELD_HELP, CLIMATE_RISK_PORTFOLIO_EXPOSURE_NOTE } from '../legacyExposureSource';
+import { CLIMATE_RISK_FIELD_HELP, CLIMATE_RISK_PAGE_DESCRIPTION, CLIMATE_RISK_PORTFOLIO_EXPOSURE_NOTE } from '../legacyExposureSource';
 import {
-  exposureSourceIndicator,
   formatRecordedAmount,
   formatRecordedParameter,
   portfolioExposureTotal,
   toClimateRiskEntry,
 } from '../portfolioExposure';
 import { USE_JWT_AUTH } from '@/api/config';
-import { getExposureReconciliation, type ExposureReconciliation } from '@/api/exposureReconciliation';
-import { readSelectedReportingYear } from '@/features/emission-calculator/results/reportingYear';
 import { FieldHint } from '@/features/financing-register/FieldHint';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
@@ -53,8 +50,6 @@ const ScenarioBuildingScreen: React.FC = () => {
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [reconciliation, setReconciliation] = useState<ExposureReconciliation | null>(null);
-  const reportingYear = readSelectedReportingYear();
 
   // Get navigation state - can be either direct data or wrapped in an object
   const navState = location.state as any;
@@ -73,21 +68,6 @@ const ScenarioBuildingScreen: React.FC = () => {
   
   // Get referrer/source page to navigate back to
   const referrer = navState?.referrer || '/dashboard';
-
-  useEffect(() => {
-    if (!USE_JWT_AUTH) return;
-    let cancelled = false;
-    getExposureReconciliation(reportingYear, "PKR")
-      .then((payload) => {
-        if (!cancelled) setReconciliation(payload);
-      })
-      .catch(() => {
-        if (!cancelled) setReconciliation(null);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [reportingYear]);
 
   useEffect(() => {
     console.log('SimpleScenarioBuilding - Received data:', { bankPortfolioData, resultsPageData });
@@ -699,7 +679,6 @@ const ScenarioBuildingScreen: React.FC = () => {
     return new Intl.NumberFormat('en-US').format(num);
   };
 
-  const sourceIndicator = exposureSourceIndicator(reconciliation, reportingYear, (amount) => formatCurrency(Number(amount)));
   const exposureTotal = portfolioExposureTotal(portfolioEntries);
 
 
@@ -732,10 +711,13 @@ const ScenarioBuildingScreen: React.FC = () => {
                   <BarChart3 className="h-8 w-8 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
-                    Climate Risk Analysis
-                  </h1>
-                  <p className="text-sm text-gray-600 mt-2 max-w-3xl">{CLIMATE_RISK_PORTFOLIO_EXPOSURE_NOTE}</p>
+                  <div className="flex items-center gap-2">
+                    <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
+                      Climate Risk Analysis
+                    </h1>
+                    <FieldHint label="Climate risk methodology" text={CLIMATE_RISK_PORTFOLIO_EXPOSURE_NOTE} />
+                  </div>
+                  <p className="text-sm text-gray-600 mt-2 max-w-3xl">{CLIMATE_RISK_PAGE_DESCRIPTION}</p>
                 </div>
               </div>
             </div>
@@ -781,27 +763,11 @@ const ScenarioBuildingScreen: React.FC = () => {
                 </div>
               </div>
             </div>
-            <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4">
-              <div className="flex flex-wrap items-center gap-2 text-sm text-slate-700">
-                <span className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 border border-slate-200">{sourceIndicator.statusLabel}</span>
-                <span>Analysis source: {sourceIndicator.analysisSource}</span>
-                <span className="text-slate-400">·</span>
-                <span>
-                  {sourceIndicator.financingLabel}
-                  {sourceIndicator.financingAmount ? `: ${sourceIndicator.financingAmount}` : ": Not recorded"}
-                </span>
-                {sourceIndicator.pendingAmount ? (
-                  <span>Pending reconciliation: {sourceIndicator.pendingAmount}</span>
-                ) : null}
-                <span className="text-slate-500">Reporting year {reportingYear} · PKR</span>
-              </div>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{sourceIndicator.detail}</p>
-              <div className="mt-3 flex flex-wrap gap-4 text-xs text-slate-600">
-                <span className="inline-flex items-center gap-1">PD <FieldHint label="Probability of default (PD)" text={CLIMATE_RISK_FIELD_HELP.probabilityOfDefault} /></span>
-                <span className="inline-flex items-center gap-1">LGD <FieldHint label="Loss given default (LGD)" text={CLIMATE_RISK_FIELD_HELP.lossGivenDefault} /></span>
-                <span className="inline-flex items-center gap-1">EAD <FieldHint label="Exposure at default (EAD)" text={CLIMATE_RISK_FIELD_HELP.exposureAtDefault} /></span>
-                <span className="inline-flex items-center gap-1">Tenor <FieldHint label="Tenor" text={CLIMATE_RISK_FIELD_HELP.tenor} /></span>
-              </div>
+            <div className="mt-4 flex flex-wrap gap-4 text-xs text-slate-600">
+              <span className="inline-flex items-center gap-1">PD <FieldHint label="Probability of default (PD)" text={CLIMATE_RISK_FIELD_HELP.probabilityOfDefault} /></span>
+              <span className="inline-flex items-center gap-1">LGD <FieldHint label="Loss given default (LGD)" text={CLIMATE_RISK_FIELD_HELP.lossGivenDefault} /></span>
+              <span className="inline-flex items-center gap-1">EAD <FieldHint label="Exposure at default (EAD)" text={`${CLIMATE_RISK_FIELD_HELP.exposureAtDefault} Recorded portfolio exposure is used for this analysis. Outstanding financing is not substituted for exposure at default.`} /></span>
+              <span className="inline-flex items-center gap-1">Tenor <FieldHint label="Tenor" text={CLIMATE_RISK_FIELD_HELP.tenor} /></span>
             </div>
             {portfolioEntries.length > 0 ? (
               <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white">

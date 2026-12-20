@@ -1,3 +1,6 @@
+export const CLIMATE_RISK_PAGE_DESCRIPTION =
+  "Assess the financial impact of climate-related risks across your portfolio.";
+
 export const CLIMATE_RISK_PORTFOLIO_EXPOSURE_NOTE =
   "Climate Risk Analysis uses the portfolio exposure recorded for each counterparty, together with probability of default, loss given default and tenor. Outstanding financing is shown separately and is not treated as exposure at default.";
 

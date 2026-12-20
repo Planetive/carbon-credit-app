@@ -165,4 +165,4 @@ export function confirmHistoricalPcafLink(body: {
   });
 }
 
-export { formatMoney, moneyOrNull } from "./decimal";
+export { formatCompactMoney, formatMoney, moneyOrNull } from "./decimal";
