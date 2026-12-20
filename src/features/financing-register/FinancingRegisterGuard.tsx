@@ -66,7 +66,7 @@ function OrganizationFinancingGuard({ children, edit }: { children: ReactNode; e
   if (state !== "allowed") {
     return (
       <div className="mx-auto max-w-lg space-y-3 p-8">
-        <h1 className="text-xl font-semibold text-slate-900">{edit ? "Facility creation is not available" : "Financing register is not enabled"}</h1>
+        <h1 className="text-xl font-semibold text-slate-900">{edit ? "Facility creation is not available" : "Financing Facility Register is not enabled"}</h1>
         <p className="text-sm text-slate-600">
           {state === "legacy"
             ? "The financing register is not available in this organisation’s current access mode."

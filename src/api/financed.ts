@@ -53,6 +53,12 @@ export function createFinancedEmission(body: {
   exposure_id?: string | null;
   questionnaire_id?: string | null;
   status?: string;
+  financing_facility_id?: string | null;
+  financing_snapshot_id?: string | null;
+  financing_amount_basis?: string | null;
+  financing_currency?: string | null;
+  financing_period_start?: string | null;
+  financing_period_end?: string | null;
 }) {
   return apiFetch<FinancedEmission>("/api/v1/financed-emissions", {
     method: "POST",
@@ -76,6 +82,12 @@ export function patchFinancedEmission(
     exposure_id: string | null;
     questionnaire_id: string | null;
     status: string;
+    financing_facility_id: string | null;
+    financing_snapshot_id: string | null;
+    financing_amount_basis: string | null;
+    financing_currency: string | null;
+    financing_period_start: string | null;
+    financing_period_end: string | null;
   }>
 ) {
   return apiFetch<FinancedEmission>(`/api/v1/financed-emissions/${id}`, {

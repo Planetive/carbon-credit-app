@@ -46,12 +46,14 @@ function DraftForm() {
   const [options, setOptions] = useState<FinancingOption[]>([]);
   const [instanceId, setInstanceId] = useState(params.get("financing_instance_id") || "");
   const [instanceNote, setInstanceNote] = useState("");
-  const [reportingYear, setReportingYear] = useState(String(workspaceYear));
-  const [periodStart, setPeriodStart] = useState(`${workspaceYear}-01-01`);
-  const [periodEnd, setPeriodEnd] = useState(`${workspaceYear}-12-31`);
-  const [currency, setCurrency] = useState("PKR");
+  const launchedYear = params.get("reporting_year");
+  const initialYear = launchedYear && /^\d{4}$/.test(launchedYear) ? launchedYear : String(workspaceYear);
+  const [reportingYear, setReportingYear] = useState(initialYear);
+  const [periodStart, setPeriodStart] = useState(`${initialYear}-01-01`);
+  const [periodEnd, setPeriodEnd] = useState(`${initialYear}-12-31`);
+  const [currency, setCurrency] = useState((params.get("currency") || "PKR").toUpperCase());
   const [basis, setBasis] = useState("outstanding_financing");
-  const [positionId, setPositionId] = useState("");
+  const [positionId, setPositionId] = useState(params.get("financing_snapshot_id") || "");
   const [loadingParties, setLoadingParties] = useState(true);
   const [loadingInstances, setLoadingInstances] = useState(false);
   const [error, setError] = useState("");
@@ -85,6 +87,13 @@ function DraftForm() {
   }) : null;
   const positions = useFinancingPositions(query);
   const selectedPosition = explicitlySelectedPosition(positions.items, positionId);
+  const launchedSnapshot = useRef(params.get("financing_snapshot_id"));
+
+  useEffect(() => {
+    const snapshotId = launchedSnapshot.current;
+    if (!snapshotId || positionId) return;
+    if (positions.items.some((row) => row.id === snapshotId)) setPositionId(snapshotId);
+  }, [positions.items, positionId]);
 
   useEffect(() => {
     let cancelled = false;

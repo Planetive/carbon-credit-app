@@ -26,6 +26,7 @@ import {
   type ScenarioPortfolioEntry
 } from '../core';
 import { PortfolioClient } from '@/integrations/supabase/portfolioClient';
+import { CLIMATE_RISK_LEGACY_EXPOSURE_NOTE } from '../legacyExposureSource';
 import { USE_JWT_AUTH } from '@/api/config';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
@@ -89,8 +90,8 @@ const ScenarioBuildingScreen: React.FC = () => {
 
       if (filteredPortfolio.length === 0) {
         toast({
-          title: "No Eligible Companies",
-          description: "Only companies with finance or facilitated emissions (loan amounts) can be used for risk analysis.",
+          title: "No Eligible Counterparties",
+          description: "Only counterparties with a recorded financing amount and finance or facilitated emissions can be used for climate risk analysis.",
           variant: "default"
         });
         setPortfolioEntries([]);
@@ -149,7 +150,7 @@ const ScenarioBuildingScreen: React.FC = () => {
         setPortfolioEntries([]);
         toast({
           title: "No Portfolio Data",
-          description: "No companies found in your portfolio. Please add companies and complete finance emission calculations first.",
+          description: "No counterparties found in the portfolio. Add counterparties and complete finance emission calculations first.",
           variant: "default"
         });
         return;
@@ -160,7 +161,7 @@ const ScenarioBuildingScreen: React.FC = () => {
         setPortfolioEntries([]);
         toast({
           title: "No Exposure Data",
-          description: "No exposure data found. Please add exposure information for your companies.",
+          description: "No stored legacy exposure amounts were found for the counterparties.",
           variant: "default"
         });
         return;
@@ -205,7 +206,7 @@ const ScenarioBuildingScreen: React.FC = () => {
         setPortfolioEntries([]);
         toast({
           title: "No Portfolio Data",
-          description: "No portfolio entries found. Please add companies to your portfolio.",
+          description: "No portfolio entries found. Add counterparties to the portfolio.",
           variant: "default"
         });
         setLoading(false);
@@ -257,7 +258,7 @@ const ScenarioBuildingScreen: React.FC = () => {
       return;
     }
     if (!portfolioEntries || portfolioEntries.length === 0) {
-      setError('No portfolio entries loaded. Open Risk Analysis from a portfolio with exposures.');
+      setError('No portfolio entries loaded. Open Climate Risk Analysis from a portfolio with stored legacy exposure amounts.');
       toast({
         title: 'Nothing to analyse',
         description: 'Load bank portfolio data before running climate risk scenarios.',
@@ -690,6 +691,7 @@ const ScenarioBuildingScreen: React.FC = () => {
                   <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
                     Climate Risk Analysis
                   </h1>
+                  <p className="text-sm text-gray-600 mt-2 max-w-3xl">{CLIMATE_RISK_LEGACY_EXPOSURE_NOTE}</p>
                 </div>
               </div>
             </div>
@@ -704,13 +706,13 @@ const ScenarioBuildingScreen: React.FC = () => {
               <div className="p-2 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-xl">
                 <Building className="h-6 w-6 text-white" />
               </div>
-              <h2 className="text-2xl font-bold text-gray-900">Portfolio Overview</h2>
+                  <h2 className="text-2xl font-bold text-gray-900">Counterparty Portfolio</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-6 border border-blue-100">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-blue-600 mb-1">Total Investments</p>
+                    <p className="text-sm font-medium text-blue-600 mb-1">Counterparties</p>
                     <p className="text-3xl font-bold text-blue-900">{portfolioEntries.length}</p>
                   </div>
                   <div className="p-3 bg-blue-500 rounded-xl">
@@ -721,7 +723,7 @@ const ScenarioBuildingScreen: React.FC = () => {
               <div className="bg-gradient-to-r from-emerald-50 to-green-50 rounded-2xl p-6 border border-emerald-100">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-emerald-600 mb-1">Portfolio Value</p>
+                    <p className="text-sm font-medium text-emerald-600 mb-1">Legacy Exposure Amount</p>
                     <p className="text-3xl font-bold text-emerald-900">
                       {formatCurrency(
                         portfolioEntries.reduce((sum, entry) => {
@@ -899,13 +901,13 @@ const ScenarioBuildingScreen: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-2xl mx-auto">
                   <div className="text-center p-4 bg-blue-50 rounded-lg">
                     <div className="text-2xl font-bold text-blue-600">{portfolioEntries.length}</div>
-                    <div className="text-sm text-gray-600">Investments</div>
+                    <div className="text-sm text-gray-600">Counterparties</div>
                   </div>
                   <div className="text-center p-4 bg-green-50 rounded-lg">
                     <div className="text-2xl font-bold text-green-600">
                       {formatCurrency(portfolioEntries.reduce((sum, entry) => sum + entry.amount, 0))}
                     </div>
-                    <div className="text-sm text-gray-600">Portfolio Value</div>
+                    <div className="text-sm text-gray-600">Legacy Exposure Amount</div>
                   </div>
                   <div className="text-center p-4 bg-purple-50 rounded-lg">
                     <div className="text-2xl font-bold text-purple-600">

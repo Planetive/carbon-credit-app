@@ -19,6 +19,11 @@ import {
   reportingYearChoices,
   writeSelectedReportingYear,
 } from "@/features/emission-calculator/results/reportingYear";
+import { useReportingYearSync } from "@/components/enterprise/ReportingPeriodControl";
+import {
+  readyCalculation,
+  usePublishCalculationDetails,
+} from "@/features/emission-calculator/workspace/calculationDetails";
 import { UkHeatSteamCountrySelect } from "./UkHeatSteamCountrySelect";
 import {
   heatSteamLocationLabel,
@@ -63,6 +68,27 @@ export function UkPurchasedHeatSteam({
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const period = `${year}-${month}`;
+  useReportingYearSync(setYear);
+  usePublishCalculationDetails(
+    result?.factor && result.total_t_co2e
+      ? readyCalculation(
+          [
+            result.factor.value
+              ? { label: "Emission factor", value: `${result.factor.value} ${result.factor.unit || ""}`.trim() }
+              : null,
+            {
+              label: "Emission Factor Source",
+              value: [result.factor.publisher, result.factor.source_document].filter(Boolean).join(" · "),
+            },
+            result.factor.unit ? { label: "Factor units", value: result.factor.unit } : null,
+            quantity ? { label: "Activity quantity", value: `${quantity} ${unit}` } : null,
+            result.factor.gwp_version ? { label: "GWP basis", value: result.factor.gwp_version } : null,
+            { label: "Calculated emissions", value: `${result.total_t_co2e} tCO₂e` },
+          ],
+          result.methodology || null
+        )
+      : null
+  );
   const country =
     resolvedLocation.status === "resolved" ? resolvedLocation.country : selectedCountry.trim();
 

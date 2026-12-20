@@ -52,7 +52,7 @@ const CompanyDetail: React.FC = () => {
   // State for portfolio data (can be loaded from state or database)
   const [portfolioData, setPortfolioData] = useState<PortfolioEntry>(
     location?.state || {
-      company: 'Company',
+      company: 'Counterparty',
       amount: 0,
       counterpartyType: 'N/A',
       sector: 'N/A',
@@ -87,26 +87,26 @@ const CompanyDetail: React.FC = () => {
         const exposures = await PortfolioClient.getExposures();
         
         // Combine counterparty and exposure data
-        const portfolioEntries: PortfolioEntry[] = exposures.map(exposure => {
-          const counterparty = counterparties.find(cp => cp.id === exposure.counterparty_id);
+        const portfolioEntries: PortfolioEntry[] = counterparties.map(counterparty => {
+          const exposure = exposures.find(item => item.counterparty_id === counterparty.id);
           return {
-            id: exposure.exposure_id,
-            company: counterparty?.name || 'Unknown Company',
-            amount: exposure.amount_pkr,
-            counterpartyType: counterparty?.counterparty_type || 'SME',
-            counterpartyId: counterparty?.id,
-            sector: counterparty?.sector || 'N/A',
-            geography: counterparty?.geography || 'N/A',
-            probabilityOfDefault: exposure.probability_of_default,
-            lossGivenDefault: exposure.loss_given_default,
-            tenor: exposure.tenor_months
+            id: exposure?.exposure_id || counterparty.id,
+            company: counterparty.name || 'Unknown counterparty',
+            amount: exposure?.amount_pkr || 0,
+            counterpartyType: counterparty.counterparty_type || 'SME',
+            counterpartyId: counterparty.id,
+            sector: counterparty.sector || 'N/A',
+            geography: counterparty.geography || 'N/A',
+            probabilityOfDefault: exposure?.probability_of_default || 0,
+            lossGivenDefault: exposure?.loss_given_default || 0,
+            tenor: exposure?.tenor_months || 0
           };
         });
         
         setAllPortfolioEntries(portfolioEntries);
         
         // Find the company matching the id parameter
-        const matchingEntry = portfolioEntries.find(entry => entry.id === id);
+        const matchingEntry = portfolioEntries.find(entry => entry.id === id || entry.counterpartyId === id);
         if (matchingEntry) {
           console.log('CompanyDetail - Loaded company data from database for id:', id, matchingEntry);
           setPortfolioData(matchingEntry);
@@ -129,19 +129,19 @@ const CompanyDetail: React.FC = () => {
         const exposures = await PortfolioClient.getExposures();
         
         // Combine counterparty and exposure data
-        const portfolioEntries: PortfolioEntry[] = exposures.map(exposure => {
-          const counterparty = counterparties.find(cp => cp.id === exposure.counterparty_id);
+        const portfolioEntries: PortfolioEntry[] = counterparties.map(counterparty => {
+          const exposure = exposures.find(item => item.counterparty_id === counterparty.id);
           return {
-            id: exposure.exposure_id,
-            company: counterparty?.name || 'Unknown Company',
-            amount: exposure.amount_pkr,
-            counterpartyType: counterparty?.counterparty_type || 'SME',
-            counterpartyId: counterparty?.id,
-            sector: counterparty?.sector || 'N/A',
-            geography: counterparty?.geography || 'N/A',
-            probabilityOfDefault: exposure.probability_of_default,
-            lossGivenDefault: exposure.loss_given_default,
-            tenor: exposure.tenor_months
+            id: exposure?.exposure_id || counterparty.id,
+            company: counterparty.name || 'Unknown counterparty',
+            amount: exposure?.amount_pkr || 0,
+            counterpartyType: counterparty.counterparty_type || 'SME',
+            counterpartyId: counterparty.id,
+            sector: counterparty.sector || 'N/A',
+            geography: counterparty.geography || 'N/A',
+            probabilityOfDefault: exposure?.probability_of_default || 0,
+            lossGivenDefault: exposure?.loss_given_default || 0,
+            tenor: exposure?.tenor_months || 0
           };
         });
         
@@ -596,7 +596,7 @@ const CompanyDetail: React.FC = () => {
                           </TooltipTrigger>
                           <TooltipPortal>
                             <TooltipContent>
-                              <p className="text-xs">Sector</p>
+                              <p className="text-xs">Industry Sector</p>
                             </TooltipContent>
                           </TooltipPortal>
                         </Tooltip>
@@ -610,7 +610,7 @@ const CompanyDetail: React.FC = () => {
                     onClick={() => navigate('/dashboard', { state: { activeSection: 'portfolio' } })}
                     className="border-[#BFE3D3] text-[#0A4D3E] hover:bg-[#EAF7F1] hover:border-[#9ECFB8] rounded-xl transition-all duration-200"
                   >
-                    <ArrowLeft className="h-4 w-4 mr-2" /> Back to Portfolio
+                    <ArrowLeft className="h-4 w-4 mr-2" /> Back to Counterparty Portfolio
                   </Button>
                 </div>
               </div>
@@ -627,7 +627,7 @@ const CompanyDetail: React.FC = () => {
         >
           <Card className="border border-gray-200/60 shadow-lg bg-white/90 backdrop-blur-sm rounded-2xl">
             <CardHeader className="pb-4">
-              <CardTitle className="text-xl font-semibold text-gray-800">Company Overview</CardTitle>
+              <CardTitle className="text-xl font-semibold text-gray-800">Counterparty Details</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -645,7 +645,7 @@ const CompanyDetail: React.FC = () => {
                       <div className="h-12 w-12 bg-gradient-to-br from-[#1C7A53] to-[#1D9E75] rounded-xl flex items-center justify-center shadow-md">
                         <Wallet className="h-6 w-6 text-white" />
                       </div>
-                      <span className="text-sm font-semibold text-[#0A4D3E]">Loan Amount</span>
+                      <span className="text-sm font-semibold text-[#0A4D3E]">Recorded Financing Amount</span>
                     </div>
                     <motion.div 
                       animate={{ scale: [1, 1.05, 1] }}
@@ -671,7 +671,7 @@ const CompanyDetail: React.FC = () => {
                       <div className="h-12 w-12 bg-gradient-to-br from-[#1D9E75] to-[#1C7A53] rounded-xl flex items-center justify-center shadow-md">
                         <TrendingUp className="h-6 w-6 text-white" />
                       </div>
-                      <span className="text-sm font-semibold text-[#0A4D3E]">Sector</span>
+                      <span className="text-sm font-semibold text-[#0A4D3E]">Industry Sector</span>
                     </div>
                     <div className="text-2xl font-bold text-[#1C7A53] mb-2 truncate">{sector}</div>
                   </div>
@@ -690,7 +690,7 @@ const CompanyDetail: React.FC = () => {
                       <div className="h-12 w-12 bg-gradient-to-br from-[#1C7A53] to-[#1D9E75] rounded-xl flex items-center justify-center shadow-md">
                         <MapPin className="h-6 w-6 text-white" />
                       </div>
-                      <span className="text-sm font-semibold text-[#0A4D3E]">Geography</span>
+                      <span className="text-sm font-semibold text-[#0A4D3E]">Geographic Location</span>
                     </div>
                     <div className="text-2xl font-bold text-[#0A4D3E] mb-2 truncate">{geography}</div>
                   </div>
@@ -1155,7 +1155,7 @@ const CompanyDetail: React.FC = () => {
                                     <span className="font-semibold text-gray-900">{c.verifierName}</span>
                                   </div>
                                   <div className="rounded-xl border bg-white/95 px-4 py-3 text-sm shadow-sm">
-                                    <div className="text-xs text-gray-500 mb-1">Company type</div>
+                                    <div className="text-xs text-gray-500 mb-1">Counterparty Type</div>
                                     <span className="font-semibold text-gray-900">{prettifyKey(String(c.companyType))}</span>
                                   </div>
                                   <div className="rounded-xl border bg-white/95 px-4 py-3 text-sm shadow-sm">

@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import { formatCompact, formatExact, formatShare } from "./bankingFormat";
 
 describe("banking display format", () => {
-  it("uses K, M and B only for large values and keeps smaller numbers readable", () => {
+  it("keeps portfolio figures grouped and uses million and billion units only for large values", () => {
     expect(formatCompact(0)).toBe("0");
     expect(formatCompact(950)).toBe("950");
     expect(formatCompact(9999)).toBe("9,999");
-    expect(formatCompact(12_400)).toBe("12.4K");
-    expect(formatCompact(2_500_000)).toBe("2.5M");
-    expect(formatCompact(3_200_000_000)).toBe("3.2B");
+    expect(formatCompact(12_400)).toBe("12,400");
+    expect(formatCompact(2_500_000)).toBe("2.5mn");
+    expect(formatCompact(3_200_000_000)).toBe("3.2bn");
   });
 
   it("keeps the exact figure, including a recorded zero, for the tooltip", () => {

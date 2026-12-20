@@ -1287,7 +1287,7 @@ export class PortfolioClient {
         ? (data.pcaf_inputs as Record<string, unknown>)
         : null;
     const pcafInputs = pcafInputsRaw
-      ? Object.fromEntries(Object.entries(pcafInputsRaw).filter(([key]) => key !== "outstanding_amount" && key !== "reporting_year"))
+      ? Object.fromEntries(Object.entries(pcafInputsRaw).filter(([key]) => key !== "reporting_year"))
       : null;
     const companyTypeForCalc =
       typeof data.company_type === 'string' ? data.company_type : 'unlisted';
@@ -1310,12 +1310,32 @@ export class PortfolioClient {
           "Select a reporting year before saving this calculation.",
         );
       }
-      const outstanding = recordedAmount(data.outstanding_amount);
+      const outstanding = recordedAmount(
+        pcafInputs && pcafInputs.outstanding_amount != null
+          ? pcafInputs.outstanding_amount
+          : data.outstanding_amount,
+      );
+      const instanceId =
+        typeof data.financing_instance_id === 'string' && data.financing_instance_id
+          ? data.financing_instance_id
+          : extractFinancingInstanceId(pcafInputs) || extractFinancingInstanceId(data);
+      const boundInputs = engineInputsWithoutIdentity(pcafInputs);
+      const facilityBound = Boolean(pcafInputs?.financing_facility_id || pcafInputs?.financing_snapshot_id);
+      if (facilityBound) {
+        if (!instanceId) {
+          throw new PcafAuthorityError(
+            "INVALID_RESPONSE",
+            "A financing facility binding requires the facility identity before the calculation can be saved.",
+          );
+        }
+        boundInputs.financing_instance_id = instanceId;
+        boundInputs.reporting_year = String(reportingYear);
+      }
       const confirmed = await resolveFinancedCalculation({
         calc_kind: calcKind,
         formula_id: pcafFormulaId,
         company_type: companyTypeForCalc,
-        inputs: engineInputsWithoutIdentity(pcafInputs),
+        inputs: boundInputs,
         counterparty_id: data.counterparty_id,
         persist: false,
       });
@@ -1328,10 +1348,6 @@ export class PortfolioClient {
         counterparty_id: data.counterparty_id,
         calc_kind: calcKind,
       });
-      const instanceId =
-        typeof data.financing_instance_id === 'string' && data.financing_instance_id
-          ? data.financing_instance_id
-          : extractFinancingInstanceId(pcafInputs) || extractFinancingInstanceId(data);
       const currentCountForFormula =
         typeof data.current_count_for_formula === 'number' && data.current_count_for_formula > 0
           ? data.current_count_for_formula
@@ -1386,6 +1402,12 @@ export class PortfolioClient {
         data_quality_score: dataQualityScoreFinal,
         counterparty_id: data.counterparty_id,
         status: (data.status as string) || 'completed',
+        financing_facility_id: typeof pcafInputs?.financing_facility_id === 'string' ? pcafInputs.financing_facility_id : null,
+        financing_snapshot_id: typeof pcafInputs?.financing_snapshot_id === 'string' ? pcafInputs.financing_snapshot_id : null,
+        financing_amount_basis: typeof pcafInputs?.financing_amount_basis === 'string' ? pcafInputs.financing_amount_basis : null,
+        financing_currency: typeof pcafInputs?.financing_currency === 'string' ? pcafInputs.financing_currency : null,
+        financing_period_start: typeof pcafInputs?.financing_period_start === 'string' ? pcafInputs.financing_period_start : null,
+        financing_period_end: typeof pcafInputs?.financing_period_end === 'string' ? pcafInputs.financing_period_end : null,
       });
       if (match) {
         await patchFinancedEmission(match.id, payload);

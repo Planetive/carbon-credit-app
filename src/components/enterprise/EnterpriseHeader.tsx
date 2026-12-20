@@ -1,6 +1,9 @@
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 import { useOrganization } from "@/contexts/OrganizationContext";
+import { fetchMyProfileDual } from "@/api/profileDualRead";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { buildBreadcrumbs } from "./navConfig";
 import { ReportingPeriodControl } from "./ReportingPeriodControl";
@@ -53,7 +56,23 @@ export function OrganisationControl({ tone = "bar" }: { tone?: "bar" | "hero" })
 
 export function EnterpriseHeader({ activeSection, onOpenNav }: EnterpriseHeaderProps) {
   const location = useLocation();
-  const crumbs = buildBreadcrumbs(location.pathname, activeSection);
+  const { user } = useAuth();
+  const [userType, setUserType] = useState("corporate");
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    fetchMyProfileDual(user.id)
+      .then((data) => {
+        if (!cancelled) setUserType(data?.user_type || "corporate");
+      })
+      .catch(() => {
+        if (!cancelled) setUserType("corporate");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
+  const crumbs = buildBreadcrumbs(location.pathname, activeSection, userType);
   const showBreadcrumb = !(crumbs.length === 1 && crumbs[0]?.label === "Executive Dashboard" && !crumbs[0]?.href);
 
   return (

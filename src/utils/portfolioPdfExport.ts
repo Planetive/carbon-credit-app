@@ -46,6 +46,7 @@ export type PortfolioPdfReportInput = {
   financeEmissions: number | null;
   facilitatedEmissions: number | null;
   reportingYear?: number | null;
+  reconciliationNote?: string;
   companies: PortfolioCompanyRow[];
 };
 
@@ -200,7 +201,7 @@ const getReportContent = (data: PortfolioPdfReportData): string => {
           <div class="header-left">
             <img class="header-logo" src="${logoPath}" alt="Rethink Carbon logo" />
           </div>
-          <div>${escapeHtml(data.displayName)} | Portfolio Report</div>
+          <div>${escapeHtml(data.displayName)} | Portfolio Emissions Report</div>
         </div>
         <div class="page-content">${body}</div>
         <div class="page-number">${pageNo}</div>
@@ -211,14 +212,14 @@ const getReportContent = (data: PortfolioPdfReportData): string => {
   const companyPagesHtml = companyChunks
     .map((chunk) => {
       return page(`
-        <div class="section-title">Detailed Company Breakdown</div>
+        <div class="section-title">Detailed Counterparty Breakdown</div>
         <table class="table">
           <thead>
             <tr>
-              <th>Company</th>
+              <th>Counterparty</th>
               <th>Counterparty Type</th>
-              <th>Sector</th>
-              <th>Geography</th>
+              <th>Industry Sector</th>
+              <th>Geographic Location</th>
               <th class="num">Exposure (PKR)</th>
               <th class="num">PD %</th>
               <th class="num">LGD %</th>
@@ -260,7 +261,7 @@ const getReportContent = (data: PortfolioPdfReportData): string => {
     <table class="table">
       <thead>
         <tr>
-          <th>${label.includes("Sector") ? "Sector" : "Geography"}</th>
+          <th>${label.includes("Sector") ? "Industry Sector" : "Geographic Location"}</th>
           <th class="num">Companies</th>
           <th class="num">Exposure (PKR)</th>
           <th class="num">Share of Total</th>
@@ -313,9 +314,9 @@ const getReportContent = (data: PortfolioPdfReportData): string => {
       ${page(`
         <div class="toc-title">Table of Contents</div>
         <div class="toc-row"><span>Executive Summary</span><span>3</span></div>
-        <div class="toc-row"><span>Detailed Company Breakdown</span><span>${companyStartPage}</span></div>
-        <div class="toc-row"><span>Sector-wise Breakdown</span><span>${sectorPage}</span></div>
-        <div class="toc-row"><span>Geography-wise Breakdown</span><span>${geographyPage}</span></div>
+        <div class="toc-row"><span>Detailed Counterparty Breakdown</span><span>${companyStartPage}</span></div>
+        <div class="toc-row"><span>Industry Sector Breakdown</span><span>${sectorPage}</span></div>
+        <div class="toc-row"><span>Geographic Location Breakdown</span><span>${geographyPage}</span></div>
         <div class="toc-row"><span>Closing Notes</span><span>${closingPage}</span></div>
       `)}
 
@@ -332,7 +333,7 @@ const getReportContent = (data: PortfolioPdfReportData): string => {
         )}</div>
         <div class="kpis">
           <div class="kpi"><div class="kpi-label">Total Companies</div><div class="kpi-value">${fmt(data.totalCompanies, 0)}</div></div>
-          <div class="kpi"><div class="kpi-label">Total Portfolio Exposure (PKR)</div><div class="kpi-value">${fmtInt(data.totalExposure)}</div></div>
+            <div class="kpi"><div class="kpi-label">Recorded Financing Amount (PKR)</div><div class="kpi-value">${fmtInt(data.totalExposure)}</div></div>
           <div class="kpi"><div class="kpi-label">Finance Emissions (tCO2e)</div><div class="kpi-value">${formatReportedEmissions(data.financeEmissions, 2)}</div></div>
           <div class="kpi"><div class="kpi-label">Facilitated Emissions (tCO2e)</div><div class="kpi-value">${formatReportedEmissions(data.facilitatedEmissions, 2)}</div></div>
           <div class="kpi"><div class="kpi-label">Average PD (%)</div><div class="kpi-value">${fmt(data.avgProbabilityOfDefault, 2)}</div></div>
@@ -341,12 +342,13 @@ const getReportContent = (data: PortfolioPdfReportData): string => {
         <div class="note-box">
           This summary uses the same reporting-year selector as the executive dashboard. A missing financed or facilitated total is not shown as zero. Undated calculations are unassigned. Use of Proceeds and securitisation results stay out while reportable save is closed.
           Data quality scores (1 = highest data quality) in the company table come from saved aggregate calculation results.
+          ${data.reconciliationNote ? `<br/>${escapeHtml(data.reconciliationNote)}` : ""}
         </div>
       `)}
 
       ${companyPagesHtml}
-      ${page(breakdownTable(data.sectorBreakdown, "Sector-wise Breakdown"))}
-      ${page(breakdownTable(data.geographyBreakdown, "Geography-wise Breakdown"))}
+      ${page(breakdownTable(data.sectorBreakdown, "Industry Sector Breakdown"))}
+      ${page(breakdownTable(data.geographyBreakdown, "Geographic Location Breakdown"))}
       <div class="back-cover">
         <div class="powered-by">
           <div class="powered-by-label">Powered by</div>
@@ -395,5 +397,5 @@ export const exportPortfolioPdfReport = async (input: PortfolioPdfReportInput) =
 
   document.body.removeChild(wrapper);
   const fileDate = new Date().toISOString().slice(0, 10);
-  pdf.save(`Portfolio_Report_${fileDate}.pdf`);
+  pdf.save(`Portfolio_Emissions_Report_${fileDate}.pdf`);
 };

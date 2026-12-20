@@ -3,7 +3,7 @@ import { BookOpen, Calendar, ChevronRight, Info, Landmark, Layers, User } from "
 import { PgtLayout } from "./PgtLayout";
 import { buttonClass, cardClass, iconClass, quietButtonClass } from "./ui";
 
-export const WIZARD_STEPS = ["Financing", "Activities", "Screening", "DNSH", "MSS", "Evidence & Review"] as const;
+export const WIZARD_STEPS = ["Financing", "Activities", "TSC", "DNSH", "MSS", "Review and Approval"] as const;
 
 export type WizardSummary = {
   counterparty: string;
@@ -14,7 +14,7 @@ export type WizardSummary = {
   workflow: string;
 };
 
-const NEXT_STEPS = ["Add activities", "Answer screening questions", "Record DNSH and MSS evidence"];
+const NEXT_STEPS = ["Add economic activities", "Answer Technical Screening Criteria", "Record DNSH and MSS evidence"];
 
 export function WizardFrame({
   step,

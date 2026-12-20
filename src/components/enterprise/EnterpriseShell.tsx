@@ -1,9 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { X } from "lucide-react";
 import { EnterpriseHeader } from "./EnterpriseHeader";
 import { EnterpriseSidebar } from "./EnterpriseSidebar";
 import type { NavSection } from "./navConfig";
+import { isFocusedCalculatorPath } from "@/features/emission-calculator/workspace/focusedCalculator";
 
 const EnterpriseShellContext = createContext(false);
 
@@ -43,7 +44,14 @@ function readCollapsed(): boolean {
 
 export function EnterpriseShell({ children, activeSection, onSectionChange }: EnterpriseShellProps) {
   const location = useLocation();
-  const [collapsed, setCollapsed] = useState(readCollapsed);
+  const focusedCalculator = isFocusedCalculatorPath(location.pathname);
+  const [collapsed, setCollapsed] = useState(() =>
+    isFocusedCalculatorPath(window.location.pathname) ? true : readCollapsed()
+  );
+  const restoreCollapsed = useRef<boolean | null>(
+    isFocusedCalculatorPath(window.location.pathname) ? readCollapsed() : null
+  );
+  const focusedRef = useRef(isFocusedCalculatorPath(window.location.pathname));
   const [mobileOpen, setMobileOpen] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
   const openNav = useCallback(() => setMobileOpen(true), []);
@@ -73,13 +81,29 @@ export function EnterpriseShell({ children, activeSection, onSectionChange }: En
     return () => window.removeEventListener("keydown", onKey);
   }, [mobileOpen]);
 
+  useEffect(() => {
+    if (focusedCalculator === focusedRef.current) return;
+    if (focusedCalculator) {
+      restoreCollapsed.current = collapsed;
+      setCollapsed(true);
+    } else if (restoreCollapsed.current != null) {
+      setCollapsed(restoreCollapsed.current);
+      restoreCollapsed.current = null;
+    } else {
+      setCollapsed(readCollapsed());
+    }
+    focusedRef.current = focusedCalculator;
+  }, [focusedCalculator, collapsed]);
+
   const toggleCollapsed = () => {
     setCollapsed((current) => {
       const next = !current;
-      try {
-        localStorage.setItem(COLLAPSE_KEY, next ? "1" : "0");
-      } catch {
-        // Private mode can reject storage. The in-memory width still updates.
+      if (!focusedRef.current) {
+        try {
+          localStorage.setItem(COLLAPSE_KEY, next ? "1" : "0");
+        } catch {
+          // Private mode can reject storage. The in-memory width still updates.
+        }
       }
       return next;
     });
@@ -98,6 +122,7 @@ export function EnterpriseShell({ children, activeSection, onSectionChange }: En
   }, []);
 
   const fullBleed = FULL_BLEED_PREFIXES.some((prefix) => location.pathname.startsWith(prefix));
+  const calculatorWorkspace = focusedCalculator;
   const changeSection = (section: NavSection) => onSectionChange?.(section);
 
   return (
@@ -146,8 +171,10 @@ export function EnterpriseShell({ children, activeSection, onSectionChange }: En
           {headerHidden ? null : (
             <EnterpriseHeader activeSection={activeSection} onOpenNav={openNav} />
           )}
-          <main className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
-            {fullBleed ? (
+          <main className={`${calculatorWorkspace ? "ghg-scrollbar" : "custom-scrollbar"} min-h-0 flex-1 overflow-y-auto`}>
+            {calculatorWorkspace ? (
+              <div className="h-full min-h-0 p-3 sm:p-4">{children}</div>
+            ) : fullBleed ? (
               children
             ) : (
               <div className={`mx-auto grid w-full max-w-[1680px] grid-cols-12 ${location.pathname === "/dashboard" ? "gap-4 px-4 py-4 lg:px-6" : location.pathname.startsWith("/pgt-taxonomy") ? "gap-4 px-6 py-6" : "gap-6 px-6 py-6 lg:px-8"}`}>

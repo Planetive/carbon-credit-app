@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Landmark, Plus, Search } from "lucide-react";
 import { listCounterparties, type CounterpartyOut } from "@/api/portfolio";
+import { AddCounterpartyForm } from "@/features/counterparties/AddCounterpartyForm";
 import { getCapabilities } from "@/features/workspace/api";
 import { useOrganization } from "@/contexts/OrganizationContext";
 import { formatMoney, listFacilities } from "./api";
@@ -60,10 +61,11 @@ export default function FacilityRegister() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [canWrite, setCanWrite] = useState(false);
+  const [addingCounterparty, setAddingCounterparty] = useState(false);
 
   const partyName = useMemo(() => {
     const map = new Map(parties.map((row) => [row.id, row.name]));
-    return (id: string) => map.get(id) || "Borrower";
+    return (id: string) => map.get(id) || "Counterparty";
   }, [parties]);
 
   const membershipEdit = canEditFinancing({
@@ -136,10 +138,10 @@ export default function FacilityRegister() {
         <div className="flex min-w-0 items-start gap-3">
           <Landmark className="mt-1 h-7 w-7 shrink-0 text-[#1D9E75]" strokeWidth={1.75} aria-hidden />
           <div className="min-w-0">
-            <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#1D9E75]">Sustainable Finance</p>
-            <h1 className="mt-0.5 text-[28px] font-bold leading-tight tracking-[-0.03em] text-[#10221C]">Financing Register</h1>
+            <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#1D9E75]">Sustainable Finance & Risk</p>
+            <h1 className="mt-0.5 text-[28px] font-bold leading-tight tracking-[-0.03em] text-[#10221C]">Financing Facility Register</h1>
             <p className="mt-1 text-[14px] leading-6 text-[#5C6B66]">
-              Manage loans and investments, record financing positions, and review linked assessments.
+              Manage financing facilities, record positions, and review linked taxonomy assessments.
             </p>
           </div>
         </div>
@@ -148,6 +150,11 @@ export default function FacilityRegister() {
             <Link className={quietButtonClass} to={`${FINANCING_REGISTER_PATH}/historical-pcaf`}>
               Historical PCAF link
             </Link>
+          ) : null}
+          {membershipEdit ? (
+            <button className={quietButtonClass} type="button" onClick={() => setAddingCounterparty((value) => !value)}>
+              Add Counterparty
+            </button>
           ) : null}
           {canWrite ? (
             <Link className={buttonClass} to={`${FINANCING_REGISTER_PATH}/new`}>
@@ -163,18 +170,18 @@ export default function FacilityRegister() {
           <span className={labelClass}>Search</span>
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" strokeWidth={1.75} aria-hidden />
-            <input className={`${controlClass} pl-9`} value={q} onChange={(event) => setQ(event.target.value)} placeholder="Borrower or facility reference" />
+            <input className={`${controlClass} pl-9`} value={q} onChange={(event) => setQ(event.target.value)} placeholder="Counterparty or facility reference" />
           </div>
         </label>
         <label>
-          <span className={labelClass}>Borrower</span>
+          <span className={labelClass}>Counterparty</span>
           <select className={controlClass} value={counterpartyId} onChange={(event) => { setCounterpartyId(event.target.value); setOffset(0); }}>
             <option value="">All</option>
             {parties.map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}
           </select>
         </label>
         <label>
-          <span className={labelClass}>Instrument</span>
+          <span className={labelClass}>Financing Instrument</span>
           <select className={controlClass} value={instrument} onChange={(event) => { setInstrument(event.target.value); setOffset(0); }}>
             <option value="">All</option>
             {INSTRUMENT_TYPES.map((item) => <option key={item} value={item}>{INSTRUMENT_LABELS[item]}</option>)}
@@ -196,6 +203,23 @@ export default function FacilityRegister() {
         </div>
       </form>
 
+      {addingCounterparty ? (
+        <div className={`${cardClass} p-5`}>
+          <h2 className="mb-3 text-[18px] font-bold text-[#10221C]">Add Counterparty</h2>
+          <AddCounterpartyForm
+            onCreated={(row) => {
+              setParties((current) => [...current.filter((item) => item.id !== row.id), row].sort((a, b) => a.name.localeCompare(b.name)));
+              setCounterpartyId(row.id);
+              setAddingCounterparty(false);
+            }}
+            onSelectExisting={(row) => {
+              setCounterpartyId(row.id);
+              setAddingCounterparty(false);
+            }}
+          />
+        </div>
+      ) : null}
+
       {error ? <p className="text-[14px] text-[#7A3030]" role="alert">{error}</p> : null}
 
       <div className={`${cardClass} overflow-hidden`}>
@@ -207,8 +231,8 @@ export default function FacilityRegister() {
             <thead className="border-b border-[#E6EBE8] bg-[#F7FCFA] text-[12px] font-bold uppercase tracking-[0.08em] text-[#64748B]">
               <tr>
                 <th className="px-4 py-3">Facility</th>
-                <th className="px-4 py-3">Borrower</th>
-                <th className="px-4 py-3">Instrument</th>
+                <th className="px-4 py-3">Counterparty</th>
+                <th className="px-4 py-3">Financing Instrument</th>
                 <th className="px-4 py-3">Currency</th>
                 <th className="px-4 py-3">Outstanding</th>
                 <th className="px-4 py-3">Position date</th>

@@ -22,6 +22,10 @@ import {
   buildScope2HeatSteamSaveBody,
   toHeatSteamResultActivity,
 } from "@/features/emission-calculator/results/heatSteamResults";
+import {
+  readyCalculation,
+  usePublishCalculationDetails,
+} from "@/features/emission-calculator/workspace/calculationDetails";
 
 type EnergyForm = "purchased_heat" | "purchased_steam";
 
@@ -159,6 +163,32 @@ export function PurchasedHeatSteam({
   };
 
   const factor = result?.factor;
+  usePublishCalculationDetails(
+    result?.factor && result.total_t_co2e
+      ? readyCalculation(
+          [
+            result.factor.value
+              ? { label: "Emission factor", value: `${result.factor.value} ${result.factor.unit || ""}`.trim() }
+              : result.factor.co2_kg_per_mmbtu
+                ? { label: "Emission factor", value: `${result.factor.co2_kg_per_mmbtu} kg CO2/mmBtu` }
+                : null,
+            {
+              label: "Emission Factor Source",
+              value: [result.factor.publisher, result.factor.source_document].filter(Boolean).join(" · "),
+            },
+            result.factor.unit ? { label: "Factor units", value: result.factor.unit } : null,
+            result.quantity && result.unit
+              ? { label: "Activity quantity", value: `${result.quantity} ${result.unit}` }
+              : quantity
+                ? { label: "Activity quantity", value: quantity }
+                : null,
+            result.factor.gwp_version ? { label: "GWP basis", value: result.factor.gwp_version } : null,
+            { label: "Calculated emissions", value: `${result.total_t_co2e} tCO₂e` },
+          ],
+          result.methodology || null
+        )
+      : null
+  );
 
   return (
     <div className="space-y-5">

@@ -22,6 +22,10 @@ import {
   buildScope2ElectricitySaveBody,
   toElectricityResultActivity,
 } from "@/features/emission-calculator/results/electricityResults";
+import {
+  readyCalculation,
+  usePublishCalculationDetails,
+} from "@/features/emission-calculator/workspace/calculationDetails";
 
 type Unit = "kWh" | "MWh";
 
@@ -163,6 +167,26 @@ export function LocationBasedElectricity({
   };
 
   const factor = result?.factor;
+  usePublishCalculationDetails(
+    result?.factor && result.total_t_co2e
+      ? readyCalculation(
+          [
+            { label: "Emission factor", value: `${result.factor.value} ${result.factor.unit || ""}`.trim() },
+            {
+              label: "Emission Factor Source",
+              value: [result.factor.publisher, result.factor.source_document, result.factor.publication_year]
+                .filter(Boolean)
+                .join(" · "),
+            },
+            result.factor.unit ? { label: "Factor units", value: result.factor.unit } : null,
+            quantity ? { label: "Activity quantity", value: `${quantity} ${unit}` } : null,
+            result.electricity_kwh ? { label: "Conversion", value: `${result.electricity_kwh} kWh` } : null,
+            { label: "Calculated emissions", value: `${result.total_t_co2e} tCO₂e` },
+          ],
+          result.methodology || null
+        )
+      : null
+  );
 
   return (
     <div className="space-y-5">

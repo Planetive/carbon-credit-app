@@ -361,13 +361,13 @@ export function ClassificationPanel({
 
           {dims ? (
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-              <LayerResult title="Eligibility" outcome={dims.eligibility} />
+              <LayerResult title="Taxonomy Eligibility" outcome={dims.eligibility} />
               <LayerResult title="Green contribution" outcome={dims.green} />
               <LayerResult title="Amber contribution" outcome={dims.amber} />
               <LayerResult title="Exclusions" outcome={dims.exclusion} />
               <LayerResult title="Generic DNSH" outcome={dims.genericDnsh} />
               <LayerResult title="Specific DNSH" outcome={dims.specificDnsh} />
-              <LayerResult title="MSS" outcome={dims.mss} />
+              <LayerResult title="Minimum Social Safeguards (MSS)" outcome={dims.mss} />
               <LayerResult title="Proposed classification" outcome={OUTCOME_LABELS[current.proposed_outcome] || current.proposed_outcome} />
             </div>
           ) : null}

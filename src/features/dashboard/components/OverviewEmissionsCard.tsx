@@ -36,6 +36,7 @@ interface OverviewEmissionsCardProps {
   onRetry?: () => void;
   /** How the centre of the donut should be read. Defaults to the official total. */
   centerMode?: "official" | "partial" | "unavailable";
+  title?: string;
 }
 
 const scopeIcons = [Flame, Zap, Leaf] as const;
@@ -85,6 +86,7 @@ const OverviewEmissionsCard = ({
   headerExtra = null,
   onRetry,
   centerMode = "official",
+  title = "Emissions Overview",
 }: OverviewEmissionsCardProps) => {
   const chartSlices = donutData.filter((slice) => slice.value > 0);
   const multiSlice = chartSlices.length > 1;
@@ -96,7 +98,7 @@ const OverviewEmissionsCard = ({
     <article className={CARD}>
       <header className="mb-2.5 flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900 leading-tight tracking-[-0.02em]">
-          Emissions Overview
+          {title}
           {centerMode === "partial" ? (
             <span className="rounded-full bg-[#FBF6EA] px-2 py-0.5 text-[11px] font-semibold text-[#8A6A2F]">Partial inventory</span>
           ) : null}

@@ -331,6 +331,25 @@ All colors MUST be HSL.
     animation-play-state: paused;
   }
 
+  .ghg-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+
+  .ghg-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .ghg-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .ghg-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+  }
+
   /* Custom scrollbar styling */
   .custom-scrollbar::-webkit-scrollbar {
     width: 6px;

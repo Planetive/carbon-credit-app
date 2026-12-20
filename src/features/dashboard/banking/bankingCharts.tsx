@@ -50,7 +50,7 @@ export function sectorDonutOption(data: NamedValue[]): EChartsCoreOption {
       formatter: (params: unknown) => {
         const row = params as { name?: string; value?: number };
         const value = typeof row.value === "number" ? row.value : null;
-        return `${row.name}<br/>${value == null ? "Not recorded" : formatExact(value, "tCO₂e")}<br/>${value == null ? "" : formatShare(value, total)} of plotted Part A`;
+        return `${row.name}<br/>${value == null ? "Not recorded" : formatExact(value, "tCO₂e")}<br/>${value == null ? "" : formatShare(value, total)} of plotted financed emissions`;
       },
     },
     series: [
@@ -76,7 +76,7 @@ export function SectorRing({ data, animate }: { data: NamedValue[]; animate: boo
         <ChartFrame option={sectorDonutOption(data)} height={210} animate={animate} />
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
           <span className="text-[22px] font-semibold tabular-nums tracking-[-0.03em] text-[#0F172A]">{formatCompact(total)}</span>
-          <span className="text-[11px] text-[#64748B]">tCO₂e · Part A</span>
+          <span className="text-[11px] text-[#64748B]">tCO₂e · financed</span>
         </div>
       </div>
       <ul className="space-y-1.5">
@@ -251,7 +251,7 @@ export function ConcentrationChart({ data, animate }: { data: NamedValue[]; anim
           </div>
         ) : null}
         <p className="text-[11px] leading-snug text-[#64748B]">
-          The large tile is the dominant Part A share. Smaller sectors keep their exact percentage in companion tiles so the label stays readable. Tile size is not a second share.
+          The large tile is the dominant financed-emissions share. Smaller sectors keep their exact percentage in companion tiles so the label stays readable. Tile size is not a second share.
         </p>
         {zeroNote}
       </div>

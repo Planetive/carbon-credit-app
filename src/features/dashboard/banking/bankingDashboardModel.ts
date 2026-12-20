@@ -94,6 +94,11 @@ export type BankingDashboardModel = {
   register: RegisterRow[];
   actions: ActionItem[];
   actionCounts: { missing: number; overlap: number; incomplete: number };
+  reconciliationStatus: string | null;
+  registeredOutstanding: number | null;
+  legacyExposure: number | null;
+  pendingReconciliation: number | null;
+  consolidatedAvailable: boolean;
 };
 
 const UNSPECIFIED = "Unspecified";
@@ -233,6 +238,18 @@ export function buildBankingDashboard(input: {
   counterparties: PortfolioCounterparty[];
   exposures: PortfolioExposure[];
   reportingYear: number;
+  reconciliation?: {
+    status: string;
+    consolidated_available: boolean;
+    totals: {
+      registered_outstanding_financing: string | null;
+      legacy_financing_exposure: string | null;
+      reconciled_portfolio_exposure: string | null;
+      exposure_pending_reconciliation: string | null;
+    };
+    registered_facilities: Array<{ counterparty_id: string; amount: string | null }>;
+    counterparty_exposure: Array<{ counterparty_id: string; amount: string | null }>;
+  } | null;
 }): BankingDashboardModel {
   const year = String(input.reportingYear);
   const summary = summarizeFinancedPortfolio(input.rows, { reportingYear: year });
@@ -245,15 +262,45 @@ export function buildBankingDashboard(input: {
   const exposureByCounterparty = new Map<string, { amount: number; count: number }>();
   let recordedExposure: number | null = null;
   let exposureCount = 0;
-  for (const exposure of input.exposures) {
-    const amount = Number(exposure.amountPkr);
-    if (!Number.isFinite(amount)) continue;
-    const current = exposureByCounterparty.get(exposure.counterpartyId) || { amount: 0, count: 0 };
-    current.amount += amount;
-    current.count += 1;
-    exposureByCounterparty.set(exposure.counterpartyId, current);
-    recordedExposure = (recordedExposure ?? 0) + amount;
-    exposureCount += 1;
+  const money = (value: string | null | undefined) => {
+    if (value == null || value === "") return null;
+    const amount = Number(value);
+    return Number.isFinite(amount) ? amount : null;
+  };
+  const reconciliation = input.reconciliation ?? null;
+  if (reconciliation) {
+    const source =
+      reconciliation.status === "unreconciled"
+        ? reconciliation.registered_facilities.map((row) => ({
+            counterpartyId: row.counterparty_id,
+            amountPkr: money(row.amount),
+          }))
+        : reconciliation.counterparty_exposure.map((row) => ({
+            counterpartyId: row.counterparty_id,
+            amountPkr: money(row.amount),
+          }));
+    for (const exposure of source) {
+      if (exposure.amountPkr == null) continue;
+      const current = exposureByCounterparty.get(exposure.counterpartyId) || { amount: 0, count: 0 };
+      current.amount += exposure.amountPkr;
+      current.count += 1;
+      exposureByCounterparty.set(exposure.counterpartyId, current);
+      exposureCount += 1;
+    }
+    recordedExposure = reconciliation.consolidated_available
+      ? money(reconciliation.totals.reconciled_portfolio_exposure)
+      : null;
+  } else {
+    for (const exposure of input.exposures) {
+      const amount = Number(exposure.amountPkr);
+      if (!Number.isFinite(amount)) continue;
+      const current = exposureByCounterparty.get(exposure.counterpartyId) || { amount: 0, count: 0 };
+      current.amount += amount;
+      current.count += 1;
+      exposureByCounterparty.set(exposure.counterpartyId, current);
+      recordedExposure = (recordedExposure ?? 0) + amount;
+      exposureCount += 1;
+    }
   }
 
   const financeByCounterparty = new Map<string, FinancedGroupSelection>();
@@ -302,7 +349,7 @@ export function buildBankingDashboard(input: {
       id: `missing-${counterpartyId}`,
       tone: "partial",
       title: "No financed-emissions calculation",
-      detail: `${party?.name || "A counterparty"} has recorded exposure and no Part A result for ${year}. Missing data is not shown as zero.`,
+      detail: `${party?.name || "A counterparty"} has recorded exposure and financed emissions are not assessed for ${year}. Missing data is not shown as zero.`,
       href: `/bank-portfolio/${counterpartyId}`,
     });
   }
@@ -371,5 +418,10 @@ export function buildBankingDashboard(input: {
       overlap: actions.filter((action) => action.title === "Overlap review").length,
       incomplete: actions.filter((action) => action.title === "Incomplete calculation").length,
     },
+    reconciliationStatus: reconciliation?.status ?? null,
+    registeredOutstanding: money(reconciliation?.totals.registered_outstanding_financing),
+    legacyExposure: money(reconciliation?.totals.legacy_financing_exposure),
+    pendingReconciliation: money(reconciliation?.totals.exposure_pending_reconciliation),
+    consolidatedAvailable: reconciliation ? reconciliation.consolidated_available : recordedExposure != null,
   };
 }

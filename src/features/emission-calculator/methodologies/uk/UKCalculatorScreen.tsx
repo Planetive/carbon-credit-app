@@ -53,6 +53,15 @@ import { UkPurchasedElectricity } from "@/features/emission-calculator/scope2/co
 import { UkPurchasedHeatSteam } from "@/features/emission-calculator/scope2/components/UkPurchasedHeatSteam";
 import Scope3Section from "@/features/emission-calculator/scope3/Scope3Section";
 import LCAQuestionnaire from "@/components/emissions/LCAQuestionnaire";
+import {
+  CalculationWorkspace,
+  CalculatorNavFrame,
+  CategoryNavButton,
+  GhgCalculatorLayout,
+  ScopeNavButton,
+} from "@/features/emission-calculator/workspace/GhgCalculatorWorkspace";
+import { buildUkInventorySummary } from "@/features/emission-calculator/workspace/inventorySummary";
+import { Scope3CalculationBridge } from "@/features/emission-calculator/workspace/Scope3CalculationBridge";
 
 const UKCalculatorScreen = () => {
   const navigate = useNavigate();
@@ -548,10 +557,10 @@ const UKCalculatorScreen = () => {
       icon: Factory,
       description: 'Direct emissions from owned or controlled sources',
       categories: [
-        { id: 'fuel', title: 'Fuel', icon: Flame, description: 'Stationary combustion fuels' },
-        { id: 'refrigerant', title: 'Refrigerant', icon: Snowflake, description: 'Fugitive emissions from refrigerants' },
-        { id: 'passengerVehicle', title: 'Passenger Vehicle', icon: Car, description: 'Company passenger vehicles' },
-        { id: 'deliveryVehicle', title: 'Delivery Vehicle', icon: Truck, description: 'Company delivery vehicles' }
+        { id: 'fuel', title: 'Stationary Combustion', icon: Flame, description: 'Stationary combustion fuels' },
+        { id: 'refrigerant', title: 'Fugitive Emissions', icon: Snowflake, description: 'Fugitive emissions from refrigerants' },
+        { id: 'passengerVehicle', title: 'Mobile Combustion — Passenger', icon: Car, description: 'Company passenger vehicles' },
+        { id: 'deliveryVehicle', title: 'Mobile Combustion — Delivery', icon: Truck, description: 'Company delivery vehicles' }
       ]
     },
     {
@@ -801,307 +810,166 @@ const UKCalculatorScreen = () => {
     saveLCAPreferences(true, 'lca');
   };
 
+  const scope1Rows = [
+    ...emissionData.scope1.fuel,
+    ...emissionData.scope1.refrigerant,
+    ...emissionData.scope1.passengerVehicle,
+    ...emissionData.scope1.deliveryVehicle,
+  ];
+  const inventorySummary = buildUkInventorySummary({
+    scope1Kg: scopeTotals.scope1,
+    scope2Kg: scopeTotals.scope2,
+    scope3Kg: scopeTotals.scope3,
+    scope1Recorded: scope1Rows.some((row) => row.isExisting || typeof row.emissions === "number"),
+    scope2Recorded: (emissionData.scope2 as Array<{ emissions?: number }>).some(
+      (row) => typeof row.emissions === "number"
+    ),
+    scope3Recorded: emissionData.scope3.some(
+      (row) => !row.category?.startsWith("lca_") && typeof row.emissions === "number"
+    ),
+  });
+  const activeScopeItem = sidebarItems.find((scope) => scope.id === activeScope);
+  const activeCategoryItem = activeScopeItem?.categories.find((category) => category.id === activeCategory);
+  const workspaceTitle =
+    calculationMode === "lca"
+      ? "LCA Input"
+      : activeCategoryItem
+        ? `${activeScopeItem?.title} · ${activeCategoryItem.title}`
+        : "Select a category";
+  const workspaceDescription =
+    calculationMode === "lca"
+      ? "Enter emissions directly from lifecycle assessment studies."
+      : activeCategoryItem?.description || "Choose a category from the inventory navigation.";
+  const wideForm =
+    activeScope === "scope3" ||
+    activeCategory === "fuel" ||
+    activeCategory === "passengerVehicle" ||
+    activeCategory === "deliveryVehicle";
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50 flex items-start">
-      {/* Left Sidebar — sticky while the form scrolls; scrolls itself if taller than the viewport */}
-      {calculationMode !== 'lca' && (
-      <div className="w-80 shrink-0 bg-white/80 backdrop-blur-sm border-r border-gray-200/50 flex flex-col shadow-sm sticky top-0 max-h-screen overflow-y-auto custom-scrollbar">
-        {/* Sidebar Header */}
-        <div className="p-8 border-b border-gray-200/50 bg-gradient-to-br from-white to-gray-50/50">
-          <div className="flex items-center justify-between mb-6">
-            <Button 
-              variant="ghost" 
-              onClick={() => navigate('/dashboard')} 
-              className="text-gray-600 hover:text-[#1D9E75] hover:bg-[#EAF7F1]/50 rounded-lg px-3 py-2 transition-all duration-200"
-            >
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              <span className="text-sm font-medium">Back</span>
-            </Button>
-            <Button 
-              variant="ghost" 
-              onClick={() => navigate('/emission-results')} 
-              className="text-gray-600 hover:text-[#1D9E75] hover:bg-[#EAF7F1]/50 rounded-lg px-3 py-2 transition-all duration-200"
-            >
-              <span className="text-sm font-medium">Results</span>
-              <ArrowRight className="h-4 w-4 ml-2" />
-            </Button>
-          </div>
-          <div className="flex items-center gap-4">
-            <div className="p-3 bg-gradient-to-br from-[#1C7A53] to-[#1D9E75] rounded-2xl shadow-lg">
-              <Factory className="h-7 w-7 text-white" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">Emission Calculator</h1>
-              <p className="text-sm text-gray-500 mt-1">Track your carbon footprint</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Company Context Header - Modern Design */}
-        {companyContext && (
-          <div className="px-6 py-5 bg-gradient-to-r from-blue-50/80 via-indigo-50/80 to-blue-50/80 backdrop-blur-sm border-b border-blue-200/50 animate-in slide-in-from-top-2 duration-300">
-            <div className="flex flex-col gap-4">
-              {/* Top row with title and clear button */}
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-4 min-w-0 flex-1">
-                  <div className="p-3 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-xl shadow-lg flex-shrink-0">
-                    <Building2 className="h-6 w-6 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-blue-900 truncate">Company-Specific Emissions</h3>
-                    <p className="text-xs text-blue-600/80 mt-0.5">Calculating for specific counterparty</p>
-                  </div>
+    <GhgCalculatorLayout
+      nav={
+        calculationMode !== "lca" ? (
+          <CalculatorNavFrame
+            title="DEFRA"
+            onBack={() => navigate("/dashboard")}
+            onResults={() => navigate("/emission-results")}
+          >
+            {companyContext ? (
+              <div className="mb-2 rounded-md border border-slate-200 bg-slate-50 px-2 py-2 text-xs text-slate-700">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium">Company calculation</span>
+                  <button
+                    type="button"
+                    className="text-slate-500 hover:text-slate-800"
+                    onClick={() => {
+                      sessionStorage.removeItem("companyEmissionsContext");
+                      setCompanyContext(null);
+                      resetCalculatorState();
+                    }}
+                  >
+                    Clear
+                  </button>
                 </div>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="border-red-200 text-red-600 hover:bg-red-50 hover:border-red-300 transition-all duration-200 hover:shadow-md rounded-lg px-4 py-2 flex-shrink-0"
-                  onClick={() => {
-                    sessionStorage.removeItem('companyEmissionsContext');
-                    setCompanyContext(null);
-                    resetCalculatorState();
-                  }}
-                >
-                  <X className="h-4 w-4 mr-2" />
-                  Clear
-                </Button>
+                <p className="mt-1 truncate font-mono">{companyContext.counterpartyId}</p>
               </div>
-              
-              {/* Bottom row with company ID */}
-              <div className="flex items-center gap-3 px-2">
-                <span className="text-sm text-blue-700 font-semibold">Company ID:</span>
-                <code className="px-3 py-1.5 bg-white/80 text-blue-800 text-sm font-mono rounded-lg border border-blue-200/50 shadow-sm flex-1 min-w-0 backdrop-blur-sm">
-                  <span className="truncate block">{companyContext.counterpartyId}</span>
-                </code>
-              </div>
-            </div>
-          </div>
-        )}
-          
-          {/* Summary Cards - Modern Design */}
-        <div className="p-6 border-b border-gray-200/50 bg-gradient-to-b from-white to-gray-50/30" key={`summary-${resetKey}`}>
-          <div className="grid grid-cols-2 gap-4 mb-4">
-            <Card className="bg-gradient-to-br from-red-50 to-red-100/50 border-2 border-red-200/50 hover:border-red-300/70 hover:shadow-lg transition-all duration-300 group">
-              <CardContent className="p-4 text-center">
-                <div className="text-2xl font-extrabold text-red-600 mb-1 group-hover:scale-110 transition-transform duration-300">{scopeTotals.scope1.toFixed(1)}</div>
-                <div className="text-xs font-semibold text-red-700/80 uppercase tracking-wide">Scope 1</div>
-              </CardContent>
-            </Card>
-            <Card className="bg-gradient-to-br from-yellow-50 to-yellow-100/50 border-2 border-yellow-200/50 hover:border-yellow-300/70 hover:shadow-lg transition-all duration-300 group">
-              <CardContent className="p-4 text-center">
-                <div className="text-2xl font-extrabold text-yellow-600 mb-1 group-hover:scale-110 transition-transform duration-300">{scopeTotals.scope2.toFixed(1)}</div>
-                <div className="text-xs font-semibold text-yellow-700/80 uppercase tracking-wide">Scope 2</div>
-              </CardContent>
-            </Card>
-            <Card className="bg-gradient-to-br from-blue-50 to-blue-100/50 border-2 border-blue-200/50 hover:border-blue-300/70 hover:shadow-lg transition-all duration-300 group">
-              <CardContent className="p-4 text-center">
-                <div className="text-2xl font-extrabold text-blue-600 mb-1 group-hover:scale-110 transition-transform duration-300">{scopeTotals.scope3.toFixed(1)}</div>
-                <div className="text-xs font-semibold text-blue-700/80 uppercase tracking-wide">Scope 3</div>
-              </CardContent>
-            </Card>
-            <Card className="bg-gradient-to-br from-[#EAF7F1] to-[#EDF8F3] border-2 border-[#BFE3D3]/50 hover:border-[#9ECFB8]/70 hover:shadow-xl transition-all duration-300 group relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-[#1D9E75]/5 to-emerald-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <CardContent className="p-4 text-center relative z-10">
-                <div className="text-2xl font-extrabold bg-gradient-to-r from-[#1D9E75] to-emerald-600 bg-clip-text text-transparent mb-1 group-hover:scale-110 transition-transform duration-300">{scopeTotals.total.toFixed(1)}</div>
-                <div className="text-xs font-semibold text-[#0F6E56]/80 uppercase tracking-wide">Total</div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-
-        {/* Sidebar Navigation - Modern Design */}
-        <div className="flex-1 p-6">
-          <nav className="space-y-3">
-            {sidebarItems.map((scope) => (
-              <div key={scope.id}>
-                <button
-                  onClick={() => toggleScope(scope.id)}
-                  className={`w-full flex items-center justify-between px-4 py-3 text-sm font-semibold rounded-xl transition-all duration-200 ${
-                    activeScope === scope.id 
-                      ? 'bg-gradient-to-r from-[#1D9E75] to-emerald-500 text-white shadow-lg shadow-[0_10px_24px_-8px_rgba(29,158,117,0.35)]' 
-                      : 'text-gray-700 hover:bg-gray-100/80 hover:shadow-sm'
-                  }`}
-                >
-                  <div className="flex items-center space-x-3">
-                    <scope.icon className={`h-5 w-5 ${activeScope === scope.id ? 'text-white' : 'text-gray-600'}`} />
-                    <span>{scope.title}</span>
-                  </div>
-                  {expandedScopes[scope.id] ? 
-                    <ChevronDown className={`h-4 w-4 transition-transform ${activeScope === scope.id ? 'text-white' : 'text-gray-500'}`} /> : 
-                    <ChevronRight className={`h-4 w-4 transition-transform ${activeScope === scope.id ? 'text-white' : 'text-gray-500'}`} />
-                  }
-                </button>
-                
-                {/* Categories - Modern Design */}
-                {expandedScopes[scope.id] && (
-                  <div className="ml-2 mt-2 space-y-1.5 pl-2 border-l-2 border-gray-200/50">
-                    {scope.id !== 'scope3' ? (
-                      // Default rendering for scope1 and scope2
-                      scope.categories.map((category) => (
-                        <button
-                          key={category.id}
-                          onClick={() => handleCategoryClick(scope.id, category.id)}
-                          className={`w-full flex items-center justify-start space-x-3 px-4 py-2.5 text-sm text-left rounded-lg transition-all duration-200 ${
-                            activeScope === scope.id && activeCategory === category.id
-                              ? 'bg-gradient-to-r from-[#EAF7F1] to-[#EDF8F3] text-[#0F6E56] border-l-4 border-[#1D9E75] shadow-sm font-medium'
-                              : 'text-gray-600 hover:bg-gray-50 hover:translate-x-1'
-                          }`}
-                        >
-                          <category.icon className={`h-4 w-4 flex-shrink-0 ${activeScope === scope.id && activeCategory === category.id ? 'text-[#1D9E75]' : 'text-gray-500'}`} />
-                          <span className="text-left">{category.title}</span>
-                        </button>
-                      ))
-                    ) : (
-                      // Grouped rendering for scope3
-                      <div className="space-y-3">
-                        {/* Upstream Group */}
-                        <div>
-                          <button
-                            type="button"
-                            onClick={() => setScope3GroupsExpanded(prev => ({ ...prev, upstream: !prev.upstream }))}
-                            className="w-full flex items-center justify-between px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#0F6E56]/90 hover:bg-[#EAF7F1]/50 rounded-lg transition-all duration-200"
-                          >
-                            <span>Upstream emissions</span>
-                            {scope3GroupsExpanded.upstream ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
-                          </button>
-                          {scope3GroupsExpanded.upstream && (
-                            <div className="mt-1.5 space-y-1">
-                              {scope.categories.filter((c:any) => c.group === 'upstream').map((category:any) => (
-                                <button
-                                  key={category.id}
-                                  onClick={() => handleCategoryClick(scope.id, category.id)}
-                                  className={`w-full flex items-center justify-start space-x-3 px-4 py-2.5 text-sm text-left rounded-lg transition-all duration-200 ${
-                                    activeScope === scope.id && activeCategory === category.id
-                                      ? 'bg-gradient-to-r from-[#EAF7F1] to-[#EDF8F3] text-[#0F6E56] border-l-4 border-[#1D9E75] shadow-sm font-medium'
-                                      : 'text-gray-600 hover:bg-gray-50 hover:translate-x-1'
-                                  }`}
-                                >
-                                  <category.icon className={`h-4 w-4 flex-shrink-0 ${activeScope === scope.id && activeCategory === category.id ? 'text-[#1D9E75]' : 'text-gray-500'}`} />
-                                  <span className="text-left">{category.title}</span>
-                                </button>
-                              ))}
+            ) : null}
+            <div className="space-y-1">
+              {sidebarItems.map((scope) => (
+                <div key={scope.id}>
+                  <ScopeNavButton
+                    title={scope.title}
+                    icon={scope.icon}
+                    active={activeScope === scope.id}
+                    expanded={Boolean(expandedScopes[scope.id])}
+                    onClick={() => toggleScope(scope.id)}
+                  />
+                  {expandedScopes[scope.id] ? (
+                    <div className="ml-2 mt-1 space-y-0.5 border-l border-slate-200 pl-1">
+                      {scope.id !== "scope3"
+                        ? scope.categories.map((category) => (
+                            <CategoryNavButton
+                              key={category.id}
+                              title={category.title}
+                              icon={category.icon}
+                              active={activeScope === scope.id && activeCategory === category.id}
+                              onClick={() => handleCategoryClick(scope.id, category.id)}
+                            />
+                          ))
+                        : (["upstream", "downstream"] as const).map((group) => (
+                            <div key={group}>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setScope3GroupsExpanded((prev) => ({ ...prev, [group]: !prev[group] }))
+                                }
+                                className="flex w-full items-center justify-between px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500"
+                              >
+                                <span>{group === "upstream" ? "Upstream" : "Downstream"}</span>
+                                {scope3GroupsExpanded[group] ? "–" : "+"}
+                              </button>
+                              {scope3GroupsExpanded[group]
+                                ? scope.categories
+                                    .filter((category: { group?: string }) => category.group === group)
+                                    .map((category) => (
+                                      <CategoryNavButton
+                                        key={category.id}
+                                        title={category.title}
+                                        icon={category.icon}
+                                        active={activeScope === scope.id && activeCategory === category.id}
+                                        onClick={() => handleCategoryClick(scope.id, category.id)}
+                                      />
+                                    ))
+                                : null}
                             </div>
-                          )}
-                        </div>
-
-                        {/* Downstream Group */}
-                        <div className="pt-3 border-t border-gray-200/50">
-                          <button
-                            type="button"
-                            onClick={() => setScope3GroupsExpanded(prev => ({ ...prev, downstream: !prev.downstream }))}
-                            className="w-full flex items-center justify-between px-4 py-2 text-xs font-bold uppercase tracking-wider text-purple-700/90 hover:bg-purple-50/50 rounded-lg transition-all duration-200"
-                          >
-                            <span>Downstream emissions</span>
-                            {scope3GroupsExpanded.downstream ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
-                          </button>
-                          {scope3GroupsExpanded.downstream && (
-                            <div className="mt-1.5 space-y-1">
-                              {scope.categories.filter((c:any) => c.group === 'downstream').map((category:any) => (
-                                <button
-                                  key={category.id}
-                                  onClick={() => handleCategoryClick(scope.id, category.id)}
-                                  className={`w-full flex items-center justify-start space-x-3 px-4 py-2.5 text-sm text-left rounded-lg transition-all duration-200 ${
-                                    activeScope === scope.id && activeCategory === category.id
-                                      ? 'bg-gradient-to-r from-[#EAF7F1] to-[#EDF8F3] text-[#0F6E56] border-l-4 border-[#1D9E75] shadow-sm font-medium'
-                                      : 'text-gray-600 hover:bg-gray-50 hover:translate-x-1'
-                                  }`}
-                                >
-                                  <category.icon className={`h-4 w-4 flex-shrink-0 ${activeScope === scope.id && activeCategory === category.id ? 'text-[#1D9E75]' : 'text-gray-500'}`} />
-                                  <span className="text-left">{category.title}</span>
-                                </button>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            ))}
-          </nav>
-        </div>
-      </div>
-      )}
-
-      {/* Main Content Area */}
-      {/* Main content — scrolls with the page */}
-      <div className={`flex-1 flex flex-col min-w-0 ${calculationMode === 'lca' ? '' : ''}`}>
-        {/* Top Header - Show in both manual and LCA modes */}
-        {(calculationMode === 'manual' || calculationMode === 'lca') && (
-        <header className="bg-white/80 backdrop-blur-sm border-b border-gray-200/50 px-8 py-6 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div className="flex-1">
-              {calculationMode === 'manual' ? (
-                <>
-                  <h2 className="text-3xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 bg-clip-text text-transparent mb-2">
-                    {(() => {
-                      const scope = sidebarItems.find(s => s.id === activeScope);
-                      const category = scope?.categories.find(c => c.id === activeCategory);
-                      return category ? `${scope?.title} - ${category.title}` : 'Select a Category';
-                    })()}
-                  </h2>
-                  <p className="text-gray-600 text-base">
-                    {(() => {
-                      const scope = sidebarItems.find(s => s.id === activeScope);
-                      const category = scope?.categories.find(c => c.id === activeCategory);
-                      return category?.description || 'Choose a category from the sidebar to start calculating emissions';
-                    })()}
-                  </p>
-                </>
-              ) : (
-                <>
-                  <h2 className="text-3xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 bg-clip-text text-transparent mb-2">
-                    LCA Input Mode
-                  </h2>
-                  <p className="text-gray-600 text-base">
-                    Enter your emissions data directly from your lifecycle assessment studies
-                  </p>
-                </>
-              )}
+                          ))}
+                    </div>
+                  ) : null}
+                </div>
+              ))}
             </div>
-            <div className="flex items-center gap-4 px-4 py-2 bg-gray-50 rounded-full border border-gray-200/50">
-              <span className="text-sm font-semibold text-gray-700">Manual</span>
-              <Switch
-                checked={calculationMode === 'lca'}
-                onCheckedChange={(checked) => {
-                  if (checked) {
-                    setShowSwitchToLCADialog(true);
-                  } else {
-                    // Switch to manual mode
-                    handleSwitchToManual();
-                  }
-                }}
-                className="data-[state=checked]:bg-[#1D9E75]"
-              />
-              <span className="text-sm font-semibold text-gray-700">LCA</span>
-            </div>
+          </CalculatorNavFrame>
+        ) : null
+      }
+    >
+      <CalculationWorkspace
+        categoryKey={`${activeScope}:${activeCategory}:${calculationMode}:${resetKey}`}
+        summary={inventorySummary}
+        title={workspaceTitle}
+        description={workspaceDescription}
+        wideForm={wideForm}
+        toolbar={
+          <div className="flex items-center gap-2 rounded-md border border-slate-200 bg-white px-2 py-1">
+            <span className="text-xs font-medium text-slate-600">Manual</span>
+            <Switch
+              checked={calculationMode === "lca"}
+              onCheckedChange={(checked) => {
+                if (checked) setShowSwitchToLCADialog(true);
+                else handleSwitchToManual();
+              }}
+            />
+            <span className="text-xs font-medium text-slate-600">LCA</span>
           </div>
-        </header>
-        )}
-
-        {/* Switch to LCA Confirmation Dialog */}
+        }
+      >
         <AlertDialog open={showSwitchToLCADialog} onOpenChange={setShowSwitchToLCADialog}>
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>
-                {calculationMode === 'lca' ? 'Switch to Manual Calculation?' : 'Switch to LCA Input?'}
+                {calculationMode === "lca" ? "Switch to Manual Calculation?" : "Switch to LCA Input?"}
               </AlertDialogTitle>
               <AlertDialogDescription>
-                {calculationMode === 'lca' 
-                  ? 'Switching to manual calculation will clear all your current LCA data. This action cannot be undone. Are you sure you want to continue?'
-                  : 'Switching to LCA input will clear all your current manual calculation data. This action cannot be undone. Are you sure you want to continue?'}
+                {calculationMode === "lca"
+                  ? "Switching to manual calculation will clear all your current LCA data. This action cannot be undone. Are you sure you want to continue?"
+                  : "Switching to LCA input will clear all your current manual calculation data. This action cannot be undone. Are you sure you want to continue?"}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>Cancel</AlertDialogCancel>
               <AlertDialogAction
                 onClick={() => {
-                  if (calculationMode === 'lca') {
-                    handleSwitchToManual();
-                  } else {
-                    handleSwitchToLCA();
-                  }
+                  if (calculationMode === "lca") handleSwitchToManual();
+                  else handleSwitchToLCA();
                   setShowSwitchToLCADialog(false);
                 }}
                 className="bg-red-600 hover:bg-red-700"
@@ -1112,114 +980,77 @@ const UKCalculatorScreen = () => {
           </AlertDialogContent>
         </AlertDialog>
 
-        {/* Main Content */}
-        <main className="flex-1 p-8 bg-gradient-to-br from-gray-50/50 via-white to-gray-50/50" data-content-area>
-          {/* LCA Mode */}
-          {calculationMode === 'lca' && (
-            <div className="max-w-5xl mx-auto">
-              <Card className="bg-white/90 backdrop-blur-sm border border-gray-200/50 shadow-xl rounded-2xl">
-                <CardContent className="p-8">
-                  <LCAQuestionnaire
-                    emissionData={emissionData}
-                    setEmissionData={setEmissionData}
-                    showInitialQuestion={false}
-                    showHeader={false}
-                    onSwitchToManual={() => setShowSwitchToLCADialog(true)}
-                    onComplete={() => {
-                      // Questionnaire completed, user can continue
-                    }}
-                  />
-                </CardContent>
-              </Card>
-            </div>
-          )}
+        {calculationMode === "lca" ? (
+          <LCAQuestionnaire
+            emissionData={emissionData}
+            setEmissionData={setEmissionData}
+            showInitialQuestion={false}
+            showHeader={false}
+            onSwitchToManual={() => setShowSwitchToLCADialog(true)}
+            onComplete={() => {}}
+          />
+        ) : null}
 
-          {/* Manual Mode */}
+        <div data-content-area>
           {calculationMode === 'manual' && (
             <>
           {activeScope === 'scope1' && activeCategory === 'fuel' && (
             <div className="w-full" key={`fuel-${resetKey}`}>
-              <Card className="bg-white/90 backdrop-blur-sm border border-gray-200/50 shadow-xl rounded-2xl hover:shadow-2xl transition-all duration-300">
-                <CardContent className="p-8">
-                  <FuelEmissions
+                                                <FuelEmissions
                     onDataChange={handleFuelDataChange}
                     companyContext={!!companyContext}
                     counterpartyId={companyContext?.counterpartyId}
                     onSaveAndNext={navigateToNextCategory}
                     factorMode="uk_supabase"
                   />
-                </CardContent>
-              </Card>
-            </div>
+                                          </div>
           )}
 
           {activeScope === 'scope1' && activeCategory === 'refrigerant' && (
             <div className="w-full" key={`refrigerant-${resetKey}`}>
-              <Card className="bg-white/90 backdrop-blur-sm border border-gray-200/50 shadow-xl rounded-2xl hover:shadow-2xl transition-all duration-300">
-                <CardContent className="p-8">
-                  <RefrigerantEmissions
+                                                <RefrigerantEmissions
                     onDataChange={handleRefrigerantDataChange}
                     companyContext={!!companyContext}
                     onSaveAndNext={navigateToNextCategory}
                   />
-                </CardContent>
-              </Card>
-            </div>
+                                          </div>
           )}
 
           {activeScope === 'scope1' && activeCategory === 'passengerVehicle' && (
             <div className="w-full" key={`passenger-${resetKey}`}>
-              <Card className="bg-white/90 backdrop-blur-sm border border-gray-200/50 shadow-xl rounded-2xl hover:shadow-2xl transition-all duration-300">
-                <CardContent className="p-8">
-                  <PassengerVehicleEmissions onDataChange={handlePassengerVehicleDataChange} companyContext={!!companyContext} onSaveAndNext={navigateToNextCategory} />
-                </CardContent>
-              </Card>
-            </div>
+                                                <PassengerVehicleEmissions onDataChange={handlePassengerVehicleDataChange} companyContext={!!companyContext} onSaveAndNext={navigateToNextCategory} />
+                                          </div>
           )}
 
           {activeScope === 'scope1' && activeCategory === 'deliveryVehicle' && (
             <div className="w-full" key={`delivery-${resetKey}`}>
-              <Card className="bg-white/90 backdrop-blur-sm border border-gray-200/50 shadow-xl rounded-2xl hover:shadow-2xl transition-all duration-300">
-                <CardContent className="p-8">
-                  <DeliveryVehicleEmissions onDataChange={handleDeliveryVehicleDataChange} companyContext={!!companyContext} onSaveAndNext={navigateToNextCategory} />
-                </CardContent>
-              </Card>
-            </div>
+                                                <DeliveryVehicleEmissions onDataChange={handleDeliveryVehicleDataChange} companyContext={!!companyContext} onSaveAndNext={navigateToNextCategory} />
+                                          </div>
           )}
 
           {activeScope === 'scope2' && activeCategory === 'electricity' && (
             <div className="w-full" key={`electricity-${resetKey}`}>
-              <Card className="bg-white/90 backdrop-blur-sm border border-gray-200/50 shadow-xl rounded-2xl hover:shadow-2xl transition-all duration-300">
-                <CardContent className="p-8">
-                  <UkPurchasedElectricity
+                                                <UkPurchasedElectricity
                     counterpartyId={companyContext?.counterpartyId}
                     onTotalChange={handleElectricityDataChange}
                     onSaveAndNext={navigateToNextCategory}
                   />
-                </CardContent>
-              </Card>
-            </div>
+                                          </div>
           )}
 
           {activeScope === 'scope2' && activeCategory === 'heat' && (
             <div className="w-full" key={`heat-${resetKey}`}>
-              <Card className="bg-white/90 backdrop-blur-sm border border-gray-200/50 shadow-xl rounded-2xl hover:shadow-2xl transition-all duration-300">
-                <CardContent className="p-8">
-                  <UkPurchasedHeatSteam
+                                                <UkPurchasedHeatSteam
                     counterpartyId={companyContext?.counterpartyId}
                     onTotalChange={handleHeatSteamDataChange}
                     onSaveAndNext={navigateToNextCategory}
                   />
-                </CardContent>
-              </Card>
-            </div>
+                                          </div>
           )}
 
           {activeScope === 'scope3' && (
             <div className="w-full" key={`scope3-${resetKey}`}>
-              <Card className="bg-white/90 backdrop-blur-sm border border-gray-200/50 shadow-xl rounded-2xl hover:shadow-2xl transition-all duration-300">
-                <CardContent className="p-8">
-                      {activeCategory === 'purchasedGoods' && (
+                                                    {activeCategory === 'purchasedGoods' && (
                         <Scope3Section 
                           activeCategory={activeCategory} 
                           emissionData={emissionData} 
@@ -1383,18 +1214,14 @@ const UKCalculatorScreen = () => {
                           counterpartyId={companyContext?.counterpartyId}
                         />
                       )}
-                </CardContent>
-              </Card>
-            </div>
+                                          </div>
           )}
             </>
           )}
 
           {calculationMode === 'manual' && !activeScope && (
             <div className="max-w-4xl">
-              <Card className="bg-white/90 backdrop-blur-sm border border-gray-200/50 shadow-xl rounded-2xl">
-                <CardContent className="p-8">
-                  <div className="text-center py-12">
+                                                <div className="text-center py-12">
                     <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
                       <Factory className="h-8 w-8 text-gray-400" />
                     </div>
@@ -1403,11 +1230,14 @@ const UKCalculatorScreen = () => {
                       Choose a category from the sidebar to start calculating your organization's emissions.
                     </p>
                   </div>
-                </CardContent>
-              </Card>
-            </div>
+                                          </div>
           )}
-        </main>
+          {activeScope === "scope3" ? (
+            <Scope3CalculationBridge activeCategory={activeCategory} emissionData={emissionData} />
+          ) : null}
+        </div>
+      </CalculationWorkspace>
+
         {/* Bottom-right Continue button (only when coming from wizard or company context) */}
         {(hasWizardContext || companyContext) && (
           <div className="fixed right-6 bottom-6 z-40">
@@ -1477,8 +1307,7 @@ const UKCalculatorScreen = () => {
             </Button>
           </div>
         )}
-      </div>
-    </div>
+    </GhgCalculatorLayout>
   );
 };
 

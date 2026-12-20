@@ -36,6 +36,31 @@ describe("banking dashboard model", () => {
     expect(model.actions.some((action) => action.title === "No financed-emissions calculation")).toBe(true);
   });
 
+  it("does not publish a consolidated total while legacy exposure is unreconciled", () => {
+    const model = buildBankingDashboard({
+      rows: [],
+      counterparties: parties,
+      exposures: [{ counterpartyId: "cp-1", amountPkr: 100 }],
+      reportingYear: 2026,
+      reconciliation: {
+        status: "unreconciled",
+        consolidated_available: false,
+        totals: {
+          registered_outstanding_financing: "100.00",
+          legacy_financing_exposure: "100.00",
+          reconciled_portfolio_exposure: null,
+          exposure_pending_reconciliation: "100.00",
+        },
+        registered_facilities: [{ counterparty_id: "cp-1", amount: "100.00" }],
+        counterparty_exposure: [],
+      },
+    });
+    expect(model.exposurePkr).toBeNull();
+    expect(model.registeredOutstanding).toBe(100);
+    expect(model.pendingReconciliation).toBe(100);
+    expect(model.register.find((item) => item.counterpartyId === "cp-1")?.exposurePkr).toBe(100);
+  });
+
   it("uses the aggregate once and keeps facilitated emissions separate", () => {
     const model = buildBankingDashboard({
       rows: [

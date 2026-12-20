@@ -10,9 +10,8 @@ export function formatCompact(value: number): string {
     const text = n.toLocaleString("en-US", { maximumFractionDigits: digits, minimumFractionDigits: 0 });
     return `${sign}${text}${suffix}`;
   };
-  if (abs >= 1_000_000_000) return scaled(1_000_000_000, "B");
-  if (abs >= 1_000_000) return scaled(1_000_000, "M");
-  if (abs >= 10_000) return scaled(1_000, "K");
+  if (abs >= 1_000_000_000) return scaled(1_000_000_000, "bn");
+  if (abs >= 1_000_000) return scaled(1_000_000, "mn");
   return value.toLocaleString("en-US", { maximumFractionDigits: abs >= 100 ? 0 : 2 });
 }
 

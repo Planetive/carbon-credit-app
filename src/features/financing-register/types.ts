@@ -128,8 +128,33 @@ export type AuditEvent = {
 };
 
 export type FacilityLinks = {
-  pcaf: Array<{ id: string; formula_id: string | null; status: string | null; reporting_year: string | null }>;
-  pgt: Array<{ id: string; status: string; reporting_year: number; methodology_version: string }>;
+  pcaf: Array<{
+    id: string;
+    assessment_type?: string;
+    formula_id: string | null;
+    status: string | null;
+    reporting_year: string | number | null;
+    period_start?: string | null;
+    period_end?: string | null;
+    financing_position_date?: string | null;
+    financing_position_status?: string | null;
+    financed_emissions?: string | number | null;
+    financing_snapshot_id?: string | null;
+  }>;
+  pgt: Array<{
+    id: string;
+    assessment_type?: string;
+    status: string;
+    reporting_year: number;
+    methodology_version: string;
+    period_start?: string | null;
+    period_end?: string | null;
+    financing_position_date?: string | null;
+    financing_position_status?: string | null;
+    taxonomy_outcome?: string | null;
+    financing_snapshot_id?: string | null;
+    confirmed_facility_binding?: boolean;
+  }>;
 };
 
 export type FinancingOption = {

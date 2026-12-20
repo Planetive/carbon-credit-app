@@ -8,6 +8,8 @@ import { useEnterpriseChrome } from "@/components/enterprise/EnterpriseShell";
 import { StatusIndicator } from "@/components/enterprise/StatusIndicator";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PortfolioClient } from "@/integrations/supabase/portfolioClient";
+import { confirmExposureReconciliation, getExposureReconciliation, type ExposureReconciliation } from "@/api/exposureReconciliation";
+import { USE_JWT_AUTH } from "@/api/config";
 import {
   dashboardOverviewNote,
   kgToTco2eOrNull,
@@ -48,7 +50,7 @@ const SELECT_CLASS =
   "h-8 rounded-lg border-[#E3E8EA] bg-white px-2.5 text-[12px] text-[#14221F] shadow-none focus:ring-0 focus:ring-offset-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D9E75]";
 
 const QUALITY_NOTE =
-  "Unweighted average of stored PCAF scores on the selected Part A calculations. It is not weighted by exposure. Score 1 is the highest quality and score 5 is the lowest. Each score is counted in the nearest whole score from 1 to 5. Coverage is scored calculations over selected calculations.";
+  "Unweighted average of stored PCAF scores on the selected financed-emissions calculations. It is not weighted by exposure. Score 1 is the highest quality and score 5 is the lowest. Each score is counted in the nearest whole score from 1 to 5. Coverage is scored calculations over selected calculations.";
 
 function useReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
@@ -153,6 +155,8 @@ export default function BankingDashboard(props: BankingDashboardProps) {
   const [rows, setRows] = useState<Awaited<ReturnType<typeof PortfolioClient.listFinancedReportingRows>>>([]);
   const [counterparties, setCounterparties] = useState<{ id: string; name: string; sector: string | null }[]>([]);
   const [exposures, setExposures] = useState<{ counterpartyId: string; amountPkr: number }[]>([]);
+  const [reconciliation, setReconciliation] = useState<ExposureReconciliation | null>(null);
+  const [reconciliationError, setReconciliationError] = useState<string | null>(null);
   const chrome = useEnterpriseChrome();
 
   useEffect(() => {
@@ -166,18 +170,25 @@ export default function BankingDashboard(props: BankingDashboardProps) {
       setRows([]);
       setCounterparties([]);
       setExposures([]);
+      setReconciliation(null);
       setLoading(false);
       return;
     }
     let cancelled = false;
     setLoading(true);
     setError(null);
-    Promise.all([PortfolioClient.listFinancedReportingRows(), PortfolioClient.getCounterparties(), PortfolioClient.getExposures()])
-      .then(([reportingRows, parties, exposureRows]) => {
+    Promise.all([
+      PortfolioClient.listFinancedReportingRows(),
+      PortfolioClient.getCounterparties(),
+      PortfolioClient.getExposures(),
+      USE_JWT_AUTH ? getExposureReconciliation(props.reportingYear, "PKR").catch(() => null) : Promise.resolve(null),
+    ])
+      .then(([reportingRows, parties, exposureRows, reconciled]) => {
         if (cancelled) return;
         setRows(reportingRows);
         setCounterparties(parties.map((party) => ({ id: party.id, name: party.name, sector: party.sector || null })));
         setExposures(exposureRows.map((exposure) => ({ counterpartyId: exposure.counterparty_id, amountPkr: Number(exposure.amount_pkr) })));
+        setReconciliation(reconciled);
       })
       .catch((loadError: unknown) => {
         if (cancelled) return;
@@ -189,11 +200,11 @@ export default function BankingDashboard(props: BankingDashboardProps) {
     return () => {
       cancelled = true;
     };
-  }, [currentOrganization?.id, organizationLoading]);
+  }, [currentOrganization?.id, organizationLoading, props.reportingYear]);
 
   const model = useMemo(
-    () => buildBankingDashboard({ rows, counterparties, exposures, reportingYear: props.reportingYear }),
-    [rows, counterparties, exposures, props.reportingYear],
+    () => buildBankingDashboard({ rows, counterparties, exposures, reportingYear: props.reportingYear, reconciliation }),
+    [rows, counterparties, exposures, props.reportingYear, reconciliation],
   );
 
   return (
@@ -233,7 +244,30 @@ export default function BankingDashboard(props: BankingDashboardProps) {
         </div>
       ) : null}
 
-      {!loading && !error ? <DashboardBody {...props} model={model} animate={animate} navigate={navigate} /> : null}
+      {!loading && !error ? (
+        <DashboardBody
+          {...props}
+          model={model}
+          animate={animate}
+          navigate={navigate}
+          reconciliation={reconciliation}
+          reconciliationError={reconciliationError}
+          onConfirmReconciliation={(exposureId, facilityId) => {
+            setReconciliationError(null);
+            void confirmExposureReconciliation({
+              exposure_id: exposureId,
+              financing_facility_id: facilityId,
+            })
+              .then(() => getExposureReconciliation(props.reportingYear, "PKR"))
+              .then(setReconciliation)
+              .catch((confirmError: unknown) => {
+                setReconciliationError(
+                  confirmError instanceof Error ? confirmError.message : "The relationship could not be confirmed.",
+                );
+              });
+          }}
+        />
+      ) : null}
     </div>
   );
 }
@@ -252,7 +286,17 @@ function DashboardBody({
   assessmentProgressPercent,
   environmentPercent,
   governancePercent,
-}: BankingDashboardProps & { model: BankingDashboardModel; animate: boolean; navigate: ReturnType<typeof useNavigate> }) {
+  reconciliation,
+  reconciliationError,
+  onConfirmReconciliation,
+}: BankingDashboardProps & {
+  model: BankingDashboardModel;
+  animate: boolean;
+  navigate: ReturnType<typeof useNavigate>;
+  reconciliation: ExposureReconciliation | null;
+  reconciliationError: string | null;
+  onConfirmReconciliation: (exposureId: string, facilityId: string) => void;
+}) {
   const s1 = kgToTco2eOrNull(emissionsSummary?.scope1Kg ?? null);
   const s2 = kgToTco2eOrNull(emissionsSummary?.scope2Kg ?? null);
   const s3 = kgToTco2eOrNull(emissionsSummary?.scope3Kg ?? null);
@@ -281,12 +325,18 @@ function DashboardBody({
           icon={<Wallet className="h-5 w-5" aria-hidden />}
           tint="#E7F6EF"
           accent="#1D9E75"
-          label="Financing Exposure"
+          label={model.consolidatedAvailable ? "Reconciled Portfolio Exposure" : "Reconciled Portfolio Exposure"}
           shown={model.exposurePkr == null ? "—" : formatCompact(model.exposurePkr)}
           unit={model.exposurePkr == null ? undefined : "PKR"}
           exact={model.exposurePkr == null ? null : formatExact(model.exposurePkr, "PKR", 0)}
-          hint={model.exposurePkr == null ? "Not recorded" : `${model.exposureCount} records · not year-filtered`}
-          info="Sum of stored PKR exposure records. This is recorded portfolio exposure, not PCAF outstanding financing. Exposure records have no reporting period, so this figure is not limited to the selected year."
+          hint={
+            model.exposurePkr == null
+              ? model.reconciliationStatus === "unreconciled"
+                ? "Unreconciled · totals are shown separately"
+                : "Not recorded"
+              : `${model.exposureCount} records · ${props.reportingYear}`
+          }
+          info="Registered facilities are counted once from the effective financing position. Legacy exposures stay separate until a relationship is confirmed. A consolidated total is shown only when those records can be reconciled."
         />
         <Kpi
           icon={<Cloud className="h-5 w-5" aria-hidden />}
@@ -296,8 +346,8 @@ function DashboardBody({
           shown={model.financed.tonnes == null ? "—" : formatCompact(model.financed.tonnes)}
           unit={model.financed.tonnes == null ? undefined : "tCO₂e"}
           exact={model.financed.tonnes == null ? null : formatExact(model.financed.tonnes, "tCO₂e")}
-          hint={model.financed.tonnes == null ? "No Part A result" : "PCAF Part A"}
-          info={partInfo("Part A", reportingYear)}
+          hint={model.financed.tonnes == null ? "Financed emissions not assessed" : "PCAF methodology"}
+          info={partInfo("financed emissions", reportingYear)}
         />
         <Kpi
           icon={<ArrowLeftRight className="h-5 w-5" aria-hidden />}
@@ -307,14 +357,14 @@ function DashboardBody({
           shown={model.facilitated.tonnes == null ? "—" : formatCompact(model.facilitated.tonnes)}
           unit={model.facilitated.tonnes == null ? undefined : "tCO₂e"}
           exact={model.facilitated.tonnes == null ? null : formatExact(model.facilitated.tonnes, "tCO₂e")}
-          hint={model.facilitated.tonnes == null ? "No Part B result" : "PCAF Part B"}
-          info={partInfo("Part B", reportingYear)}
+          hint={model.facilitated.tonnes == null ? "Facilitated emissions not assessed" : "PCAF methodology"}
+          info={partInfo("facilitated emissions", reportingYear)}
         />
         <Kpi
           icon={<Leaf className="h-5 w-5" aria-hidden />}
           tint="#FBF6EA"
           accent="#8A6A2F"
-          label="Operational GHG"
+          label="Operational GHG Emissions"
           {...ghgKpi(emissionsSummary, emissionsLoading)}
           info="Operational inventory for this reporting year and site. A partial inventory is not shown as a complete total. Missing scopes stay blank."
         />
@@ -322,7 +372,7 @@ function DashboardBody({
           icon={<Shield className="h-5 w-5" aria-hidden />}
           tint="#F3F0FA"
           accent="#7C6BB5"
-          label="PCAF Data Quality"
+          label="PCAF Data Quality Score"
           shown={model.dataQuality?.average == null ? "—" : model.dataQuality.average.toLocaleString("en-US", { maximumFractionDigits: 1 })}
           unit={model.dataQuality?.average == null ? undefined : "/ 5"}
           exact={
@@ -332,7 +382,7 @@ function DashboardBody({
           }
           hint={
             model.dataQuality == null
-              ? "No Part A result"
+              ? "Financed emissions not assessed"
               : model.dataQuality.average == null
                 ? "No score stored"
                 : `${model.dataQuality.scored} of ${model.dataQuality.selected} scored`
@@ -342,12 +392,55 @@ function DashboardBody({
         />
       </div>
 
+      {reconciliation ? (
+        <section className={cn(CARD, "p-4")} aria-label="Portfolio exposure reconciliation">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <ReconciliationFigure label="Registered Outstanding Financing" value={model.registeredOutstanding} />
+            <ReconciliationFigure label="Legacy Financing Exposure" value={model.legacyExposure} />
+            <ReconciliationFigure label="Reconciled Portfolio Exposure" value={model.exposurePkr} />
+            <ReconciliationFigure label="Exposure Pending Reconciliation" value={model.pendingReconciliation} />
+          </div>
+          {reconciliationError ? <p className="mt-3 text-[12px] text-[#9B2C2C]">{reconciliationError}</p> : null}
+          {reconciliation.status === "unreconciled" ? (
+            <p className="mt-3 text-[12px] text-[#6B5420]">
+              Registered financing and unmatched legacy exposure are shown separately. They are not added into one portfolio total until each relationship is confirmed.
+            </p>
+          ) : null}
+          {reconciliation.unmatched_legacy_exposures.length > 0 && reconciliation.registered_facilities.length > 0 ? (
+            <ul className="mt-3 space-y-2">
+              {reconciliation.unmatched_legacy_exposures.map((exposure) => {
+                const facilities = reconciliation.registered_facilities.filter(
+                  (facility) => facility.counterparty_id === exposure.counterparty_id,
+                );
+                return (
+                  <li key={exposure.exposure_id} className="flex flex-wrap items-center gap-2 text-[12px] text-[#334155]">
+                    <span>
+                      {exposure.counterparty_name || "Counterparty"} legacy exposure {exposure.amount_pkr || "—"} PKR
+                    </span>
+                    {facilities.map((facility) => (
+                      <button
+                        key={facility.facility_id}
+                        type="button"
+                        className="rounded-md border border-[#D3E6DC] px-2 py-1 text-[#1B5342] hover:bg-[#F7FBFA]"
+                        onClick={() => onConfirmReconciliation(exposure.exposure_id, facility.facility_id)}
+                      >
+                        Confirm {facility.facility_reference}
+                      </button>
+                    ))}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
+        </section>
+      ) : null}
+
       {limitation ? (
         <p className="flex items-center gap-2 rounded-xl border border-[#F3E6C4] bg-[#FBF8F1] px-3 py-2 text-[12px] text-[#6B5420]">
           <span>
             Undated calculations stay out of the {reportingYear} total.
-            {model.unassigned.financed.tonnes != null ? ` Part A unassigned ${formatExact(model.unassigned.financed.tonnes, "tCO₂e")}.` : ""}
-            {model.unassigned.facilitated.tonnes != null ? ` Part B unassigned ${formatExact(model.unassigned.facilitated.tonnes, "tCO₂e")}.` : ""}
+            {model.unassigned.financed.tonnes != null ? ` Financed emissions without reporting year ${formatExact(model.unassigned.financed.tonnes, "tCO₂e")}.` : ""}
+            {model.unassigned.facilitated.tonnes != null ? ` Facilitated emissions without reporting year ${formatExact(model.unassigned.facilitated.tonnes, "tCO₂e")}.` : ""}
           </span>
           <InfoButton
             label="Unassigned reporting period"
@@ -372,6 +465,7 @@ function DashboardBody({
             headerExtra={<div className="flex items-center gap-2">{reportingSite}</div>}
             onRetry={onRetryEmissions}
             onViewFullResults={() => navigate("/emission-results-calculator")}
+            title="GHG Inventory Overview"
           />
         </div>
         <div className="xl:col-span-5">
@@ -384,6 +478,8 @@ function DashboardBody({
               { label: "Governance", pct: governancePercent, color: "bg-sky-500", icon: Building2 },
             ]}
             onViewAssessment={() => navigate("/esg-health-check")}
+            title="ESG Readiness & Assessment Progress"
+            impactTitle="ESG Pillar Scores"
           />
         </div>
       </div>
@@ -463,28 +559,28 @@ function PortfolioAnalytics({ model, animate }: { model: BankingDashboardModel; 
   return (
     <div className="grid grid-cols-12 items-stretch gap-3">
       {hasEmissions ? (
-        <section className={cn(CARD, "col-span-12 flex h-full flex-col p-5", hasExposure ? "xl:col-span-7" : "")} aria-label="Financed emissions by sector">
-          <ChartTitle title="Financed emissions by sector" info="Part A totals joined to the counterparty sector. Percentages keep two decimal places, so 99.58% is not labelled 100%. A sector with no result is omitted and is not treated as zero." />
+        <section className={cn(CARD, "col-span-12 flex h-full flex-col p-5", hasExposure ? "xl:col-span-7" : "")} aria-label="Sectoral financed emissions">
+          <ChartTitle title="Sectoral Financed Emissions" info="Financed-emissions totals joined to the counterparty industry sector. Percentages keep two decimal places, so 99.58% is not labelled 100%. A sector with no result is omitted and is not treated as zero." />
           <div className="min-h-[210px] flex-1">
             <SectorRing data={model.sectorEmissions} animate={animate} />
           </div>
         </section>
       ) : (
-        <Quiet className={hasExposure ? "xl:col-span-7" : ""} title="Financed emissions by sector" text="No Part A total is available to assign by sector." />
+        <Quiet className={hasExposure ? "xl:col-span-7" : ""} title="Sectoral Financed Emissions" text="Financed emissions have not been assessed by industry sector." />
       )}
       {hasExposure ? (
-        <section className={cn(CARD, "col-span-12 flex h-full flex-col p-5", hasEmissions ? "xl:col-span-5" : "")} aria-label="Exposure by sector">
-          <ChartTitle title="Exposure by sector" info="Recorded PKR exposure by counterparty sector. This is not PCAF outstanding financing and is not limited to the reporting year. A recorded zero stays zero. Missing exposure is omitted." />
+        <section className={cn(CARD, "col-span-12 flex h-full flex-col p-5", hasEmissions ? "xl:col-span-5" : "")} aria-label="Sectoral exposure distribution">
+          <ChartTitle title="Sectoral Exposure Distribution" info="Reconciled PKR financing by counterparty industry sector for the selected reporting year. Unmatched legacy exposure is excluded from this chart until it is confirmed. A recorded zero stays zero." />
           <div className="min-h-[180px] flex-1">
             <ExposureBars data={model.sectorExposure} animate={animate} />
           </div>
         </section>
       ) : (
-        <Quiet className={hasEmissions ? "xl:col-span-5" : ""} title="Exposure by sector" text="No exposure amounts are recorded." />
+        <Quiet className={hasEmissions ? "xl:col-span-5" : ""} title="Sectoral Exposure Distribution" text="No exposure amounts are recorded." />
       )}
       {model.trend ? (
         <section className={cn(CARD, "col-span-12 flex h-full flex-col p-5 xl:col-span-7")} aria-label="Historical emissions">
-          <ChartTitle title="Emissions trend" info="Year-stamped Part A and Part B only. Records without a reporting year are excluded. A missing point is not drawn as zero." />
+          <ChartTitle title="Historical Emissions Trend" info="Year-stamped financed and facilitated emissions only. Records without a reporting year are excluded. A missing point is not drawn as zero." />
           <TrendPanel data={model.trend} animate={animate} />
         </section>
       ) : showIllustrativeTrend() ? (
@@ -501,13 +597,13 @@ function PortfolioAnalytics({ model, animate }: { model: BankingDashboardModel; 
       )}
       {hasConcentration ? (
         <section className={cn(CARD, "col-span-12 flex h-full flex-col p-5 xl:col-span-5")} aria-label="Sector concentration">
-          <ChartTitle title="Sector concentration" info="Area follows Part A tonnes. Percentages stay exact, including shares such as 99.58%. When one sector is 90% or more, that share is the large tile and smaller sectors keep their exact labels in companion tiles." />
+          <ChartTitle title="Sector concentration" info="Area follows financed-emissions tonnes. Percentages stay exact, including shares such as 99.58%. When one sector is 90% or more, that share is the large tile and smaller sectors keep their exact labels in companion tiles." />
           <div className="min-h-[230px] flex-1">
             <ConcentrationChart data={model.sectorEmissions} animate={animate} />
           </div>
         </section>
       ) : (
-        <Quiet className="xl:col-span-5" title="Sector concentration" text="There is no positive Part A result to size by sector." />
+        <Quiet className="xl:col-span-5" title="Sector concentration" text="There is no positive financed-emissions result to size by industry sector." />
       )}
     </div>
   );
@@ -551,15 +647,15 @@ function QualityAndComparison({ model, animate }: { model: BankingDashboardModel
   return (
     <div className="grid grid-cols-12 items-stretch gap-3">
       {showQuality && quality ? (
-        <section className={cn(CARD, "col-span-12 flex h-full flex-col p-5", canCompare ? "xl:col-span-6" : "")} aria-label="PCAF data quality">
-          <ChartTitle title="PCAF data quality" info={QUALITY_NOTE} />
+        <section className={cn(CARD, "col-span-12 flex h-full flex-col p-5", canCompare ? "xl:col-span-6" : "")} aria-label="PCAF data quality score">
+          <ChartTitle title="PCAF Data Quality Score" info={QUALITY_NOTE} />
           <div className="grid flex-1 items-center gap-4 sm:grid-cols-[180px_minmax(0,1fr)]">
             <ScoreGauge average={quality.average || 0} />
             <ScoreDistribution buckets={quality.buckets} scored={quality.scored} selected={quality.selected} />
           </div>
         </section>
       ) : (
-        <Quiet className={canCompare ? "xl:col-span-6" : ""} title="PCAF data quality" text={quality ? "Selected calculations have no stored score." : "No Part A calculation is available for this year."} />
+        <Quiet className={canCompare ? "xl:col-span-6" : ""} title="PCAF Data Quality Score" text={quality ? "Selected calculations have no stored score." : "Financed emissions have not been assessed for this year."} />
       )}
       {canCompare ? (
         <section className={cn(CARD, "col-span-12 flex h-full flex-col p-5", showQuality ? "xl:col-span-6" : "")} aria-label="Exposure and financed emissions">
@@ -573,7 +669,7 @@ function QualityAndComparison({ model, animate }: { model: BankingDashboardModel
           </div>
         </section>
       ) : (
-        <Quiet className={showQuality ? "xl:col-span-6" : ""} title="Exposure and financed emissions" text="Both an exposure amount and a Part A result are needed before this comparison is drawn." />
+        <Quiet className={showQuality ? "xl:col-span-6" : ""} title="Exposure and financed emissions" text="Both an exposure amount and a financed-emissions result are needed before this comparison is drawn." />
       )}
     </div>
   );
@@ -694,7 +790,7 @@ function PortfolioRegister({ model }: { model: BankingDashboardModel }) {
   return (
     <section className={cn(CARD, "overflow-hidden")}>
       <div className="flex flex-wrap items-center gap-2 border-b border-[#EEF2F2] px-4 py-3">
-        <h2 className="mr-1 text-[15px] font-semibold text-[#0F172A]">Portfolio register</h2>
+        <h2 className="mr-1 text-[15px] font-semibold text-[#0F172A]">Counterparty portfolio</h2>
         <label className="relative min-w-[180px] flex-1">
           <span className="sr-only">Search counterparties</span>
           <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#94A3B8]" aria-hidden />
@@ -723,10 +819,10 @@ function PortfolioRegister({ model }: { model: BankingDashboardModel }) {
           <thead className="bg-[#F8FAF9] text-[10px] font-semibold uppercase tracking-[0.08em] text-[#64748B]">
             <tr>
               <SortHeader label="Counterparty" column="name" sortKey={sortKey} sortDir={sortDir} onSort={sortBy} />
-              <SortHeader label="Sector" column="sector" sortKey={sortKey} sortDir={sortDir} onSort={sortBy} />
-              <SortHeader label="Exposure" column="exposure" numeric sortKey={sortKey} sortDir={sortDir} onSort={sortBy} />
-              <SortHeader label="Financed" column="emissions" numeric sortKey={sortKey} sortDir={sortDir} onSort={sortBy} />
-              <SortHeader label="PCAF" column="quality" numeric sortKey={sortKey} sortDir={sortDir} onSort={sortBy} />
+              <SortHeader label="Industry Sector" column="sector" sortKey={sortKey} sortDir={sortDir} onSort={sortBy} />
+              <SortHeader label="Recorded Exposure" column="exposure" numeric sortKey={sortKey} sortDir={sortDir} onSort={sortBy} />
+              <SortHeader label="Financed Emissions" column="emissions" numeric sortKey={sortKey} sortDir={sortDir} onSort={sortBy} />
+              <SortHeader label="PCAF Score" column="quality" numeric sortKey={sortKey} sortDir={sortDir} onSort={sortBy} />
               <SortHeader label="Status" column="status" numeric sortKey={sortKey} sortDir={sortDir} onSort={sortBy} />
             </tr>
           </thead>
@@ -817,7 +913,7 @@ function LowerBand({
       <div className="grid grid-cols-1 items-stretch gap-3 xl:grid-cols-3">
         <section className={cn(CARD, "flex h-full flex-col p-4")}>
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-[15px] font-semibold text-[#0F172A]">Operational GHG</h2>
+            <h2 className="text-[15px] font-semibold text-[#0F172A]">Operational GHG Emissions</h2>
             <InfoButton label="About operational GHG" text="Operational inventory for this reporting year and site. A missing scope is shown as a dash and is not zero." />
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -1020,6 +1116,17 @@ function SortHeader({ label, column, numeric, sortKey, sortDir, onSort }: { labe
         <Icon className="h-3 w-3" aria-hidden />
       </button>
     </th>
+  );
+}
+
+function ReconciliationFigure({ label, value }: { label: string; value: number | null }) {
+  return (
+    <div>
+      <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#64748B]">{label}</p>
+      <p className="mt-1 text-[16px] font-semibold tabular-nums text-[#0F172A]">
+        {value == null ? "—" : `${formatCompact(value)} PKR`}
+      </p>
+    </div>
   );
 }
 

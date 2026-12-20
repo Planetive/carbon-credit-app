@@ -116,7 +116,7 @@ export function ActivityEligibilityForm({
   return (
     <form className="space-y-3 rounded-lg border border-[#EEF2F1] p-4" onSubmit={onSubmit}>
       <div>
-        <h3 className="text-[15px] font-bold text-[#10221C]">Eligibility inputs — {activityLabel}</h3>
+        <h3 className="text-[15px] font-bold text-[#10221C]">Taxonomy Eligibility — {activityLabel}</h3>
         <p className="mt-1 text-[12px] leading-5 text-[#64748B]">
           Activity selection and financing alone do not confirm eligibility. Describe the activity, confirm each field,
           attach supporting evidence, and record reviewer confirmation.

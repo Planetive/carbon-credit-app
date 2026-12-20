@@ -20,6 +20,7 @@ import {
   Landmark,
   Leaf,
   Settings,
+  Shield,
   Sparkles,
 } from "lucide-react";
 import { pathAllowed, type WorkspaceModule } from "@/features/workspace/workspaceConfig";
@@ -97,33 +98,27 @@ function operationsEntitled(ctx: NavContext): boolean {
   );
 }
 
+function isFinancialInstitution(ctx: NavContext): boolean {
+  return ctx.userType === "financial_institution";
+}
+
 export function buildNavigation(ctx: NavContext): NavGroup[] {
   const children = ghgChildren(ctx);
-  const showPortfolio = ctx.userType === "financial_institution" && !portfolioRestricted(ctx.email);
+  const banking = isFinancialInstitution(ctx);
+  const showPortfolio = banking && !portfolioRestricted(ctx.email);
   const showMrvAndValueChain = !ctx.grantNavigation;
   const showWorkspace = ctx.grantNavigation;
+  const showInventory = !ctx.grantNavigation || children.length > 0;
 
-  const carbon: NavItem[] = [
-    { id: "overview", title: "Executive Dashboard", path: "/dashboard", icon: LayoutDashboard, section: "overview" },
-  ];
-  if (!ctx.grantNavigation || children.length > 0) {
-    carbon.push({
-      id: "emissions",
-      title: "GHG Inventory",
-      path: null,
-      icon: Calculator,
-      children,
-    });
-  }
-  if (showPortfolio) {
-    carbon.push({
-      id: "portfolio",
-      title: "PCAF Accounting",
-      path: "/dashboard",
-      icon: Building2,
-      section: "portfolio",
-    });
-  }
+  const inventoryItem: NavItem | null = showInventory
+    ? {
+        id: "emissions",
+        title: banking ? "Operational GHG Inventory" : "GHG Inventory",
+        path: null,
+        icon: Calculator,
+        children,
+      }
+    : null;
 
   const operations: NavItem[] = [
     { id: "projects", title: "Project & Asset Register", path: "/dashboard", icon: FolderOpen, section: "projects" },
@@ -136,22 +131,25 @@ export function buildNavigation(ctx: NavContext): NavGroup[] {
       icon: Factory,
     });
   }
-  if (showWorkspace) {
-    operations.push(
-      { id: "workspace", title: "Workspace", path: "/workspace", icon: LayoutDashboard },
-      { id: "workspace-setup", title: "Setup", path: "/workspace/onboarding", icon: Sparkles },
-      { id: "workspace-admin", title: "Organization", path: "/workspace/admin", icon: Settings },
-    );
-  }
   if (showMrvAndValueChain) {
     operations.push(
-      { id: "asset-monitoring", title: "MRV", path: "/asset-monitoring", icon: Activity },
+      {
+        id: "asset-monitoring",
+        title: banking ? "Monitoring & Verification" : "MRV",
+        path: "/asset-monitoring",
+        icon: Activity,
+      },
       { id: "supply-chain-intel", title: "Value Chain Management", path: "/supply-chain-intelligence", icon: Globe2 },
     );
   }
 
   const reporting: NavItem[] = [
-    { id: "reports", title: "Reporting & Disclosures", path: "/reports", icon: BarChart3 },
+    {
+      id: "reports",
+      title: banking ? "Sustainability Reporting" : "Reporting & Disclosures",
+      path: "/reports",
+      icon: BarChart3,
+    },
     { id: "intelligence", title: "Rethink Intelligence", path: "/ai-advisor", icon: Sparkles },
     { id: "explore", title: "Explore", path: "/explore", icon: Compass },
   ];
@@ -159,30 +157,122 @@ export function buildNavigation(ctx: NavContext): NavGroup[] {
     reporting.push({ id: "drafts", title: "Drafts", path: "/drafts", icon: FileText });
   }
 
+  const administration: NavItem[] = [];
+  if (showWorkspace) {
+    administration.push(
+      { id: "workspace", title: "Workspace", path: "/workspace", icon: LayoutDashboard },
+      { id: "workspace-setup", title: "Setup", path: "/workspace/onboarding", icon: Sparkles },
+      {
+        id: "workspace-admin",
+        title: banking ? "Organization Settings" : "Organization",
+        path: "/workspace/admin",
+        icon: Settings,
+      },
+    );
+  }
+
+  if (!banking) {
+    const carbon: NavItem[] = [
+      { id: "overview", title: "Executive Dashboard", path: "/dashboard", icon: LayoutDashboard, section: "overview" },
+    ];
+    if (inventoryItem) carbon.push(inventoryItem);
+    if (showWorkspace) {
+      operations.push(
+        { id: "workspace", title: "Workspace", path: "/workspace", icon: LayoutDashboard },
+        { id: "workspace-setup", title: "Setup", path: "/workspace/onboarding", icon: Sparkles },
+        { id: "workspace-admin", title: "Organization", path: "/workspace/admin", icon: Settings },
+      );
+    }
+    const groups: NavGroup[] = [{ id: "carbon", label: "Carbon Accounting", items: carbon }];
+    if (ctx.showFinancingRegister || ctx.showPgt) {
+      const sustainableItems: NavItem[] = [];
+      if (ctx.showFinancingRegister) {
+        sustainableItems.push({
+          id: "financing-register",
+          title: "Financing Register",
+          path: "/financing-register",
+          icon: Landmark,
+        });
+      }
+      if (ctx.showPgt) {
+        sustainableItems.push({
+          id: "pgt-taxonomy",
+          title: "Pakistan Green Taxonomy",
+          path: "/pgt-taxonomy",
+          icon: Leaf,
+        });
+      }
+      groups.push({
+        id: "sustainable-finance",
+        label: "Sustainable Finance",
+        items: sustainableItems,
+      });
+    }
+    groups.push(
+      {
+        id: "esg",
+        label: "ESG & Governance",
+        items: [
+          { id: "esg-management", title: "ESG Management", path: "/esg-management", icon: Layers },
+          { id: "esg-assessment", title: "ESG Assessment", path: "/esg-health-check", icon: ClipboardCheck },
+        ],
+      },
+      { id: "operations", label: "Projects & Operations", items: operations },
+      { id: "reporting", label: "Reporting", items: reporting },
+    );
+    return groups.filter((group) => group.items.length > 0);
+  }
+
+  const carbon: NavItem[] = [];
+  if (inventoryItem) carbon.push(inventoryItem);
+  if (showPortfolio) {
+    carbon.push({
+      id: "portfolio",
+      title: "Portfolio Carbon Accounting",
+      path: "/dashboard",
+      icon: Building2,
+      section: "portfolio",
+    });
+  }
+
+  const sustainableItems: NavItem[] = [];
+  if (ctx.showFinancingRegister) {
+    sustainableItems.push({
+      id: "financing-register",
+      title: "Financing Facility Register",
+      path: "/financing-register",
+      icon: Landmark,
+    });
+  }
+  if (ctx.showPgt) {
+    sustainableItems.push({
+      id: "pgt-taxonomy",
+      title: "Pakistan Green Taxonomy",
+      path: "/pgt-taxonomy",
+      icon: Leaf,
+    });
+  }
+  if (showPortfolio) {
+    sustainableItems.push({
+      id: "climate-risk",
+      title: "Climate Risk Analysis",
+      path: "/scenario-building",
+      icon: Shield,
+    });
+  }
+
   const groups: NavGroup[] = [
+    {
+      id: "overview",
+      label: "Management Overview",
+      items: [{ id: "overview", title: "Executive Dashboard", path: "/dashboard", icon: LayoutDashboard, section: "overview" }],
+    },
     { id: "carbon", label: "Carbon Accounting", items: carbon },
   ];
-  if (ctx.showFinancingRegister || ctx.showPgt) {
-    const sustainableItems: NavItem[] = [];
-    if (ctx.showFinancingRegister) {
-      sustainableItems.push({
-        id: "financing-register",
-        title: "Financing Register",
-        path: "/financing-register",
-        icon: Landmark,
-      });
-    }
-    if (ctx.showPgt) {
-      sustainableItems.push({
-        id: "pgt-taxonomy",
-        title: "Pakistan Green Taxonomy",
-        path: "/pgt-taxonomy",
-        icon: Leaf,
-      });
-    }
+  if (sustainableItems.length > 0) {
     groups.push({
       id: "sustainable-finance",
-      label: "Sustainable Finance",
+      label: "Sustainable Finance & Risk",
       items: sustainableItems,
     });
   }
@@ -192,13 +282,15 @@ export function buildNavigation(ctx: NavContext): NavGroup[] {
       label: "ESG & Governance",
       items: [
         { id: "esg-management", title: "ESG Management", path: "/esg-management", icon: Layers },
-        { id: "esg-assessment", title: "ESG Assessment", path: "/esg-health-check", icon: ClipboardCheck },
+        { id: "esg-assessment", title: "ESG Readiness Assessment", path: "/esg-health-check", icon: ClipboardCheck },
       ],
     },
     { id: "operations", label: "Projects & Operations", items: operations },
-    { id: "reporting", label: "Reporting", items: reporting },
+    { id: "reporting", label: "Reporting & Disclosures", items: reporting },
   );
-
+  if (administration.length > 0) {
+    groups.push({ id: "administration", label: "Administration", items: administration });
+  }
   return groups.filter((group) => group.items.length > 0);
 }
 
@@ -237,6 +329,9 @@ export function isItemActive(item: NavItem, pathname: string, activeSection?: st
   if (item.id === "workspace-admin") return pathname.startsWith("/workspace/admin");
   if (item.id === "financing-register") return pathname.startsWith("/financing-register");
   if (item.id === "pgt-taxonomy") return pathname.startsWith("/pgt-taxonomy");
+  if (item.id === "climate-risk") {
+    return pathname.startsWith("/scenario-building") || pathname.startsWith("/climate-risk-results");
+  }
   if (item.id === "explore") return pathname.startsWith("/explore");
   if (item.id === "intelligence") return pathname.startsWith("/ai-advisor");
   if (item.path) return pathname === item.path;
@@ -258,12 +353,13 @@ function titleCaseSegment(segment: string): string {
 export function buildBreadcrumbs(
   pathname: string,
   activeSection?: string,
+  userType = "corporate",
 ): { label: string; href?: string }[] {
   if (pathname === "/dashboard" || pathname === "/") {
     if (activeSection === "portfolio") {
       return [
         { label: "Executive Dashboard", href: "/dashboard" },
-        { label: "PCAF Accounting" },
+        { label: "Portfolio Carbon Accounting" },
       ];
     }
     if (activeSection === "projects") {
@@ -275,8 +371,9 @@ export function buildBreadcrumbs(
     return [{ label: "Executive Dashboard" }];
   }
 
+  const banking = userType === "financial_institution";
   const groups = buildNavigation({
-    userType: "financial_institution",
+    userType,
     grantNavigation: true,
     grantedModules: [
       { code: "industrial_operations", status: "active", entitled: true },
@@ -303,24 +400,41 @@ export function buildBreadcrumbs(
           ? "New facility"
           : "Facility";
     return [
-      { label: "Sustainable Finance" },
-      { label: "Financing Register", href: "/financing-register" },
+      { label: banking ? "Sustainable Finance & Risk" : "Sustainable Finance" },
+      { label: banking ? "Financing Facility Register" : "Financing Register", href: "/financing-register" },
       { label: tail },
     ];
   }
   if (pathname.startsWith("/pgt-taxonomy")) {
-    const tail = pathname === "/pgt-taxonomy" ? "Register" : pathname.includes("/catalogue") ? "Catalogue" : pathname.endsWith("/new") ? "New draft" : "Assessment";
+    const tail =
+      pathname === "/pgt-taxonomy"
+        ? "Assessment Register"
+        : pathname.startsWith("/pgt-taxonomy/portfolio")
+          ? "Portfolio Analytics"
+          : pathname.startsWith("/pgt-taxonomy/catalogue")
+            ? "Activity Catalogue"
+            : pathname.startsWith("/pgt-taxonomy/methodology")
+              ? "Assessment Methodology"
+              : pathname.endsWith("/new")
+                ? "New Assessment"
+                : "Assessment";
     return [
-      { label: "Sustainable Finance" },
+      { label: banking ? "Sustainable Finance & Risk" : "Sustainable Finance" },
       { label: "Pakistan Green Taxonomy", href: "/pgt-taxonomy" },
       { label: tail },
     ];
   }
   if (pathname.startsWith("/finance-emission")) {
-    return [{ label: "Carbon Accounting" }, { label: "PCAF Accounting", href: "/bank-portfolio" }, { label: "Financed emissions" }];
+    return [{ label: "Carbon Accounting" }, { label: banking ? "Portfolio Carbon Accounting" : "PCAF Accounting", href: "/bank-portfolio" }, { label: "Financed emissions" }];
+  }
+  if (pathname.startsWith("/scenario-building") || pathname.startsWith("/climate-risk-results")) {
+    return [
+      { label: banking ? "Sustainable Finance & Risk" : "Carbon Accounting" },
+      { label: "Climate Risk Analysis", href: "/scenario-building" },
+    ];
   }
   if (pathname.startsWith("/emission-results") || pathname.startsWith("/emission-history") || pathname.startsWith("/emission-calculator")) {
-    return [{ label: "Carbon Accounting" }, { label: "GHG Inventory" }];
+    return [{ label: "Carbon Accounting" }, { label: banking ? "Operational GHG Inventory" : "GHG Inventory" }];
   }
 
   const parts = pathname.split("/").filter(Boolean);

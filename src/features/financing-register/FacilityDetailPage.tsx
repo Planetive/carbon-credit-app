@@ -1,5 +1,5 @@
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Landmark } from "lucide-react";
 import { listCounterparties, type CounterpartyOut } from "@/api/portfolio";
 import { ApiError } from "@/api/client";
@@ -21,6 +21,11 @@ import {
   updateFacility,
 } from "./api";
 import { canEditFinancing, canWriteFinancingRegister } from "./access";
+import {
+  equityAmountBasisNote,
+  pcafAssetClassesForInstrument,
+  PCAF_ASSET_CLASS_LABELS,
+} from "./instrumentMapping";
 import { allocationTotals, shareOrNull } from "./decimal";
 import {
   AMOUNT_KIND_LABELS,
@@ -81,6 +86,7 @@ export default function FacilityDetailPage() {
 }
 
 function FacilityWorkspace({ facilityId }: { facilityId: string }) {
+  const navigate = useNavigate();
   const { currentOrganization } = useOrganization();
   const { user } = useAuth();
   const [params] = useSearchParams();
@@ -98,6 +104,9 @@ function FacilityWorkspace({ facilityId }: { facilityId: string }) {
   const [loadStatus, setLoadStatus] = useState<number>();
   const [canWrite, setCanWrite] = useState(false);
   const [canStartPgt, setCanStartPgt] = useState(false);
+  const [canStartPcaf, setCanStartPcaf] = useState(false);
+  const [pcafAssetClass, setPcafAssetClass] = useState("");
+  const [launchSnapshotId, setLaunchSnapshotId] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(true);
@@ -148,8 +157,9 @@ function FacilityWorkspace({ facilityId }: { facilityId: string }) {
 
   const partyName = useMemo(() => {
     const map = new Map(parties.map((row) => [row.id, row.name]));
-    return (id: string) => map.get(id) || "Borrower";
+    return (id: string) => map.get(id) || "Counterparty";
   }, [parties]);
+  const partyType = parties.find((row) => row.id === facility?.counterparty_id)?.counterparty_type;
 
   const reload = useCallback(async () => {
     const [facilityRow, partyRows, snapRows, capabilities] = await Promise.all([
@@ -163,6 +173,7 @@ function FacilityWorkspace({ facilityId }: { facilityId: string }) {
     setSnapshots(snapRows.items);
     setCanWrite(canWriteFinancingRegister(capabilities.modules) && membershipEdit);
     setCanStartPgt(pgtFeatureEnabled() && membershipEdit && capabilities.modules.some((module) => module.code === "pgt_taxonomy" && module.entitled));
+    setCanStartPcaf(membershipEdit && capabilities.modules.some((module) => module.code === "pcaf_financed" && module.entitled));
     setEditPurpose(facilityRow.purpose || "");
     setEditStatus(facilityRow.status);
     setEditReference(facilityRow.facility_reference);
@@ -221,7 +232,6 @@ function FacilityWorkspace({ facilityId }: { facilityId: string }) {
   }, [tab, facilityId, allocSnapshotId, allocKind, allocationKey]);
 
   useEffect(() => {
-    if (tab !== "links") return;
     let cancelled = false;
     listLinks(facilityId)
       .then((payload) => {
@@ -233,7 +243,7 @@ function FacilityWorkspace({ facilityId }: { facilityId: string }) {
     return () => {
       cancelled = true;
     };
-  }, [tab, facilityId]);
+  }, [facilityId]);
 
   useEffect(() => {
     if (tab !== "audit") return;
@@ -403,7 +413,7 @@ function FacilityWorkspace({ facilityId }: { facilityId: string }) {
     { id: "overview", label: "Overview" },
     { id: "positions", label: "Financing positions" },
     { id: "allocations", label: "Economic allocations" },
-    { id: "links", label: "Linked assessments" },
+    { id: "links", label: "View Related Assessments" },
     { id: "audit", label: "Audit history" },
   ];
 
@@ -421,6 +431,77 @@ function FacilityWorkspace({ facilityId }: { facilityId: string }) {
           </div>
         </div>
         <Link className={quietButtonClass} to={FINANCING_REGISTER_PATH}>Back to register</Link>
+      </div>
+
+      <div className={`${cardClass} space-y-3 p-4`}>
+        <h2 className="text-[16px] font-bold text-[#10221C]">Facility actions</h2>
+        {(() => {
+          const classes = pcafAssetClassesForInstrument(facility.instrument_type, partyType);
+          const selectedClass = pcafAssetClass || classes[0] || "";
+          const equityNote = equityAmountBasisNote(facility.instrument_type);
+          return (
+            <div className="space-y-3">
+              {classes.length > 1 ? (
+                <label className="block max-w-sm">
+                  <span className={labelClass}>PCAF asset class</span>
+                  <select className={controlClass} value={selectedClass} onChange={(event) => setPcafAssetClass(event.target.value)}>
+                    {classes.map((item) => <option key={item} value={item}>{PCAF_ASSET_CLASS_LABELS[item] || item}</option>)}
+                  </select>
+                </label>
+              ) : null}
+              <label className="block max-w-sm">
+                <span className={labelClass}>Financing position</span>
+                <select className={controlClass} value={launchSnapshotId} onChange={(event) => setLaunchSnapshotId(event.target.value)}>
+                  <option value="">Select later in the assessment</option>
+                  {snapshots.filter((row) => row.is_effective).map((row) => (
+                    <option key={row.id} value={row.id}>As of {formatDay(row.as_of_date)} · outstanding {formatMoney(row.outstanding_amount, facility.currency)}</option>
+                  ))}
+                </select>
+              </label>
+              {equityNote ? <p className="text-[13px] leading-5 text-[#6B5420]">{equityNote}</p> : null}
+              {!classes.length ? <p className="text-[13px] text-[#64748B]">This financing instrument is not mapped to a supported PCAF asset class. Continue with manual entry in Portfolio Carbon Accounting.</p> : null}
+              <div className="flex flex-wrap gap-2">
+                {canStartPcaf && selectedClass ? (
+                  <button
+                    className={buttonClass}
+                    type="button"
+                    onClick={() => {
+                      const search = new URLSearchParams({
+                        counterpartyId: facility.counterparty_id,
+                        facilityId: facility.id,
+                        loanType: selectedClass,
+                      });
+                      if (launchSnapshotId) search.set("snapshotId", launchSnapshotId);
+                      navigate(`/finance-emission?${search.toString()}`, {
+                        state: {
+                          counterpartyId: facility.counterparty_id,
+                          facilityId: facility.id,
+                          snapshotId: launchSnapshotId || undefined,
+                          loanType: selectedClass,
+                          mode: "finance",
+                          startFresh: false,
+                          returnUrl: `${FINANCING_REGISTER_PATH}/${facility.id}`,
+                        },
+                      });
+                    }}
+                  >
+                    Calculate Financed Emissions
+                  </button>
+                ) : null}
+                {canStartPgt ? (
+                  <Link
+                    className={quietButtonClass}
+                    to={`/pgt-taxonomy/new?counterparty_id=${facility.counterparty_id}&financing_instance_id=${encodeURIComponent(facility.instance_key)}&currency=${facility.currency}${launchSnapshotId ? `&financing_snapshot_id=${launchSnapshotId}` : ""}`}
+                  >
+                    Assess Taxonomy Alignment
+                  </Link>
+                ) : null}
+                <button className={quietButtonClass} type="button" onClick={() => setTab("links")}>View Related Assessments</button>
+                <button className={quietButtonClass} type="button" onClick={() => setTab("positions")}>Manage Financing Positions</button>
+              </div>
+            </div>
+          );
+        })()}
       </div>
 
       <div className="flex flex-wrap gap-2 border-b border-[#E6EBE8] pb-2">
@@ -443,7 +524,7 @@ function FacilityWorkspace({ facilityId }: { facilityId: string }) {
       {tab === "overview" ? (
         <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
           <form className={`${cardClass} space-y-4 p-5`} onSubmit={saveOverview}>
-            <h2 className="text-[18px] font-bold text-[#10221C]">Facility details</h2>
+            <h2 className="text-[18px] font-bold text-[#10221C]">Facility Details</h2>
             <div className="grid gap-4 md:grid-cols-2">
               <label>
                 <span className={labelClass}>Facility reference</span>
@@ -456,7 +537,7 @@ function FacilityWorkspace({ facilityId }: { facilityId: string }) {
                 </select>
               </label>
               <label>
-                <span className={labelClass}>Instrument</span>
+                <span className={labelClass}>Financing Instrument</span>
                 <select className={controlClass} value={editInstrument} onChange={(event) => setEditInstrument(event.target.value)} disabled={!canWrite}>
                   {INSTRUMENT_TYPES.map((item) => <option key={item} value={item}>{INSTRUMENT_LABELS[item]}</option>)}
                 </select>
@@ -468,13 +549,13 @@ function FacilityWorkspace({ facilityId }: { facilityId: string }) {
                 </label>
               ) : null}
               <label className="md:col-span-2">
-                <span className={labelClass}>Purpose</span>
+                <span className={labelClass}>Use of Proceeds</span>
                 <input className={controlClass} value={editPurpose} onChange={(event) => setEditPurpose(event.target.value)} disabled={!canWrite} />
               </label>
               <label><span className={labelClass}>Origination date</span><input className={controlClass} type="date" value={editOrigination} onChange={(event) => setEditOrigination(event.target.value)} disabled={!canWrite} /></label>
               <label><span className={labelClass}>Maturity date</span><input className={controlClass} type="date" value={editMaturity} min={editOrigination || undefined} onChange={(event) => setEditMaturity(event.target.value)} disabled={!canWrite} /></label>
             </div>
-            <p className="text-[13px] text-[#64748B]">Borrower, currency and financing identity cannot be changed after creation.</p>
+            <p className="text-[13px] text-[#64748B]">Counterparty, currency and financing identity cannot be changed after creation.</p>
             {canWrite ? <button className={buttonClass} type="submit" disabled={saving}>{saving ? "Saving…" : "Save changes"}</button> : null}
           </form>
           <div className={`${cardClass} space-y-3 p-5`}>
@@ -646,14 +727,18 @@ function FacilityWorkspace({ facilityId }: { facilityId: string }) {
       {tab === "links" ? (
         <div className="grid gap-5 lg:grid-cols-2">
           <div className={`${cardClass} p-5`}>
-            <h2 className="text-[18px] font-bold text-[#10221C]">PCAF calculations</h2>
+            <h2 className="text-[18px] font-bold text-[#10221C]">Portfolio Carbon Accounting</h2>
             {!links?.pcaf.length ? (
-              <p className="mt-3 text-[14px] text-[#64748B]">No authorised PCAF references, or this organisation is not entitled to financed emissions.</p>
+              <p className="mt-3 text-[14px] text-[#64748B]">No confirmed PCAF calculations are bound to this financing facility.</p>
             ) : (
               <ul className="mt-3 space-y-2 text-[14px]">
                 {links.pcaf.map((row) => (
                   <li key={row.id} className="rounded-lg border border-[#E6EBE8] px-3 py-2">
-                    {row.formula_id || "PCAF calculation"} · {row.status || "saved"}{row.reporting_year ? ` · ${row.reporting_year}` : ""}
+                    <p className="font-semibold">{row.formula_id || "PCAF calculation"} · {row.status || "saved"}</p>
+                    <p>Reporting period: {row.reporting_year || "—"}{row.period_start && row.period_end ? ` · ${row.period_start} to ${row.period_end}` : ""}</p>
+                    <p>Financing position: {row.financing_position_date || "Not recorded"} · {row.financing_position_status || "unbound"}</p>
+                    <p>Financed emissions: {row.financed_emissions ?? "Not calculated"}</p>
+                    <Link className="font-semibold text-[#0F6E56] hover:underline" to={`/bank-portfolio/${facility.counterparty_id}`}>Open counterparty calculations</Link>
                   </li>
                 ))}
               </ul>
@@ -667,19 +752,23 @@ function FacilityWorkspace({ facilityId }: { facilityId: string }) {
               </Link>}
             </div>
             {!links?.pgt.length ? (
-              <p className="mt-3 text-[14px] text-[#64748B]">No authorised PGT drafts, or this organisation is not entitled to Pakistan Green Taxonomy.</p>
+              <p className="mt-3 text-[14px] text-[#64748B]">No taxonomy alignment assessments are linked to this financing facility.</p>
             ) : (
               <ul className="mt-3 space-y-2 text-[14px]">
                 {links.pgt.map((row) => (
-                  <li key={row.id}>
+                  <li key={row.id} className="rounded-lg border border-[#E6EBE8] px-3 py-2">
                     <Link className="font-semibold text-[#0F6E56] hover:underline" to={`/pgt-taxonomy/assessments/${row.id}`}>
-                      {row.status} · {row.reporting_year}
+                      Taxonomy alignment assessment · {row.status} · {row.reporting_year}
                     </Link>
+                    <p>Reporting period: {row.period_start || "—"} to {row.period_end || "—"}</p>
+                    <p>Financing position: {row.financing_position_date || "Not bound"} · {row.financing_position_status || "unbound"}</p>
+                    <p>Assessment outcome: {row.taxonomy_outcome || row.status}. Eligibility and alignment are not assumed.</p>
+                    {row.confirmed_facility_binding === false ? <p>Financing identity is recorded; the facility position is not bound.</p> : null}
                   </li>
                 ))}
               </ul>
             )}
-            <p className="mt-3 text-[12px] text-[#64748B]">Starting an assessment does not bind a financing position automatically.</p>
+            <p className="mt-3 text-[12px] text-[#64748B]">Starting an assessment does not bind a financing position automatically, and does not assume taxonomy eligibility or alignment.</p>
           </div>
         </div>
       ) : null}

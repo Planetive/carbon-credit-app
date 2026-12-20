@@ -41,12 +41,12 @@ describe("enterprise navigation", () => {
     const portfolio = items.find((item) => item.id === "portfolio");
     const projects = items.find((item) => item.id === "projects");
     expect(overview).toMatchObject({ title: "Executive Dashboard", path: "/dashboard", section: "overview" });
-    expect(inventory).toMatchObject({ title: "GHG Inventory", path: null });
+    expect(inventory).toMatchObject({ title: "Operational GHG Inventory", path: null });
     expect(inventory?.children?.map((child) => child.path)).toEqual([
       "/emission-calculator-epa",
       "/emission-calculator-uk",
     ]);
-    expect(portfolio).toMatchObject({ title: "PCAF Accounting", section: "portfolio" });
+    expect(portfolio).toMatchObject({ title: "Portfolio Carbon Accounting", section: "portfolio" });
     expect(projects).toMatchObject({ title: "Project & Asset Register", section: "projects" });
     expect(titles(ctx())).toEqual(
       expect.arrayContaining([
@@ -58,9 +58,20 @@ describe("enterprise navigation", () => {
         "Rethink Intelligence",
       ]),
     );
+    expect(titles(ctx({ userType: "financial_institution" }))).toEqual(
+      expect.arrayContaining([
+        "Executive Dashboard",
+        "Operational GHG Inventory",
+        "Portfolio Carbon Accounting",
+        "Climate Risk Analysis",
+        "ESG Readiness Assessment",
+        "Monitoring & Verification",
+        "Sustainability Reporting",
+      ]),
+    );
   });
 
-  it("shows PCAF Accounting only for a financial institution that is not restricted", () => {
+  it("shows Portfolio Carbon Accounting only for a financial institution that is not restricted", () => {
     expect(ids(ctx({ userType: "financial_institution" }))).toContain("portfolio");
     expect(ids(ctx({ userType: "corporate" }))).not.toContain("portfolio");
     expect(
@@ -97,29 +108,53 @@ describe("enterprise navigation", () => {
       }),
     ).join(" ");
     expect(labels.toLowerCase()).not.toContain("taxonomy");
-    expect(labels.toLowerCase()).not.toContain("climate risk");
     expect(labels.toLowerCase()).not.toContain("pakistan green");
+    expect(titles(ctx({ grantNavigation: true, grantedModules: [stationary, operations] })).join(" ").toLowerCase()).not.toContain("climate risk");
   });
 
-  it("adds Pakistan Green Taxonomy under Sustainable Finance and leaves PCAF Accounting in place", () => {
+  it("adds Pakistan Green Taxonomy under Sustainable Finance and leaves Portfolio Carbon Accounting in place", () => {
     const groups = buildNavigation(ctx({ userType: "financial_institution", showPgt: true }));
     const carbon = groups.find((group) => group.id === "carbon");
     const sustainable = groups.find((group) => group.id === "sustainable-finance");
-    expect(carbon?.items.map((item) => item.title)).toContain("PCAF Accounting");
-    expect(sustainable?.label).toBe("Sustainable Finance");
+    expect(carbon?.items.map((item) => item.title)).toContain("Portfolio Carbon Accounting");
+    expect(sustainable?.label).toBe("Sustainable Finance & Risk");
+    expect(sustainable?.items.map((item) => item.id)).toEqual(["pgt-taxonomy", "climate-risk"]);
     expect(sustainable?.items[0]).toMatchObject({
       id: "pgt-taxonomy",
       title: "Pakistan Green Taxonomy",
       path: "/pgt-taxonomy",
     });
-    expect(buildBreadcrumbs("/pgt-taxonomy/catalogue").map((crumb) => crumb.label)).toEqual([
-      "Sustainable Finance",
+    expect(buildBreadcrumbs("/pgt-taxonomy/catalogue", undefined, "financial_institution").map((crumb) => crumb.label)).toEqual([
+      "Sustainable Finance & Risk",
       "Pakistan Green Taxonomy",
-      "Catalogue",
+      "Activity Catalogue",
     ]);
+    expect(buildBreadcrumbs("/pgt-taxonomy/portfolio", undefined, "financial_institution").map((crumb) => crumb.label)).toEqual([
+      "Sustainable Finance & Risk",
+      "Pakistan Green Taxonomy",
+      "Portfolio Analytics",
+    ]);
+    expect(buildBreadcrumbs("/pgt-taxonomy/methodology", undefined, "financial_institution").map((crumb) => crumb.label)).toEqual([
+      "Sustainable Finance & Risk",
+      "Pakistan Green Taxonomy",
+      "Assessment Methodology",
+    ]);
+    expect(titles(ctx())).toContain("GHG Inventory");
+    expect(titles(ctx())).not.toContain("Operational GHG Inventory");
+    expect(titles(ctx())).not.toContain("Portfolio Carbon Accounting");
   });
 
-  it("marks the active dashboard section without treating every dashboard visit as PCAF", () => {
+  it("opens Climate Risk Analysis from the banking sidebar and keeps the existing route", () => {
+    const climate = buildNavigation(ctx({ userType: "financial_institution" }))
+      .flatMap((group) => group.items)
+      .find((item) => item.id === "climate-risk");
+    expect(climate).toMatchObject({ title: "Climate Risk Analysis", path: "/scenario-building" });
+    expect(climate && isItemActive(climate, "/scenario-building")).toBe(true);
+    expect(climate && isItemActive(climate, "/climate-risk-results")).toBe(true);
+    expect(ids(ctx({ userType: "corporate" }))).not.toContain("climate-risk");
+  });
+
+  it("marks the active dashboard section without treating every dashboard visit as portfolio accounting", () => {
     const portfolio = buildNavigation(ctx({ userType: "financial_institution" }))
       .flatMap((group) => group.items)
       .find((item) => item.id === "portfolio");
@@ -129,9 +164,12 @@ describe("enterprise navigation", () => {
     expect(portfolio && isItemActive(portfolio, "/dashboard", "overview")).toBe(false);
     expect(portfolio && isItemActive(portfolio, "/dashboard", "portfolio")).toBe(true);
     expect(overview && isItemActive(overview, "/dashboard", "overview")).toBe(true);
-    expect(buildBreadcrumbs("/dashboard", "portfolio").map((crumb) => crumb.label)).toEqual([
+    expect(buildBreadcrumbs("/dashboard", "portfolio", "financial_institution").map((crumb) => crumb.label)).toEqual([
       "Executive Dashboard",
-      "PCAF Accounting",
+      "Portfolio Carbon Accounting",
     ]);
+    expect(
+      ids(ctx({ userType: "financial_institution", email: "asghar.hayat@marienergies.com.pk" })),
+    ).not.toContain("climate-risk");
   });
 });

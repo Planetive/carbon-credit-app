@@ -48,6 +48,13 @@ import { smartConvertUnit } from '../utils/unitConversions';
 import { formatNumberWithCommas, parseFormattedNumber, handleFormattedNumberChange } from '../utils/numberFormatting';
 import { FormattedNumberInput } from "@/components/shared/finance/FormattedNumberInput";
 import { ReportingPeriodControl } from "@/components/enterprise/ReportingPeriodControl";
+import { readSelectedReportingYear } from "@/features/emission-calculator/results/reportingYear";
+import { PcafFinancingPositionPanel } from "../financing/PcafFinancingPositionPanel";
+import {
+  bindingFields,
+  outstandingNumber,
+  type PcafBindingSelection,
+} from "../financing/pcafFinancingBinding";
 import { FieldTooltip } from "@/components/shared/finance/FieldTooltip";
 import { ComputedBox, FIELD_INPUT, FieldGrid, FormField, InputSection } from "../forms/InputLayout";
 import { methodDisplayLabel } from "../utils/methodDisplayLabels";
@@ -151,6 +158,8 @@ interface FinanceEmissionCalculatorProps {
   calculationMethod?: string;
   calculationMethods?: Record<string, string>;
   counterpartyId?: string; // Prefer this when provided
+  preferredFacilityId?: string;
+  preferredSnapshotId?: string;
   scope1Emissions?: number | null;
   scope2Emissions?: number | null;
   scope3Emissions?: number | null;
@@ -272,6 +281,8 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
   calculationMethod: propCalculationMethod = '',
   calculationMethods: propCalculationMethods = {},
   counterpartyId: propCounterpartyId,
+  preferredFacilityId,
+  preferredSnapshotId,
   scope1Emissions: propScope1,
   scope2Emissions: propScope2,
   scope3Emissions: propScope3,
@@ -648,6 +659,10 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
     );
   })();
 
+  const [bindingsByLoan, setBindingsByLoan] = useState<Record<string, PcafBindingSelection>>({});
+  const reportingYear = readSelectedReportingYear();
+  const currentBinding = loanInstanceKey ? bindingsByLoan[loanInstanceKey] || null : null;
+
   const persistInstanceIds = (map: Record<string, string>) => {
     financingInstanceIdsRef.current = map;
     try {
@@ -663,9 +678,27 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
   };
 
   const idForLoanKey = (key: string): string => {
+    const bound = bindingsByLoan[key];
+    if (bound?.instanceKey) {
+      if (financingInstanceIdsRef.current[key] !== bound.instanceKey) {
+        persistInstanceIds({ ...financingInstanceIdsRef.current, [key]: bound.instanceKey });
+      }
+      return bound.instanceKey;
+    }
     const ensured = ensureFinancingInstanceId(financingInstanceIdsRef.current, key);
     persistInstanceIds(ensured.map);
     return ensured.id;
+  };
+
+  const inputsWithBinding = (key: string, inputs: Record<string, unknown>): Record<string, unknown> => {
+    const bound = bindingsByLoan[key];
+    if (!bound) return inputs;
+    const amount = outstandingNumber(bound.outstandingAmount);
+    return {
+      ...inputs,
+      ...(amount == null ? {} : { outstanding_amount: amount }),
+      ...bindingFields(bound),
+    };
   };
 
   const mortgagePropertiesFor = (key: string): Property[] => {
@@ -1618,6 +1651,7 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
     options?: {
       mortgageProperties?: Property[];
       commercialProperties?: CREProperty[];
+      loanInstanceKey?: string;
     },
   ) => {
     const useShared = expandedLoanTypes.length > 1;
@@ -1761,10 +1795,12 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
       factor_dataset: loanFormData.factor_dataset || '',
     } as Record<string, unknown>;
 
+    const boundInputs = inputsWithBinding(options?.loanInstanceKey || loanInstanceKey, pcafInputs);
+
     const pcafResult = await executePcafCalculation({
       loanTypeKey,
       formulaId: selectedId,
-      pcafInputs,
+      pcafInputs: boundInputs,
       companyType,
       counterparty_id: propCounterpartyId ?? null,
       persist: false,
@@ -1830,7 +1866,7 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
       methodology: pcafResult.methodology,
       calculationSteps: pcafResult.calculationSteps,
       pcafFormulaId: selectedId,
-      pcafInputs,
+      pcafInputs: boundInputs,
       companyType,
       authority: pcafResult.authority,
       inputFingerprint: pcafResult.inputFingerprint,
@@ -2105,7 +2141,7 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
         ((useShared ? sharedCompanyData.totalDebt : formData.totalDebt) || 0) + ((useShared ? sharedCompanyData.totalEquity : formData.totalEquity) || 0);
 
       // Prepare inputs for PCAF calculation
-      const pcafInputs = {
+      const pcafInputs = inputsWithBinding(loanInstanceKey || `${loanType}#1`, {
         outstanding_amount: formData.outstandingLoan,
         total_assets: totalAssetsValue, // Use calculated Total Assets for attribution factor
         evic: corporateStructure === 'listed' ? 
@@ -2179,7 +2215,7 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
         factor_library: formData.factor_library || 'EPA',
         factor_grid_country: formData.factor_grid_country || '',
         factor_dataset: formData.factor_dataset || '',
-      };
+      });
 
 
       // DEBUG: Log PCAF inputs before calculation
@@ -2325,6 +2361,7 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
           const r = await calculateSingleLoan(ltKey, saved, {
             mortgageProperties: mortgagePropertiesFor(inst.key),
             commercialProperties: crePropertiesFor(inst.key),
+            loanInstanceKey: inst.key,
           });
           if (generation !== calcGenerationRef.current) {
             return;
@@ -3086,25 +3123,68 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
       {activeTab === 'finance' && (
         <div className="space-y-4">
       {/* 1. Loan / attribution first */}
+      <PcafFinancingPositionPanel
+        loanType={loanType}
+        counterpartyId={resolvedCounterpartyId || propCounterpartyId}
+        reportingYear={reportingYear}
+        selection={currentBinding}
+        currentOutstanding={formData.outstandingLoan}
+        preferredFacilityId={preferredFacilityId}
+        preferredSnapshotId={preferredSnapshotId}
+        onSelect={(selection) => {
+          if (!loanInstanceKey) return;
+          const alreadyUsed = Object.entries(bindingsByLoan).some(
+            ([key, bound]) => key !== loanInstanceKey && bound.instanceKey === selection.instanceKey,
+          );
+          if (alreadyUsed) {
+            toast({
+              title: "Facility already selected",
+              description: "Each financing facility can be used by only one calculation in this session.",
+              variant: "destructive",
+            });
+            return;
+          }
+          persistInstanceIds({ ...financingInstanceIdsRef.current, [loanInstanceKey]: selection.instanceKey });
+          const amount = outstandingNumber(selection.outstandingAmount);
+          if (amount != null) updateFormData('outstandingLoan', amount);
+          setBindingsByLoan((prev) => ({ ...prev, [loanInstanceKey]: selection }));
+        }}
+        onClear={() => {
+          if (!loanInstanceKey) return;
+          setBindingsByLoan((prev) => {
+            const next = { ...prev };
+            delete next[loanInstanceKey];
+            return next;
+          });
+        }}
+      />
       {loanType === 'mortgage' ? (
         <MortgageFinancialForm
           outstandingLoan={formData.outstandingLoan}
           onUpdateOutstandingLoan={(value) => updateFormData('outstandingLoan', value)}
+          outstandingLocked={Boolean(currentBinding)}
+          currencyLabel={currentBinding?.currency || "PKR"}
         />
       ) : loanType === 'sovereign-debt' ? (
         <SovereignDebtFinancialForm
           outstandingLoan={formData.outstandingLoan}
           onUpdateOutstandingLoan={(value) => updateFormData('outstandingLoan', value)}
+          outstandingLocked={Boolean(currentBinding)}
+          currencyLabel={currentBinding?.currency || "PKR"}
         />
       ) : loanType === 'motor-vehicle-loan' ? (
         <MotorVehicleLoanFinancialForm
           outstandingLoan={formData.outstandingLoan}
           onUpdateOutstandingLoan={(value) => updateFormData('outstandingLoan', value)}
+          outstandingLocked={Boolean(currentBinding)}
+          currencyLabel={currentBinding?.currency || "PKR"}
         />
       ) : loanType === 'commercial-real-estate' ? (
         <CommercialRealEstateFinancialForm
           outstandingLoan={formData.outstandingLoan}
           onUpdateOutstandingLoan={(value) => updateFormData('outstandingLoan', value)}
+          outstandingLocked={Boolean(currentBinding)}
+          currencyLabel={currentBinding?.currency || "PKR"}
         />
       ) : (
         <InputSection
@@ -3120,7 +3200,7 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
           <FieldGrid>
             <FormField
               label="Outstanding amount"
-              unit="PKR"
+              unit={currentBinding?.currency || "PKR"}
               tooltip="How much is currently owed on the loan or investment"
             >
               <FormattedNumberInput
@@ -3130,6 +3210,7 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
                 onChange={(value) => updateFormData('outstandingLoan', value)}
                 onClear={() => updateFormData('outstandingLoan', null)}
                 className={FIELD_INPUT}
+                disabled={Boolean(currentBinding)}
               />
             </FormField>
           </FieldGrid>
@@ -3455,6 +3536,9 @@ export const FinanceEmissionCalculator: React.FC<FinanceEmissionCalculatorProps>
 
       {activeTab === 'facilitated' && (
         <>
+          <p className="text-sm text-slate-600">
+            Facilitated financing stays on the existing PCAF workflow and is not linked to a financing-register facility in this phase.
+          </p>
           {console.log('🔍 Rendering FacilitatedEmissionForm')}
           <FacilitatedEmissionForm 
             corporateStructure={corporateStructure}

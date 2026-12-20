@@ -24,7 +24,7 @@ export function LeaksReleasesSection({
   return (
     <ActivitySectionShell
       icon={Snowflake}
-      title="Leaks and Gas Releases"
+      title="Fugitive Emissions"
       subtitle="Cooling equipment and other gas-containing systems."
       details={
         <div className="space-y-1.5">

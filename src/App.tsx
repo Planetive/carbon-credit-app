@@ -105,6 +105,7 @@ import WorkspaceHome from "@/features/workspace/WorkspaceHome";
 import { PgtGuard } from "@/features/pgt/PgtGuard";
 import AssessmentRegister from "@/features/pgt/AssessmentRegister";
 import ActivityCatalogue from "@/features/pgt/ActivityCatalogue";
+import AssessmentMethodology from "@/features/pgt/AssessmentMethodology";
 import PortfolioOverview from "@/features/pgt/PortfolioOverview";
 import DraftPage from "@/features/pgt/DraftPage";
 import AssessmentWizard from "@/features/pgt/AssessmentWizard";
@@ -207,6 +208,13 @@ const AppRoutes = () => {
               </PgtGuard>
             </CompanyProtectedRoute>
           } />
+          <Route path="/pgt-taxonomy/methodology" element={
+            <CompanyProtectedRoute member>
+              <PgtGuard>
+                <AssessmentMethodology />
+              </PgtGuard>
+            </CompanyProtectedRoute>
+          } />
           <Route path="/pgt-taxonomy/new" element={
             <CompanyProtectedRoute member>
               <PgtGuard>
@@ -261,12 +269,12 @@ const AppRoutes = () => {
             </CompanyProtectedRoute>
           } />
           <Route path="/scenario-building" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <SimpleScenarioBuilding />
             </CompanyProtectedRoute>
           } />
           <Route path="/climate-risk-results" element={
-            <CompanyProtectedRoute>
+            <CompanyProtectedRoute member>
               <ClimateRiskResults />
             </CompanyProtectedRoute>
           } />

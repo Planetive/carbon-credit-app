@@ -31,6 +31,8 @@ interface OverviewEsgProgressCardProps {
   assessmentProgress: number | null;
   impactAreas: EsgImpactArea[];
   onViewAssessment: () => void;
+  title?: string;
+  impactTitle?: string;
 }
 
 const OverviewEsgProgressCard = ({
@@ -39,13 +41,15 @@ const OverviewEsgProgressCard = ({
   assessmentProgress,
   impactAreas,
   onViewAssessment,
+  title = "ESG Progress",
+  impactTitle = "Top Impact Areas",
 }: OverviewEsgProgressCardProps) => {
   const gradientId = `esg-readiness-${useId().replace(/:/g, "")}`;
   return (
     <article className={CARD}>
       <header className="grid grid-cols-[1fr_auto] items-baseline gap-2 mb-2">
         <h2 className="text-[20px] font-semibold text-[#0F172A] leading-tight tracking-[-0.02em]">
-          ESG Progress
+          {title}
         </h2>
         <button
           type="button"
@@ -109,7 +113,7 @@ const OverviewEsgProgressCard = ({
           </div>
 
           <div className="min-w-0">
-            <p className="text-[12px] font-medium text-[#64748B] mb-1.5 leading-tight">Top Impact Areas</p>
+            <p className="text-[12px] font-medium text-[#64748B] mb-1.5 leading-tight">{impactTitle}</p>
             <div className="flex flex-col gap-[9px]">
               {impactAreas.map((area) => {
                 const Icon = area.icon;

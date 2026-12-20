@@ -35,6 +35,8 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { listProjectInputs } from "@/integrations/supabase/projectInputsClient";
 import { USE_JWT_AUTH } from "@/api/config";
+import { getExposureReconciliation, reconciledReportingAmount, type ExposureReconciliation } from "@/api/exposureReconciliation";
+import { CLIMATE_RISK_LEGACY_EXPOSURE_NOTE } from "@/features/climate-risk/legacyExposureSource";
 import { getMyProfile, patchMyProfile } from "@/api/profile";
 import { patchOrganization } from "@/api/organizations";
 import {
@@ -130,6 +132,7 @@ const Dashboard2 = () => {
   const [facilitatedEmissionData, setFacilitatedEmissionData] = useState<any>(null);
   const [riskAssessmentData, setRiskAssessmentData] = useState<any>(null);
   const [portfolioCompanies, setPortfolioCompanies] = useState<any[]>([]);
+  const [portfolioReconciliation, setPortfolioReconciliation] = useState<ExposureReconciliation | null>(null);
   const [portfolioLoading, setPortfolioLoading] = useState(false);
   const [isGeneratingPortfolioPdf, setIsGeneratingPortfolioPdf] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState<string | null>(null);
@@ -528,17 +531,24 @@ const Dashboard2 = () => {
           setPortfolioLoading(true);
           const counterparties = await PortfolioClient.getCounterparties();
           const exposures = await PortfolioClient.getExposures();
-          
-          // Combine counterparty and exposure data
+          const reconciliation = USE_JWT_AUTH
+            ? await getExposureReconciliation(reportingYear, "PKR").catch(() => null)
+            : null;
+          setPortfolioReconciliation(reconciliation);
+
+          // Climate-risk navigation keeps the stored exposure amount.
+          // Portfolio display and the PDF use the reconciled reporting amount when available.
           const companies = counterparties.map(counterparty => {
             const exposure = exposures.find(e => e.counterparty_id === counterparty.id);
+            const amount = exposure?.amount_pkr || 0;
             return {
               id: counterparty.id,
               name: counterparty.name,
               sector: counterparty.sector || 'N/A',
               geography: counterparty.geography || 'N/A',
               counterpartyType: counterparty.counterparty_type || 'SME',
-              amount: exposure?.amount_pkr || 0,
+              amount,
+              reportingAmount: reconciledReportingAmount(reconciliation, counterparty.id, Number(amount) || 0),
               exposureId: exposure?.exposure_id || null,
               probabilityOfDefault: exposure?.probability_of_default ?? 0,
               lossGivenDefault: exposure?.loss_given_default ?? 0,
@@ -620,14 +630,14 @@ const Dashboard2 = () => {
       setPortfolioCompanies(companies);
       setShowDeleteConfirm(null);
       toast({
-        title: "Company deleted",
-        description: "The company has been removed from your portfolio.",
+        title: "Counterparty deleted",
+        description: "The counterparty has been removed from the portfolio.",
       });
     } catch (error: any) {
       console.error('Error deleting company:', error);
       toast({
         title: "Error",
-        description: error.message || "Failed to delete company.",
+        description: error.message || "Failed to delete counterparty.",
         variant: "destructive",
       });
     } finally {
@@ -688,6 +698,12 @@ const Dashboard2 = () => {
         financeEmissions,
         facilitatedEmissions,
         reportingYear,
+        reconciliationNote:
+          portfolioReconciliation?.status === "unreconciled"
+            ? "Registered financing and unmatched legacy exposure are not combined. This report keeps the stored legacy exposure amounts until each relationship is confirmed."
+            : portfolioReconciliation?.consolidated_available
+              ? "Exposure amounts use the reconciled portfolio position for this reporting year."
+              : undefined,
         companies: portfolioCompanies.map((company) => {
           const dqs = dataQualityScoresByCounterparty.get(company.id);
           return {
@@ -695,7 +711,7 @@ const Dashboard2 = () => {
             counterpartyType: company.counterpartyType || "N/A",
             sector: company.sector || "N/A",
             geography: company.geography || "N/A",
-            amount: Number(company.amount || 0),
+            amount: Number(company.reportingAmount ?? company.amount ?? 0),
             probabilityOfDefault: Number(company.probabilityOfDefault || 0),
             lossGivenDefault: Number(company.lossGivenDefault || 0),
             tenor: Number(company.tenor || 0),
@@ -847,7 +863,7 @@ const Dashboard2 = () => {
   // Section title mapping
   const sectionTitles: Record<string, string> = {
     'overview': 'Executive Dashboard',
-    'portfolio': 'PCAF Accounting',
+    'portfolio': 'Portfolio Carbon Accounting',
     'projects': 'Project & Asset Register',
     'reports': 'Reporting & Disclosures',
     'esg': 'ESG Assessment',
@@ -976,8 +992,9 @@ const Dashboard2 = () => {
               >
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="text-3xl font-bold text-gray-900 mb-2">PCAF Accounting</h2>
-                    <p className="text-gray-600">View and manage your portfolio companies</p>
+                    <h2 className="text-3xl font-bold text-gray-900 mb-2">Portfolio Carbon Accounting</h2>
+                    <p className="text-gray-600">Manage counterparty exposures and associated carbon emissions assessments.</p>
+                    <p className="text-sm text-gray-600 mt-2 max-w-3xl">{CLIMATE_RISK_LEGACY_EXPOSURE_NOTE}</p>
                   </div>
                   <div className="flex items-center gap-3">
                     <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
@@ -987,7 +1004,7 @@ const Dashboard2 = () => {
                         className="bg-white text-[#0F6E56] border border-[#BFE3D3] hover:bg-[#EAF7F1] hover:border-[#9ECFB8] shadow-md disabled:opacity-60"
                       >
                         <Download className="h-4 w-4 mr-2" />
-                        {isGeneratingPortfolioPdf ? "Generating PDF..." : "Portfolio Report"}
+                        {isGeneratingPortfolioPdf ? "Generating PDF..." : "Portfolio Emissions Report"}
                       </Button>
                     </motion.div>
                     <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
@@ -1016,7 +1033,7 @@ const Dashboard2 = () => {
                         className="bg-white text-[#0F6E56] border border-[#BFE3D3] hover:bg-[#EAF7F1] hover:border-[#9ECFB8] shadow-md"
                       >
                         <BarChart3 className="h-4 w-4 mr-2" />
-                        Risk Analysis
+                        Climate Risk Analysis
                       </Button>
                     </motion.div>
                     <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
@@ -1025,7 +1042,7 @@ const Dashboard2 = () => {
                         className="bg-gradient-to-r from-[#1C7A53] to-[#1D9E75] hover:from-[#0F6E56] hover:to-[#1C7A53] text-white shadow-lg shadow-[0_10px_24px_-8px_rgba(29,158,117,0.35)]"
                       >
                         <Plus className="h-4 w-4 mr-2" />
-                        Add Company
+                        Add Counterparty
                       </Button>
                     </motion.div>
                   </div>
@@ -1036,7 +1053,7 @@ const Dashboard2 = () => {
               {portfolioLoading ? (
                 <div className="text-center py-12">
                   <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#1D9E75]"></div>
-                  <p className="mt-4 text-gray-600">Loading companies...</p>
+                  <p className="mt-4 text-gray-600">Loading counterparties...</p>
                 </div>
               ) : portfolioCompanies.length === 0 ? (
                 <motion.div
@@ -1047,15 +1064,15 @@ const Dashboard2 = () => {
                   <div className="w-20 h-20 bg-[#EAF7F1] rounded-3xl flex items-center justify-center mx-auto mb-6 border border-[#BFE3D3]/60">
                     <FileText className="h-10 w-10 text-[#1A5C4A]" />
                   </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">No companies yet</h3>
-                  <p className="text-gray-600 mb-6">Start building your portfolio by adding companies</p>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">No counterparties yet</h3>
+                  <p className="text-gray-600 mb-6">Start the counterparty portfolio by adding a financing counterparty.</p>
                   <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                     <Button
                       onClick={() => navigate('/bank-portfolio')}
                       className="bg-gradient-to-r from-[#1C7A53] to-[#1D9E75] hover:from-[#0F6E56] hover:to-[#1C7A53] text-white shadow-lg shadow-[0_10px_24px_-8px_rgba(29,158,117,0.35)]"
                     >
                       <Plus className="h-4 w-4 mr-2" />
-                      Add Your First Company
+                      Add Counterparty
                     </Button>
                   </motion.div>
                 </motion.div>
@@ -1089,18 +1106,20 @@ const Dashboard2 = () => {
                             </div>
                             <div className="space-y-2">
                               <div className="flex items-center justify-between text-sm">
-                                <span className="text-gray-500">Sector</span>
+                                <span className="text-gray-500">Industry Sector</span>
                                 <span className="font-semibold text-gray-900">{company.sector}</span>
                               </div>
                               <div className="flex items-center justify-between text-sm">
-                                <span className="text-gray-500">Geography</span>
+                                <span className="text-gray-500">Geographic Location</span>
                                 <span className="font-semibold text-gray-900">{company.geography}</span>
                               </div>
-                              {company.amount > 0 && (
+                              {Number(company.reportingAmount ?? company.amount) > 0 && (
                                 <div className="flex items-center justify-between text-sm pt-2 border-t border-gray-100">
-                                  <span className="text-gray-500">Amount</span>
+                                  <span className="text-gray-500">
+                                    {portfolioReconciliation?.consolidated_available ? "Reconciled Financing Amount" : "Recorded Financing Amount"}
+                                  </span>
                                   <span className="font-bold text-[#0F6E56]">
-                                    {company.amount.toLocaleString(undefined, { maximumFractionDigits: 0 })} PKR
+                                    {Number(company.reportingAmount ?? company.amount).toLocaleString(undefined, { maximumFractionDigits: 0 })} PKR
                                   </span>
                                 </div>
                               )}
@@ -1152,10 +1171,10 @@ const Dashboard2 = () => {
                       <CardHeader>
                         <CardTitle className="flex items-center gap-2 text-red-600">
                           <Trash2 className="h-5 w-5" />
-                          Delete Company
+                          Delete Counterparty
                         </CardTitle>
                         <CardDescription>
-                          Are you sure you want to delete this company? This action cannot be undone.
+                          Are you sure you want to delete this counterparty? This action cannot be undone.
                         </CardDescription>
                       </CardHeader>
                       <CardContent>

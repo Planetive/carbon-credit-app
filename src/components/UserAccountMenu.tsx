@@ -254,7 +254,7 @@ const UserAccountMenu = ({
                   className="cursor-pointer"
                 >
                   <FileText className="mr-2 h-4 w-4" />
-                  <span>PCAF Accounting</span>
+                  <span>Portfolio Carbon Accounting</span>
                 </DropdownMenuItem>
               </>
             ) : (
@@ -272,12 +272,12 @@ const UserAccountMenu = ({
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => navigate("/esg-health-check")} className="cursor-pointer">
               <BarChart3 className="mr-2 h-4 w-4" />
-              <span>ESG Assessment</span>
+              <span>{userType === "financial_institution" ? "ESG Readiness Assessment" : "ESG Assessment"}</span>
             </DropdownMenuItem>
             {showCalculator && (
               <DropdownMenuItem onClick={() => navigate("/emission-calculator")} className="cursor-pointer">
                 <Factory className="mr-2 h-4 w-4" />
-                <span>GHG Inventory</span>
+                <span>{userType === "financial_institution" ? "Operational GHG Inventory" : "GHG Inventory"}</span>
               </DropdownMenuItem>
             )}
             {!grantNavigation && userType === "corporate" && (

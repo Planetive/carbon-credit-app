@@ -337,7 +337,7 @@ const AppHeader = () => {
                       className="cursor-pointer"
                     >
                       <FileText className="mr-2 h-4 w-4" />
-                      <span>PCAF Accounting</span>
+                      <span>Portfolio Carbon Accounting</span>
                     </DropdownMenuItem>
                   </>
                 ) : (
@@ -363,7 +363,7 @@ const AppHeader = () => {
                   className="cursor-pointer"
                 >
                   <BarChart3 className="mr-2 h-4 w-4" />
-                  <span>ESG Assessment</span>
+                  <span>{userType === "financial_institution" ? "ESG Readiness Assessment" : "ESG Assessment"}</span>
                 </DropdownMenuItem>
                 {showCalculator && (
                   <DropdownMenuItem
@@ -371,7 +371,7 @@ const AppHeader = () => {
                     className="cursor-pointer"
                   >
                     <Factory className="mr-2 h-4 w-4" />
-                    <span>GHG Inventory</span>
+                    <span>{userType === "financial_institution" ? "Operational GHG Inventory" : "GHG Inventory"}</span>
                   </DropdownMenuItem>
                 )}
                 {!grantNavigation && userType === "corporate" && (
@@ -592,7 +592,7 @@ const AppHeader = () => {
                                   }`}
                                 >
                                   <FileText className="h-4 w-4" />
-                                  <span>PCAF Accounting</span>
+                                  <span>Portfolio Carbon Accounting</span>
                                 </button>
                               </>
                             ) : (
@@ -644,7 +644,7 @@ const AppHeader = () => {
                               }`}
                             >
                               <BarChart3 className="h-4 w-4" />
-                              <span>ESG Assessment</span>
+                              <span>{userType === "financial_institution" ? "ESG Readiness Assessment" : "ESG Assessment"}</span>
                             </button>
                             {showCalculator && (
                               <button
@@ -660,7 +660,7 @@ const AppHeader = () => {
                                 }`}
                               >
                                 <Factory className="h-4 w-4" />
-                                <span>GHG Inventory</span>
+                                <span>{userType === "financial_institution" ? "Operational GHG Inventory" : "GHG Inventory"}</span>
                               </button>
                             )}
                             {!grantNavigation && userType === "corporate" && (

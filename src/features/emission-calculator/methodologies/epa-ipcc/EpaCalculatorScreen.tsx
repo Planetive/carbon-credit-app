@@ -40,12 +40,17 @@ import { useToast } from "@/hooks/use-toast";
 import { EmissionData } from "@/components/emissions/shared/types";
 import { loadEpaIpccResults, type EpaIpccResultsData } from "@/lib/epaIpccResults";
 import { buildEpaSidebarDisplay } from "./epaSidebarTotals";
-import { EpaReportingYearControl } from "@/features/emission-calculator/results/EpaReportingYearControl";
-import {
-  readSelectedReportingYear,
-  writeSelectedReportingYear,
-} from "@/features/emission-calculator/results/reportingYear";
+import { readSelectedReportingYear } from "@/features/emission-calculator/results/reportingYear";
 import { useReportingYearSync } from "@/components/enterprise/ReportingPeriodControl";
+import {
+  CalculationWorkspace,
+  CalculatorNavFrame,
+  CategoryNavButton,
+  GhgCalculatorLayout,
+  ScopeNavButton,
+} from "@/features/emission-calculator/workspace/GhgCalculatorWorkspace";
+import { buildEpaInventorySummary } from "@/features/emission-calculator/workspace/inventorySummary";
+import { Scope3CalculationBridge } from "@/features/emission-calculator/workspace/Scope3CalculationBridge";
 import {
   blockEpaCompanySnapshot,
   blockEpaWizardHandoff,
@@ -109,7 +114,7 @@ const SCOPE1_CATEGORY_TO_ACTIVITY: Record<string, Scope1ActivityGroupId | null> 
 const EPA_SCOPE1_CATEGORIES: EpaSidebarCategory[] = [
   {
     id: "scope1Screening",
-    title: "Source screening",
+    title: "Emission Source Applicability",
     icon: Info,
     description: "Which Scope 1 sources apply to your organization",
     group: "activity",
@@ -123,14 +128,14 @@ const EPA_SCOPE1_CATEGORIES: EpaSidebarCategory[] = [
   },
   {
     id: "vehiclesMobile",
-    title: "Vehicles and Mobile Equipment",
+    title: "Mobile Combustion",
     icon: Car,
     description: "Fuel burned in company vehicles and mobile equipment",
     group: "activity",
   },
   {
     id: "leaksReleases",
-    title: "Leaks and Gas Releases",
+    title: "Fugitive Emissions",
     icon: Snowflake,
     description: "GHGs from cooling equipment and other gas-containing systems",
     group: "activity",
@@ -863,426 +868,150 @@ const EmissionCalculatorEPA = () => {
     saveLCAPreferences(true, "lca");
   };
 
+  const inventorySummary = buildEpaInventorySummary(sidebarDisplay);
+  const activeScopeItem = sidebarItems.find((scope) => scope.id === activeScope);
+  const activeCategoryItem = activeScopeItem?.categories.find((category) => category.id === activeCategory);
+  const workspaceTitle =
+    calculationMode === "lca"
+      ? "LCA Input"
+      : activeCategoryItem
+        ? `${activeScopeItem?.title} · ${activeCategoryItem.title}`
+        : "Select a category";
+  const workspaceDescription =
+    calculationMode === "lca"
+      ? "Enter emissions directly from lifecycle assessment studies."
+      : activeCategoryItem?.description || "Choose a category from the inventory navigation.";
+  const wideForm =
+    activeScope === "scope3" ||
+    activeCategory === "stationaryCombustion" ||
+    activeCategory === "vehiclesMobile";
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50 flex flex-col lg:flex-row lg:items-start">
-      {/* Sidebar — sticky while the form scrolls; scrolls itself if taller than the viewport */}
-      {calculationMode !== "lca" && (
-        <div className="w-full lg:w-80 lg:shrink-0 bg-white/80 backdrop-blur-sm border-b lg:border-b-0 lg:border-r border-gray-200/50 flex flex-col shadow-sm lg:sticky lg:top-0 lg:max-h-screen lg:overflow-y-auto custom-scrollbar">
-          <div className="px-4 sm:px-6 md:px-8 py-4 sm:py-6 border-b border-gray-200/50 bg-gradient-to-br from-white to-gray-50/50">
-            <div className="flex items-center justify-between mb-4 sm:mb-6">
-              <Button
-                variant="ghost"
-                onClick={() => navigate("/dashboard")}
-                className="text-gray-600 hover:text-[#1D9E75] hover:bg-[#EAF7F1]/50 rounded-lg px-3 py-2 transition-all duration-200"
-              >
-                <ArrowLeft className="h-4 w-4 mr-2" />
-                <span className="text-sm font-medium">Back</span>
-              </Button>
-              <Button
-                variant="ghost"
-                onClick={() => navigate("/emission-results-calculator")}
-                className="text-gray-600 hover:text-[#1D9E75] hover:bg-[#EAF7F1]/50 rounded-lg px-3 py-2 transition-all duration-200"
-              >
-                <span className="text-sm font-medium">Results</span>
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Button>
-            </div>
-            <div className="flex items-center gap-3 sm:gap-4">
-              <div className="p-3 sm:p-3.5 bg-gradient-to-br from-[#1C7A53] to-[#1D9E75] rounded-2xl shadow-lg">
-                <Factory className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
-                  EPA
-                </h1>
-              </div>
-            </div>
-          </div>
-
-          {/* Summary cards */}
-          <div className="p-6 border-b border-gray-200/50 bg-gradient-to-b from-white to-gray-50/30" key={`summary-${resetKey}`}>
-            <div className="grid grid-cols-1 gap-4 mb-4">
-              <Card className="bg-gradient-to-br from-red-50 to-red-100/50 border-2 border-red-200/50">
-                <CardContent className="p-4">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <div className="text-2xl font-extrabold text-red-600">
-                      {sidebarDisplay.scope1Label}
-                    </div>
-                    <div className="text-xs font-semibold text-red-700/80 uppercase tracking-wide text-right">
-                      Scope 1
-                      <div className="normal-case tracking-normal">{sidebarDisplay.unit}</div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-              <Card className="bg-gradient-to-br from-yellow-50 to-yellow-100/50 border-2 border-yellow-200/50">
-                <CardContent className="p-4">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <div className="text-2xl font-extrabold text-yellow-600">
-                      {sidebarDisplay.scope2Label}
-                    </div>
-                    <div className="text-xs font-semibold text-yellow-700/80 uppercase tracking-wide text-right">
-                      Scope 2
-                      <div className="normal-case tracking-normal">{sidebarDisplay.unit}</div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-              <Card className="bg-gradient-to-br from-blue-50 to-blue-100/50 border-2 border-blue-200/50">
-                <CardContent className="p-4">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <div className="text-2xl font-extrabold text-blue-600">
-                      {sidebarDisplay.scope3Label}
-                    </div>
-                    <div className="text-xs font-semibold text-blue-700/80 uppercase tracking-wide text-right">
-                      Scope 3
-                      <div className="normal-case tracking-normal">{sidebarDisplay.unit}</div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-              <Card className="bg-gradient-to-br from-teal-50 to-emerald-50 border-2 border-[#BFE3D3]/50">
-                <CardContent className="p-4">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <div className="text-2xl font-extrabold bg-gradient-to-r from-[#1D9E75] to-emerald-600 bg-clip-text text-transparent">
-                      {sidebarDisplay.grandLabel}
-                    </div>
-                    <div className="text-xs font-semibold text-[#0F6E56]/80 uppercase tracking-wide text-right">
-                      Total
-                      <div className="normal-case tracking-normal">{sidebarDisplay.unit}</div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-            <EpaReportingYearControl
-              year={reportingYear}
-              onChange={(year) => {
-                writeSelectedReportingYear(year);
-                setReportingYear(year);
-              }}
-            />
-            {sidebarDisplay.compactNote ? (
-              <p className="mt-3 text-xs leading-snug text-gray-500 line-clamp-2">
-                {sidebarDisplay.compactNote}
-              </p>
-            ) : null}
-          </div>
-
-          {/* Navigation */}
-          <div className="flex-1 p-4 sm:p-6">
-            <nav className="space-y-3">
+    <GhgCalculatorLayout
+      nav={
+        calculationMode !== "lca" ? (
+          <CalculatorNavFrame
+            title="EPA"
+            onBack={() => navigate("/dashboard")}
+            onResults={() => navigate("/emission-results-calculator")}
+          >
+            <div className="space-y-1">
               {sidebarItems.map((scope) => (
                 <div key={scope.id}>
-                  <button
+                  <ScopeNavButton
+                    title={scope.title}
+                    icon={scope.icon}
+                    active={activeScope === scope.id}
+                    expanded={Boolean(expandedScopes[scope.id])}
                     onClick={() => toggleScope(scope.id)}
-                    className={`w-full flex items-center justify-between px-4 py-3 text-sm font-semibold rounded-xl transition-all duration-200 ${
-                      activeScope === scope.id
-                        ? "bg-gradient-to-r from-[#1D9E75] to-emerald-500 text-white shadow-lg shadow-[0_10px_24px_-8px_rgba(29,158,117,0.35)]"
-                        : "text-gray-700 hover:bg-gray-100/80 hover:shadow-sm"
-                    }`}
-                  >
-                    <div className="flex items-center space-x-3">
-                      <scope.icon
-                        className={`h-5 w-5 ${activeScope === scope.id ? "text-white" : "text-gray-600"}`}
-                      />
-                      <span>{scope.title}</span>
-                    </div>
-                    {expandedScopes[scope.id] ? (
-                      <ChevronDown
-                        className={`h-4 w-4 transition-transform ${
-                          activeScope === scope.id ? "text-white" : "text-gray-500"
-                        }`}
-                      />
-                    ) : (
-                      <ChevronRight
-                        className={`h-4 w-4 transition-transform ${
-                          activeScope === scope.id ? "text-white" : "text-gray-500"
-                        }`}
-                      />
-                    )}
-                  </button>
-
-                  {expandedScopes[scope.id] && (
-                    <div className="ml-2 mt-2 space-y-1.5 pl-2 border-l-2 border-gray-200/50">
+                  />
+                  {expandedScopes[scope.id] ? (
+                    <div className="ml-2 mt-1 space-y-0.5 border-l border-slate-200 pl-1">
                       {scope.id === "scope1" ? (
-                        <div className="space-y-3">
-                          {SCOPE1_NAV_GROUPS.map((group, groupIndex) => {
-                            const groupCategories = scope.categories.filter((c) => {
-                              if ((c as EpaSidebarCategory).group !== group.id) return false;
-                              const activityId = SCOPE1_CATEGORY_TO_ACTIVITY[c.id];
-                              if (activityId == null) return true; // screening always visible
-                              // Hide forms marked not applicable; screening remains editable.
-                              return isGroupVisible(scope1Screening, activityId);
-                            });
-                            if (groupCategories.length === 0) return null;
-                            return (
-                              <div key={group.id} className={groupIndex > 0 ? "pt-3 border-t border-gray-200/50" : ""}>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setScope1GroupsExpanded((prev) => ({ ...prev, [group.id]: !prev[group.id] }))
-                                  }
-                                  className={`w-full flex items-center justify-between gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-lg transition-all duration-200 text-left ${group.headerClass}`}
-                                >
-                                  <span className="flex-1 min-w-0 text-left leading-snug">{group.label}</span>
-                                  {scope1GroupsExpanded[group.id] ? (
-                                    <ChevronDown className="h-4 w-4 shrink-0" />
-                                  ) : (
-                                    <ChevronRight className="h-4 w-4 shrink-0" />
-                                  )}
-                                </button>
-                                {scope1GroupsExpanded[group.id] && (
-                                  <div className="mt-1.5 space-y-1">
-                                    {groupCategories.map((category) => {
-                                      const epaCategory = category as EpaSidebarCategory;
-                                      const isComingSoon = epaCategory.comingSoon === true;
-                                      return (
-                                        <button
-                                          key={category.id}
-                                          onClick={() => handleCategoryClick(scope.id, category.id)}
-                                          className={`w-full flex items-center justify-start gap-3 px-4 py-2.5 text-sm text-left rounded-lg transition-all duration-200 ${
-                                            activeScope === scope.id && activeCategory === category.id
-                                              ? "bg-gradient-to-r from-teal-50 to-emerald-50 text-[#0F6E56] border-l-4 border-[#1D9E75] shadow-sm font-medium"
-                                              : "text-gray-600 hover:bg-gray-50 hover:translate-x-1"
-                                          }`}
-                                        >
-                                          <category.icon
-                                            className={`h-4 w-4 flex-shrink-0 ${
-                                              activeScope === scope.id && activeCategory === category.id
-                                                ? "text-[#1D9E75]"
-                                                : "text-gray-500"
-                                            }`}
-                                          />
-                                          <span className="flex-1 min-w-0 text-left leading-snug">{category.title}</span>
-                                          {isComingSoon && (
-                                            <span className="shrink-0 text-[10px] uppercase tracking-wide font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
-                                              Soon
-                                            </span>
-                                          )}
-                                        </button>
-                                      );
-                                    })}
-                                  </div>
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
+                        SCOPE1_NAV_GROUPS.map((group) => {
+                          const groupCategories = scope.categories.filter((c) => {
+                            if ((c as EpaSidebarCategory).group !== group.id) return false;
+                            const activityId = SCOPE1_CATEGORY_TO_ACTIVITY[c.id];
+                            if (activityId == null) return true;
+                            return isGroupVisible(scope1Screening, activityId);
+                          });
+                          if (groupCategories.length === 0) return null;
+                          return (
+                            <div key={group.id}>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setScope1GroupsExpanded((prev) => ({ ...prev, [group.id]: !prev[group.id] }))
+                                }
+                                className="flex w-full items-center justify-between px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500"
+                              >
+                                <span>{group.label}</span>
+                                {scope1GroupsExpanded[group.id] ? "–" : "+"}
+                              </button>
+                              {scope1GroupsExpanded[group.id]
+                                ? groupCategories.map((category) => (
+                                    <CategoryNavButton
+                                      key={category.id}
+                                      title={category.title}
+                                      icon={category.icon}
+                                      active={activeScope === scope.id && activeCategory === category.id}
+                                      onClick={() => handleCategoryClick(scope.id, category.id)}
+                                    />
+                                  ))
+                                : null}
+                            </div>
+                          );
+                        })
                       ) : scope.id === "scope2" ? (
                         scope.categories.map((category) => (
-                          <button
+                          <CategoryNavButton
                             key={category.id}
+                            title={category.title}
+                            icon={category.icon}
+                            active={activeScope === scope.id && activeCategory === category.id}
                             onClick={() => handleCategoryClick(scope.id, category.id)}
-                            className={`w-full flex items-center justify-start space-x-3 px-4 py-2.5 text-sm text-left rounded-lg transition-all duration-200 ${
-                              activeScope === scope.id && activeCategory === category.id
-                                ? "bg-gradient-to-r from-teal-50 to-emerald-50 text-[#0F6E56] border-l-4 border-[#1D9E75] shadow-sm font-medium"
-                                : "text-gray-600 hover:bg-gray-50 hover:translate-x-1"
-                            }`}
-                          >
-                            <category.icon
-                              className={`h-4 w-4 flex-shrink-0 ${
-                                activeScope === scope.id && activeCategory === category.id
-                                  ? "text-[#1D9E75]"
-                                  : "text-gray-500"
-                              }`}
-                            />
-                            <span className="flex items-center gap-1.5 text-left">
-                              {category.title}
-                              {category.id === "heatSteam" && (
-                                <Tooltip>
-                                  <TooltipTrigger asChild>
-                                    <Info className="h-3.5 w-3.5 text-gray-400 hover:text-[#1D9E75]" />
-                                  </TooltipTrigger>
-                                  <TooltipContent className="text-xs max-w-xs">
-                                    Purchased Heat and Steam
-                                  </TooltipContent>
-                                </Tooltip>
-                              )}
-                            </span>
-                          </button>
+                          />
                         ))
                       ) : (
-                        <div className="space-y-3">
-                          {/* Upstream group */}
-                          <div>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setScope3GroupsExpanded((prev) => ({ ...prev, upstream: !prev.upstream }))
-                              }
-                              className="w-full flex items-center justify-between px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#0F6E56]/90 hover:bg-[#EAF7F1]/50 rounded-lg transition-all duration-200"
-                            >
-                              <span>Upstream emissions</span>
-                              {scope3GroupsExpanded.upstream ? (
-                                <ChevronDown className="h-4 w-4" />
-                              ) : (
-                                <ChevronRight className="h-4 w-4" />
-                              )}
-                            </button>
-                            {scope3GroupsExpanded.upstream && (
-                              <div className="mt-1.5 space-y-1">
-                                {scope.categories
-                                  .filter((c: any) => c.group === "upstream")
-                                  .map((category: any) => (
-                                    <button
-                                      key={category.id}
-                                      onClick={() => handleCategoryClick(scope.id, category.id)}
-                                      className={`w-full flex items-center justify-start space-x-3 px-4 py-2.5 text-sm text-left rounded-lg transition-all duration-200 ${
-                                        activeScope === scope.id && activeCategory === category.id
-                                          ? "bg-gradient-to-r from-teal-50 to-emerald-50 text-[#0F6E56] border-l-4 border-[#1D9E75] shadow-sm font-medium"
-                                          : "text-gray-600 hover:bg-gray-50 hover:translate-x-1"
-                                      }`}
-                                    >
-                                      <category.icon
-                                        className={`h-4 w-4 flex-shrink-0 ${
-                                          activeScope === scope.id && activeCategory === category.id
-                                            ? "text-[#1D9E75]"
-                                            : "text-gray-500"
-                                        }`}
+                        <div className="space-y-1">
+                          {(["upstream", "downstream"] as const).map((group) => (
+                            <div key={group}>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setScope3GroupsExpanded((prev) => ({ ...prev, [group]: !prev[group] }))
+                                }
+                                className="flex w-full items-center justify-between px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500"
+                              >
+                                <span>{group === "upstream" ? "Upstream" : "Downstream"}</span>
+                                {scope3GroupsExpanded[group] ? "–" : "+"}
+                              </button>
+                              {scope3GroupsExpanded[group]
+                                ? scope.categories
+                                    .filter((c: { group?: string }) => c.group === group)
+                                    .map((category) => (
+                                      <CategoryNavButton
+                                        key={category.id}
+                                        title={category.title}
+                                        icon={category.icon}
+                                        active={activeScope === scope.id && activeCategory === category.id}
+                                        onClick={() => handleCategoryClick(scope.id, category.id)}
                                       />
-                                      <span className="text-left">{category.title}</span>
-                                    </button>
-                                  ))}
-                              </div>
-                            )}
-                          </div>
-
-                          {/* Downstream group */}
-                          <div className="pt-3 border-t border-gray-200/50">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setScope3GroupsExpanded((prev) => ({
-                                  ...prev,
-                                  downstream: !prev.downstream,
-                                }))
-                              }
-                              className="w-full flex items-center justify-between px-4 py-2 text-xs font-bold uppercase tracking-wider text-purple-700/90 hover:bg-purple-50/50 rounded-lg transition-all duration-200"
-                            >
-                              <span>Downstream emissions</span>
-                              {scope3GroupsExpanded.downstream ? (
-                                <ChevronDown className="h-4 w-4" />
-                              ) : (
-                                <ChevronRight className="h-4 w-4" />
-                              )}
-                            </button>
-                            {scope3GroupsExpanded.downstream && (
-                              <div className="mt-1.5 space-y-1">
-                                {scope.categories
-                                  .filter((c: any) => c.group === "downstream")
-                                  .map((category: any) => (
-                                    <button
-                                      key={category.id}
-                                      onClick={() => handleCategoryClick(scope.id, category.id)}
-                                      className={`w-full flex items-center justify-start space-x-3 px-4 py-2.5 text-sm text-left rounded-lg transition-all duration-200 ${
-                                        activeScope === scope.id && activeCategory === category.id
-                                          ? "bg-gradient-to-r from-teal-50 to-emerald-50 text-[#0F6E56] border-l-4 border-[#1D9E75] shadow-sm font-medium"
-                                          : "text-gray-600 hover:bg-gray-50 hover:translate-x-1"
-                                      }`}
-                                    >
-                                      <category.icon
-                                        className={`h-4 w-4 flex-shrink-0 ${
-                                          activeScope === scope.id && activeCategory === category.id
-                                            ? "text-[#1D9E75]"
-                                            : "text-gray-500"
-                                        }`}
-                                      />
-                                      <span className="text-left">{category.title}</span>
-                                    </button>
-                                  ))}
-                              </div>
-                            )}
-                          </div>
+                                    ))
+                                : null}
+                            </div>
+                          ))}
                         </div>
                       )}
                     </div>
-                  )}
+                  ) : null}
                 </div>
               ))}
-            </nav>
-          </div>
-        </div>
-      )}
-
-      {/* Main content — scrolls with the page */}
-      <div className="flex-1 flex flex-col min-w-0">
-        {/* Header with mode switch */}
-        {(calculationMode === "manual" || calculationMode === "lca") && (
-          <header className="bg-white/80 backdrop-blur-sm border-b border-gray-200/50 px-3 sm:px-4 py-3 sm:py-4 shadow-sm">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6">
-              <div className="flex-1 min-w-0">
-                {calculationMode === "manual" ? (
-                  // Scope 1 activity forms render their own title — avoid a second loud header.
-                  activeScope === "scope1" && activeCategory !== "scope1Screening" ? (
-                    <p className="text-sm text-gray-500">
-                      {sidebarItems
-                        .find((s) => s.id === activeScope)
-                        ?.categories.find((c) => c.id === activeCategory)?.description ||
-                        "Direct emission sources"}
-                    </p>
-                  ) : (
-                  <>
-                    <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-1">
-                      {(() => {
-                        const scope = sidebarItems.find((s) => s.id === activeScope);
-                        const category = scope?.categories.find((c) => c.id === activeCategory);
-                        if (!category) return "Select a category";
-                        if (activeScope === "scope1" && activeCategory === "scope1Screening") {
-                          return "Scope 1";
-                        }
-                        return `${scope?.title} · ${category.title}`;
-                      })()}
-                    </h2>
-                    <p className="text-gray-500 text-sm">
-                      {(() => {
-                        const category = sidebarItems
-                          .find((s) => s.id === activeScope)
-                          ?.categories.find((c) => c.id === activeCategory);
-                        if (activeScope === "scope1" && activeCategory === "scope1Screening") {
-                          return "Identify which direct emission sources apply";
-                        }
-                        return (
-                          category?.description ||
-                          "Choose a category from the sidebar to start calculating"
-                        );
-                      })()}
-                    </p>
-                  </>
-                  )
-                ) : (
-                  <>
-                    <h2 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 bg-clip-text text-transparent mb-2">
-                      LCA Input Mode
-                    </h2>
-                    <p className="text-gray-600 text-sm sm:text-base">
-                      Enter your emissions data directly from your lifecycle assessment studies
-                    </p>
-                  </>
-                )}
-              </div>
-              <div className="flex items-center gap-2 sm:gap-3 self-start md:self-auto">
-                <div className="flex items-center gap-3 sm:gap-4 px-3 sm:px-4 py-2 bg-gray-50 rounded-full border border-gray-200/50">
-                <span className="text-xs sm:text-sm font-semibold text-gray-700">Manual</span>
-                <Switch
-                  checked={calculationMode === "lca"}
-                  onCheckedChange={(checked) => {
-                    if (checked) {
-                      setShowSwitchToLCADialog(true);
-                    } else {
-                      handleSwitchToManual();
-                    }
-                  }}
-                  className="data-[state=checked]:bg-[#1D9E75]"
-                />
-                <span className="text-xs sm:text-sm font-semibold text-gray-700">LCA</span>
-                </div>
-              </div>
             </div>
-          </header>
-        )}
-
-        {/* Switch confirmation */}
+          </CalculatorNavFrame>
+        ) : null
+      }
+    >
+      <CalculationWorkspace
+        categoryKey={`${activeScope}:${activeCategory}:${calculationMode}:${resetKey}`}
+        summary={inventorySummary}
+        title={workspaceTitle}
+        description={workspaceDescription}
+        wideForm={wideForm}
+        toolbar={
+          <div className="flex items-center gap-2 rounded-md border border-slate-200 bg-white px-2 py-1">
+            <span className="text-xs font-medium text-slate-600">Manual</span>
+            <Switch
+              checked={calculationMode === "lca"}
+              onCheckedChange={(checked) => {
+                if (checked) setShowSwitchToLCADialog(true);
+                else handleSwitchToManual();
+              }}
+            />
+            <span className="text-xs font-medium text-slate-600">LCA</span>
+          </div>
+        }
+      >
         <AlertDialog open={showSwitchToLCADialog} onOpenChange={setShowSwitchToLCADialog}>
           <AlertDialogContent>
             <AlertDialogHeader>
@@ -1299,11 +1028,8 @@ const EmissionCalculatorEPA = () => {
               <AlertDialogCancel>Cancel</AlertDialogCancel>
               <AlertDialogAction
                 onClick={() => {
-                  if (calculationMode === "lca") {
-                    handleSwitchToManual();
-                  } else {
-                    handleSwitchToLCA();
-                  }
+                  if (calculationMode === "lca") handleSwitchToManual();
+                  else handleSwitchToLCA();
                   setShowSwitchToLCADialog(false);
                 }}
                 className="bg-red-600 hover:bg-red-700"
@@ -1314,27 +1040,18 @@ const EmissionCalculatorEPA = () => {
           </AlertDialogContent>
         </AlertDialog>
 
-        {/* Content */}
-        <main className="flex-1 p-3 sm:p-4 bg-gradient-to-br from-gray-50/50 via-white to-gray-50/50" data-content-area>
-          {calculationMode === "lca" && (
-            <div className="w-full max-w-none">
-              <Card className="bg-white/90 backdrop-blur-sm border border-gray-200/50 shadow-xl rounded-2xl">
-                <CardContent className="p-4 sm:p-6">
-                  <LCAQuestionnaire
-                    emissionData={emissionData}
-                    setEmissionData={setEmissionData}
-                    showInitialQuestion={false}
-                    showHeader={false}
-                    onSwitchToManual={() => setShowSwitchToLCADialog(true)}
-                    onComplete={() => {
-                      // no-op
-                    }}
-                  />
-                </CardContent>
-              </Card>
-            </div>
-          )}
+        {calculationMode === "lca" ? (
+          <LCAQuestionnaire
+            emissionData={emissionData}
+            setEmissionData={setEmissionData}
+            showInitialQuestion={false}
+            showHeader={false}
+            onSwitchToManual={() => setShowSwitchToLCADialog(true)}
+            onComplete={() => {}}
+          />
+        ) : null}
 
+        <div data-content-area>
           {calculationMode === "manual" && (
             <>
               {activeScope === "scope1" &&
@@ -1350,9 +1067,7 @@ const EmissionCalculatorEPA = () => {
 
               {activeScope === "scope1" && activeCategory === "scope1Screening" && (
                 <div className="w-full" key={`scope1-screening-${resetKey}`}>
-                  <Card className="bg-white border border-gray-200/60 shadow-sm rounded-2xl">
-                    <CardContent className="p-4 sm:p-6">
-                      <SourceScreeningPanel
+                                                            <SourceScreeningPanel
                         screening={scope1Screening}
                         onChange={(next) => {
                           setScope1Screening(next);
@@ -1368,9 +1083,7 @@ const EmissionCalculatorEPA = () => {
                           setActiveCategory(nextId || "scope1Screening");
                         }}
                       />
-                    </CardContent>
-                  </Card>
-                </div>
+                                                      </div>
               )}
 
               {activeScope === "scope1" &&
@@ -1378,9 +1091,7 @@ const EmissionCalculatorEPA = () => {
                 activeCategory === "stationaryCombustion" &&
                 isGroupVisible(scope1Screening, "stationary") && (
                 <div className="w-full" key={`stationary-${resetKey}`}>
-                  <Card className="bg-white border border-gray-200/60 shadow-sm rounded-2xl">
-                    <CardContent className="p-4 sm:p-6">
-                      <StationaryCombustionSection
+                                                            <StationaryCombustionSection
                         onDataChange={handleFuelDataChange}
                         companyContext={!!companyContext}
                         counterpartyId={companyContext?.counterpartyId}
@@ -1389,9 +1100,7 @@ const EmissionCalculatorEPA = () => {
                         onInventoryChanged={() => void refreshSummaryFromDb()}
                         onSaved={() => void refreshSummaryFromDb()}
                       />
-                    </CardContent>
-                  </Card>
-                </div>
+                                                      </div>
               )}
 
               {activeScope === "scope1" &&
@@ -1399,9 +1108,7 @@ const EmissionCalculatorEPA = () => {
                 activeCategory === "vehiclesMobile" &&
                 isGroupVisible(scope1Screening, "vehicles_mobile") && (
                 <div className="w-full" key={`vehicles-${resetKey}`}>
-                  <Card className="bg-white border border-gray-200/60 shadow-sm rounded-2xl">
-                    <CardContent className="p-4 sm:p-6">
-                      <VehiclesMobileSection
+                                                            <VehiclesMobileSection
                         onDataChange={(kg) =>
                           handleMobileFuelDataChange([{ emissions: kg }])
                         }
@@ -1410,9 +1117,7 @@ const EmissionCalculatorEPA = () => {
                         onSaveAndNext={navigateToNextCategory}
                         onInventoryChanged={() => void refreshSummaryFromDb()}
                       />
-                    </CardContent>
-                  </Card>
-                </div>
+                                                      </div>
               )}
 
               {activeScope === "scope1" &&
@@ -1420,18 +1125,14 @@ const EmissionCalculatorEPA = () => {
                 activeCategory === "leaksReleases" &&
                 isGroupVisible(scope1Screening, "leaks_releases") && (
                 <div className="w-full" key={`leaks-${resetKey}`}>
-                  <Card className="bg-white border border-gray-200/60 shadow-sm rounded-2xl">
-                    <CardContent className="p-4 sm:p-6">
-                      <LeaksReleasesSection
+                                                            <LeaksReleasesSection
                         onDataChange={handleRefrigerantDataChange}
                         onSaveAndNext={navigateToNextCategory}
                         onInventoryChanged={() => void refreshSummaryFromDb()}
                         counterpartyId={companyContext?.counterpartyId}
                         reportingYear={reportingYear}
                       />
-                    </CardContent>
-                  </Card>
-                </div>
+                                                      </div>
               )}
 
               {activeScope === "scope1" &&
@@ -1439,40 +1140,30 @@ const EmissionCalculatorEPA = () => {
                 activeCategory === "industrialOther" &&
                 isGroupVisible(scope1Screening, "industrial_other") && (
                 <div className="w-full" key={`industrial-${resetKey}`}>
-                  <Card className="bg-white border border-gray-200/60 shadow-sm rounded-2xl">
-                    <CardContent className="p-4 sm:p-6">
-                      <IndustrialOtherSection
+                                                            <IndustrialOtherSection
                         onScope1CategoryTotalChange={handleIpccScope1TotalChange}
                         onInventoryChanged={() => void refreshSummaryFromDb()}
                       />
-                    </CardContent>
-                  </Card>
-                </div>
+                                                      </div>
               )}
 
               {/* Scope 2 – Heat & Steam (EPA Standard) — purchased energy only */}
               {activeScope === "scope2" && activeCategory === "heatSteam" && (
                 <div className="w-full" key={`heat-steam-${resetKey}`}>
-                  <Card className="bg-white/90 backdrop-blur-sm border border-gray-200/50 shadow-xl rounded-2xl">
-                    <CardContent className="p-4 sm:p-6">
-                      <PurchasedHeatSteam
+                                                            <PurchasedHeatSteam
                         onTotalChange={handleHeatSteamTotalChange}
                         onSaveAndNext={navigateToNextCategory}
                         counterpartyId={companyContext?.counterpartyId}
                         reportingYear={reportingYear}
                         onInventoryChanged={() => void refreshSummaryFromDb()}
                       />
-                    </CardContent>
-                  </Card>
-                </div>
+                                                      </div>
               )}
 
               {/* Scope 2 – Electricity */}
               {activeScope === "scope2" && activeCategory === "electricity" && (
                 <div className="w-full" key={`electricity-${resetKey}`}>
-                  <Card className="bg-white/90 backdrop-blur-sm border border-gray-200/50 shadow-xl rounded-2xl">
-                    <CardContent className="p-4 sm:p-6">
-                      <ElectricityEmissions
+                                                            <ElectricityEmissions
                         onTotalChange={handleElectricityDataChange}
                         onSaveAndNext={navigateToNextCategory}
                         companyContext={!!companyContext}
@@ -1481,17 +1172,13 @@ const EmissionCalculatorEPA = () => {
                         reportingYear={reportingYear}
                         onInventoryChanged={() => void refreshSummaryFromDb()}
                       />
-                    </CardContent>
-                  </Card>
-                </div>
+                                                      </div>
               )}
 
               {/* Scope 3 – unchanged */}
               {activeScope === "scope3" && (
                 <div className="w-full" key={`scope3-${resetKey}`}>
-                  <Card className="bg-white/90 backdrop-blur-sm border border-gray-200/50 shadow-xl rounded-2xl">
-                    <CardContent className="p-4 sm:p-6">
-                      <Scope3Section
+                                                            <Scope3Section
                         activeCategory={activeCategory}
                         emissionData={emissionData}
                         setEmissionData={setEmissionData}
@@ -1501,13 +1188,15 @@ const EmissionCalculatorEPA = () => {
                         framework="epa"
                         onInventoryChanged={() => void refreshSummaryFromDb()}
                       />
-                    </CardContent>
-                  </Card>
-                </div>
+                                                      </div>
               )}
             </>
           )}
-        </main>
+          {activeScope === "scope3" ? (
+            <Scope3CalculationBridge activeCategory={activeCategory} emissionData={emissionData} />
+          ) : null}
+        </div>
+      </CalculationWorkspace>
 
         {/* Bottom-right continue button (wizard/company flow) */}
         {(hasWizardContext || companyContext) && (
@@ -1556,10 +1245,8 @@ const EmissionCalculatorEPA = () => {
             </Button>
           </div>
         )}
-      </div>
-    </div>
+    </GhgCalculatorLayout>
   );
 };
 
 export default EmissionCalculatorEPA;
-

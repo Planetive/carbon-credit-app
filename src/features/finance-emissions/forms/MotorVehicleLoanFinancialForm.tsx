@@ -5,28 +5,32 @@ import { FIELD_INPUT, FieldGrid, FormField, InputSection } from "./InputLayout";
 interface MotorVehicleLoanFinancialFormProps {
   outstandingLoan: number | null;
   onUpdateOutstandingLoan: (value: number | null) => void;
+  outstandingLocked?: boolean;
+  currencyLabel?: string;
 }
 
 export const MotorVehicleLoanFinancialForm: React.FC<MotorVehicleLoanFinancialFormProps> = ({
   outstandingLoan,
-  onUpdateOutstandingLoan
+  onUpdateOutstandingLoan,
+  outstandingLocked = false,
+  currencyLabel = "PKR",
 }) => {
   return (
     <InputSection title="Loan" description="Outstanding amount used in the attribution factor">
       <FieldGrid>
         <FormField
           label="Outstanding amount"
-          unit="PKR"
+          unit={currencyLabel}
           tooltip="How much is currently owed on the vehicle loan"
         >
           <FormattedNumberInput
             id="outstanding-loan"
-            placeholder="0"
             value={outstandingLoan}
             onChange={onUpdateOutstandingLoan}
             onClear={() => onUpdateOutstandingLoan(null)}
             placeholder="Enter amount"
             className={FIELD_INPUT}
+            disabled={outstandingLocked}
           />
         </FormField>
       </FieldGrid>

@@ -43,6 +43,15 @@ import {
   type StationaryActivityContext,
   type StationaryEntryState,
 } from "./stationaryEntry";
+import {
+  readyCalculation,
+  usePublishCalculationDetails,
+} from "@/features/emission-calculator/workspace/calculationDetails";
+import {
+  RecordedEmissionsTable,
+  RecordedRowAction,
+} from "@/features/emission-calculator/workspace/recordedEmissions";
+import { formatTonnesDisplay } from "@/features/emission-calculator/workspace/inventorySummary";
 
 type Props = {
   equipmentType: string;
@@ -252,6 +261,35 @@ export function StationaryEntryForm({
   };
 
   const result = canSave(entry) ? entry.result : null;
+  usePublishCalculationDetails(
+    result
+      ? readyCalculation(
+          [
+            ...Object.entries(result.factors || {}).map(([gas, factor]) => ({
+              label: `${gas.toUpperCase()} factor`,
+              value: `${factor.value} ${factor.unit}`,
+            })),
+            result.factor_source.dataset_title || result.factor_source.publisher
+              ? {
+                  label: "Emission Factor Source",
+                  value: [result.factor_source.publisher, result.factor_source.dataset_title, result.factor_source.version_label]
+                    .filter(Boolean)
+                    .join(" · "),
+                }
+              : null,
+            { label: "Activity quantity", value: `${result.quantity} ${result.unit}` },
+            result.factor_source.gwp_version || result.accounting?.gwp_version
+              ? {
+                  label: "GWP basis",
+                  value: String(result.factor_source.gwp_version || result.accounting?.gwp_version),
+                }
+              : null,
+            { label: "Calculated emissions", value: `${result.total_t_co2e} tCO₂e` },
+          ],
+          result.accounting?.methodology || result.factor_source.source_notes || null
+        )
+      : null
+  );
 
   return (
     <div className="space-y-4">
@@ -265,33 +303,30 @@ export function StationaryEntryForm({
       )}
 
       {records.length > 0 && (
-        <div className="rounded-xl border border-gray-100 bg-gray-50/60 p-3">
-          <p className="text-xs font-medium text-gray-600">Saved stationary entries</p>
-          <ul className="mt-2 space-y-1">
-            {records.map((record) => (
-              <li key={record.id} className="flex items-center justify-between gap-2 text-sm">
-                <span className="text-gray-800">
-                  {String((record.raw?.inputs as { fuel?: string } | undefined)?.fuel || record.unit || "Entry")}
-                  {record.emissions_tco2e != null ? ` · Scope 1 ${record.emissions_tco2e} tCO2e` : ""}
-                  {typeof record.raw?.biogenic_co2_t === "string"
-                    ? ` · Biogenic ${record.raw.biogenic_co2_t} t CO2`
-                    : ""}
-                </span>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  className="h-8 rounded-lg text-xs"
+        <RecordedEmissionsTable
+          rows={records.map((record) => {
+            const inputs = (record.raw?.inputs || {}) as { fuel?: string; quantity?: string; unit?: string };
+            const meta = (record.raw?.activity_meta || {}) as { period?: string };
+            return {
+              id: record.id,
+              reportingPeriod: meta.period || "—",
+              source: inputs.fuel || "Stationary combustion",
+              quantity: record.quantity != null ? String(record.quantity) : inputs.quantity || "—",
+              unit: record.unit || inputs.unit || "—",
+              emissionsTco2e:
+                record.emissions_tco2e != null ? formatTonnesDisplay(Number(record.emissions_tco2e)) : "—",
+              actions: (
+                <RecordedRowAction
+                  label="Edit"
                   onClick={() => {
                     onEditActivity?.(activityContextFromStationaryActivity(record));
                     setEntry(stateFromStationaryActivity(record));
                   }}
-                >
-                  Edit
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </div>
+                />
+              ),
+            };
+          })}
+        />
       )}
 
       {catalogError && (

@@ -444,7 +444,20 @@ export const exportClimateRiskReport = async (
   pdf.setFont('helvetica', 'bold');
   pdf.text('Climate Risk Analysis Report', 15, yPos);
   
-  yPos += 10;
+  yPos += 8;
+  pdf.setFontSize(9);
+  pdf.setTextColor(BRAND_COLORS.text);
+  pdf.setFont('helvetica', 'normal');
+  const sourceLines = pdf.splitTextToSize(
+    'This analysis uses stored legacy exposure amounts, probability of default, loss given default, and tenor. Executive Dashboard financing totals use financing reconciliation.',
+    180,
+  );
+  sourceLines.forEach((line: string) => {
+    pdf.text(line, 15, yPos);
+    yPos += 4;
+  });
+  
+  yPos += 6;
   
   // Report metadata
   pdf.setFontSize(9);
@@ -614,6 +627,7 @@ export const exportTCFDReport = async (
   
   const summaryText = [
     `This report presents a climate risk analysis conducted in accordance with the Task Force on Climate-related Financial Disclosures (TCFD) framework.`,
+    `This analysis uses stored legacy exposure amounts, probability of default, loss given default, and tenor. Executive Dashboard financing totals use financing reconciliation.`,
     `The analysis evaluates portfolio exposure under the ${results.scenarioType} scenario, assessing both transition and physical climate risks.`,
     `Key findings indicate a portfolio value of ${formatCurrency(results.totalPortfolioValue)} with an expected loss of ${formatCurrency(results.totalPortfolioLoss)} under the selected scenario.`,
     `The portfolio risk increases from ${results.baselineRisk.toFixed(2)}% to ${results.scenarioRisk.toFixed(2)}%, representing a ${results.riskIncrease.toFixed(2)}% increase in risk exposure.`

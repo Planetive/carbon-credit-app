@@ -38,6 +38,15 @@ import {
   fuelRowChanged
 } from "@/components/emissions/shared/utils";
 import { formatDynamicEmission } from "./emissionFormatting";
+import {
+  readyCalculation,
+  usePublishCalculationDetails,
+} from "@/features/emission-calculator/workspace/calculationDetails";
+import {
+  RecordedEmissionsTable,
+  RecordedRowAction,
+  formatKgAsTonnesDisplay,
+} from "@/features/emission-calculator/workspace/recordedEmissions";
 
 type OutputUnit = "kg" | "tonnes" | "g" | "short_ton";
 
@@ -364,6 +373,7 @@ const FuelEmissions: React.FC<FuelEmissionsProps> = ({
   
   const userId = user?.id || null;
   const [rows, setRows] = useState<FuelRow[]>([]);
+  const [editingRowId, setEditingRowId] = useState<string | null>(null);
   const [existingEntries, setExistingEntries] = useState<FuelRow[]>([]);
   const [saving, setSaving] = useState(false);
   const [deletingRows, setDeletingRows] = useState<Set<string>>(new Set());
@@ -1205,6 +1215,33 @@ const FuelEmissions: React.FC<FuelEmissionsProps> = ({
 
   // Calculate totals
   const totalEmissions = rows.reduce((sum, r) => sum + (r.emissions || 0), 0);
+  const calculatedRow = [...rows].reverse().find(
+    (row) => typeof row.factor === "number" && typeof row.quantity === "number" && typeof row.emissions === "number"
+  );
+  usePublishCalculationDetails(
+    calculatedRow
+      ? readyCalculation([
+          { label: "Emission factor", value: String(calculatedRow.factor) },
+          {
+            label: "Emission Factor Source",
+            value: factorMode === "uk_supabase" ? "UK_Fuel_Factors" : "EPA fuel factors",
+          },
+          calculatedRow.ukFactorBasis
+            ? { label: "Factor units", value: UK_BASIS_LABEL[calculatedRow.ukFactorBasis] }
+            : calculatedRow.unit
+              ? { label: "Factor units", value: `per ${calculatedRow.unit}` }
+              : null,
+          { label: "Activity quantity", value: `${calculatedRow.quantity} ${calculatedRow.unit || ""}`.trim() },
+          calculatedRow.unit ? { label: "Activity unit", value: calculatedRow.unit } : null,
+          {
+            label: "Calculated emissions",
+            value: `${(calculatedRow.emissions! / 1000).toLocaleString(undefined, { maximumFractionDigits: 6 })} tCO₂e`,
+          },
+        ])
+      : null
+  );
+  const entryRows = rows.filter((row) => !row.isExisting || row.id === editingRowId);
+  const recordedRows = rows.filter((row) => row.isExisting && row.id !== editingRowId);
   const gridCols = isUkActive ? "md:grid-cols-5" : "md:grid-cols-4";
   const ukInputsLocked = factorMode === "uk_supabase" && !ukReferenceReady;
   const epaInputsLocked = factorMode === "epa" && !epaFactorsReady;
@@ -1246,8 +1283,32 @@ const FuelEmissions: React.FC<FuelEmissionsProps> = ({
         <Label className="md:col-span-1 text-gray-500">Quantity</Label>
       </div>
 
+      {recordedRows.length > 0 ? (
+        <RecordedEmissionsTable
+          rows={recordedRows.map((row) => ({
+            id: row.id,
+            reportingPeriod: "—",
+            source: [row.type, row.fuel].filter(Boolean).join(" · ") || "Stationary combustion",
+            quantity: row.quantity != null ? String(row.quantity) : "—",
+            unit: row.unit || "—",
+            emissionsTco2e: row.emissions != null ? formatKgAsTonnesDisplay(row.emissions) : "—",
+            actions: (
+              <div className="flex items-center gap-1">
+                <RecordedRowAction label="Edit" onClick={() => setEditingRowId(row.id)} />
+                <RecordedRowAction
+                  label="Delete"
+                  destructive
+                  disabled={deletingRows.has(row.id)}
+                  onClick={() => void deleteExistingRow(row.id)}
+                />
+              </div>
+            ),
+          }))}
+        />
+      ) : null}
+
       <div className="space-y-3">
-        {rows.map((r) => {
+        {entryRows.map((r) => {
           const isDeleting = deletingRows.has(r.id);
           
           return (

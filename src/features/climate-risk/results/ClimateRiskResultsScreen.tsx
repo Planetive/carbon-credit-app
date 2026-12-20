@@ -20,6 +20,7 @@ import {
 import { type ScenarioResult } from '../core/types';
 import { exportClimateRiskReport, exportTCFDReport } from '@/utils/climateRiskPDFExport';
 import { useAuth } from '@/contexts/AuthContext';
+import { CLIMATE_RISK_LEGACY_EXPOSURE_NOTE } from '../legacyExposureSource';
 
 const ClimateRiskResultsScreen: React.FC = () => {
   const navigate = useNavigate();
@@ -124,6 +125,7 @@ const ClimateRiskResultsScreen: React.FC = () => {
                 <p className="text-lg text-gray-600 mt-1">
                   {results.scenarioType} Scenario Analysis
                 </p>
+                <p className="text-sm text-gray-600 mt-2 max-w-3xl">{CLIMATE_RISK_LEGACY_EXPOSURE_NOTE}</p>
               </div>
             </div>
 
@@ -154,12 +156,12 @@ const ClimateRiskResultsScreen: React.FC = () => {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600 mb-1">Total Portfolio Value</p>
+                  <p className="text-sm font-medium text-gray-600 mb-1">Legacy Exposure Amount</p>
                   <p className="text-2xl font-bold text-gray-900">
                     {formatCurrency(results.totalPortfolioValue)}
                   </p>
                   <p className="text-xs text-gray-500 mt-1">
-                    {portfolioEntries.length} investments
+                    {portfolioEntries.length} counterparties
                   </p>
                 </div>
                 <div className="p-3 bg-blue-100 rounded-xl">
@@ -270,7 +272,7 @@ const ClimateRiskResultsScreen: React.FC = () => {
                       <div className="text-2xl font-bold text-green-600 mb-1">
                         {portfolioEntries.length}
                       </div>
-                      <div className="text-sm text-gray-600">Total Investments</div>
+                      <div className="text-sm text-gray-600">Counterparties</div>
                     </div>
                   </div>
                 </div>
@@ -525,7 +527,7 @@ const ClimateRiskResultsScreen: React.FC = () => {
                     <span className="text-sm font-medium">{new Date().toLocaleDateString()}</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-600">Total Investments</span>
+                    <span className="text-sm text-gray-600">Counterparties</span>
                     <span className="text-sm font-medium">{portfolioEntries.length}</span>
                   </div>
                 </div>

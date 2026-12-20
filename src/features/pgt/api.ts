@@ -3,6 +3,7 @@ import type { DocumentDecision, DocumentLink, DocumentLinkResult, DocumentTarget
 import type {
   AssessmentDetail,
   AssessmentProgress,
+  CatalogueActivityReference,
   CatalogueSummary,
   ActivityEligibility,
   ActivityMeasurement,
@@ -72,6 +73,10 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 
 export function getCatalogue(): Promise<CatalogueSummary> {
   return request("/api/v1/pgt-taxonomy/catalogue");
+}
+
+export function getCatalogueActivity(activityCode: string): Promise<CatalogueActivityReference> {
+  return request(`/api/v1/pgt-taxonomy/catalogue/activities/${encodeURIComponent(activityCode)}`);
 }
 
 export function getPortfolioOverview(params: {

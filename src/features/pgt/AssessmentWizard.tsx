@@ -416,7 +416,7 @@ export default function AssessmentWizard() {
 
       {step === 3 || step === 4 ? (
         <section className="space-y-5">
-          <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#10221C]">{step === 3 ? "Screening" : "DNSH"}</h2>
+          <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#10221C]">{step === 3 ? "Technical Screening Criteria (TSC)" : "Do No Significant Harm (DNSH)"}</h2>
           <p className="text-[13px] leading-5 text-[#64748B]">A saved response is evidence. It is not a taxonomy class. Automatic substantial-contribution eligibility does not finish the assessment.</p>
           {assessment.activities.length === 0 ? <p className="text-sm text-slate-600">Add an activity before opening the questionnaire.</p> : assessment.activities.map((activity) => (
             <div key={activity.id} className="space-y-3">
@@ -459,7 +459,7 @@ export default function AssessmentWizard() {
 
       {step === 5 ? (
         <div className="space-y-4">
-          <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#10221C]">MSS</h2>
+          <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#10221C]">Minimum Social Safeguards (MSS)</h2>
           {progress ? <CountStrip title="Safeguards on this assessment" counts={progress.mss} /> : null}
           <MssQuestions
             counterpartyId={assessment.counterparty_id}
@@ -478,7 +478,7 @@ export default function AssessmentWizard() {
           <div>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#10221C]">Evidence & Review</h2>
+                <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#10221C]">Supporting Documentation and Review</h2>
                 {progress ? <CountStrip title="Activity responses" counts={sumCounts(progress.activities)} extra={`Safeguards pending ${progress.mss.pending_evidence} · in review ${progress.mss.in_review}`} /> : <p className="mt-2 text-[13px] text-[#64748B]">Progress is unavailable.</p>}
                 <p className="mt-2 text-[12px] text-[#64748B]">These counts are not a percentage and they are not taxonomy alignment.</p>
                 <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.08em] text-[#1D9E75]">Local Pilot — Not Reportable</p>

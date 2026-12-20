@@ -1,6 +1,4 @@
 import { useCallback, useEffect, useState } from "react";
-import { Archive, ChevronDown, Trash2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import { loadEpaIpccResults } from "@/lib/epaIpccResults";
@@ -11,7 +9,11 @@ import {
 import { deleteLegacyTableEntry } from "@/integrations/supabase/ghgEntryClient";
 import type { GroupedScope1Total } from "../legacyMapping";
 import type { Scope1ActivityGroupId } from "../types";
-import { cn } from "@/lib/utils";
+import {
+  RecordedEmissionsTable,
+  RecordedRowAction,
+  formatKgAsTonnesDisplay,
+} from "@/features/emission-calculator/workspace/recordedEmissions";
 
 type Props = {
   groupId: Scope1ActivityGroupId;
@@ -39,12 +41,6 @@ type CategoryBlock = {
 };
 
 const RESULT_KEYS = new Set(["flaring", "venting", "vehicular", "kitchen", "power", "heating"]);
-
-function formatKg(kg: number): string {
-  return kg.toLocaleString(undefined, {
-    maximumFractionDigits: kg >= 1000 ? 0 : 2,
-  });
-}
 
 function rowKg(key: string, row: Record<string, unknown>): number {
   if (RESULT_KEYS.has(key)) {
@@ -224,132 +220,47 @@ export function LegacySavedInventory({ groupId, editableNote, readOnly = false, 
 
   if (!group || blocks.length === 0) return null;
 
-  const totalKg = blocks.reduce((s, b) => s + b.totalKg, 0);
+  const tableRows = blocks.flatMap((block) =>
+    block.rows.map((entry) => {
+      const confirming = confirmId === `${block.key}:${entry.id}`;
+      const busy = deletingId === entry.id;
+      const quantity = entry.raw.quantity ?? entry.raw.fuel_quantity ?? entry.raw.distance;
+      const unit = entry.raw.unit ?? entry.raw.fuel_unit ?? entry.raw.distance_unit;
+      const period = entry.raw.period ?? entry.raw.reporting_period ?? entry.raw.year;
+      return {
+        id: `${block.key}:${entry.id}`,
+        reportingPeriod: period != null && String(period).trim() ? String(period) : "—",
+        source: `${block.label}: ${entry.label}`,
+        quantity: quantity != null && String(quantity).trim() ? String(quantity) : "—",
+        unit: unit != null && String(unit).trim() ? String(unit) : "—",
+        emissionsTco2e: formatKgAsTonnesDisplay(entry.kg),
+        actions: readOnly ? (
+          <span className="text-[11px] font-medium uppercase tracking-wide text-slate-500">Legacy</span>
+        ) : confirming ? (
+          <div className="flex items-center gap-1">
+            <RecordedRowAction
+              label={busy ? "Deleting" : "Confirm"}
+              destructive
+              disabled={busy}
+              onClick={() => void handleDelete(block, entry)}
+            />
+            <RecordedRowAction label="Cancel" disabled={busy} onClick={() => setConfirmId(null)} />
+          </div>
+        ) : (
+          <RecordedRowAction
+            label="Delete"
+            destructive
+            disabled={busy || deletingId != null}
+            onClick={() => setConfirmId(`${block.key}:${entry.id}`)}
+          />
+        ),
+      };
+    })
+  );
 
   return (
-    <div className="rounded-xl border border-[#BFE3D3]/80 bg-[#EAF7F1]/35 px-4 py-3.5 space-y-3">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-start gap-2 min-w-0">
-          <Archive className="h-4 w-4 text-[#1D9E75] mt-0.5 shrink-0" aria-hidden />
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-[#0F6E56]">Already in your inventory</p>
-            <p className="text-xs text-gray-600 mt-0.5">
-              {readOnly
-                ? "These are legacy entries. They stay unchanged and are not edited here."
-                : "Open a source to review or delete saved rows. Deleting removes them from your Scope 1 total."}
-            </p>
-          </div>
-        </div>
-        <p className="text-sm font-semibold tabular-nums text-gray-900 shrink-0">
-          {formatKg(totalKg)}{" "}
-          <span className="text-xs font-medium text-gray-500">kg CO₂e</span>
-        </p>
-      </div>
-
-      <div className="space-y-2">
-        {blocks.map((block) => (
-          <div
-            key={block.key}
-            className="rounded-lg border border-[#BFE3D3]/60 bg-white/80 overflow-hidden"
-          >
-            <button
-              type="button"
-              className="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left"
-              onClick={() =>
-                setBlocks((prev) =>
-                  prev.map((b) => (b.key === block.key ? { ...b, open: !b.open } : b))
-                )
-              }
-            >
-              <span className="text-xs font-medium text-gray-800 truncate">{block.label}</span>
-              <span className="flex items-center gap-2 shrink-0">
-                <span className="text-xs tabular-nums font-semibold text-gray-900">
-                  {formatKg(block.totalKg)} kg
-                </span>
-                <span className="text-[10px] text-gray-400">{block.rows.length}</span>
-                <ChevronDown
-                  className={cn(
-                    "h-3.5 w-3.5 text-gray-400 transition-transform",
-                    block.open && "rotate-180"
-                  )}
-                />
-              </span>
-            </button>
-
-            {block.open && (
-              <ul className="border-t border-gray-100 divide-y divide-gray-50">
-                {block.rows.length === 0 ? (
-                  <li className="px-3 py-2 text-[11px] text-gray-400">
-                    No editable row ids found for this source.
-                  </li>
-                ) : (
-                  block.rows.map((entry) => {
-                    const confirming = confirmId === `${block.key}:${entry.id}`;
-                    const busy = deletingId === entry.id;
-                    return (
-                      <li
-                        key={entry.id}
-                        className={cn(
-                          "px-3 py-2 flex items-center justify-between gap-2 transition-opacity",
-                          busy && "opacity-50"
-                        )}
-                      >
-                        <div className="min-w-0">
-                          <p className="text-xs text-gray-800 truncate">{entry.label}</p>
-                          <p className="text-[11px] tabular-nums text-gray-500">
-                            {formatKg(entry.kg)} kg CO₂e
-                          </p>
-                        </div>
-                        {readOnly ? (
-                          <span className="shrink-0 rounded-full border border-gray-200 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-gray-500">
-                            Legacy
-                          </span>
-                        ) : confirming ? (
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <Button
-                              type="button"
-                              size="sm"
-                              variant="destructive"
-                              className="h-7 text-[11px] px-2"
-                              disabled={busy}
-                              onClick={() => void handleDelete(block, entry)}
-                            >
-                              {busy ? "…" : "Confirm"}
-                            </Button>
-                            <Button
-                              type="button"
-                              size="sm"
-                              variant="ghost"
-                              className="h-7 text-[11px] px-2"
-                              disabled={busy}
-                              onClick={() => setConfirmId(null)}
-                            >
-                              Cancel
-                            </Button>
-                          </div>
-                        ) : (
-                          <Button
-                            type="button"
-                            size="sm"
-                            variant="ghost"
-                            className="h-7 w-7 p-0 text-gray-400 hover:text-red-600 hover:bg-red-50"
-                            aria-label={`Delete ${entry.label}`}
-                            disabled={busy || deletingId != null}
-                            onClick={() => setConfirmId(`${block.key}:${entry.id}`)}
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </Button>
-                        )}
-                      </li>
-                    );
-                  })
-                )}
-              </ul>
-            )}
-          </div>
-        ))}
-      </div>
-
+    <div className="space-y-2">
+      <RecordedEmissionsTable rows={tableRows} />
       {group.provenanceNotes.length > 0 && (
         <p className="text-[11px] text-amber-900/80">{group.provenanceNotes.join(" ")}</p>
       )}

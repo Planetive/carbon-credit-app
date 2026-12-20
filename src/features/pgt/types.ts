@@ -164,6 +164,61 @@ export type CataloguePractice = {
   pages: number[];
 };
 
+export type CatalogueReference = {
+  official_source_document: string;
+  official_source_id: string;
+  methodology_version: string;
+  evaluation_package_version: string;
+  candidate_version: string;
+  classification_enabled: boolean;
+  classification_local_pilot_enabled: boolean;
+  official: boolean;
+  reportable: boolean;
+  assessment_coverage_count: number;
+  assessment_coverage_codes: string[];
+  classifiable_local_pilot: string[];
+  retained_incomplete: string[];
+  restricted_pathways: Record<string, string[]>;
+  discrepancy_ids: string[];
+  pathway_counts: {
+    listed: number;
+    climate_change_mitigation: number;
+    climate_change_adaptation: number;
+    land_use_multiple_objectives: number;
+    tourism: number;
+  };
+  package_counts: Record<string, number>;
+};
+
+export type CatalogueActivityCoverage = {
+  listed_in_official_catalogue: boolean;
+  supported_by_assessment_engine: boolean;
+  restricted_pathways: string[];
+  incomplete_methodology: boolean;
+  supported_for_local_pilot_classification: boolean;
+  not_yet_supported_for_classification: boolean;
+};
+
+export type CatalogueActivityReference = {
+  methodology_version: string;
+  evaluation_package_version: string;
+  classification_enabled: boolean;
+  alignment: null;
+  activity: CatalogueActivity;
+  coverage: CatalogueActivityCoverage;
+  technical_screening: {
+    green: RequirementNode[];
+    amber: RequirementNode[];
+    exclusion: RequirementNode[];
+    other: RequirementNode[];
+  };
+  environmental_safeguards: {
+    activity_specific_dnsh: RequirementNode[];
+    generic_dnsh: RequirementNode[];
+  };
+  practices: CataloguePractice[];
+};
+
 export type CatalogueSummary = {
   module_code: string;
   methodology_version: string;
@@ -173,6 +228,7 @@ export type CatalogueSummary = {
   counts: Record<string, number>;
   activities: CatalogueActivity[];
   practices: CataloguePractice[];
+  reference?: CatalogueReference;
 };
 
 export type ClassificationProposalStatus =

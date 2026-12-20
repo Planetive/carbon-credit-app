@@ -113,10 +113,10 @@ export default function HistoricalPcafLinkingPage() {
     <div className="mx-auto max-w-6xl px-4 py-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#1D9E75]">Financing Register</p>
+          <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#1D9E75]">Financing Facility Register</p>
           <h1 className="mt-1 text-[24px] font-bold tracking-[-0.03em] text-[#10221C]">Historical PCAF linking</h1>
           <p className="mt-1 max-w-3xl text-[13px] leading-5 text-[#475569]">
-            Review existing PCAF financing identities and explicitly link them to the Financing Register. PCAF
+            Review existing PCAF financing identities and explicitly link them to the Financing Facility Register. PCAF
             calculations stay unchanged. Outstanding amounts are never inferred from attribution, exposure, or borrower
             debt.
           </p>
@@ -187,7 +187,7 @@ export default function HistoricalPcafLinkingPage() {
                 <thead className="bg-[#F8FAF9] text-[11px] font-bold uppercase tracking-[0.08em] text-[#64748B]">
                   <tr>
                     <th className="px-4 py-2.5">Instance</th>
-                    <th className="px-4 py-2.5">Borrower</th>
+                    <th className="px-4 py-2.5">Counterparty</th>
                     <th className="px-4 py-2.5">Years</th>
                     <th className="px-4 py-2.5">PCAF rows</th>
                     <th className="px-4 py-2.5" />
@@ -245,7 +245,7 @@ export default function HistoricalPcafLinkingPage() {
                   />
                 </label>
                 <label>
-                  <span className={labelClass}>Instrument</span>
+                  <span className={labelClass}>Financing Instrument</span>
                   <select className={controlClass} value={instrumentType} onChange={(event) => setInstrumentType(event.target.value)}>
                     {INSTRUMENT_TYPES.map((type) => (
                       <option key={type} value={type}>
@@ -258,7 +258,7 @@ export default function HistoricalPcafLinkingPage() {
               <label className="flex items-start gap-2 text-[13px] text-[#334155]">
                 <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} />
                 <span>
-                  I confirm this historical PCAF financing identity should be linked to a new Financing Register facility.
+                  I confirm this historical PCAF financing identity should be linked to a new financing facility.
                   Financing amounts will remain null until separately recorded. PCAF calculation rows will not be modified.
                 </span>
               </label>

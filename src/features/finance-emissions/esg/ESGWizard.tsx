@@ -7,12 +7,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ChevronLeft, ChevronRight, Plus, Building2, CheckCircle, BarChart3, Building, ArrowLeft, FileText, Shield, AlertCircle, Calculator, Save, Car, Landmark, Minus, Home, Layers, Boxes } from 'lucide-react';
 import { FinanceEmissionCalculator } from './FinanceEmissionCalculator';
+import { boundCalculationSkipsLegacyExposureWrite } from '../financing/legacyExposureWrite';
 import {
   FINANCE_LOAN_TYPE_DEFS,
   UOP_LOAN_TYPE,
   SSP_LOAN_TYPE,
   filterQuestionnaireOnlyLoanTypes,
   financeLoanTypeLabel,
+  isExistingFinanceLoanType,
   isUopLoanType,
 } from '../config/loanTypeOptions';
 import {
@@ -669,8 +671,13 @@ export const ESGWizard: React.FC = () => {
       void error;
     }
 
-    return new URLSearchParams(window.location.search).get('counterpartyId') || undefined;
+    const params = new URLSearchParams(window.location.search);
+    return params.get('counterpartyId') || params.get('counterparty_id') || undefined;
   };
+  const launchParams = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
+  const preferredFacilityId = String(locationState.facilityId || launchParams.get("facilityId") || launchParams.get("facility_id") || "") || undefined;
+  const preferredSnapshotId = String(locationState.snapshotId || launchParams.get("snapshotId") || launchParams.get("snapshot_id") || "") || undefined;
+  const launchedLoanType = String(locationState.loanType || launchParams.get("loanType") || launchParams.get("loan_type") || "");
 
   // Keep counterparty stable across rerenders/navigation state updates.
   const [counterpartyId, setCounterpartyId] = useState<string | undefined>(() => getCounterpartyIdFromSources());
@@ -819,7 +826,9 @@ export const ESGWizard: React.FC = () => {
 
           setFormData({
             corporateStructure: questionnaire.corporate_structure || '',
-            loanTypes: loanTypes,
+            loanTypes: loanTypes.length === 0 && isExistingFinanceLoanType(launchedLoanType)
+              ? [{ type: launchedLoanType, quantity: 1 }]
+              : loanTypes,
             hasEmissions: questionnaire.has_emissions ? 'yes' : 'no',
             verificationStatus: questionnaire.verification_status || '',
             calculationMethod: '',
@@ -874,9 +883,21 @@ export const ESGWizard: React.FC = () => {
           }
         } else {
           console.log('No existing questionnaire found for counterpartyId:', counterpartyId);
+          if (isExistingFinanceLoanType(launchedLoanType)) {
+            setFormData((previous) => ({
+              ...previous,
+              loanTypes: previous.loanTypes?.length ? previous.loanTypes : [{ type: launchedLoanType, quantity: 1 }],
+            }));
+          }
         }
       } catch (error) {
         console.error('Error loading existing questionnaire:', error);
+        if (isExistingFinanceLoanType(launchedLoanType)) {
+          setFormData((previous) => ({
+            ...previous,
+            loanTypes: previous.loanTypes?.length ? previous.loanTypes : [{ type: launchedLoanType, quantity: 1 }],
+          }));
+        }
         toast({
           title: "Unable to Load Previous Data",
           description: error instanceof Error 
@@ -888,7 +909,7 @@ export const ESGWizard: React.FC = () => {
     };
 
     loadExistingQuestionnaire();
-  }, [counterpartyId, toast]);
+  }, [counterpartyId, toast, launchedLoanType]);
 
   // Shared answers cache (frontend-only for now)
   type SharedAnswers = {
@@ -1564,7 +1585,8 @@ export const ESGWizard: React.FC = () => {
         const identity = identityFieldsForSave(instanceId, result.instanceKey, result.type);
         await PortfolioClient.saveFinanceEmissionCalculation({
           counterparty_id: counterpartyId,
-          outstanding_amount: outstandingAmount,
+          outstanding_amount:
+            sanitizeNumericValue(result.pcafInputs?.outstanding_amount) ?? outstandingAmount,
           reporting_year: String(reportingYear),
           calculation_type: mode === 'finance' ? 'finance_emission' : 'facilitated_emission',
           formula_id: result.type,
@@ -1734,9 +1756,14 @@ export const ESGWizard: React.FC = () => {
         console.warn('Failed to cache latest emission summary:', e);
       }
 
-      // Update exposure amount in exposures table
+      // Bound facility calculations keep the register snapshot as the financing balance.
+      // Manual-entry saves still update the legacy exposure record.
       const outstandingLoan = sanitizeNumericValue(formData?.outstandingLoan);
-      if (outstandingLoan != null && outstandingLoan > 0) {
+      if (
+        outstandingLoan != null &&
+        outstandingLoan > 0 &&
+        !boundCalculationSkipsLegacyExposureWrite(calculationResults)
+      ) {
         try {
           await PortfolioClient.updateExposureAmountForCounterparty(
             counterpartyId,
@@ -2661,6 +2688,8 @@ export const ESGWizard: React.FC = () => {
           calculationMethod={formData.calculationMethod}
           calculationMethods={formData.calculationMethods}
           counterpartyId={counterpartyId}
+          preferredFacilityId={preferredFacilityId}
+          preferredSnapshotId={preferredSnapshotId}
           scope1Emissions={formData.scope1Emissions}
           scope2Emissions={formData.scope2Emissions}
           scope3Emissions={formData.scope3Emissions}

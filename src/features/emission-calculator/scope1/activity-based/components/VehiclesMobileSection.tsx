@@ -43,6 +43,15 @@ import {
 } from "../mobile/mobileEntry";
 import { ActivitySectionShell, ChoiceCard, FormStep } from "./ActivitySectionShell";
 import { LegacySavedInventory } from "./LegacySavedInventory";
+import {
+  readyCalculation,
+  usePublishCalculationDetails,
+} from "@/features/emission-calculator/workspace/calculationDetails";
+import {
+  RecordedEmissionsTable,
+  RecordedRowAction,
+} from "@/features/emission-calculator/workspace/recordedEmissions";
+import { formatTonnesDisplay } from "@/features/emission-calculator/workspace/inventorySummary";
 
 type Props = {
   onDataChange?: (totalKg: number) => void;
@@ -255,11 +264,51 @@ export function VehiclesMobileSection({
 
   const result = canSave(entry, catalog, period) ? entry.result : null;
   const biogenic = biogenicTonnes(result);
+  usePublishCalculationDetails(
+    result
+      ? readyCalculation(
+          [
+            result.factors?.co2
+              ? { label: "CO2 factor", value: `${result.factors.co2.value} ${result.factors.co2.unit}` }
+              : null,
+            result.factors?.ch4
+              ? { label: "CH4 factor", value: `${result.factors.ch4.value} ${result.factors.ch4.unit}` }
+              : null,
+            result.factors?.n2o
+              ? { label: "N2O factor", value: `${result.factors.n2o.value} ${result.factors.n2o.unit}` }
+              : null,
+            {
+              label: "Emission Factor Source",
+              value: [
+                result.factors?.co2?.publisher,
+                result.factors?.co2?.dataset_code,
+                result.factors?.co2?.version_label,
+              ]
+                .filter(Boolean)
+                .join(" · "),
+            },
+            result.fuel_quantity && result.fuel_unit
+              ? { label: "Activity quantity", value: `${result.fuel_quantity} ${result.fuel_unit}` }
+              : result.distance && result.distance_unit
+                ? { label: "Activity quantity", value: `${result.distance} ${result.distance_unit}` }
+                : null,
+            result.accounting?.gwp_version || result.factor_source?.gwp_version
+              ? {
+                  label: "GWP basis",
+                  value: String(result.accounting?.gwp_version || result.factor_source?.gwp_version),
+                }
+              : null,
+            { label: "Calculated emissions", value: `${result.total_t_co2e} tCO₂e` },
+          ],
+          result.accounting?.methodology || null
+        )
+      : null
+  );
 
   return (
     <ActivitySectionShell
       icon={Car}
-      title="Vehicles and Mobile Equipment"
+      title="Mobile Combustion"
       subtitle="Company vehicles and mobile equipment that burn fuel."
       details={
         <p>
@@ -285,41 +334,36 @@ export function VehiclesMobileSection({
       )}
 
       {records.length > 0 && (
-        <div className="rounded-xl border border-gray-100 bg-gray-50/60 p-3">
-          <p className="text-xs font-medium text-gray-600">Saved mobile entries</p>
-          <ul className="mt-2 space-y-1">
-            {records.map((record) => {
-              const inputs = (record.raw?.inputs || {}) as Record<string, unknown>;
-              const label = String(inputs.vehicle_type || inputs.fuel || "Entry");
-              return (
-                <li key={record.id} className="flex items-center justify-between gap-2 text-sm">
-                  <span className="text-gray-800">
-                    {label}
-                    {record.emissions_tco2e != null ? ` · Scope 1 ${record.emissions_tco2e} tCO2e` : ""}
-                    {typeof record.raw?.biogenic_co2_t === "string"
-                      ? ` · Biogenic ${record.raw.biogenic_co2_t} t CO2`
-                      : ""}
-                  </span>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    className="h-8 rounded-lg text-xs"
-                    onClick={() => {
-                      const loaded = stateFromMobileActivity(record);
-                      setSite(loaded.context.site);
-                      setEquipmentId(loaded.context.equipmentId);
-                      if (loaded.context.period) setPeriod(loaded.context.period);
-                      if (loaded.context.site || loaded.context.equipmentId) setShowOptional(true);
-                      setEntry(loaded.entry);
-                    }}
-                  >
-                    Edit
-                  </Button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        <RecordedEmissionsTable
+          rows={records.map((record) => {
+            const inputs = (record.raw?.inputs || {}) as Record<string, unknown>;
+            const meta = (record.raw?.activity_meta || {}) as { period?: string };
+            const quantity = inputs.fuel_quantity ?? inputs.distance ?? record.quantity;
+            const unit = inputs.fuel_unit ?? inputs.distance_unit ?? record.unit;
+            return {
+              id: record.id,
+              reportingPeriod: meta.period || period || "—",
+              source: String(inputs.vehicle_type || inputs.fuel || "Mobile combustion"),
+              quantity: quantity != null ? String(quantity) : "—",
+              unit: unit != null ? String(unit) : "—",
+              emissionsTco2e:
+                record.emissions_tco2e != null ? formatTonnesDisplay(Number(record.emissions_tco2e)) : "—",
+              actions: (
+                <RecordedRowAction
+                  label="Edit"
+                  onClick={() => {
+                    const loaded = stateFromMobileActivity(record);
+                    setSite(loaded.context.site);
+                    setEquipmentId(loaded.context.equipmentId);
+                    if (loaded.context.period) setPeriod(loaded.context.period);
+                    if (loaded.context.site || loaded.context.equipmentId) setShowOptional(true);
+                    setEntry(loaded.entry);
+                  }}
+                />
+              ),
+            };
+          })}
+        />
       )}
 
       <FormStep step={1} label="Vehicle / equipment">

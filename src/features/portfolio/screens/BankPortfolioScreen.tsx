@@ -14,6 +14,10 @@ import { fetchMyProfileDual } from '@/api/profileDualRead';
 import { motion } from 'framer-motion';
 import { useAuth } from '@/contexts/AuthContext';
 import DashboardSidebar from '@/components/DashboardSidebar';
+import { AddCounterpartyForm } from '@/features/counterparties/AddCounterpartyForm';
+import { USE_JWT_AUTH } from '@/api/config';
+import { getExposureReconciliation, reconciledReportingAmount } from '@/api/exposureReconciliation';
+import { readSelectedReportingYear } from '@/features/emission-calculator/results/reportingYear';
 
 const currencyFormat = (value: number) =>
   (Number(value) || 0).toLocaleString(undefined, { maximumFractionDigits: 0 });
@@ -111,39 +115,36 @@ const BankPortfolio: React.FC = () => {
       console.log('Loading portfolio data for counterparties:', counterpartyIds);
       
       const outstandingAmounts = await PortfolioClient.getOutstandingAmountsForCounterparties(counterpartyIds);
+      const reconciliation = USE_JWT_AUTH
+        ? await getExposureReconciliation(readSelectedReportingYear(), "PKR").catch(() => null)
+        : null;
       console.log('Retrieved outstanding amounts:', outstandingAmounts);
       
-      // Combine counterparty and exposure data into PortfolioEntry format
-      const portfolioEntries: PortfolioEntry[] = counterparties
-        .map(counterparty => {
+      // Combine counterparty and exposure data into PortfolioEntry format.
+      // Reconciled financing replaces the legacy outstanding display only when the portfolio total is available.
+      const portfolioEntries: PortfolioEntry[] = counterparties.map(counterparty => {
           const exposure = exposures.find(e => e.counterparty_id === counterparty.id);
-          if (!exposure) return null;
-          
-          // Get outstanding amount from exposures table (fallback to exposure.amount_pkr if no outstanding amount)
-          const outstandingAmount = outstandingAmounts.get(counterparty.id) || exposure.amount_pkr || 0;
-          
-          // Include all entries, even with zero amount (indicates finance emission not calculated)
+          const outstandingAmount = outstandingAmounts.get(counterparty.id) || exposure?.amount_pkr || 0;
           return {
-            id: exposure.exposure_id,
+            id: exposure?.exposure_id || counterparty.id,
             company: counterparty.name,
-            amount: outstandingAmount,
+            amount: reconciledReportingAmount(reconciliation, counterparty.id, Number(outstandingAmount) || 0),
             counterpartyType: counterparty.counterparty_type || 'SME',
             counterpartyId: counterparty.id,
             sector: counterparty.sector,
             geography: counterparty.geography,
-            probabilityOfDefault: exposure.probability_of_default,
-            lossGivenDefault: exposure.loss_given_default,
-            tenor: exposure.tenor_months
+            probabilityOfDefault: exposure?.probability_of_default || 0,
+            lossGivenDefault: exposure?.loss_given_default || 0,
+            tenor: exposure?.tenor_months || 0
           };
-        })
-        .filter(Boolean) as PortfolioEntry[];
+        });
 
       setEntries(portfolioEntries);
     } catch (error) {
       console.error('Error loading portfolio data:', error);
       toast({
         title: "Error",
-        description: "Failed to load portfolio data. Please ensure you have completed finance emission calculations for your companies.",
+        description: "Failed to load portfolio data. Please ensure finance emission calculations are complete for the counterparties.",
         variant: "destructive"
       });
     } finally {
@@ -157,95 +158,28 @@ const BankPortfolio: React.FC = () => {
     return entries.filter(e => e.company.toLowerCase().includes(q));
   }, [entries, search]);
 
-  const addEntry = async () => {
-    const missing: string[] = [];
-    if (!newCompany.trim()) missing.push("company name");
-    if (!newSector) missing.push("sector");
-    if (!newGeography) missing.push("geography");
-    if ((Number(newPD) || 0) <= 0) missing.push("probability of default");
-    if ((Number(newLGD) || 0) <= 0) missing.push("loss given default");
-    if ((Number(newTenor) || 0) <= 0) missing.push("tenor");
-    if (missing.length > 0) {
-      toast({
-        title: "Missing fields",
-        description: `Enter ${missing.join(", ")} before adding the company.`,
-        variant: "destructive",
-      });
-      return;
-    }
-    
-    try {
-      setSaving(true);
-      
-      const exposureId = await allocateExposureId();
-      
-      // Create counterparty and exposure in database
-      const { counterparty, exposure } = await PortfolioClient.createCounterpartyWithExposure(
-        {
-          name: newCompany.trim(),
-          sector: newSector,
-          geography: newGeography,
-          counterparty_type: newCounterpartyType
-        },
-        {
-          exposure_id: exposureId,
-          amount_pkr: 0, // Will be populated from finance emission calculations
-          probability_of_default: Number(newPD) || 0,
-          loss_given_default: Number(newLGD) || 0,
-          tenor_months: Number(newTenor) || 0
-        }
-      );
-
-      // Add to local state
-      const newEntry: PortfolioEntry = {
-        id: exposureId,
-        company: newCompany.trim(),
-        amount: 0, // Will be populated from finance emission calculations
-        counterpartyType: newCounterpartyType,
-        counterpartyId: counterparty.id,
-        sector: newSector,
-        geography: newGeography,
-        probabilityOfDefault: Number(newPD) || 0,
-        lossGivenDefault: Number(newLGD) || 0,
-        tenor: Number(newTenor) || 0
-      };
-      
-      setEntries(prev => [newEntry, ...prev]);
-      
-      // Reset form
-      setNewCompany('');
-      setNewAmount(0);
-      setNewCounterparty('');
-      setNewCounterpartyType('SME');
-      setNewSector('');
-      setNewGeography('');
-      setNewPD(0);
-      setNewLGD(0);
-      setNewTenor(0);
-
-      toast({
-        title: "Success",
-        description: "Company added to portfolio successfully",
-      });
-      const routeId = exposure?.exposure_id || exposureId;
-      navigate(`/bank-portfolio/${routeId}`, {
-        state: { ...newEntry, id: routeId },
-      });
-    } catch (error) {
-      console.error('Error adding company:', error);
-      toast({
-        title: "Error",
-        description: "Failed to add company to portfolio",
-        variant: "destructive"
-      });
-    } finally {
-      setSaving(false);
-    }
+  const openCounterparty = (counterparty: { id: string; name: string; sector: string; geography: string; counterparty_type: string }) => {
+    const newEntry: PortfolioEntry = {
+      id: counterparty.id,
+      company: counterparty.name,
+      amount: 0,
+      counterpartyType: counterparty.counterparty_type || 'Corporate',
+      counterpartyId: counterparty.id,
+      sector: counterparty.sector,
+      geography: counterparty.geography,
+      probabilityOfDefault: 0,
+      lossGivenDefault: 0,
+      tenor: 0
+    };
+    setEntries(prev => [newEntry, ...prev.filter((entry) => entry.counterpartyId !== counterparty.id)]);
+    navigate(`/bank-portfolio/${counterparty.id}`, {
+      state: { ...newEntry, id: counterparty.id },
+    });
   };
 
   const downloadTemplate = () => {
     const csvContent = [
-      'Company Name,Counterparty Type,Sector,Geography,Probability of Default (%),Loss Given Default (%),Tenor (months)',
+      'Counterparty Name,Counterparty Type,Industry Sector,Geographic Location,Probability of Default (%),Loss Given Default (%),Tenor (months)',
       'National Steel Limited,SME,Manufacturing,Pakistan,2.5,45,36',
       'Sunrise Power Pvt. Ltd.,Corporate,Energy,Pakistan,1.8,40,60',
       'Metro Retail Holdings,Retail,Retail,Pakistan,3.2,50,24'
@@ -266,20 +200,22 @@ const BankPortfolio: React.FC = () => {
     const lines = csvText.split('\n').filter(line => line.trim());
     const headers = lines[0].split(',').map(h => h.trim());
     
+    const column = (...names: string[]) => names.find((name) => headers.includes(name));
+    const nameHeader = column('Counterparty Name', 'Company Name');
+    const sectorHeader = column('Industry Sector', 'Sector');
+    const geographyHeader = column('Geographic Location', 'Geography');
     const requiredHeaders = [
-      'Company Name',
-      'Counterparty Type', 
-      'Sector',
-      'Geography',
-      'Probability of Default (%)',
-      'Loss Given Default (%)',
-      'Tenor (months)'
-    ];
+      nameHeader ? null : 'Counterparty Name',
+      headers.includes('Counterparty Type') ? null : 'Counterparty Type',
+      sectorHeader ? null : 'Industry Sector',
+      geographyHeader ? null : 'Geographic Location',
+      headers.includes('Probability of Default (%)') ? null : 'Probability of Default (%)',
+      headers.includes('Loss Given Default (%)') ? null : 'Loss Given Default (%)',
+      headers.includes('Tenor (months)') ? null : 'Tenor (months)',
+    ].filter((header): header is string => Boolean(header));
 
-    // Validate headers
-    const missingHeaders = requiredHeaders.filter(header => !headers.includes(header));
-    if (missingHeaders.length > 0) {
-      throw new Error(`Missing required columns: ${missingHeaders.join(', ')}`);
+    if (requiredHeaders.length > 0) {
+      throw new Error(`Missing required columns: ${requiredHeaders.join(', ')}`);
     }
 
     const entries: PortfolioEntry[] = [];
@@ -302,11 +238,11 @@ const BankPortfolio: React.FC = () => {
       nextIdBase += 1;
       const entry: PortfolioEntry = {
         id: zeroPadId(nextIdBase),
-        company: values[headers.indexOf('Company Name')] || '',
+        company: values[headers.indexOf(nameHeader || 'Counterparty Name')] || '',
         counterpartyType: values[headers.indexOf('Counterparty Type')] || 'SME',
         amount: 0, // Will be populated from finance emission calculations
-        sector: values[headers.indexOf('Sector')] || '',
-        geography: values[headers.indexOf('Geography')] || '',
+        sector: values[headers.indexOf(sectorHeader || 'Industry Sector')] || '',
+        geography: values[headers.indexOf(geographyHeader || 'Geographic Location')] || '',
         probabilityOfDefault: Number(values[headers.indexOf('Probability of Default (%)')]) || 0,
         lossGivenDefault: Number(values[headers.indexOf('Loss Given Default (%)')]) || 0,
         tenor: Number(values[headers.indexOf('Tenor (months)')]) || 0
@@ -389,13 +325,13 @@ const BankPortfolio: React.FC = () => {
       
       toast({
         title: "Success",
-        description: "Company updated successfully",
+        description: "Counterparty updated successfully",
       });
     } catch (error) {
       console.error('Error updating company:', error);
       toast({
         title: "Error",
-        description: "Failed to update company. Please try again.",
+        description: "Failed to update counterparty. Please try again.",
         variant: "destructive"
       });
     } finally {
@@ -422,13 +358,13 @@ const BankPortfolio: React.FC = () => {
       
       toast({
         title: "Success",
-        description: "Company deleted successfully",
+        description: "Counterparty deleted successfully",
       });
     } catch (error) {
       console.error('Error deleting company:', error);
       toast({
         title: "Error",
-        description: "Failed to delete company. Please try again.",
+        description: "Failed to delete counterparty. Please try again.",
         variant: "destructive"
       });
     } finally {
@@ -461,10 +397,10 @@ const BankPortfolio: React.FC = () => {
               </motion.div>
               <div>
                 <CardTitle className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                  Add Company to Portfolio
+                  Add Counterparty
                 </CardTitle>
                 <CardDescription className="text-gray-600 mt-1">
-                  Add a company with complete loan details to your portfolio
+                  Register the borrower once. Financing facilities and PCAF calculations are recorded separately.
                 </CardDescription>
               </div>
             </div>
@@ -476,23 +412,35 @@ const BankPortfolio: React.FC = () => {
             >
               <Sparkles className="h-4 w-4 text-[#1A5C4A] mt-0.5 flex-shrink-0" />
               <p className="text-sm text-[#0A4D3E]">
-                <strong className="font-semibold">Note:</strong> Loan amounts are automatically retrieved from your Finance Emission calculations. 
-                Once added, you can view and manage all companies in the "My Portfolio" section.
+                <strong className="font-semibold">Note:</strong> Financing amounts use the reconciled portfolio position when registered and legacy records can be reconciled. Otherwise the stored exposure amount remains visible. Climate-risk calculations continue to use the stored exposure records.
+                Once added, counterparties remain available in Portfolio Carbon Accounting.
               </p>
             </motion.div>
           </CardHeader>
           <CardContent className="p-6 space-y-6">
+            <AddCounterpartyForm
+              onCreated={(counterparty) => {
+                toast({
+                  title: "Success",
+                  description: "Counterparty added. No credit-risk exposure or financing facility was created.",
+                });
+                openCounterparty(counterparty);
+              }}
+              onSelectExisting={(counterparty) => openCounterparty(counterparty)}
+            />
+            {false && (
+            <>
             {/* Company Information Section */}
             <div className="space-y-4">
               <div className="flex items-center gap-2 pb-2 border-b border-gray-200">
                 <Building2 className="h-5 w-5 text-[#0A4D3E]" />
-                <h3 className="text-lg font-semibold text-gray-900">Company Information</h3>
+                <h3 className="text-lg font-semibold text-gray-900">Counterparty Information</h3>
               </div>
               
               <div>
                 <Label htmlFor="company" className="text-sm font-medium text-gray-700 flex items-center gap-2">
                   <Building2 className="h-4 w-4 text-gray-500" />
-                  Company Name *
+                  Counterparty Name *
                 </Label>
                 <Input
                   id="company"
@@ -529,7 +477,7 @@ const BankPortfolio: React.FC = () => {
                 <div>
                   <Label htmlFor="sector" className="text-sm font-medium text-gray-700 flex items-center gap-2">
                     <Factory className="h-4 w-4 text-gray-500" />
-                    Sector *
+                    Industry Sector *
                   </Label>
                   <Select value={newSector} onValueChange={setNewSector}>
                     <SelectTrigger className="mt-2 h-11 border-gray-300 focus:border-[#1C7A53] focus:ring-[#1C7A53]">
@@ -582,7 +530,7 @@ const BankPortfolio: React.FC = () => {
               <div>
                 <Label htmlFor="geography" className="text-sm font-medium text-gray-700 flex items-center gap-2">
                   <MapPin className="h-4 w-4 text-gray-500" />
-                  Geography *
+                  Geographic Location *
                 </Label>
                 <Select value={newGeography} onValueChange={setNewGeography}>
                   <SelectTrigger className="mt-2 h-11 border-gray-300 focus:border-[#1C7A53] focus:ring-[#1C7A53]">
@@ -838,7 +786,7 @@ const BankPortfolio: React.FC = () => {
             {/* Submit Button */}
             <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
               <Button 
-                onClick={addEntry} 
+                onClick={() => undefined}
                 className="w-full h-12 bg-gradient-to-r from-[#1C7A53] to-[#1D9E75] hover:from-[#0F6E56] hover:to-[#1C7A53] text-white shadow-lg shadow-[0_10px_24px_-8px_rgba(11,77,61,0.35)] font-semibold text-base" 
                 disabled={saving}
               >
@@ -849,17 +797,20 @@ const BankPortfolio: React.FC = () => {
                       transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
                       className="w-4 h-4 border-2 border-white border-t-transparent rounded-full"
                     />
-                    Adding Company...
+                    Adding Counterparty...
                   </span>
                 ) : (
                   <span className="flex items-center gap-2">
                     <Plus className="h-5 w-5" />
-                    Add Company to Portfolio
+                    Add Counterparty
                   </span>
                 )}
               </Button>
             </motion.div>
                 
+            </>
+            )}
+
             <Separator className="my-6" />
             
             {/* Bulk Upload Section */}
@@ -982,7 +933,7 @@ const BankPortfolio: React.FC = () => {
                     <div className="flex items-start gap-2 text-xs text-gray-600">
                       <div className="w-1 h-1 bg-[#1D9E75] rounded-full mt-1.5 flex-shrink-0" />
                       <p>
-                        <strong className="font-semibold text-gray-700">Tip:</strong> Ensure your file includes all required fields: Company Name, Counterparty Type, Sector, Geography, PD, LGD, and Tenor.
+                        <strong className="font-semibold text-gray-700">Tip:</strong> Ensure your file includes all required fields: Counterparty Name, Counterparty Type, Industry Sector, Geographic Location, PD, LGD, and Tenor. Legacy Company Name, Sector, and Geography columns remain accepted.
                       </p>
                     </div>
                   </div>
@@ -990,12 +941,6 @@ const BankPortfolio: React.FC = () => {
               </Card>
             </div>
             
-            <div className="pt-4 border-t border-gray-200">
-              <p className="text-xs text-gray-500 flex items-center gap-1">
-                <span className="text-red-500">*</span>
-                Required fields. All fields must be completed to add a company.
-              </p>
-            </div>
           </CardContent>
         </Card>
       </motion.div>
@@ -1008,17 +953,17 @@ const BankPortfolio: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <CardTitle className="flex items-center gap-2">
                     <Edit className="h-5 w-5" />
-                    Edit Company
+                    Edit Counterparty
                   </CardTitle>
                   <Button variant="ghost" size="sm" onClick={cancelEdit}>
                     <X className="h-4 w-4" />
                   </Button>
                 </div>
-                <CardDescription>Update company loan details</CardDescription>
+                <CardDescription>Update counterparty financing details</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <Label htmlFor="edit-company">Company Name *</Label>
+                  <Label htmlFor="edit-company">Counterparty Name *</Label>
                   <Input
                     id="edit-company"
                     value={editingEntry.company}
@@ -1048,7 +993,7 @@ const BankPortfolio: React.FC = () => {
                 
                 
                 <div>
-                  <Label htmlFor="edit-sector">Sector *</Label>
+                  <Label htmlFor="edit-sector">Industry Sector *</Label>
                   <Select value={editingEntry.sector} onValueChange={(value) => setEditingEntry({...editingEntry, sector: value})}>
                     <SelectTrigger className="mt-1">
                       <SelectValue placeholder="Select sector" />
@@ -1096,7 +1041,7 @@ const BankPortfolio: React.FC = () => {
                 </div>
                 
                 <div>
-                  <Label htmlFor="edit-geography">Geography *</Label>
+                  <Label htmlFor="edit-geography">Geographic Location *</Label>
                   <Select value={editingEntry.geography} onValueChange={(value) => setEditingEntry({...editingEntry, geography: value})}>
                     <SelectTrigger className="mt-1">
                       <SelectValue placeholder="Select Pakistan or district" />
@@ -1329,7 +1274,7 @@ const BankPortfolio: React.FC = () => {
                 
                 <div className="flex gap-3 pt-4">
                   <Button onClick={updateEntry} className="flex-1">
-                    Update Company
+                    Update Counterparty
                   </Button>
                   <Button variant="outline" onClick={cancelEdit} className="flex-1">
                     Cancel
@@ -1347,10 +1292,10 @@ const BankPortfolio: React.FC = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-red-600">
                   <Trash2 className="h-5 w-5" />
-                  Delete Company
+                  Delete Counterparty
                 </CardTitle>
                 <CardDescription>
-                  Are you sure you want to delete this company? This action cannot be undone.
+                  Are you sure you want to delete this counterparty? This action cannot be undone.
                 </CardDescription>
               </CardHeader>
               <CardContent>

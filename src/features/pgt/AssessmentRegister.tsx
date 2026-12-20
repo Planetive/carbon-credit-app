@@ -1,6 +1,6 @@
 import { FormEvent, ReactNode, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Activity, Calendar, ChevronRight, ClipboardList, Clock, FileText, History, Info, Layers, Search, SlidersHorizontal, UsersRound } from "lucide-react";
+import { Activity, Calendar, ChevronRight, ClipboardList, Clock, FileText, History, Layers, Search, SlidersHorizontal, UsersRound } from "lucide-react";
 import { listCounterparties, type CounterpartyOut } from "@/api/portfolio";
 import { listFinancingOptions } from "@/features/financing-register/api";
 import { financingOptionLabel } from "@/features/financing-register/labels";
@@ -255,10 +255,10 @@ export default function AssessmentRegister() {
   return (
     <PgtLayout>
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Kpi icon={<ClipboardList strokeWidth={1.75} />} label="Draft assessments" value={loading ? "—" : String(total)} tone="mint" note="Filtered register" />
-        <Kpi icon={<Layers strokeWidth={1.75} />} label="Active counterparties" value={loading ? "—" : String(facts.parties)} />
-        <Kpi icon={<Clock strokeWidth={1.75} />} label="Pending evidence" value={loading ? "—" : facts.known ? String(facts.pending) : "—"} tone="warm" note="This page" />
-        <Kpi icon={<UsersRound strokeWidth={1.75} />} label="Expert review items" value={loading ? "—" : facts.known ? String(facts.expert) : "—"} note="This page" />
+        <Kpi icon={<ClipboardList strokeWidth={1.75} />} label="Draft Assessments" value={loading ? "—" : String(total)} tone="mint" note="Filtered register" />
+        <Kpi icon={<Layers strokeWidth={1.75} />} label="Counterparties Under Assessment" value={loading ? "—" : String(facts.parties)} note="This page" />
+        <Kpi icon={<Clock strokeWidth={1.75} />} label="Outstanding Documentation" value={loading ? "—" : facts.known ? String(facts.pending) : "—"} tone="warm" note="This page" />
+        <Kpi icon={<UsersRound strokeWidth={1.75} />} label="Pending Technical Review" value={loading ? "—" : facts.known ? String(facts.expert) : "—"} note="This page" />
       </section>
 
       <form onSubmit={apply} className={`${cardClass} p-4`}>
@@ -278,7 +278,7 @@ export default function AssessmentRegister() {
           <label className="xl:w-[140px]">
             <span className="sr-only">Workflow</span>
             <select className={`${selectClass} w-full`} value={applied.status} onChange={(event) => setQuick({ status: event.target.value })}>
-              <option value="">All statuses</option>
+              <option value="">All workflow statuses</option>
               <option value="draft">Draft</option>
             </select>
           </label>
@@ -308,7 +308,7 @@ export default function AssessmentRegister() {
             More filters
           </button>
         </div>
-        <p className="mt-2.5 text-[13px] font-medium text-[#64748B]">Workspace year {workspaceYear} does not filter these rows.</p>
+        <p className="mt-2 text-[12px] font-medium text-[#64748B]">Reporting year {workspaceYear} is the workspace selection and does not filter this register.</p>
         {advanced ? (
           <div className="grid gap-3 border-t border-[#E7F0EC] pt-3 md:grid-cols-3">
             <label>
@@ -334,8 +334,8 @@ export default function AssessmentRegister() {
       {error ? <div className={`${cardClass} p-4`} role="alert"><h2 className="text-[15px] font-semibold">The register could not be loaded</h2><p className="mt-1 text-[13px] text-[#64748B]">{error}</p></div> : null}
       {!loading && !error && visible.length === 0 ? (
         <div className={`${cardClass} p-4`}>
-          <h2 className="text-[15px] font-semibold text-[#0F172A]">No assessments</h2>
-          <p className="mt-1 text-[13px] text-[#64748B]">{query ? "No row on this page matches the search." : "No draft matches these filters."}</p>
+          <h2 className="text-[15px] font-semibold text-[#0F172A]">No draft assessments</h2>
+          <p className="mt-1 text-[13px] text-[#64748B]">{query ? "No assessment on this page matches the search." : "No draft assessment matches these filters. Start a new assessment to record a financing facility."}</p>
         </div>
       ) : null}
       {!loading && !error && visible.length > 0 ? (
@@ -344,13 +344,13 @@ export default function AssessmentRegister() {
             <thead className="border-b border-[#EEF2F1] text-[11px] font-bold uppercase tracking-[0.04em] text-[#64748B]">
               <tr>
                 <th className="w-[20%] whitespace-nowrap px-4 py-3.5">Counterparty</th>
-                <th className="w-[12%] whitespace-nowrap px-3 py-3.5">Financing instance</th>
+                <th className="w-[14%] whitespace-nowrap px-3 py-3.5">Financing facility</th>
                 <th className="w-[10%] whitespace-nowrap px-3 py-3.5">Activity codes</th>
                 <th className="w-[10%] whitespace-nowrap px-3 py-3.5">Sector</th>
                 <th className="w-[11%] whitespace-nowrap px-3 py-3.5">Period</th>
-                <th className="w-[12%] whitespace-nowrap px-3 py-3.5">Methodology</th>
-                <th className="w-[8%] whitespace-nowrap px-3 py-3.5">Workflow</th>
-                <th className="whitespace-nowrap px-3 py-3.5">Progress / review</th>
+                <th className="w-[8%] whitespace-nowrap px-3 py-3.5">Workflow status</th>
+                <th className="w-[12%] whitespace-nowrap px-3 py-3.5">Review status</th>
+                <th className="whitespace-nowrap px-3 py-3.5">Response progress</th>
                 <th className="w-10 px-2 py-3.5"><span className="sr-only">Open</span></th>
               </tr>
             </thead>
@@ -378,8 +378,8 @@ export default function AssessmentRegister() {
                     </td>
                     <td className="truncate px-3 py-3.5 text-[14px] font-medium text-[#334155]" title={item.sectors.join(", ")}>{item.sectors[0] || "None recorded"}</td>
                     <td className="px-3 py-3.5 text-[13px] font-medium leading-5 text-[#334155]">{formatDay(item.period_start)}<br />{formatDay(item.period_end)}</td>
-                    <td className="truncate px-3 py-3.5 text-[13px] font-medium text-[#64748B]" title={item.methodology_version}>{item.methodology_version}</td>
                     <td className="px-3 py-3.5"><span className="rounded-full bg-[#FBF6EA] px-2.5 py-0.5 text-[12px] font-semibold text-[#8A6A2F]">{workflowLabel(item.status)}</span></td>
+                    <td className="px-3 py-3.5"><ReviewStatus counts={progress[item.id]} /></td>
                     <td className="px-3 py-3.5"><ProgressReview counts={progress[item.id]} /></td>
                     <td className="px-2 py-3.5 text-right">
                       <Link className="inline-flex text-[#64748B] hover:text-[#22634E]" to={`${PGT_PATH}/assessments/${item.id}`} aria-label={`Open ${name}`}>
@@ -414,9 +414,9 @@ export default function AssessmentRegister() {
           <article className={`${cardClass} flex h-full flex-col p-5`}>
             <h2 className="flex items-center gap-2 text-[18px] font-bold tracking-[-0.02em] text-[#10221C]">
               <Activity className="h-5 w-5 text-[#1D9E75]" strokeWidth={1.75} aria-hidden />
-              Assessment health
+              Assessment Status Breakdown
             </h2>
-            <p className="mt-1 text-[14px] text-[#64748B]">Overall status of assessments on this page.</p>
+            <p className="mt-1 text-[13px] text-[#64748B]">Workflow progress for assessments on this page. This is not a classification outcome.</p>
             <div className="mt-5 flex flex-col gap-5 xl:flex-row xl:items-center">
               <div className="flex items-center gap-5">
                 <StatusDonut slices={health.slices} total={health.total} caption="Assessments" />
@@ -430,25 +430,18 @@ export default function AssessmentRegister() {
                   ))}
                 </ul>
               </div>
-              <div className="min-w-0 flex-1 rounded-xl bg-[#F3FBF7] p-4">
-                <p className="flex items-center gap-2 text-[15px] font-bold text-[#10221C]">
-                  <Info className="h-5 w-5 text-[#1D9E75]" strokeWidth={1.75} aria-hidden />
-                  Key takeaway
-                </p>
-                <p className="mt-2 text-[14px] font-medium leading-6 text-[#334155]">{health.takeaway}</p>
-              </div>
             </div>
           </article>
           <article className={`${cardClass} flex h-full flex-col p-5`}>
             <div className="flex items-center justify-between gap-3">
               <h2 className="flex items-center gap-2 text-[18px] font-bold tracking-[-0.02em] text-[#10221C]">
                 <History className="h-5 w-5 text-[#1D9E75]" strokeWidth={1.75} aria-hidden />
-                Recent updates
+                Recent Assessment Activity
               </h2>
               {visibleUpdates[0] ? <Link className="text-[14px] font-semibold text-[#22634E]" to={`${PGT_PATH}/assessments/${visibleUpdates[0].assessmentId}?step=6`}>Open history</Link> : null}
             </div>
-            <p className="mt-1 text-[14px] text-[#64748B]">Revisions stored for the rows on this page.</p>
-            {visibleUpdates.length === 0 ? <p className="mt-4 text-[14px] text-[#64748B]">No revision time is stored for these rows.</p> : (
+            <p className="mt-1 text-[13px] text-[#64748B]">Recorded revisions for assessments on this page.</p>
+            {visibleUpdates.length === 0 ? <p className="mt-3 text-[13px] text-[#64748B]">No assessment activity is recorded for these rows.</p> : (
               <ul className="mt-3">
                 {visibleUpdates.map((event) => (
                   <li key={event.id} className="flex items-start gap-2.5 border-b border-[#F4F7F6] py-3 last:border-b-0">
@@ -499,17 +492,29 @@ function Kpi({ icon, label, value, tone = "white", note }: { icon: ReactNode; la
   const iconColor = tone === "warm" ? "text-[#C4923A]" : "text-[#1D9E75]";
   const noteColor = tone === "warm" ? "text-[#C4923A]" : "text-[#1D9E75]";
   return (
-    <article className={`rounded-xl border px-5 py-4 shadow-[0_1px_2px_rgba(16,44,40,0.04)] ${surface}`}>
+    <article className={`rounded-xl border px-4 py-3 shadow-[0_1px_2px_rgba(16,44,40,0.04)] ${surface}`}>
       <div className="flex items-center gap-2.5">
         <span className={`${iconColor} [&_svg]:h-5 [&_svg]:w-5`}>{icon}</span>
-        <p className="text-[14px] font-semibold text-[#334155]">{label}</p>
+        <p className="text-[13px] font-semibold text-[#334155]">{label}</p>
       </div>
-      <div className="mt-3 flex items-end justify-between gap-3">
-        <p className="text-[36px] font-bold leading-none tracking-[-0.04em] text-[#10221C] tabular-nums">{value}</p>
+      <div className="mt-2 flex items-end justify-between gap-3">
+        <p className="text-[28px] font-bold leading-none tracking-[-0.04em] text-[#10221C] tabular-nums">{value}</p>
         {note ? <p className={`pb-1 text-right text-[13px] font-semibold leading-4 ${noteColor}`}>{note}</p> : null}
       </div>
     </article>
   );
+}
+
+function ReviewStatus({ counts }: { counts: AssessmentProgress | null | undefined }) {
+  if (!counts) return <span className="text-[12px] text-[#94A3B8]">Unavailable</span>;
+  const activity = sumCounts(counts.activities);
+  const pending = activity.pending_evidence + counts.mss.pending_evidence;
+  const review = activity.expert_review_requirements + counts.mss.expert_review_requirements;
+  const blocked = activity.blocked_requirements + counts.mss.blocked_requirements;
+  if (blocked > 0) return <span className="text-[12px] font-semibold text-[#9F3A3A]">Blocked requirements</span>;
+  if (review > 0) return <span className="text-[12px] font-semibold text-[#8A6A2F]">Pending technical review</span>;
+  if (pending > 0) return <span className="text-[12px] font-semibold text-[#8A6A2F]">Outstanding documentation</span>;
+  return <span className="text-[12px] font-semibold text-[#475569]">No review hold</span>;
 }
 
 function ProgressReview({ counts }: { counts: AssessmentProgress | null | undefined }) {
@@ -517,21 +522,14 @@ function ProgressReview({ counts }: { counts: AssessmentProgress | null | undefi
   const activity = sumCounts(counts.activities);
   const total = activity.answered + activity.unanswered;
   const ratio = total === 0 ? 0 : Math.round((activity.answered / total) * 100);
-  const pending = activity.pending_evidence + counts.mss.pending_evidence;
-  const blocked = activity.blocked_requirements + counts.mss.blocked_requirements;
   return (
-    <div className="min-w-[9rem]">
+    <div className="min-w-[8rem]">
       <div className="flex items-center gap-2">
         <span className="h-2 flex-1 overflow-hidden rounded-full bg-[#E7F0EC]">
           <span className="block h-full rounded-full bg-[#1D9E75]" style={{ width: `${ratio}%` }} />
         </span>
         <span className="whitespace-nowrap text-[13px] font-bold tabular-nums text-[#10221C]" title="Response progress, not taxonomy alignment">{total === 0 ? "—" : `${ratio}%`}</span>
       </div>
-      <p className="mt-1.5 text-[12px] font-semibold leading-4" title="Response progress, not taxonomy alignment">
-        <span className="text-[#C4923A]">Pending: {pending}</span>
-        <span className="mx-2 text-[#D5DDD9]">·</span>
-        <span className="text-[#C45C5C]">Blocked: {blocked}</span>
-      </p>
     </div>
   );
 }
