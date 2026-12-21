@@ -100,8 +100,7 @@ import AssetMonitoring from "@/features/asset-monitoring/screens/AssetMonitoring
 import TermsAndConditions from "@/features/legal/screens/TermsAndConditionsScreen";
 import PrivacyPolicy from "@/features/legal/screens/PrivacyPolicyScreen";
 import DataConsent from "@/features/legal/screens/DataConsentScreen";
-import { WorkspaceRoute } from "@/features/workspace/WorkspaceLayout";
-import WorkspaceHome from "@/features/workspace/WorkspaceHome";
+import { WorkspaceOnboardingRoute, WorkspaceRoute } from "@/features/workspace/WorkspaceLayout";
 import { PgtGuard } from "@/features/pgt/PgtGuard";
 import AssessmentRegister from "@/features/pgt/AssessmentRegister";
 import ActivityCatalogue from "@/features/pgt/ActivityCatalogue";
@@ -144,18 +143,18 @@ const AppRoutes = () => {
         <Route path="/data-consent" element={<DataConsent />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/confirm-email" element={<ConfirmEmail />} />
+        <Route path="/workspace/onboarding" element={
+          <CompanyProtectedRoute allowWorkspace>
+            <WorkspaceOnboardingRoute>
+              <OnboardingWizard />
+            </WorkspaceOnboardingRoute>
+          </CompanyProtectedRoute>
+        } />
         <Route element={<MainLayout />}>
           <Route path="/workspace" element={
             <CompanyProtectedRoute allowWorkspace>
               <WorkspaceRoute>
-                <WorkspaceHome />
-              </WorkspaceRoute>
-            </CompanyProtectedRoute>
-          } />
-          <Route path="/workspace/onboarding" element={
-            <CompanyProtectedRoute allowWorkspace>
-              <WorkspaceRoute>
-                <OnboardingWizard />
+                <Navigate to="/dashboard" replace />
               </WorkspaceRoute>
             </CompanyProtectedRoute>
           } />

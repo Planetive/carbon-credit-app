@@ -159,16 +159,12 @@ export function buildNavigation(ctx: NavContext): NavGroup[] {
 
   const administration: NavItem[] = [];
   if (showWorkspace) {
-    administration.push(
-      { id: "workspace", title: "Workspace", path: "/workspace", icon: LayoutDashboard },
-      { id: "workspace-setup", title: "Setup", path: "/workspace/onboarding", icon: Sparkles },
-      {
-        id: "workspace-admin",
-        title: banking ? "Organization Settings" : "Organization",
-        path: "/workspace/admin",
-        icon: Settings,
-      },
-    );
+    administration.push({
+      id: "workspace-admin",
+      title: "Organization Settings",
+      path: "/workspace/admin",
+      icon: Settings,
+    });
   }
 
   if (!banking) {
@@ -176,13 +172,6 @@ export function buildNavigation(ctx: NavContext): NavGroup[] {
       { id: "overview", title: "Executive Dashboard", path: "/dashboard", icon: LayoutDashboard, section: "overview" },
     ];
     if (inventoryItem) carbon.push(inventoryItem);
-    if (showWorkspace) {
-      operations.push(
-        { id: "workspace", title: "Workspace", path: "/workspace", icon: LayoutDashboard },
-        { id: "workspace-setup", title: "Setup", path: "/workspace/onboarding", icon: Sparkles },
-        { id: "workspace-admin", title: "Organization", path: "/workspace/admin", icon: Settings },
-      );
-    }
     const groups: NavGroup[] = [{ id: "carbon", label: "Carbon Accounting", items: carbon }];
     if (ctx.showFinancingRegister || ctx.showPgt) {
       const sustainableItems: NavItem[] = [];
@@ -220,6 +209,9 @@ export function buildNavigation(ctx: NavContext): NavGroup[] {
       { id: "operations", label: "Projects & Operations", items: operations },
       { id: "reporting", label: "Reporting", items: reporting },
     );
+    if (administration.length > 0) {
+      groups.push({ id: "administration", label: "Administration", items: administration });
+    }
     return groups.filter((group) => group.items.length > 0);
   }
 

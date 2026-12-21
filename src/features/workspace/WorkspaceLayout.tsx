@@ -19,3 +19,11 @@ export function WorkspaceRoute({ children }: { children: ReactNode }) {
   }
   return <WorkspaceLayout>{children}</WorkspaceLayout>;
 }
+
+/** Keeps onboarding behind its existing feature gate without mounting the app shell. */
+export function WorkspaceOnboardingRoute({ children }: { children: ReactNode }) {
+  if (!workspaceGrantNavigationEnabled()) {
+    return <Navigate to="/dashboard" replace />;
+  }
+  return <>{children}</>;
+}

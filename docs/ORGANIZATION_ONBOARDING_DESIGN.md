@@ -1,6 +1,18 @@
 # Organization onboarding design
 
-Date: 2 December 2026. Design only. The questionnaire is not built in this phase.
+Date: 2 December 2026. This document describes the current customer setup and organization administration experience.
+
+## Organization settings experience
+
+Organization Settings groups customer administration into five tabs:
+
+- **Organization Profile:** current organization details, organization switching, and organization creation.
+- **Sites & Facilities:** the existing facility list and facility creation flow.
+- **Team & Permissions:** member invitations, roles, and permission controls using the existing organization context APIs.
+- **Modules & Access:** read-only capability grants and profile-based recommendations. Customer administrators cannot grant modules or access platform administrator secrets.
+- **Setup & Preferences:** saved questionnaire progress and organization reporting preferences, with an administrator link to review setup.
+
+Invited employees use their organization’s saved profile and grants. Module recommendations remain informational and do not change authorization.
 
 Invited people join an organization that already has a workspace. They do not answer the questionnaire again unless an admin asks them to. Their own role still limits what they can open.
 

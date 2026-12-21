@@ -85,7 +85,9 @@ describe("enterprise navigation", () => {
     expect(granted).not.toContain("supply-chain-intel");
     expect(granted).not.toContain("drafts");
     expect(granted).toContain("emissions");
-    expect(granted).toContain("workspace");
+    expect(granted).not.toContain("workspace");
+    expect(granted).not.toContain("workspace-setup");
+    expect(granted).toContain("workspace-admin");
   });
 
   it("hides GHG Inventory when grant navigation has no calculator module", () => {
@@ -97,6 +99,14 @@ describe("enterprise navigation", () => {
     expect(ids(ctx({ grantNavigation: true, grantedModules: [stationary] }))).not.toContain("operations");
     expect(ids(ctx({ grantNavigation: true, grantedModules: [operations] }))).toContain("operations");
     expect(ids(ctx({ grantNavigation: false, grantedModules: [operations] }))).not.toContain("operations");
+  });
+
+  it("keeps Organization Settings under Administration for grant navigation users", () => {
+    const groups = buildNavigation(ctx({ grantNavigation: true, grantedModules: [stationary] }));
+    expect(groups.find((group) => group.id === "administration")?.items).toMatchObject([
+      { id: "workspace-admin", title: "Organization Settings", path: "/workspace/admin" },
+    ]);
+    expect(groups.find((group) => group.id === "operations")?.items.map((item) => item.id)).not.toContain("workspace-admin");
   });
 
   it("does not add taxonomy unless the entitled module is explicitly shown", () => {

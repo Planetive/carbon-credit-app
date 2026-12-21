@@ -51,13 +51,24 @@ async function openWorkspace(page: Page, session: Session) {
   const notice = page.getByRole("button", { name: "Got it" });
   if (await notice.isVisible().catch(() => false)) await notice.click();
   await page.goto("/workspace");
-  await expect(page.getByRole("heading", { name: "Suggested for you" })).toBeVisible({ timeout: 20_000 });
+  await page.waitForURL((url) => url.pathname === "/dashboard", { timeout: 20_000 });
+  await page.goto("/workspace/admin");
+  await expect(page.getByRole("heading", { name: "Organization Settings" })).toBeVisible({ timeout: 20_000 });
+  await page.getByRole("tab", { name: "Setup & Preferences" }).click();
+  await expect(page.getByText("Organization setup")).toBeVisible();
+  await page.getByRole("link", { name: /organization setup/i }).click();
+  await expect(page.getByText("PERSONALIZE YOUR WORKSPACE")).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole("navigation", { name: "Application" })).toHaveCount(0);
+  await page.goto("/workspace/admin");
+  await page.getByRole("tab", { name: "Modules & Access" }).click();
+  await expect(page.getByRole("heading", { name: "Module recommendations" })).toBeVisible();
 }
 
 async function switchOrganization(page: Page, name: string) {
   await page.locator("header").getByRole("button").last().click();
   await page.getByRole("menuitem", { name, exact: false }).click();
-  await expect(page.getByText(`Organization: ${name}.`)).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole("heading", { name: "Organization Settings" })).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText(name, { exact: true }).first()).toBeVisible({ timeout: 20_000 });
 }
 
 const baseAnswers = {
