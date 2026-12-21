@@ -2,6 +2,8 @@ import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "rea
 import { Link, useNavigate } from "react-router-dom";
 import { AlertTriangle, ArrowDown, ArrowUp, ArrowUpDown, Building2, ChevronRight, Cloud, FileSpreadsheet, Info, Leaf, Menu, RefreshCw, Search, Shield, Sparkles, Wallet } from "lucide-react";
 import { useOrganization } from "@/contexts/OrganizationContext";
+import { useAuth } from "@/contexts/AuthContext";
+import { Switch } from "@/components/ui/switch";
 import { OrganisationControl } from "@/components/enterprise/EnterpriseHeader";
 import { ReportingPeriodControl } from "@/components/enterprise/ReportingPeriodControl";
 import { useEnterpriseChrome } from "@/components/enterprise/EnterpriseShell";
@@ -29,7 +31,7 @@ import {
   type RegisterRow,
   type RegisterStatus,
 } from "./bankingDashboardModel";
-import { demoChartData, isAuthorizedDemoWorkspace } from "./demoBankingFixtures";
+import { canUsePresentationMode, demoChartData } from "./demoBankingFixtures";
 
 type DashboardChartModel = Pick<BankingDashboardModel, "sectorEmissions" | "sectorExposure" | "trend" | "dataQuality" | "sectorComparison"> & {
   comparisonAvailable: boolean;
@@ -155,6 +157,7 @@ function inventoryCopy(summary: DashboardEmissionsSummary | null): string {
 
 export default function BankingDashboard(props: BankingDashboardProps) {
   const { currentOrganization, loading: organizationLoading } = useOrganization();
+  const { user } = useAuth();
   const animate = !useReducedMotion();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
@@ -164,7 +167,11 @@ export default function BankingDashboard(props: BankingDashboardProps) {
   const [exposures, setExposures] = useState<{ counterpartyId: string; amountPkr: number }[]>([]);
   const [reconciliation, setReconciliation] = useState<ExposureReconciliation | null>(null);
   const [registeredFinancingAvailable, setRegisteredFinancingAvailable] = useState(false);
+  const [activePresentationKey, setActivePresentationKey] = useState<string | null>(null);
   const chrome = useEnterpriseChrome();
+  const canPresent = canUsePresentationMode(user?.id, currentOrganization?.id);
+  const presentationKey = canPresent ? `${user!.id}:${currentOrganization!.id}` : null;
+  const presentationMode = presentationKey !== null && activePresentationKey === presentationKey;
 
   useEffect(() => {
     chrome?.setHeaderHidden(true);
@@ -220,8 +227,8 @@ export default function BankingDashboard(props: BankingDashboardProps) {
     [rows, counterparties, exposures, props.reportingYear, reconciliation],
   );
   const chartModel = useMemo(
-    () => demoChartData(model, isAuthorizedDemoWorkspace(currentOrganization)),
-    [model, currentOrganization],
+    () => demoChartData(model, presentationMode),
+    [model, presentationMode],
   );
 
   return (
@@ -240,6 +247,18 @@ export default function BankingDashboard(props: BankingDashboardProps) {
             <p className="mt-1 truncate text-[13px] text-[#64748B]">Portfolio emissions, exposures and sustainability performance.</p>
           </div>
           <div className="flex shrink-0 items-center gap-3">
+            {canPresent && presentationKey ? (
+              <div className="flex items-center gap-2 rounded-lg border border-[#D3E6DC] bg-white/80 px-2 py-1">
+                <span className="text-[11px] font-medium text-[#475569]">Presentation mode</span>
+                <Switch
+                  checked={presentationMode}
+                  onCheckedChange={(checked) => setActivePresentationKey(checked ? presentationKey : null)}
+                  aria-label="Presentation Mode"
+                  className="h-5 w-9 [&>span]:h-4 [&>span]:w-4"
+                />
+                {presentationMode ? <span className="whitespace-nowrap text-[10px] font-semibold text-[#1D9E75]">Sample charts</span> : null}
+              </div>
+            ) : null}
             <button
               type="button"
               className="inline-flex h-7 w-7 items-center justify-center text-[#134E4A] focus-visible:outline-none focus-visible:underline lg:hidden"

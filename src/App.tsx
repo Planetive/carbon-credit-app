@@ -1,4 +1,3 @@
-import { DemoEnvironmentBanner } from "@/components/DemoEnvironmentBanner";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -125,7 +124,6 @@ const AppRoutes = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <DemoEnvironmentBanner />
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/login-choice" element={<LoginChoice />} />

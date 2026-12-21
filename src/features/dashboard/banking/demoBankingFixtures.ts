@@ -1,25 +1,10 @@
-import type { Organization } from "@/contexts/OrganizationContext";
 import type { BankingDashboardModel, NamedValue, SectorComparison, TrendPoint } from "./bankingDashboardModel";
 
-export const DEMO_WORKSPACE_MARKER = "RC_DEMO_WORKSPACE_V1";
-const AUTHORIZED_DEMO_WORKSPACE_IDS = new Set(
-  (import.meta.env.VITE_RC_DEMO_WORKSPACE_IDS || "")
-    .split(",")
-    .map((id) => id.trim())
-    .filter(Boolean),
-);
+export const PRESENTATION_USER_ID = "ae0f0ecc-0ea9-4d67-b16f-0f3e993b8de0";
+export const PRESENTATION_ORGANIZATION_ID = "52d4caad-0f67-44a1-9f3b-f7783649efed";
 
-export function isAuthorizedDemoWorkspace(
-  organization: Organization | null,
-  allowedIds: ReadonlySet<string> = AUTHORIZED_DEMO_WORKSPACE_IDS,
-): boolean {
-  return Boolean(
-    organization &&
-      organization.is_active !== false &&
-      organization.status === "active" &&
-      allowedIds.has(organization.id) &&
-      organization.description?.startsWith(DEMO_WORKSPACE_MARKER),
-  );
+export function canUsePresentationMode(userId: string | null | undefined, organizationId: string | null | undefined): boolean {
+  return userId === PRESENTATION_USER_ID && organizationId === PRESENTATION_ORGANIZATION_ID;
 }
 
 export const DEMO_SECTOR_EMISSIONS: NamedValue[] = [
@@ -60,19 +45,12 @@ export function demoChartData(model: BankingDashboardModel, enabled: boolean) {
   }
 
   return {
-    sectorEmissions: model.sectorEmissions.length ? model.sectorEmissions : DEMO_SECTOR_EMISSIONS,
+    sectorEmissions: DEMO_SECTOR_EMISSIONS,
     sectorExposure: model.sectorExposure,
-    trend: model.trend ?? DEMO_EMISSIONS_TREND,
-    dataQuality:
-      model.dataQuality?.average != null ? model.dataQuality : DEMO_PCAF_QUALITY,
-    sectorComparison: model.sectorComparison.some(
-      (row) => row.exposurePkr != null && row.financedTonnes != null,
-    )
-      || (model.sectorEmissions.length > 0 && model.sectorExposure.length > 0)
-      ? model.sectorComparison
-      : DEMO_EXPOSURE_AND_EMISSIONS,
-    comparisonAvailable:
-      (model.sectorEmissions.length > 0 && model.sectorExposure.length > 0) || enabled,
+    trend: DEMO_EMISSIONS_TREND,
+    dataQuality: DEMO_PCAF_QUALITY,
+    sectorComparison: DEMO_EXPOSURE_AND_EMISSIONS,
+    comparisonAvailable: true,
   };
 }
 
