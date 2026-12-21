@@ -29,6 +29,11 @@ import {
   type RegisterRow,
   type RegisterStatus,
 } from "./bankingDashboardModel";
+import { demoChartData, isAuthorizedDemoWorkspace } from "./demoBankingFixtures";
+
+type DashboardChartModel = Pick<BankingDashboardModel, "sectorEmissions" | "sectorExposure" | "trend" | "dataQuality" | "sectorComparison"> & {
+  comparisonAvailable: boolean;
+};
 
 type BankingDashboardProps = {
   reportingYear: number;
@@ -214,6 +219,10 @@ export default function BankingDashboard(props: BankingDashboardProps) {
     () => buildBankingDashboard({ rows, counterparties, exposures, reportingYear: props.reportingYear, reconciliation }),
     [rows, counterparties, exposures, props.reportingYear, reconciliation],
   );
+  const chartModel = useMemo(
+    () => demoChartData(model, isAuthorizedDemoWorkspace(currentOrganization)),
+    [model, currentOrganization],
+  );
 
   return (
     <div className="space-y-4 pb-4">
@@ -256,6 +265,7 @@ export default function BankingDashboard(props: BankingDashboardProps) {
         <DashboardBody
           {...props}
           model={model}
+          chartModel={chartModel}
           animate={animate}
           navigate={navigate}
           registeredFinancingAvailable={registeredFinancingAvailable}
@@ -267,6 +277,7 @@ export default function BankingDashboard(props: BankingDashboardProps) {
 
 function DashboardBody({
   model,
+  chartModel,
   animate,
   navigate,
   emissionsSummary,
@@ -282,6 +293,7 @@ function DashboardBody({
   registeredFinancingAvailable,
 }: BankingDashboardProps & {
   model: BankingDashboardModel;
+  chartModel: DashboardChartModel;
   animate: boolean;
   navigate: ReturnType<typeof useNavigate>;
   registeredFinancingAvailable: boolean;
@@ -462,8 +474,8 @@ function DashboardBody({
         </div>
       </div>
 
-      <PortfolioAnalytics model={model} animate={animate} />
-      <QualityAndComparison model={model} animate={animate} />
+      <PortfolioAnalytics model={chartModel} animate={animate} />
+      <QualityAndComparison model={chartModel} animate={animate} />
       <PortfolioRegister model={model} />
       <LowerBand model={model} emissionsSummary={emissionsSummary} emissionsLoading={emissionsLoading} reportingSite={reportingSite} onRetryEmissions={onRetryEmissions} />
     </>
@@ -552,7 +564,7 @@ function Kpi({
   return detail ? <Dialog>{card}{detail}</Dialog> : card;
 }
 
-function PortfolioAnalytics({ model, animate }: { model: BankingDashboardModel; animate: boolean }) {
+function PortfolioAnalytics({ model, animate }: { model: DashboardChartModel; animate: boolean }) {
   const hasEmissions = model.sectorEmissions.length > 0;
   const hasExposure = model.sectorExposure.length > 0;
   const hasConcentration = model.sectorEmissions.some((item) => item.value > 0);
@@ -640,9 +652,9 @@ function TrendPanel({ data, animate }: { data: NonNullable<BankingDashboardModel
   );
 }
 
-function QualityAndComparison({ model, animate }: { model: BankingDashboardModel; animate: boolean }) {
+function QualityAndComparison({ model, animate }: { model: DashboardChartModel; animate: boolean }) {
   const quality = model.dataQuality;
-  const canCompare = model.sectorEmissions.length > 0 && model.sectorExposure.length > 0;
+  const canCompare = model.comparisonAvailable;
   const showQuality = Boolean(quality && quality.average != null);
   return (
     <div className="grid grid-cols-12 items-stretch gap-3">
