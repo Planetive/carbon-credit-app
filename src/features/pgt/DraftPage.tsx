@@ -13,6 +13,7 @@ import type { FinancingOption } from "@/features/financing-register/types";
 import { createAssessment, getCatalogue } from "./api";
 import { assessmentWorkspacePath } from "./catalogueLibrary";
 import { FinancingPositionPicker } from "./FinancingPositionPicker";
+import { LoanBalanceEntryModal } from "./LoanBalanceEntryModal";
 import { PGT_FIELD_HELP } from "./fieldHelp";
 import { explicitlySelectedPosition, financingPositionQuery, isPositionAmountBasis, positionAmount, positionAmountLabel } from "./financingPositions";
 import { useCanWriteRegister, useFinancingPositions, useWorkspaceReportingYear } from "./useFinancingPositions";
@@ -53,12 +54,12 @@ function DraftForm() {
   const [currency, setCurrency] = useState((params.get("currency") || "PKR").toUpperCase());
   const [basis, setBasis] = useState("outstanding_financing");
   const [positionId, setPositionId] = useState(params.get("financing_snapshot_id") || "");
-  const [confirmedPosition, setConfirmedPosition] = useState(false);
   const [loadingParties, setLoadingParties] = useState(true);
   const [loadingInstances, setLoadingInstances] = useState(false);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [showCreateFacility, setShowCreateFacility] = useState(false);
+  const [showAmountEntry, setShowAmountEntry] = useState(false);
   const continueAfter = useRef(false);
   const submitting = useRef(false);
   const presetInstance = useRef(params.get("financing_instance_id"));
@@ -101,9 +102,10 @@ function DraftForm() {
   }, [facilityQuery, instanceId, options, parties]);
 
   useEffect(() => {
+    if (positionId) return;
     const snapshotId = launchedSnapshot.current;
-    if (!snapshotId || positionId) return;
-    if (positions.items.some((row) => row.id === snapshotId)) setPositionId(snapshotId);
+    if (snapshotId && positions.items.some((row) => row.id === snapshotId)) setPositionId(snapshotId);
+    else if (positions.items.length === 1) setPositionId(positions.items[0].id);
   }, [positions.items, positionId]);
 
   useEffect(() => {
@@ -143,7 +145,7 @@ function DraftForm() {
 
   function onYear(value: string) {
     setPositionId("");
-    setConfirmedPosition(false);
+
     setReportingYear(value);
     if (/^\d{4}$/.test(value)) {
       setPeriodStart(`${value}-01-01`);
@@ -154,7 +156,7 @@ function DraftForm() {
   function selectFacility(id: string) {
     setInstanceId(id);
     setPositionId("");
-    setConfirmedPosition(false);
+
     const option = options.find((row) => row.financing_instance_id === id);
     if (!option) return;
     setCounterpartyId(option.counterparty_id);
@@ -164,10 +166,6 @@ function DraftForm() {
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitting.current || !canEditAssessment || loadingInstances || !selected || !version) return;
-    if (selectedPosition && !confirmedPosition) {
-      setError("Confirm the financing balance before binding it to this assessment.");
-      return;
-    }
     submitting.current = true;
     setSaving(true);
     setError("");
@@ -182,7 +180,7 @@ function DraftForm() {
           methodology_version: version,
           currency: assessmentCurrency,
           amount_basis: basis,
-          ...(selectedPosition && confirmedPosition ? { financing_snapshot_id: selectedPosition.id } : {}),
+          ...(selectedPosition && selectedAmount !== null ? { financing_snapshot_id: selectedPosition.id } : {}),
         },
         idempotencyKey,
       );
@@ -206,7 +204,7 @@ function DraftForm() {
     period: `${periodStart} – ${periodEnd}`,
     methodology: version || "Loading",
     workflow: "Draft",
-    amount: selectedAmount == null ? "Not recorded" : formatMoney(selectedAmount, assessmentCurrency),
+    amount: selectedAmount == null ? "Financing amount missing" : formatMoney(selectedAmount, assessmentCurrency),
     reportingYear,
   };
 
@@ -232,7 +230,7 @@ function DraftForm() {
               setCounterpartyId(event.target.value);
               setInstanceId("");
               setPositionId("");
-              setConfirmedPosition(false);
+
             }}
           >
             <option value="">Select a borrower</option>
@@ -282,10 +280,11 @@ function DraftForm() {
           <div>
             <FieldLabel label="Reporting year" htmlFor="pgt-year" />
             <input id="pgt-year" className={controlClass} inputMode="numeric" value={reportingYear} onChange={(event) => onYear(event.target.value)} required />
+            <p className="mt-1 text-[13px] text-[#64748B]">Workspace year: {workspaceYear}{Number(reportingYear) !== workspaceYear ? " (assessment year differs from workspace year)" : ""}.</p>
           </div>
           <div>
             <FieldLabel label="Amount basis" hint={PGT_FIELD_HELP.amountBasis} htmlFor="pgt-basis" />
-            <select id="pgt-basis" className={controlClass} value={basis} onChange={(event) => { setPositionId(""); setConfirmedPosition(false); setBasis(event.target.value); }}>
+            <select id="pgt-basis" className={controlClass} value={basis} onChange={(event) => { setPositionId("");  setBasis(event.target.value); }}>
               {AMOUNT_BASES.map((item) => <option key={item} value={item}>{AMOUNT_BASIS_LABELS[item]}</option>)}
             </select>
           </div>
@@ -293,42 +292,45 @@ function DraftForm() {
         {selected ? (
           <section className="space-y-3">
             <div className="flex items-center gap-1.5">
-              <h3 className="text-[16px] font-bold text-[#10221C]">Available balance</h3>
+              <h3 className="text-[16px] font-bold text-[#10221C]">Loan balance</h3>
               <FieldHint label="Financing balance" text={PGT_FIELD_HELP.financingBalance} />
             </div>
             {query ? (
-              <FinancingPositionPicker
+              <>
+<FinancingPositionPicker
                 query={query}
                 lookup={positions}
                 selectedId={selectedPosition?.id || ""}
-                onSelect={(id) => { setPositionId(id); setConfirmedPosition(false); }}
-                onRefresh={() => { setPositionId(""); setConfirmedPosition(false); positions.refresh(); }}
+                onSelect={(id) => { setPositionId(id);  }}
+                onRefresh={() => { setPositionId("");  positions.refresh(); }}
                 addFacilityId={canWriteRegister ? facilityId || undefined : undefined}
                 busy={saving}
               />
+              {canWriteRegister && facilityId ? <button className={quietButtonClass} type="button" onClick={() => setShowAmountEntry(true)}>Enter financing amounts</button> : null}
+              </>
             ) : (
               <p className="text-sm text-[#5C6B66]">
-                {!isPositionAmountBasis(basis) ? "This amount basis is not supported by register positions. You can still save an unbound draft."
-                  : !facilityId && selected.source === "pcaf" ? "This historical PCAF financing has no registered balance. Record a financing balance in the Facility Register, or save an unbound draft."
+                {!isPositionAmountBasis(basis) ? "This amount basis is not supported by register positions. You can continue without a loan balance."
+                  : !facilityId && selected.source === "pcaf" ? "This historical PCAF financing has no registered balance. Enter financing amounts or continue without an amount."
                   : !canEditAssessment || !registerEnabled ? "Position selection is unavailable."
-                  : currencyMismatch ? `The facility currency is ${facilityCurrency}; a position cannot be linked in ${assessmentCurrency}.`
+                  : currencyMismatch ? `The facility currency is ${facilityCurrency}; a loan balance cannot be confirmed in ${assessmentCurrency}.`
                   : "Enter a valid reporting year, period and currency to find matching balances."}
               </p>
             )}
             {query && positions.status === "ready" && positions.items.length === 0 ? (
               <p className="rounded-lg border border-[#F3E6C4] bg-[#FBF8F1] px-3 py-2 text-[14px] text-[#6B5420]">
-                No compatible financing balance matches this year, period and currency. Record a balance in the Facility Register, then refresh this list. You can still save an unbound draft.
+                No compatible financing balance matches this year, period and currency. Financing amount missing. Enter financing amounts or continue without an amount.
               </p>
             ) : null}
             {selectedPosition ? (
               <label className="flex items-start gap-2 text-[14px] text-[#31433E]">
-                <input className="mt-1" type="checkbox" checked={confirmedPosition} onChange={(event) => setConfirmedPosition(event.target.checked)} />
+
                 <span>
-                  Confirm this financing balance. Assessment amount: {positionAmountLabel(selectedAmount) === "Not recorded" ? "Not recorded" : formatMoney(selectedAmount, assessmentCurrency)}.
+                  Selected assessment amount: {selectedAmount == null ? "Financing amount missing" : formatMoney(selectedAmount, assessmentCurrency)}.
                 </span>
               </label>
             ) : (
-              <p className="text-sm text-[#64748B]">This draft can be saved without a linked financing balance.</p>
+              <p className="text-sm text-[#64748B]">Financing amount missing. Continue without an amount or enter financing amounts.</p>
             )}
           </section>
         ) : null}
@@ -340,15 +342,15 @@ function DraftForm() {
             <div className="mt-3 grid gap-4 md:grid-cols-2">
               <div>
                 <FieldLabel label="Period start" htmlFor="pgt-period-start" />
-                <input id="pgt-period-start" className={controlClass} type="date" value={periodStart} onChange={(event) => { setPositionId(""); setConfirmedPosition(false); setPeriodStart(event.target.value); }} required />
+                <input id="pgt-period-start" className={controlClass} type="date" value={periodStart} onChange={(event) => { setPositionId("");  setPeriodStart(event.target.value); }} required />
               </div>
               <div>
                 <FieldLabel label="Period end" htmlFor="pgt-period-end" />
-                <input id="pgt-period-end" className={controlClass} type="date" value={periodEnd} onChange={(event) => { setPositionId(""); setConfirmedPosition(false); setPeriodEnd(event.target.value); }} required />
+                <input id="pgt-period-end" className={controlClass} type="date" value={periodEnd} onChange={(event) => { setPositionId("");  setPeriodEnd(event.target.value); }} required />
               </div>
               <div>
                 <FieldLabel label="Currency" htmlFor="pgt-currency" />
-                <input id="pgt-currency" className={controlClass} maxLength={3} value={currency} onChange={(event) => { setPositionId(""); setConfirmedPosition(false); setCurrency(event.target.value); }} required />
+                <input id="pgt-currency" className={controlClass} maxLength={3} value={currency} onChange={(event) => { setPositionId("");  setCurrency(event.target.value); }} required />
               </div>
             </div>
           ) : null}
@@ -362,7 +364,7 @@ function DraftForm() {
           onSave={() => { continueAfter.current = false; }}
           saveLabel={saving ? "Creating…" : "Save draft"}
           continueType="submit"
-          continueLabel="Continue to activities"
+          continueLabel={selectedPosition && selectedAmount !== null ? "Confirm financing amount and continue" : "Continue without amount"}
           continueDisabled={saving || !canEditAssessment || loadingInstances || !selected || !version}
           onContinue={() => {
             continueAfter.current = true;
@@ -370,6 +372,7 @@ function DraftForm() {
         />
       </form>
 
+      {query && facilityId && canWriteRegister ? <LoanBalanceEntryModal open={showAmountEntry} onOpenChange={setShowAmountEntry} facilityId={facilityId} query={query} onSaved={() => positions.refresh()} /> : null}
       <Dialog open={showCreateFacility} onOpenChange={setShowCreateFacility}>
         <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto" aria-describedby={undefined}>
           <DialogTitle>Create financing facility</DialogTitle>
@@ -377,11 +380,15 @@ function DraftForm() {
             embedded
             fixedCounterpartyId={counterpartyId}
             defaultCurrency={currency.toUpperCase()}
+            defaultReportingYear={reportingYear}
+            defaultPeriodStart={periodStart}
+            defaultPeriodEnd={periodEnd}
+            defaultIncludePosition
             onCancel={() => setShowCreateFacility(false)}
             onCreated={(facility) => {
               setShowCreateFacility(false);
               setPositionId("");
-              setConfirmedPosition(false);
+
               setInstanceId(facility.instance_key);
               setOptions((rows) => {
                 if (rows.some((row) => row.financing_instance_id === facility.instance_key)) return rows;

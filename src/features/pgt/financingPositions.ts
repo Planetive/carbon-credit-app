@@ -26,20 +26,24 @@ export function explicitlySelectedPosition(items: FinancingPosition[], id: strin
   return id ? items.find((item) => item.id === id) : undefined;
 }
 
+export function autoSelectedPosition(items: FinancingPosition[]): FinancingPosition | undefined {
+  return items.length === 1 ? items[0] : undefined;
+}
+
 export function positionAmount(position: FinancingPosition, basis: PositionAmountBasis): string | null {
   return basis === "outstanding_financing" ? position.outstanding_amount : position.committed_amount;
 }
 
 export function positionAmountLabel(amount: string | null): string {
-  return amount ?? "Not recorded";
+  return amount ?? "Financing amount missing";
 }
 
 export const FINANCING_CONTEXT_STATUS: Record<FinancingContext["status"], string> = {
-  unbound: "No position linked",
+  unbound: "No loan balance confirmed",
   unsupported_basis: "Amount basis not supported by register positions",
-  missing_amount: "Linked position has no amount for this basis",
-  superseded: "Linked position was superseded",
-  verified: "Position verified",
+  missing_amount: "Financing amount missing",
+  superseded: "Loan balance was superseded",
+  verified: "Loan balance confirmed",
 };
 
 export function addPositionHref(facilityId: string, query: FinancingPositionQuery): string {

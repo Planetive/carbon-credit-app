@@ -76,3 +76,18 @@ export function canApproveRevision(membership: PgtMembership, preparedBy: string
   if (!canApprovePgt(membership) || !membership.userId || !preparedBy) return false;
   return membership.userId !== preparedBy;
 }
+
+/**
+ * Demo-inclusive portfolio analytics are limited to internal Planetive accounts
+ * with an active organisation membership. Client users never see the control.
+ */
+export function canIncludePgtDemoData(input: {
+  email: string | null | undefined;
+  organizationStatus: string | null | undefined;
+  membershipActive: boolean;
+}): boolean {
+  if (!input.membershipActive) return false;
+  if ((input.organizationStatus || "").toLowerCase() !== "active") return false;
+  const email = (input.email || "").trim().toLowerCase();
+  return email.endsWith("@planetive.org") || email.endsWith("@planetive.com");
+}

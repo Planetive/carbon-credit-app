@@ -118,7 +118,7 @@ export default function AssessmentWizard() {
   const canApprove = canApprovePgt(membership);
   const [assessment, setAssessment] = useState<AssessmentDetail | null>(null);
   const [catalogue, setCatalogue] = useState<CatalogueActivity[]>([]);
-  const [catalogueMeta, setCatalogueMeta] = useState<Pick<CatalogueSummary, "classification_local_pilot_enabled"> | null>(null);
+  const [catalogueMeta, setCatalogueMeta] = useState<Pick<CatalogueSummary, "classification_local_pilot_enabled" | "indicative_classification_enabled"> | null>(null);
   const [progress, setProgress] = useState<AssessmentProgress | null>(null);
   const [revisions, setRevisions] = useState<RevisionRecord[]>([]);
   const [lines, setLines] = useState<DraftLine[]>([]);
@@ -131,11 +131,14 @@ export default function AssessmentWizard() {
   const [questionIndex, setQuestionIndex] = useState(0);
   const [questionCount, setQuestionCount] = useState(0);
   const [sectionProgress, setSectionProgress] = useState({ answered: 0, total: 0 });
+  const [reviewTab, setReviewTab] = useState<"classification" | "evidence" | "history">("classification");
   const advanceAfterSave = useRef(false);
   const presetActivityApplied = useRef(false);
   const reportQuestionCount = useCallback((count: number) => setQuestionCount(count), []);
   const reportQuestionProgress = useCallback((progress: { answered: number; total: number }) => setSectionProgress(progress), []);
   const localPilotEnabled = pgtClassificationLocalPilotEnabled(catalogueMeta?.classification_local_pilot_enabled);
+  const indicativeEnabled = catalogueMeta?.indicative_classification_enabled === true;
+  const classificationExperienceEnabled = localPilotEnabled || indicativeEnabled;
   const financingKey = assessment?.financing_instance_id;
   const financingBorrower = assessment?.counterparty_id;
   const orgId = currentOrganization?.id;
@@ -172,7 +175,10 @@ export default function AssessmentWizard() {
     ]);
     setAssessment(detail);
     setCatalogue(cards.activities);
-    setCatalogueMeta({ classification_local_pilot_enabled: cards.classification_local_pilot_enabled });
+    setCatalogueMeta({
+      classification_local_pilot_enabled: cards.classification_local_pilot_enabled,
+      indicative_classification_enabled: cards.indicative_classification_enabled,
+    });
     setProgress(counts);
     setRevisions([...history].sort((a, b) => b.revision_no - a.revision_no));
     setActivityId((current) => detail.activities.some((row) => row.id === current) ? current : detail.activities[0]?.id || "");
@@ -338,9 +344,6 @@ export default function AssessmentWizard() {
   const pendingEvidenceCount = progress
     ? progress.activities.reduce((sum, row) => sum + row.pending_evidence, 0) + progress.mss.pending_evidence
     : 0;
-  const blockedCount = progress
-    ? progress.activities.reduce((sum, row) => sum + row.blocked_requirements, 0) + progress.mss.blocked_requirements
-    : 0;
   const linkedDocuments = evidenceDocs.links.data?.length ?? 0;
   const summary: WizardSummary = {
     counterparty: partyNames[assessment.counterparty_id] || assessment.counterparty_id,
@@ -352,6 +355,12 @@ export default function AssessmentWizard() {
     amount: boundAmount == null ? "Not recorded" : formatMoney(boundAmount, assessment.currency),
     reportingYear: String(assessment.reporting_year),
   };
+  const reviewActivity = assessment.activities.map((activity) => {
+    const match = catalogue.find((item) => item.code === activity.activity_code);
+    return match?.title || activity.activity_code || "Transversal adaptation";
+  }).join(", ") || "No economic activity recorded";
+  const questionTotal = answeredCount + openCount;
+  const completionPercent = questionTotal ? Math.round((answeredCount / questionTotal) * 100) : 0;
 
   return (
     <WizardFrame
@@ -375,10 +384,9 @@ export default function AssessmentWizard() {
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               <div><FieldLabel label="Borrower" /><input className={controlClass} value={summary.counterparty} disabled /></div>
               <div><FieldLabel label="Financing facility" hint={PGT_FIELD_HELP.financingFacility} /><input className={controlClass} value={financingName || "Financing reference on file"} disabled /></div>
-              <div><FieldLabel label="Reporting year" /><input className={controlClass} value={String(assessment.reporting_year)} disabled /><span className="mt-1 block text-[13px] text-[#64748B]">Workspace reporting year: {workspaceYear}.</span></div>
+              <div><FieldLabel label="Reporting year" /><input className={controlClass} value={String(assessment.reporting_year)} disabled /><span className="mt-1 block text-[13px] text-[#64748B]">Workspace year: {workspaceYear}{assessment.reporting_year !== workspaceYear ? " (assessment year differs from workspace year)" : ""}.</span></div>
               <div><FieldLabel label="Currency" /><input className={controlClass} value={assessment.currency} disabled /></div>
-              <div><FieldLabel label="Period start" /><input className={controlClass} value={assessment.period_start.slice(0, 10)} disabled /></div>
-              <div><FieldLabel label="Period end" /><input className={controlClass} value={assessment.period_end.slice(0, 10)} disabled /></div>
+              <details className="md:col-span-2"><summary className="cursor-pointer text-[13px] font-semibold text-[#0F6E56]">Advanced settings: reporting period</summary><div className="mt-3 grid gap-4 md:grid-cols-2"><div><FieldLabel label="Period start" /><input className={controlClass} value={assessment.period_start.slice(0, 10)} disabled /></div><div><FieldLabel label="Period end" /><input className={controlClass} value={assessment.period_end.slice(0, 10)} disabled /></div></div></details>
               <div className="md:col-span-2"><FieldLabel label="Amount basis" hint={PGT_FIELD_HELP.amountBasis} /><input className={controlClass} value={AMOUNT_BASIS_LABELS[assessment.amount_basis] || assessment.amount_basis} disabled /></div>
             </div>
             <SavedFinancingPosition
@@ -387,10 +395,11 @@ export default function AssessmentWizard() {
               option={currentOption}
               canEdit={canEdit}
               onRefresh={reload}
+              onContinue={() => go(2)}
               onUpdated={(updated) => {
                 setAssessment(updated);
                 setError("");
-                setNotice(updated.financing_context?.snapshot_id ? "Financing position saved." : "Financing position link cleared.");
+                setNotice(updated.financing_context?.snapshot_id ? "Loan balance confirmed." : "Loan balance cleared.");
                 listRevisions(updated.id).then(setRevisions).catch((exc: unknown) => setError(messageFrom(exc)));
               }}
             />
@@ -511,7 +520,7 @@ export default function AssessmentWizard() {
               })}
               <button className={quietButtonClass} type="button" onClick={() => setLines([...lines, blankLine()])}>Add Activity</button>
             </form>
-            {localPilotEnabled && assessment.activities.length > 0 ? (
+            {classificationExperienceEnabled && assessment.activities.length > 0 ? (
               <div className="space-y-4">
                 <p className="text-[13px] leading-5 text-[#64748B]">Eligibility for classification is recorded separately from activity selection.</p>
                 {assessment.activities.map((activity) => (
@@ -572,7 +581,7 @@ export default function AssessmentWizard() {
                   {selectedActivity ? (
                     <>
                       {section === "tsc" ? <ActivitySourceHint activityCode={selectedActivity.activity_code} /> : null}
-                      {section === "tsc" && localPilotEnabled ? (
+                      {section === "tsc" && classificationExperienceEnabled ? (
                         <ActivityMeasurementForm
                           assessmentId={assessment.id}
                           activityId={selectedActivity.id}
@@ -641,79 +650,150 @@ export default function AssessmentWizard() {
 
         {step === 4 ? (
           <section className="space-y-4">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#10221C]">Review & Approval</h2>
-              </div>
-              <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#10221C]">Review & Approval</h2>
+              <div className="flex gap-2">
                 <button type="button" className={quietButtonClass} onClick={() => { exportAssessmentReport(assessmentId, "pdf").catch((exc: unknown) => setError(messageFrom(exc))); }}>Export PDF</button>
                 <button type="button" className={quietButtonClass} onClick={() => { exportAssessmentReport(assessmentId, "xlsx").catch((exc: unknown) => setError(messageFrom(exc))); }}>Export Excel</button>
               </div>
             </div>
-            <div className="grid gap-3 md:grid-cols-2">
-              <div className="rounded-lg bg-[#F7FCFA] p-3 text-[14px]"><p className="font-semibold">Borrower and financing</p><p className="mt-1">{summary.counterparty}</p><p>{summary.financing}</p><p>{summary.amount}</p></div>
-              <div className="rounded-lg bg-[#F7FCFA] p-3 text-[14px]">
-                <p className="font-semibold">Assessed activities</p>
-                <p className="mt-1">{assessment.activities.length} recorded</p>
-                {assessment.activities.map((activity) => (
-                  <p key={activity.id}>
-                    {activity.activity_code || "Transversal adaptation"} · {coverageLabel(activity.line_role)}
-                    {activity.allocation_share == null ? " · share not recorded" : ` · share ${activity.allocation_share}`}
-                    {activity.allocation_amount == null ? "" : ` · ${formatMoney(activity.allocation_amount, assessment.currency)}`}
-                  </p>
-                ))}
-              </div>
-              <div className="rounded-lg bg-[#F7FCFA] p-3 text-[14px]">
-                <p className="font-semibold">Questionnaire completion</p>
-                <p className="mt-1">{progress ? `${answeredCount} answered · ${openCount} open` : "Progress unavailable"}</p>
-                {progress ? <p>Social safeguards: {progress.mss.answered} answered · {progress.mss.unanswered} open</p> : null}
-                <p>Completion is not compliance.</p>
-              </div>
-              <div className="rounded-lg bg-[#F7FCFA] p-3 text-[14px]">
-                <p className="font-semibold">Evidence and blockers</p>
-                <p className="mt-1">{progress ? `Pending evidence ${pendingEvidenceCount} · blocked ${blockedCount}` : "Evidence counts unavailable"}</p>
-                <p>{linkedDocuments === 0 ? "No supporting evidence is linked to this assessment." : `${linkedDocuments} supporting document${linkedDocuments === 1 ? "" : "s"} linked.`}</p>
-              </div>
+
+            <dl className="grid gap-px overflow-hidden rounded-xl border border-[#DDE8E3] bg-[#DDE8E3] sm:grid-cols-2 xl:grid-cols-6">
+              {[
+                ["Borrower", summary.counterparty],
+                ["Facility reference", summary.financing],
+                ["Outstanding financing", summary.amount],
+                ["Economic activity", reviewActivity],
+                ["Reporting year", String(assessment.reporting_year)],
+                ["Workflow status", summary.workflow],
+              ].map(([label, value]) => <div key={label} className="min-w-0 bg-white px-3 py-3">
+                <dt className="text-[11px] font-medium text-[#64748B]">{label}</dt>
+                <dd className="mt-1 truncate text-[13px] font-semibold text-[#10221C]" title={value}>{value}</dd>
+              </div>)}
+            </dl>
+
+            <div role="tablist" aria-label="Assessment review sections" className="flex flex-wrap gap-1 border-b border-[#DDE8E3]">
+              {([
+                ["classification", "Classification"],
+                ["evidence", "Evidence & Documents"],
+                ["history", "Review History"],
+              ] as const).map(([tab, label]) => <button
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={reviewTab === tab}
+                className={`border-b-2 px-3 py-2.5 text-[13px] font-semibold ${reviewTab === tab ? "border-[#0F6E56] text-[#0F6E56]" : "border-transparent text-[#64748B] hover:text-[#10221C]"}`}
+                onClick={() => setReviewTab(tab)}
+              >
+                {label}{tab === "evidence" ? <span className={`ml-2 rounded-full px-2 py-0.5 text-[11px] ${pendingEvidenceCount ? "bg-[#FBF1DF] text-[#945B11]" : "bg-[#F4F7F6] text-[#64748B]"}`}>{pendingEvidenceCount}</span> : null}
+              </button>)}
             </div>
-            <ClassificationPanel
-              assessment={assessment}
-              revisions={revisions}
-              membership={membership}
-              localPilotEnabled={localPilotEnabled}
-              onAssessmentRefresh={async () => { await reload(); }}
-            />
-            <EvidenceDocumentRegister
-              assessment={assessment}
-              scope={currentOrganization?.id || "anonymous"}
-              evidence={evidenceDocs}
-              canEdit={canEdit}
-              canApprove={canApprove}
-              userId={membership.userId}
-            />
-            <div className="border-t border-[#EEF2F1] pt-4">
-              <h2 className="text-[16px] font-bold text-[#10221C]">Revision history</h2>
-              <ul className="mt-3 space-y-3">
-                {revisions.map((revision) => {
-                  const allowed = canApproveRevision(membership, revision.created_by) && !revision.approval;
-                  return (
-                    <li key={revision.id} className="border-t border-[#F3F8F6] pt-3 text-[13px]">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="font-medium text-[#0F172A]">Revision {revision.revision_no}</p>
-                        <span className={`rounded-md px-2 py-0.5 text-[11px] font-medium ${revision.approval ? "bg-[#E7F6EF] text-[#0F6E56]" : "bg-[#F4F7F6] text-[#64748B]"}`}>{revision.approval ? revision.approval.decision : "No approval"}</span>
-                      </div>
-                      <p className="mt-1 text-[12px] text-[#64748B]">{formatWhen(revision.created_at)} · prepared by {revision.created_by || "unknown"}</p>
-                      {revision.approval ? <p className="mt-1 text-[12px] text-[#334155]">Recorded by {revision.approval.approved_by}. This does not set alignment.</p> : null}
-                      {allowed ? (
-                        <div className="mt-2 flex gap-2">
-                          <button className={buttonClass} type="button" onClick={() => { approve(revision, "recorded").catch((exc: unknown) => setError(messageFrom(exc))); }}>Record</button>
-                          <button className={quietButtonClass} type="button" onClick={() => { approve(revision, "returned").catch((exc: unknown) => setError(messageFrom(exc))); }}>Return</button>
+
+            {reviewTab === "classification" ? <div role="tabpanel" className="space-y-4">
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div className="rounded-xl border border-[#E6EBE8] bg-white p-3">
+                  <p className="text-[12px] text-[#64748B]">Questionnaire completion</p>
+                  <p className="mt-1 text-[18px] font-bold text-[#10221C]">{progress ? `${answeredCount} / ${questionTotal}` : "—"}</p>
+                  <div className="mt-2 h-1.5 rounded-full bg-[#E7F0EC]"><div className="h-1.5 rounded-full bg-[#1D9E75]" style={{ width: `${progress ? completionPercent : 0}%` }} /></div>
+                  <p className="mt-1 text-[11px] text-[#64748B]">{progress ? `${completionPercent}% answered · completion is not compliance` : "Progress unavailable"}</p>
+                </div>
+                <div className="rounded-xl border border-[#E6EBE8] bg-white p-3">
+                  <p className="text-[12px] text-[#64748B]">Pending evidence</p>
+                  <p className="mt-1 text-[18px] font-bold text-[#945B11]">{progress ? pendingEvidenceCount : "—"}</p>
+                  <p className="mt-1 text-[11px] text-[#64748B]">Responses still need supporting evidence</p>
+                </div>
+                <div className="rounded-xl border border-[#E6EBE8] bg-white p-3">
+                  <p className="text-[12px] text-[#64748B]">Supporting documents</p>
+                  <p className="mt-1 text-[18px] font-bold text-[#10221C]">{linkedDocuments}</p>
+                  <p className="mt-1 text-[11px] text-[#64748B]">Linked to this assessment</p>
+                </div>
+              </div>
+              <ClassificationPanel
+                assessment={assessment}
+                revisions={revisions}
+                membership={membership}
+                localPilotEnabled={localPilotEnabled}
+                indicativeEnabled={indicativeEnabled}
+                onAssessmentRefresh={async () => { await reload(); }}
+                onOpenRequirement={(targetActivityId, requirementId) => {
+                  const key = requirementId.toLowerCase();
+                  const targetSection: AssessmentSection = /mss|social|safeguard/.test(key) ? "mss" : /dnsh|environment|water|pollution|biodiversity|circular/.test(key) ? "dnsh" : "tsc";
+                  setActivityId(targetActivityId);
+                  go(3, targetSection);
+                }}
+              />
+            </div> : null}
+
+            {reviewTab === "evidence" ? <div role="tabpanel" className="space-y-4">
+              <div className="rounded-xl border border-[#E6EBE8] bg-white p-4">
+                <h3 className="text-[14px] font-semibold text-[#10221C]">Pending evidence requirements</h3>
+                <p className="mt-1 text-[13px] text-[#64748B]">{progress ? (pendingEvidenceCount ? `${pendingEvidenceCount} questionnaire responses are waiting for supporting evidence.` : "No questionnaire responses are waiting for supporting evidence.") : "Evidence requirement status is unavailable."}</p>
+                {progress && pendingEvidenceCount > 0 ? <ul className="mt-3 divide-y divide-[#E7F0EC]">
+                  {progress.activities.filter((item) => item.pending_evidence > 0).map((item) => {
+                    const activity = assessment.activities.find((row) => row.id === item.assessment_activity_id);
+                    const title = catalogue.find((row) => row.code === item.activity_code)?.title || item.activity_code || "Economic activity";
+                    return <li key={item.assessment_activity_id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-[13px]">
+                      <span>{title} · {item.pending_evidence} pending</span>
+                      <button type="button" className="font-semibold text-[#0F6E56] hover:underline" onClick={() => { if (activity) setActivityId(activity.id); go(3, "tsc"); }}>Review activity questions →</button>
+                    </li>;
+                  })}
+                  {progress.mss.pending_evidence > 0 ? <li className="flex flex-wrap items-center justify-between gap-2 py-2 text-[13px]">
+                    <span>Entity-wide social safeguards · {progress.mss.pending_evidence} pending</span>
+                    <button type="button" className="font-semibold text-[#0F6E56] hover:underline" onClick={() => go(3, "mss")}>Review safeguards questions →</button>
+                  </li> : null}
+                </ul> : null}
+              </div>
+              <EvidenceDocumentRegister
+                assessment={assessment}
+                scope={currentOrganization?.id || "anonymous"}
+                evidence={evidenceDocs}
+                canEdit={canEdit}
+                canApprove={canApprove}
+                userId={membership.userId}
+              />
+            </div> : null}
+
+            {reviewTab === "history" ? <div role="tabpanel" className="space-y-4">
+              <ClassificationPanel
+                view="history"
+                assessment={assessment}
+                revisions={revisions}
+                membership={membership}
+                localPilotEnabled={localPilotEnabled}
+                indicativeEnabled={indicativeEnabled}
+                onAssessmentRefresh={async () => { await reload(); }}
+              />
+              <section className={`${cardClass} space-y-3 p-5`}>
+                <h3 className="text-[16px] font-bold text-[#10221C]">Assessment revisions & approvals</h3>
+                {revisions.length === 0 ? <p className="text-[13px] text-[#64748B]">No saved revisions are available.</p> : <ul className="divide-y divide-[#E7F0EC]">
+                  {revisions.map((revision) => {
+                    const allowed = canApproveRevision(membership, revision.created_by) && !revision.approval;
+                    const revisionActivities = Array.isArray(revision.snapshot.activities) ? revision.snapshot.activities as Array<Record<string, unknown>> : [];
+                    return <li key={revision.id} className="py-3">
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                          <p className="font-semibold text-[#10221C]">Revision {revision.revision_no}</p>
+                          <p className="mt-1 text-[12px] text-[#64748B]">Saved {formatWhen(revision.created_at)} · prepared by {revision.created_by || "Unknown user"}</p>
+                          {revision.approval ? <p className="mt-1 text-[12px] text-[#475569]">{revision.approval.decision === "recorded" ? "Review recorded" : "Returned for revision"} by {revision.approval.approved_by}</p> : <p className="mt-1 text-[12px] text-[#64748B]">No review decision recorded</p>}
                         </div>
-                      ) : null}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+                        {allowed ? <div className="flex gap-2">
+                          <button className={buttonClass} type="button" onClick={() => { approve(revision, "recorded").catch((exc: unknown) => setError(messageFrom(exc))); }}>Record review</button>
+                          <button className={quietButtonClass} type="button" onClick={() => { approve(revision, "returned").catch((exc: unknown) => setError(messageFrom(exc))); }}>Return</button>
+                        </div> : null}
+                      </div>
+                      <details className="mt-2 text-[12px] text-[#64748B]">
+                        <summary className="w-fit cursor-pointer font-semibold text-[#22634E]">Open recorded revision</summary>
+                        <div className="mt-2 rounded-lg bg-[#F7FCFA] p-3">
+                          <p>Reporting year {String(revision.snapshot.reporting_year ?? "not recorded")}</p>
+                          <ul className="mt-2 space-y-1">{revisionActivities.map((activity, index) => <li key={index}>Activity {index + 1}: {String(activity.activity_code || "Transversal adaptation")} · {String(activity.line_role || "Scope not recorded")}{activity.objectives && Array.isArray(activity.objectives) ? ` · ${activity.objectives.length} objectives` : ""}</li>)}</ul>
+                          <details className="mt-3"><summary className="w-fit cursor-pointer font-semibold text-[#22634E]">Technical Details</summary><pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-all">{JSON.stringify(revision.snapshot, null, 2)}</pre></details>
+                        </div>
+                      </details>
+                    </li>;
+                  })}
+                </ul>}
+              </section>
+            </div> : null}
           </section>
         ) : null}
 
@@ -764,7 +844,7 @@ export default function AssessmentWizard() {
           }}
           continueLabel={step === 3 ? "Next question" : step === 1 ? "Continue to activities" : "Continue"}
           continueDisabled={step === 4}
-          showContinue={step < 4}
+          showContinue={step < 4 && step !== 1}
         />
       </section>
     </WizardFrame>

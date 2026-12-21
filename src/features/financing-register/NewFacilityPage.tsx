@@ -31,8 +31,11 @@ export default function NewFacilityPage({
   defaultCurrency = "PKR",
   defaultInstrumentType = "term_loan",
   defaultReportingYear,
+  defaultPeriodStart,
+  defaultPeriodEnd,
   defaultOutstanding = "",
   requireInitialPosition = false,
+  defaultIncludePosition = false,
   onCreated,
   onCancel,
 }: {
@@ -44,8 +47,11 @@ export default function NewFacilityPage({
   defaultCurrency?: string;
   defaultInstrumentType?: string;
   defaultReportingYear?: string;
+  defaultPeriodStart?: string;
+  defaultPeriodEnd?: string;
   defaultOutstanding?: string;
   requireInitialPosition?: boolean;
+  defaultIncludePosition?: boolean;
   onCreated?: (facility: Facility) => void;
   onCancel?: () => void;
 }) {
@@ -61,10 +67,10 @@ export default function NewFacilityPage({
   const [maturity, setMaturity] = useState("");
   const [status, setStatus] = useState("active");
   const initialYear = defaultReportingYear && /^\d{4}$/.test(defaultReportingYear) ? defaultReportingYear : String(new Date().getUTCFullYear());
-  const [includePosition, setIncludePosition] = useState(requireInitialPosition);
+  const [includePosition, setIncludePosition] = useState(requireInitialPosition || defaultIncludePosition);
   const [reportingYear, setReportingYear] = useState(initialYear);
-  const [periodStart, setPeriodStart] = useState(`${initialYear}-01-01`);
-  const [periodEnd, setPeriodEnd] = useState(`${initialYear}-12-31`);
+  const [periodStart, setPeriodStart] = useState(defaultPeriodStart || `${initialYear}-01-01`);
+  const [periodEnd, setPeriodEnd] = useState(defaultPeriodEnd || `${initialYear}-12-31`);
   const [asOfDate, setAsOfDate] = useState(`${initialYear}-12-31`);
   const [committed, setCommitted] = useState("");
   const [disbursed, setDisbursed] = useState("");
@@ -139,7 +145,7 @@ export default function NewFacilityPage({
       const checked = validateAmounts();
       if (checked.ok === false) return checked.message;
       if (requireInitialPosition && !outstanding.trim()) {
-        return "Record the outstanding financing position before returning to the PCAF calculator.";
+        return "Enter the outstanding financing amount to continue.";
       }
     } else {
       setWarnings([]);
@@ -312,7 +318,7 @@ export default function NewFacilityPage({
               disabled={requireInitialPosition}
               onChange={(event) => setIncludePosition(event.target.checked)}
             />
-            Record financing balances now
+            Enter financing amounts now
           </label>
           {includePosition || requireInitialPosition ? (
             <div className="grid gap-4 md:grid-cols-2">

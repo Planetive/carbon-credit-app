@@ -1,14 +1,21 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight, Download, Info } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
+import { useOrganization } from "@/contexts/OrganizationContext";
 import { readSelectedReportingYear, REPORTING_YEAR_EVENT } from "@/features/emission-calculator/results/reportingYear";
 import { formatMoney } from "@/features/financing-register/decimal";
+import { FieldHint } from "@/features/financing-register/FieldHint";
+import { canIncludePgtDemoData } from "./access";
 import { exportPortfolioReport, getPortfolioOverview } from "./api";
 import { ClassificationDonut, CoverageBars, SectorBars } from "./portfolioCharts";
 import { PgtLayout } from "./PgtLayout";
 import { AMOUNT_BASES, PGT_PATH, type PortfolioOverview as PortfolioData } from "./types";
 import { AMOUNT_BASIS_LABELS } from "./rules";
 import { cardClass, controlClass, labelClass, quietButtonClass } from "./ui";
+
+const AMOUNT_BASIS_HELP =
+  "Disbursed financing is not a supported portfolio amount basis. Facilitated and other recorded bases are available on the assessment, while portfolio analytics currently use outstanding financing and committed financing.";
 
 function messageFrom(error: unknown): string {
   return error instanceof Error ? error.message : "Portfolio analytics could not be loaded.";
@@ -145,14 +152,35 @@ function alignmentValue(data: PortfolioData, value: string | null | undefined): 
 }
 
 export default function PortfolioOverview() {
+  const { user } = useAuth();
+  const { currentOrganization } = useOrganization();
+  const workspaceKey = JSON.stringify([user?.id, currentOrganization?.id, currentOrganization?.status, currentOrganization?.is_active, user?.email]);
+  return <PortfolioFilters key={workspaceKey} />;
+}
+
+function PortfolioFilters() {
+  const { user } = useAuth();
+  const { currentOrganization } = useOrganization();
+  const [demoDenied, setDemoDenied] = useState(false);
+  const demoControlsVisible = !demoDenied && canIncludePgtDemoData({
+    email: user?.email,
+    organizationStatus: currentOrganization?.status,
+    membershipActive: Boolean(currentOrganization?.id) && currentOrganization?.is_active !== false,
+  });
   const [workspaceYear, setWorkspaceYear] = useState(readSelectedReportingYear);
   const [reportingYear, setReportingYear] = useState(String(readSelectedReportingYear()));
   const [currency, setCurrency] = useState("PKR");
   const [amountBasis, setAmountBasis] = useState("outstanding_financing");
-  const [excludeSynthetic, setExcludeSynthetic] = useState(true);
-  const [excludeExtreme, setExcludeExtreme] = useState(true);
+  const [classificationView, setClassificationView] = useState<"indicative" | "verified">("verified");
+  const [includeDemoData, setIncludeDemoData] = useState(false);
+  const [advancedOpen, setAdvancedOpen] = useState(false);
+  const excludeSynthetic = !(demoControlsVisible && includeDemoData);
+  const excludeExtreme = excludeSynthetic;
   const [data, setData] = useState<PortfolioData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedRequestKey, setLoadedRequestKey] = useState("");
+  const requestKey = JSON.stringify([reportingYear, currency, amountBasis, classificationView, workspaceYear, excludeSynthetic, excludeExtreme]);
+  const loading = loadedRequestKey !== requestKey;
+  const isDemoDataIncluded = demoControlsVisible && includeDemoData;
   const [error, setError] = useState("");
   const [exportError, setExportError] = useState("");
   const [exporting, setExporting] = useState<"pdf" | "xlsx" | null>(null);
@@ -170,37 +198,42 @@ export default function PortfolioOverview() {
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    setError("");
     getPortfolioOverview({
       reporting_year: Number(reportingYear) || workspaceYear,
       currency,
       amount_basis: amountBasis,
+      classification_view: classificationView,
       exclude_synthetic_walkthrough: excludeSynthetic,
       exclude_extreme_amounts: excludeExtreme,
     })
       .then((row) => {
-        if (!cancelled) setData(row);
+        if (!cancelled) {
+          setDemoDenied(row.demo_data_available === false);
+          setError("");
+          setData(row);
+        }
       })
       .catch((exc: unknown) => {
         if (!cancelled) {
+          setDemoDenied(true);
           setData(null);
           setError(messageFrom(exc));
         }
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setLoadedRequestKey(requestKey);
       });
     return () => {
       cancelled = true;
     };
-  }, [reportingYear, currency, amountBasis, workspaceYear, excludeSynthetic, excludeExtreme]);
+  }, [requestKey, reportingYear, currency, amountBasis, classificationView, workspaceYear, excludeSynthetic, excludeExtreme]);
 
   function onFilter(event: FormEvent) {
     event.preventDefault();
   }
 
   async function onExport(format: "pdf" | "xlsx") {
+    if (isDemoDataIncluded || loading || classificationView === "indicative") return;
     setExportError("");
     setExporting(format);
     try {
@@ -209,8 +242,8 @@ export default function PortfolioOverview() {
         currency,
         amount_basis: amountBasis,
         format,
-        exclude_synthetic_walkthrough: excludeSynthetic,
-        exclude_extreme_amounts: excludeExtreme,
+        exclude_synthetic_walkthrough: true,
+        exclude_extreme_amounts: true,
       });
     } catch (exc: unknown) {
       setExportError(messageFrom(exc));
@@ -222,6 +255,16 @@ export default function PortfolioOverview() {
   const classificationSlices = useMemo(() => {
     const pilot = data?.classification_local_pilot;
     if (!pilot || !data?.classification_buckets_available) return [];
+    if (classificationView === "indicative") return [
+      { name: "Indicative Green", value: chartMagnitude(pilot.indicative_green), color: BUCKET_COLORS["Green-Aligned Financing"] },
+      { name: "Indicative Amber", value: chartMagnitude(pilot.indicative_amber), color: BUCKET_COLORS["Amber-Aligned Financing"] },
+      { name: "Not aligned / eligible", value: chartMagnitude(pilot.indicative_not_aligned), color: BUCKET_COLORS["Not aligned"] },
+      { name: "Undetermined", value: chartMagnitude(pilot.indicative_undetermined), color: BUCKET_COLORS.Undetermined },
+      { name: "Unsupported", value: chartMagnitude(pilot.indicative_unsupported), color: BUCKET_COLORS.Unsupported },
+      { name: "Methodology blocked", value: chartMagnitude(pilot.indicative_methodology_blocked), color: BUCKET_COLORS["Methodology blocked"] },
+      { name: "Allocation conflict", value: chartMagnitude(pilot.allocation_conflict), color: BUCKET_COLORS["Financing Allocation Conflict"] },
+      { name: "Unallocated", value: chartMagnitude(pilot.unallocated), color: BUCKET_COLORS.Unallocated },
+    ];
     return [
       { name: "Green-Aligned Financing", value: chartMagnitude(pilot.approved_green), color: BUCKET_COLORS["Green-Aligned Financing"] },
       { name: "Amber-Aligned Financing", value: chartMagnitude(pilot.approved_amber), color: BUCKET_COLORS["Amber-Aligned Financing"] },
@@ -240,7 +283,12 @@ export default function PortfolioOverview() {
       { name: "Financing Allocation Conflict", value: chartMagnitude(pilot.allocation_conflict), color: BUCKET_COLORS["Financing Allocation Conflict"] },
       { name: "Unallocated", value: chartMagnitude(pilot.unallocated), color: BUCKET_COLORS.Unallocated },
     ];
-  }, [data]);
+  }, [data, classificationView]);
+
+  const pilotView = data?.classification_local_pilot;
+  const greenAmount = classificationView === "indicative" ? pilotView?.indicative_green : pilotView?.approved_green;
+  const amberAmount = classificationView === "indicative" ? pilotView?.indicative_amber : pilotView?.approved_amber;
+  const classificationPrefix = classificationView === "indicative" ? "Indicative " : "Verified ";
 
   const sectorRows = useMemo(
     () =>
@@ -273,7 +321,10 @@ export default function PortfolioOverview() {
           />
         </label>
         <label>
-          <span className={labelClass}>Financing amount basis</span>
+          <span className="mb-2 flex items-center gap-1.5">
+            <span className={`${labelClass} mb-0`}>Financing amount basis</span>
+            <FieldHint label="Financing amount basis" text={AMOUNT_BASIS_HELP} />
+          </span>
           <select className={controlClass} value={amountBasis} onChange={(event) => setAmountBasis(event.target.value)}>
             {AMOUNT_BASES.filter((basis) => basis === "outstanding_financing" || basis === "committed_financing").map(
               (basis) => (
@@ -284,32 +335,45 @@ export default function PortfolioOverview() {
             )}
           </select>
         </label>
-        <label className="flex items-end gap-2 pb-2">
-          <input
-            type="checkbox"
-            checked={excludeSynthetic}
-            onChange={(event) => setExcludeSynthetic(event.target.checked)}
-          />
-          <span className="text-[12px] leading-4 text-[#475569]">Exclude synthetic walkthrough facilities</span>
-        </label>
-        <label className="flex items-end gap-2 pb-2">
-          <input
-            type="checkbox"
-            checked={excludeExtreme}
-            onChange={(event) => setExcludeExtreme(event.target.checked)}
-          />
-          <span className="text-[12px] leading-4 text-[#475569]">Exclude synthetic test fixtures</span>
+        <label>
+          <span className={labelClass}>Classification view</span>
+          <select className={controlClass} value={classificationView} onChange={(event) => setClassificationView(event.target.value as "indicative" | "verified")}>
+            {data?.feature_flags?.pgt_indicative_classification_enabled ? <option value="indicative">Indicative assessments</option> : null}
+            <option value="verified">Verified assessments</option>
+          </select>
         </label>
         <div className="flex flex-wrap items-end gap-2">
-          <button type="button" className={quietButtonClass} disabled={!!exporting || !data} onClick={() => onExport("pdf")}>
+          <button type="button" className={quietButtonClass} disabled={!!exporting || !data || loading || isDemoDataIncluded || classificationView === "indicative"} onClick={() => onExport("pdf")}>
             <Download className="h-4 w-4" aria-hidden />
             {exporting === "pdf" ? "Exporting…" : "PDF"}
           </button>
-          <button type="button" className={quietButtonClass} disabled={!!exporting || !data} onClick={() => onExport("xlsx")}>
+          <button type="button" className={quietButtonClass} disabled={!!exporting || !data || loading || isDemoDataIncluded || classificationView === "indicative"} onClick={() => onExport("xlsx")}>
             <Download className="h-4 w-4" aria-hidden />
             {exporting === "xlsx" ? "Exporting…" : "Excel"}
           </button>
         </div>
+        {demoControlsVisible ? (
+          <div className="sm:col-span-2 xl:col-span-3">
+            <button
+              type="button"
+              className="text-[12px] font-semibold text-[#22634E]"
+              aria-expanded={advancedOpen}
+              onClick={() => setAdvancedOpen((open) => !open)}
+            >
+              {advancedOpen ? "Hide advanced filters" : "Advanced filters"}
+            </button>
+            {advancedOpen ? (
+              <label className="mt-2 flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={includeDemoData}
+                  onChange={(event) => { setData(null); setIncludeDemoData(event.target.checked); }}
+                />
+                <span className="text-[12px] leading-4 text-[#475569]">Include demo data</span>
+              </label>
+            ) : null}
+          </div>
+        ) : null}
       </form>
       {exportError ? <p className="mt-2 text-[13px] text-[#B42318]">{exportError}</p> : null}
 
@@ -318,19 +382,17 @@ export default function PortfolioOverview() {
 
       {data && !loading ? (
         <div className="mt-4 space-y-4">
-          {!excludeSynthetic || !excludeExtreme ? (
+          {isDemoDataIncluded ? (
             <p className="rounded-lg border border-[#F3E6C4] bg-[#FFF8F0] px-4 py-2 text-[13px] font-medium text-[#8A6A2F]">
-              Diagnostic view: synthetic or test fixtures are included. These figures are not operational portfolio reporting.
+              Demo view: synthetic demonstration records are included. Turn off demo data to export a portfolio report.
             </p>
           ) : null}
+          {classificationView === "indicative" ? <p className="rounded-lg border border-[#F3E6C4] bg-[#FFF8F0] px-4 py-2 text-[13px] font-medium text-[#8A6A2F]">Indicative results only — evidence verification pending. Excluded from formal reports.</p> : null}
           {isEmptyPortfolio(data) ? (
             <p className={`${cardClass} px-4 py-3 text-[13px] leading-5 text-[#475569]`}>
               No recorded financing matches this filter. Assessment coverage and alignment ratios are not calculated.
             </p>
           ) : null}
-          <p className="text-[12px] leading-5 text-[#64748B]">
-            Disbursed financing is not a supported portfolio amount basis. Facilitated and other recorded bases are available on the assessment, while portfolio analytics currently use outstanding financing and committed financing.
-          </p>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {[
               { label: "Total Recorded Financing", value: money(data.financing.total, data.filters.currency) },
@@ -347,10 +409,10 @@ export default function PortfolioOverview() {
 
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {[
-              { label: "Taxonomy-Eligible Financing", value: alignmentValue(data, data.classification_local_pilot.eligible) },
-              { label: "Green-Aligned Financing", value: alignmentValue(data, data.classification_local_pilot.approved_green) },
-              { label: "Amber-Aligned Financing", value: alignmentValue(data, data.classification_local_pilot.approved_amber) },
-              { label: "Assessments", value: String(data.assessments.count) },
+              { label: `${classificationPrefix}Taxonomy-Eligible Financing`, value: alignmentValue(data, data.classification_local_pilot.eligible) },
+              { label: `${classificationPrefix}Green Financing`, value: alignmentValue(data, greenAmount) },
+              { label: `${classificationPrefix}Amber Financing`, value: alignmentValue(data, amberAmount) },
+              { label: `${classificationPrefix}assessments`, value: String(data.classification_local_pilot.assessment_count ?? data.assessments.count) },
             ].map((kpi) => (
               <div key={kpi.label} className={`${cardClass} px-4 py-3`}>
                 <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#64748B]">{kpi.label}</p>
@@ -392,7 +454,7 @@ export default function PortfolioOverview() {
 
           <div className="grid gap-4 lg:grid-cols-2">
             <section className={`${cardClass} p-4`}>
-              <h2 className="text-[15px] font-bold text-[#10221C]">Financing classification</h2>
+              <h2 className="text-[15px] font-bold text-[#10221C]">{classificationPrefix}financing classification</h2>
               <p className="mt-1 text-[12px] text-[#64748B]">Classification buckets. Stale approvals are excluded.</p>
               <div className="mt-4">
                 <ClassificationDonut slices={classificationSlices} caption="Classification" />

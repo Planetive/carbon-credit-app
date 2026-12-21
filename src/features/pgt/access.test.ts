@@ -3,6 +3,7 @@ import {
   canApprovePgt,
   canApproveRevision,
   canEditPgt,
+  canIncludePgtDemoData,
   pgtClassificationLocalPilotEnabled,
   pgtNavigationVisible,
 } from "./access";
@@ -66,6 +67,37 @@ describe("Pakistan Green Taxonomy access", () => {
         grantNavigation: true,
         accessMode: "enforced",
         modules: [{ code: "pgt_taxonomy", entitled: true, status: "deferred" }],
+      }),
+    ).toBe(false);
+  });
+
+  it("shows demo-inclusive analytics only to an active internal Planetive membership", () => {
+    expect(
+      canIncludePgtDemoData({
+        email: "user@planetive.org",
+        organizationStatus: "active",
+        membershipActive: true,
+      }),
+    ).toBe(true);
+    expect(
+      canIncludePgtDemoData({
+        email: "client@example.com",
+        organizationStatus: "active",
+        membershipActive: true,
+      }),
+    ).toBe(false);
+    expect(
+      canIncludePgtDemoData({
+        email: "user@planetive.org",
+        organizationStatus: "inactive",
+        membershipActive: true,
+      }),
+    ).toBe(false);
+    expect(
+      canIncludePgtDemoData({
+        email: "user@planetive.org",
+        organizationStatus: "active",
+        membershipActive: false,
       }),
     ).toBe(false);
   });

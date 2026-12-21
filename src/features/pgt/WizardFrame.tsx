@@ -59,9 +59,9 @@ export function WizardFrame({
           );
         })}
       </ol>
-      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
+      <div className={step === 4 ? "grid grid-cols-1" : "grid items-start gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]"}>
         <div className="min-w-0 pb-16">{children}</div>
-        <aside className="xl:sticky xl:top-4">
+        {step !== 4 ? <aside className="xl:sticky xl:top-4">
           <section className={`${cardClass} p-5`}>
             <h2 className="text-[16px] font-bold text-[#10221C]">Assessment summary</h2>
             <dl className="mt-4 space-y-3 text-[14px]">
@@ -76,7 +76,7 @@ export function WizardFrame({
               </div>
             </dl>
           </section>
-        </aside>
+        </aside> : null}
       </div>
     </PgtLayout>
   );

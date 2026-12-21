@@ -27,7 +27,7 @@ function requirementChoices(nodes: RequirementNode[]): RequirementChoice[] {
   const choices = new Map<string, RequirementChoice>();
   const visit = (node: RequirementNode) => {
     if (node.counts_as_question) {
-      choices.set(node.id, { id: node.id, label: `${node.pillar || layerTitle(node.layer)} — ${node.text || node.id}` });
+      choices.set(node.id, { id: node.id, label: `${node.pillar || layerTitle(node.layer)} — ${node.text || "Related requirement"}` });
     }
     node.children.forEach(visit);
   };
@@ -41,7 +41,7 @@ function groupLabel(
 ) {
   const group = groups.find((item) => item.key === link.assessment_activity_id || (item.fileId && item.fileId === link.mss_file_id));
   const requirement = group?.requirements.find((item) => item.id === link.requirement_id);
-  return `${group?.label ?? (link.mss_file_id ? "Entity safeguards (MSS)" : "Activity requirement")} · ${requirement?.label ?? link.requirement_id}`;
+  return `${group?.label ?? (link.mss_file_id ? "Entity safeguards (MSS)" : "Activity requirement")} · ${requirement?.label ?? "Requirement"}`;
 }
 
 function documentSize(bytes: number) {

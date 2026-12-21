@@ -87,11 +87,13 @@ export function getPortfolioOverview(params: {
   period_end?: string;
   exclude_synthetic_walkthrough?: boolean;
   exclude_extreme_amounts?: boolean;
+  classification_view?: "indicative" | "verified";
 }): Promise<PortfolioOverview> {
   const search = new URLSearchParams({
     reporting_year: String(params.reporting_year),
     currency: params.currency,
     amount_basis: params.amount_basis,
+    classification_view: params.classification_view || "verified",
   });
   if (params.period_start) search.set("period_start", params.period_start);
   if (params.period_end) search.set("period_end", params.period_end);
@@ -421,6 +423,28 @@ export function evaluateClassification(
     `/api/v1/pgt-taxonomy/assessments/${assessmentId}/revisions/${revisionId}/activities/${activityId}/classification/evaluate`,
     { method: "POST", body: JSON.stringify(body) },
   );
+}
+
+export function evaluateIndicativeClassification(
+  assessmentId: string,
+  revisionId: string,
+  activityId: string,
+  body: { expected_lock_version?: number } = {},
+): Promise<ClassificationProposal> {
+  return request(
+    `/api/v1/pgt-taxonomy/assessments/${assessmentId}/revisions/${revisionId}/activities/${activityId}/classification/indicative`,
+    { method: "POST", body: JSON.stringify(body) },
+  );
+}
+
+export function getIndicativeClassificationHistory(
+  assessmentId: string,
+  activityId?: string,
+): Promise<import("./types").IndicativeClassificationHistory> {
+  const search = new URLSearchParams();
+  if (activityId) search.set("activity_id", activityId);
+  const query = search.toString();
+  return request(`/api/v1/pgt-taxonomy/assessments/${assessmentId}/classification/indicative${query ? `?${query}` : ""}`);
 }
 
 export function getClassificationProposal(

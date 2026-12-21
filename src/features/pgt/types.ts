@@ -56,6 +56,7 @@ export type FinancingPosition = Pick<FinancingPositionQuery, "reporting_year" | 
   as_of_date: string;
   outstanding_amount: string | null;
   committed_amount: string | null;
+  disbursed_amount?: string | null;
 };
 
 export type FinancingContext = {
@@ -172,6 +173,7 @@ export type CatalogueReference = {
   candidate_version: string;
   classification_enabled: boolean;
   classification_local_pilot_enabled: boolean;
+  indicative_classification_enabled?: boolean;
   official: boolean;
   reportable: boolean;
   assessment_coverage_count: number;
@@ -225,6 +227,7 @@ export type CatalogueSummary = {
   classification_enabled: boolean;
   /** Local-pilot only; never reportable. True when backend PGT_CLASSIFICATION_ENABLED=1. */
   classification_local_pilot_enabled?: boolean;
+  indicative_classification_enabled?: boolean;
   counts: Record<string, number>;
   activities: CatalogueActivity[];
   practices: CataloguePractice[];
@@ -285,6 +288,16 @@ export type ClassificationProposal = {
   not_reportable: true;
   label: string;
   approval?: ClassificationApprovalRecord | null;
+  indicative?: boolean;
+  evidence_verification?: "pending" | string;
+};
+
+export type IndicativeClassificationHistory = {
+  assessment_id: string;
+  indicative: true;
+  reportable: false;
+  official: false;
+  items: ClassificationProposal[];
 };
 
 export type ClassificationHistory = {
@@ -296,6 +309,7 @@ export type ClassificationHistory = {
 };
 
 export type PortfolioOverview = {
+  demo_data_available?: boolean;
   local_pilot: boolean;
   reportable: boolean;
   official: boolean;
@@ -310,10 +324,15 @@ export type PortfolioOverview = {
     period_end: string | null;
     exclude_synthetic_walkthrough?: boolean;
     exclude_extreme_amounts?: boolean;
+    classification_view?: "indicative" | "verified";
   };
   classification_derived_on_outstanding_only: boolean;
   classification_buckets_available: boolean;
   fx_conversion_supported: boolean;
+  feature_flags?: {
+    pgt_indicative_classification_enabled?: boolean;
+    [key: string]: boolean | undefined;
+  };
   financing: {
     total: string | null;
     assessed: string | null;
@@ -344,6 +363,14 @@ export type PortfolioOverview = {
   };
   classification_local_pilot: {
     label: string;
+    view?: "indicative" | "verified";
+    assessment_count?: number;
+    indicative_green?: string | null;
+    indicative_amber?: string | null;
+    indicative_not_aligned?: string | null;
+    indicative_undetermined?: string | null;
+    indicative_unsupported?: string | null;
+    indicative_methodology_blocked?: string | null;
     approved_green: string | null;
     approved_amber: string | null;
     not_aligned: string | null;

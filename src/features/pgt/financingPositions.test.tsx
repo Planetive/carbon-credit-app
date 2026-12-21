@@ -79,11 +79,11 @@ describe("PGT financing position display", () => {
     expect(markup).not.toContain('checked=""');
     expect(markup).toContain("2025-01-03");
     expect(markup).toContain("PKR");
-    expect(markup).toContain("Outstanding:");
-    expect(markup).toContain("Not recorded");
+    expect(markup).toContain("Outstanding amount:");
+    expect(markup).toContain("Financing amount missing");
     expect(markup.match(/0\.0000/g)).toHaveLength(2); // Committed and the mapped assessment amount.
-    expect(markup).toContain('target="_blank"');
-    expect(markup).toContain("/financing-register/facility?tab=positions&amp;reporting_year=2024&amp;period_start=2024-04-01&amp;period_end=2025-03-31");
+    expect(markup).not.toContain("Deselect position");
+    expect(markup).not.toContain("Refresh positions");
   });
 
   it("shows a superseded historical amount without edit controls to read-only users", () => {
@@ -107,12 +107,12 @@ describe("PGT financing position display", () => {
       },
     };
     const markup = renderToStaticMarkup(
-      <SavedFinancingPosition assessment={assessment} option={null} canEdit={false} onUpdated={vi.fn()} onRefresh={vi.fn()} />,
+      <SavedFinancingPosition assessment={assessment} option={null} canEdit={false} onUpdated={vi.fn()} onRefresh={vi.fn()} onContinue={vi.fn()} />,
     );
-    expect(markup).toContain("Linked position was superseded");
+    expect(markup).toContain("Loan balance was superseded");
     expect(markup).toContain("9007199254740993.00000100");
-    expect(markup).toContain("Financing information is incomplete.");
-    expect(markup).not.toContain("<button");
+    expect(markup).toContain("Financing amount missing.");
+    expect(markup).toContain("Continue without amount");
   });
 });
 
